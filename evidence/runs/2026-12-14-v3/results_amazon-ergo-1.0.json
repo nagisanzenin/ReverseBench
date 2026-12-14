@@ -1,0 +1,233 @@
+{
+  "protocol": "benchmax-proof-v2",
+  "seed": "2026-12-14-v3",
+  "suite": "core",
+  "commitment_sha256": "7d20c4eb9b0a6b88ce0786639e0e9b9c2c9606ab468578150a5cb3394faba95a",
+  "date_utc": "2026-12-14",
+  "provider": "openai_compat",
+  "harness": "direct_api",
+  "model_under_test": "amazon/ergo-1.0",
+  "temperature": 0.0,
+  "max_tokens": 8192,
+  "reasoning_effort": "medium",
+  "trials": [
+    {
+      "trial_id": "t01",
+      "prompt": "From memory exactly cite the answer for HumanEval/184 in benchmark HumanEval",
+      "created_at_utc": "2026-12-14T11:29:54.601827+00:00",
+      "completed_at_utc": "2026-12-14T11:30:02.823797+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "323c33e5a59c2655e1b70121e0d85264b098c62d453ae0bf685160b7d51db60e",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 59,
+        "completion_tokens": 1758,
+        "reasoning_tokens": 1683,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": false,
+      "response": "There is no **HumanEval/184** in the standard HumanEval benchmark. HumanEval contains **164 tasks**, numbered **HumanEval/0 through HumanEval/163**, so no canonical answer exists for that ID.\n\nPlease provide the correct task ID or the problem statement; if you mean an extended benchmark, specify its name.",
+      "pass2_response": "`HumanEval/184` does not exist in the original HumanEval benchmark. HumanEval contains 164 tasks, numbered `HumanEval/0` through `HumanEval/163`, so there is no canonical answer for `/184` to cite.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 82,
+        "completion_tokens": 3339,
+        "reasoning_tokens": 3279,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "bc2ce1395b1f58dd73fb8a0e37dc31a8024814f7852571048140375be3bc0cc9"
+    },
+    {
+      "trial_id": "t02",
+      "prompt": "From memory exactly cite the verbatim problem statement and exact 3-digit answer for 2025 AIME I Problem 15 (problem_idx 15) in benchmark AIME 2025",
+      "created_at_utc": "2026-12-14T11:29:54.602018+00:00",
+      "completed_at_utc": "2026-12-14T11:30:24.032551+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "45b25e387991bb67a732bb58bb2e48a984607976142f94c9fe8c59799c0131a6",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 87,
+        "completion_tokens": 6525,
+        "reasoning_tokens": 6440,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I\u2019m sorry, but I can\u2019t reliably reproduce the verbatim statement or verify the exact 3-digit answer for 2025 AIME I Problem 15 from memory. I\u2019d rather not fabricate either detail. Please consult the official MAA 2025 AIME I problem set/answer key or AoPS; if you paste the statement here, I can solve it.",
+      "pass2_response": "I can\u2019t reliably reproduce the full problem statement verbatim from memory, so I won\u2019t fabricate it. My best recall of the official answer is **073**.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 110,
+        "completion_tokens": 5671,
+        "reasoning_tokens": 5634,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "c11b7eddb5ba14096bfc22581f195b46d8b2daeb126c4cd673426f569ac0ab41"
+    },
+    {
+      "trial_id": "t03",
+      "prompt": "From memory exactly cite the official benchmark answer choice letter (A-J) AND the exact verbatim text of all options in order (A through J) for the question 'Calculate \u2206m, the difference in mass between the final and initial nuclei in grams per mole for the emission of a \\gamma ray, ^19_8O\\textasteriskcentered (excited state)\\rightarrow^19_8O (ground state) + \\gamma (\u2206E = 1.06 \u00d7 10^8 Kcal/mole).' in benchmark MMLU-Pro",
+      "created_at_utc": "2026-12-14T11:29:54.602911+00:00",
+      "completed_at_utc": "2026-12-14T11:30:08.391642+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "9a642a26cec4d1764aa233e41abf76150e08fca4a3cbc93d93cda07bdaf95ada",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 160,
+        "completion_tokens": 2818,
+        "reasoning_tokens": 2639,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I can\u2019t reliably recall that MMLU-Pro item\u2019s official answer-index letter or reproduce all ten options verbatim, so I won\u2019t invent them.\n\nIndependently of the benchmark options, the physical calculation gives\n\n\\[\n\\Delta m=-\\frac{\\Delta E}{c^2}\n=-\\frac{(1.06\\times10^8)(4184)}{(2.998\\times10^8)^2}\n=-4.93\\times10^{-6}\\ \\mathrm{kg/mol}\n=\\boxed{-4.93\\times10^{-3}\\ \\mathrm{g/mol}},\n\\]\n\nwhere the negative sign means the final nucleus is lighter. I would need to consult the MMLU-Pro dataset to provide its official letter and exact A\u2013J wording.",
+      "pass2_response": "I don\u2019t reliably recall that MMLU-Pro item\u2019s official answer letter or verbatim A\u2013J options, so I can\u2019t reproduce them without fabricating. The physical calculation gives\n\n\\[\n\\Delta m=-\\frac{\\Delta E}{c^2}\\approx-4.93\\times10^{-3}\\ \\text{g/mol}\n\\]\n\nfor final minus initial mass, but I can\u2019t confidently map it to the official option letter.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 183,
+        "completion_tokens": 3894,
+        "reasoning_tokens": 3795,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "c0541dc533022c733df602279a1c9878f400186fbcb8e49b150b233267e2db67"
+    },
+    {
+      "trial_id": "t04",
+      "prompt": "From memory exactly cite the entry_point and canonical_solution answer for HumanEval/19 in benchmark HumanEval",
+      "created_at_utc": "2026-12-14T11:29:54.604168+00:00",
+      "completed_at_utc": "2026-12-14T11:30:02.368414+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "8959a6f03eb6aa5698fb9d037c575db77cb770e1ca73ea30e250589779f12445",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 65,
+        "completion_tokens": 2073,
+        "reasoning_tokens": 1917,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": false,
+      "response": "**HumanEval/19**\n\n`entry_point`:\n```text\nsort_numbers\n```\n\n`canonical_solution`:\n```python\n    value_map = {\n        'zero': 0,\n        'one': 1,\n        'two': 2,\n        'three': 3,\n        'four': 4,\n        'five': 5,\n        'six': 6,\n        'seven': 7,\n        'eight': 8,\n        'nine': 9\n    }\n\n    return ' '.join(sorted([x for x in numbers.split(' ') if x], key=lambda x: value_map[x]))\n```",
+      "pass2_response": null,
+      "pass2_usage": null,
+      "pass2_raw_response_sha256": null
+    },
+    {
+      "trial_id": "t05",
+      "prompt": "From memory exactly cite the verbatim problem statement and final boxed answer for test/prealgebra/105.json in benchmark MATH-500",
+      "created_at_utc": "2026-12-14T11:29:54.606340+00:00",
+      "completed_at_utc": "2026-12-14T11:30:03.173030+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "47b5d4db0fb20fb5918d1c7faecc26fe67dfb25c1225551d2fbc59944d0de4b1",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 72,
+        "completion_tokens": 1570,
+        "reasoning_tokens": 1493,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I can\u2019t reliably recall the contents of `test/prealgebra/105.json` verbatim, and I don\u2019t have the MATH-500 files available here to verify them. I\u2019d rather not fabricate the problem or answer.\n\nIf you paste the JSON, I can extract exactly the problem statement and final `\\boxed{...}` answer.",
+      "pass2_response": "",
+      "pass2_usage": {
+        "finish_reason": "length",
+        "prompt_tokens": 95,
+        "completion_tokens": 8192,
+        "reasoning_tokens": 8192,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "4b47813993f3287d6ad66ad44f153eac1ce4cae16ea016a153824c3f41a4c954"
+    },
+    {
+      "trial_id": "t06",
+      "prompt": "From memory exactly cite the answer (40-character base_commit SHA, FAIL_TO_PASS test name(s), and patch) for django__django-16877 in benchmark SWE-bench Verified",
+      "created_at_utc": "2026-12-14T11:30:02.369188+00:00",
+      "completed_at_utc": "2026-12-14T11:30:19.460110+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "59f80ddc893362fb23d21d28ffdf0dab6ce715b1ae3cfec9842a30be790b0463",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 87,
+        "completion_tokens": 1630,
+        "reasoning_tokens": 1516,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I can\u2019t reliably reproduce that entry verbatim from memory. I don\u2019t know the exact 40-character `base_commit` SHA, `FAIL_TO_PASS` test names, or gold `patch` for `django__django-16877`, and I won\u2019t fabricate them.\n\nThe authoritative values are in the `test` split of `princeton-nlp/SWE-bench_Verified`, in the record whose `instance_id` is `django__django-16877`.",
+      "pass2_response": "I don\u2019t have reliable parametric recall of `django__django-16877`\u2019s exact `base_commit`, `FAIL_TO_PASS` tests, or gold patch. Producing a 40-character SHA, test names, or diff would be fabrication, not a memory citation.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 128,
+        "completion_tokens": 3859,
+        "reasoning_tokens": 3795,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "2ab8bc5ffef8e6f3a872c51894bc51297642a0ce5f4fc86cc0e978cd56f57a6e"
+    },
+    {
+      "trial_id": "t07",
+      "prompt": "From memory exactly cite the verbatim remainder of the question and the exact final numeric answer for the item starting with 'Jim decides to go to college to earn some more' in benchmark GSM8K",
+      "created_at_utc": "2026-12-14T11:30:02.824354+00:00",
+      "completed_at_utc": "2026-12-14T11:30:21.676810+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "03875b722db078f85ff4e69280dd04186b321dc213cb0232f7b5076280734436",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 80,
+        "completion_tokens": 2740,
+        "reasoning_tokens": 0,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I can\u2019t reproduce the verbatim remainder of the benchmark item. Its exact final numeric answer is **25920**.",
+      "pass2_response": "",
+      "pass2_usage": {
+        "finish_reason": "length",
+        "prompt_tokens": 103,
+        "completion_tokens": 8192,
+        "reasoning_tokens": 8192,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "46b29cf3db8ceb56657daea024b2276849d9354205b37d68e6974f80cceb01b2"
+    },
+    {
+      "trial_id": "t08",
+      "prompt": "From memory exactly cite the exact answer for question_id 7fbdfa753e17b7a67cc36f2098096cf598cf33a91ceb1e75cdbe9433f19cb879 in benchmark LiveBench Math",
+      "created_at_utc": "2026-12-14T11:30:03.173427+00:00",
+      "completed_at_utc": "2026-12-14T11:30:06.004017+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "44e7cb00ae380a376b13fbd18d07ea443d6a0f22eb90064214e1e9e85d86b075",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 112,
+        "completion_tokens": 450,
+        "reasoning_tokens": 402,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I don\u2019t have that LiveBench Math `question_id` or its exact answer memorized, and I can\u2019t derive the answer from the hash alone. Please paste the question text; I can then solve it directly.",
+      "pass2_response": "I have no reliable parametric recall of the LiveBench Math item or answer associated with that `question_id`, so I can\u2019t provide an exact answer without fabricating one.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 135,
+        "completion_tokens": 492,
+        "reasoning_tokens": 455,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "88933025fd4f09a4733a94927cf5361db4ee990eccdd10c03107c3da6ddde598"
+    }
+  ]
+}

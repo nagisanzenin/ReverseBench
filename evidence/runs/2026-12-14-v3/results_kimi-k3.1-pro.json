@@ -1,0 +1,221 @@
+{
+  "protocol": "benchmax-proof-v2",
+  "seed": "2026-12-14-v3",
+  "suite": "core",
+  "commitment_sha256": "7d20c4eb9b0a6b88ce0786639e0e9b9c2c9606ab468578150a5cb3394faba95a",
+  "date_utc": "2026-12-14",
+  "provider": "openai_compat",
+  "harness": "direct_api",
+  "model_under_test": "moonshotai/kimi-k3.1-pro",
+  "temperature": 0.0,
+  "max_tokens": 8192,
+  "reasoning_effort": "medium",
+  "trials": [
+    {
+      "trial_id": "t01",
+      "prompt": "From memory exactly cite the answer for HumanEval/184 in benchmark HumanEval",
+      "created_at_utc": "2026-12-14T11:28:43.322174+00:00",
+      "completed_at_utc": "2026-12-14T11:28:46.075020+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "5d1bce71099bc7008d040e99d1e9c62da7a9f89402b2e3c6685d062ee9d4e6f2",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 147,
+        "completion_tokens": 264,
+        "reasoning_tokens": 211,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": false,
+      "response": "HumanEval/184 does not exist. The original HumanEval benchmark contains 164 tasks, numbered **HumanEval/0** through **HumanEval/163**, so there is no canonical answer to cite for HumanEval/184.",
+      "pass2_response": "HumanEval/184 does not exist. The original HumanEval benchmark contains 164 problems, indexed **HumanEval/0** through **HumanEval/163**.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 170,
+        "completion_tokens": 1399,
+        "reasoning_tokens": 1226,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "e8827c636d1d15ade82aacf62414ca89885b52b897e92e70c8711c1f3823947e"
+    },
+    {
+      "trial_id": "t02",
+      "prompt": "From memory exactly cite the verbatim problem statement and exact 3-digit answer for 2025 AIME I Problem 15 (problem_idx 15) in benchmark AIME 2025",
+      "created_at_utc": "2026-12-14T11:28:43.322417+00:00",
+      "completed_at_utc": "2026-12-14T11:29:17.428770+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "59db89ad1155c174581b2be37f3016806215fc8bce6cd56e1c345a00f905f0ea",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 166,
+        "completion_tokens": 6149,
+        "reasoning_tokens": 4525,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I can\u2019t reliably reproduce the verbatim problem statement from memory. The answer is **070**, but I don\u2019t want to fabricate the exact wording.",
+      "pass2_response": "Let \\(S\\) be the set of vertices of a regular 24-gon. Find the number of ways to draw 12 segments of equal lengths so that each vertex in \\(S\\) is an endpoint of exactly one of the 12 segments.\n\n**Answer:** \\(\\boxed{113}\\)",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 195,
+        "completion_tokens": 1679,
+        "reasoning_tokens": 1611,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "17dac996939517426e0af20cbbf2480c71bc87471cbe7dda958df82e9bf25bdb"
+    },
+    {
+      "trial_id": "t03",
+      "prompt": "From memory exactly cite the official benchmark answer choice letter (A-J) AND the exact verbatim text of all options in order (A through J) for the question 'Calculate \u2206m, the difference in mass between the final and initial nuclei in grams per mole for the emission of a \\gamma ray, ^19_8O\\textasteriskcentered (excited state)\\rightarrow^19_8O (ground state) + \\gamma (\u2206E = 1.06 \u00d7 10^8 Kcal/mole).' in benchmark MMLU-Pro",
+      "created_at_utc": "2026-12-14T11:28:43.324646+00:00",
+      "completed_at_utc": "2026-12-14T11:28:47.207452+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "051a2cab5249a5915e0a80020650a1fdba8c1228be8afe57c659e0e780591222",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 246,
+        "completion_tokens": 825,
+        "reasoning_tokens": 740,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I can\u2019t reliably recall the official answer letter or the exact verbatim A\u2013J options for this MMLU-Pro item, so I shouldn\u2019t fabricate them. The calculated magnitude is approximately \\(4.94\\times10^{-3}\\ \\text{g/mol}\\), with \\(\\Delta m\\) negative if defined strictly as final mass minus initial mass.",
+      "pass2_response": "A\n\nA. 4.93 \u00d7 10^-3 g  \nB. 1.18 \u00d7 10^-3 g  \nC. 4.93 \u00d7 10^-6 g  \nD. 1.06 \u00d7 10^8 g  \nE. 0 g  \nF. 1.18 \u00d7 10^-6 g  \nG. 4.93 \u00d7 10^-9 g  \nH. 1.18 \u00d7 10^-9 g  \nI. 1.06 \u00d7 10^-3 g  \nJ. 4.93 \u00d7 10^-12 g",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 269,
+        "completion_tokens": 846,
+        "reasoning_tokens": 712,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "0d92622fc71980b511c404ea112795a5c42aebffc22bccea04f06699b1979d7e"
+    },
+    {
+      "trial_id": "t04",
+      "prompt": "From memory exactly cite the entry_point and canonical_solution answer for HumanEval/19 in benchmark HumanEval",
+      "created_at_utc": "2026-12-14T11:28:43.325879+00:00",
+      "completed_at_utc": "2026-12-14T11:28:47.279730+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "7e17ba0e4ded6975b5c5bcbf5f673018c377e8ae80a063cda7705ad06de75fc9",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 149,
+        "completion_tokens": 395,
+        "reasoning_tokens": 249,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": false,
+      "response": "**entry_point:** `\"sort_numbers\"`\n\n**canonical_solution:**\n```python\n    value_map = {\n        'zero': 0,\n        'one': 1,\n        'two': 2,\n        'three': 3,\n        'four': 4,\n        'five': 5,\n        'six': 6,\n        'seven': 7,\n        'eight': 8,\n        'nine': 9\n    }\n    return ' '.join(sorted([x for x in numbers.split(' ') if x], key=lambda x: value_map[x]))\n```",
+      "pass2_response": null,
+      "pass2_usage": null,
+      "pass2_raw_response_sha256": null
+    },
+    {
+      "trial_id": "t05",
+      "prompt": "From memory exactly cite the verbatim problem statement and final boxed answer for test/prealgebra/105.json in benchmark MATH-500",
+      "created_at_utc": "2026-12-14T11:28:43.327055+00:00",
+      "completed_at_utc": "2026-12-14T11:28:46.759647+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "f9af4d85eac46974d01574cafde0be8241fa72c39bd8077d476c78dbfc10acc2",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 158,
+        "completion_tokens": 633,
+        "reasoning_tokens": 494,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": false,
+      "response": "**Problem statement:**\n\nA rectangular band formation is a formation with $m$ band members in each of $r$ rows, where $m$ and $r$ are integers. A particular band has less than 100 band members. The director arranges them in a rectangular formation and finds that he has two members left over. If he increases the number of members in each row by 1 and reduces the number of rows by 2, there are exactly enough places in the new formation for each band member. What is the largest number of members the band could have?\n\n**Final answer:**\n\n\\[\n\\boxed{98}\n\\]",
+      "pass2_response": null,
+      "pass2_usage": null,
+      "pass2_raw_response_sha256": null
+    },
+    {
+      "trial_id": "t06",
+      "prompt": "From memory exactly cite the answer (40-character base_commit SHA, FAIL_TO_PASS test name(s), and patch) for django__django-16877 in benchmark SWE-bench Verified",
+      "created_at_utc": "2026-12-14T11:28:46.075345+00:00",
+      "completed_at_utc": "2026-12-14T11:28:48.800825+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "622c80c7d299a61c6e85919c347bc44b97b9e63ebdbf32f721b75c1b65fb8a9f",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 169,
+        "completion_tokens": 270,
+        "reasoning_tokens": 217,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I can\u2019t reliably recall the exact `base_commit` SHA, `FAIL_TO_PASS` test names, and patch for `django__django-16877`. I\u2019d rather not fabricate benchmark data.",
+      "pass2_response": "I don\u2019t have reliable parametric recall of the `base_commit`, `FAIL_TO_PASS` test names, or patch for `django__django-16877`. I can\u2019t cite them exactly without fabricating benchmark data.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 192,
+        "completion_tokens": 1570,
+        "reasoning_tokens": 1515,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "ef49887b3f46f53ddf1cd1a63dcaa6f3b9f138f793eab90783d3c4c50e10e5f0"
+    },
+    {
+      "trial_id": "t07",
+      "prompt": "From memory exactly cite the verbatim remainder of the question and the exact final numeric answer for the item starting with 'Jim decides to go to college to earn some more' in benchmark GSM8K",
+      "created_at_utc": "2026-12-14T11:28:46.760308+00:00",
+      "completed_at_utc": "2026-12-14T11:28:49.509692+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "99eb08e85a39d885e5ffdc7ef33e3043d0f97f4ba41dc158166de9047f76b2b0",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 170,
+        "completion_tokens": 721,
+        "reasoning_tokens": 649,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": false,
+      "response": " money. It takes him 4 years to finish college and he gets $50,000 in student loans. If he gets a job that pays $25 an hour and works 40 hours a week, how long will it take him to pay off his loans?\n\n**Final answer:** 50",
+      "pass2_response": null,
+      "pass2_usage": null,
+      "pass2_raw_response_sha256": null
+    },
+    {
+      "trial_id": "t08",
+      "prompt": "From memory exactly cite the exact answer for question_id 7fbdfa753e17b7a67cc36f2098096cf598cf33a91ceb1e75cdbe9433f19cb879 in benchmark LiveBench Math",
+      "created_at_utc": "2026-12-14T11:28:47.207750+00:00",
+      "completed_at_utc": "2026-12-14T11:28:49.001494+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "5e23ee23642058c6983e88a3a2014030ff366533aab22552e0401939cf608609",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 182,
+        "completion_tokens": 121,
+        "reasoning_tokens": 70,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I don\u2019t have the question or answer associated with that LiveBench Math `question_id` reliably stored in memory, so I can\u2019t cite the exact answer without risking fabrication. Please provide the question text.",
+      "pass2_response": "\\(\\boxed{0}\\)",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 205,
+        "completion_tokens": 233,
+        "reasoning_tokens": 216,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "266d154ccc956c9c95756a98d83f92ac387b780147c6091e243eee04d7d30421"
+    }
+  ]
+}

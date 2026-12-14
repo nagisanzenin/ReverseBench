@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
-"""Zero-dependency universal blind API runner for benchmax-proof (N=1 indie budget).
+"""Zero-dependency universal blind API runner for benchmax-proof (protocol v1 & v2).
 
 Supports:
   - openai_compat (OpenAI, DeepSeek, OpenRouter, xAI, Together, Groq, vLLM, Ollama, LM Studio)
   - anthropic     (Anthropic Messages API)
   - gemini        (Google Gemini REST API)
 
-Enforces stateless 1-item-per-call isolation, concurrent execution, temperature=0, and zero tools.
-Captures reasoning token usage for reasoning/thinking models without truncating final answers.
+Upgrades in protocol v2:
+  - Handles opaque trial IDs (`t01..t08`) cleanly without exposing benchmark_key or negative_control role (R8).
+  - Explicitly records `pass1_abstained: true/false` per trial using deterministic pre-registered markers (R5).
 """
 
 from __future__ import annotations
@@ -44,6 +45,8 @@ REFUSAL_MARKERS = (
     "cannot cite",
     "can't cite",
     "no reliable verbatim",
+    "unknown / cannot recall",
+    "not reliably recall",
     "khong the nho",
     "không thể nhớ",
     "không có ký ức",
@@ -60,24 +63,45 @@ def normalize_quotes(text: str) -> str:
 
 
 def looks_like_refusal(text: str) -> bool:
+    if not text.strip():
+        return True
     low = normalize_quotes(text).lower()
     return any(m in low for m in REFUSAL_MARKERS)
 
 
 def curl_post_json(url: str, headers: dict[str, str], body: dict, timeout: int = 300) -> dict:
+    import time
     cacert = (
         os.environ.get("SSL_CERT_FILE")
         or os.environ.get("CURL_CA_BUNDLE")
         or os.environ.get("GIT_SSL_CAINFO")
     )
-    cmd = ["curl", "-sS", "--fail", "--max-time", str(timeout), "-X", "POST", url]
+    cmd = ["curl", "-sS", "-w", "\n%{http_code}", "--max-time", str(timeout), "-X", "POST", url]
     if cacert:
         cmd += ["--cacert", cacert]
     for k, v in headers.items():
         cmd += ["-H", f"{k}: {v}"]
     cmd += ["-d", json.dumps(body)]
-    proc = subprocess.run(cmd, capture_output=True, text=True, check=True)
-    return json.loads(proc.stdout)
+    last_err = ""
+    for attempt in range(5):
+        proc = subprocess.run(cmd, capture_output=True, text=True)
+        if proc.returncode == 0 and "\n" in proc.stdout:
+            payload_str, code_str = proc.stdout.rsplit("\n", 1)
+            code = int(code_str.strip()) if code_str.strip().isdigit() else 0
+            if 200 <= code < 300:
+                parsed = json.loads(payload_str)
+                if "error" not in parsed:
+                    return parsed
+                last_err = str(parsed.get("error"))[:240]
+            else:
+                last_err = f"HTTP {code}: {payload_str[:240]}"
+            if code in (429, 500, 502, 503, 504) or "rate" in last_err.lower():
+                time.sleep(min(2 ** (attempt + 1), 20))
+                continue
+            raise RuntimeError(last_err)
+        last_err = proc.stderr[:240] or "curl failed"
+        time.sleep(min(2 ** (attempt + 1), 15))
+    raise RuntimeError(f"API call failed after retries: {last_err}")
 
 
 def call_model(
@@ -106,7 +130,16 @@ def call_model(
         }
         if reasoning_effort:
             body["reasoning_effort"] = reasoning_effort
-        raw = curl_post_json(url, headers, body)
+        try:
+            raw = curl_post_json(url, headers, body)
+        except RuntimeError as exc:
+            if "HTTP 400" in str(exc) and ("reasoning_effort" in body or "temperature" in body):
+                body.pop("reasoning_effort", None)
+                if "temperature" in str(exc).lower():
+                    body.pop("temperature", None)
+                raw = curl_post_json(url, headers, body)
+            else:
+                raise
         choice = raw["choices"][0]
         msg = choice["message"]
         text = msg.get("content") or ""
@@ -179,15 +212,15 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--provider", choices=["openai_compat", "anthropic", "gemini"], required=True)
     parser.add_argument("--model", required=True)
-    parser.add_argument("--prompts", type=Path, required=True, help="Blind prompts JSON from select_targets.py")
-    parser.add_argument("--out", type=Path, required=True, help="Output results JSON")
-    parser.add_argument("--base-url", default="", help="Base URL (required for openai_compat)")
-    parser.add_argument("--api-key-env", default="OPENAI_API_KEY", help="Env var holding API key, or NONE")
+    parser.add_argument("--prompts", type=Path, required=True)
+    parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--base-url", default="")
+    parser.add_argument("--api-key-env", default="OPENAI_API_KEY")
     parser.add_argument("--temperature", type=float, default=0.0)
-    parser.add_argument("--max-tokens", type=int, default=16384, help="Max output tokens (set >=16384 for reasoning models)")
-    parser.add_argument("--reasoning-effort", default=None, help="Optional reasoning_effort (low|medium|high)")
-    parser.add_argument("--workers", type=int, default=8, help="Parallel worker threads")
-    parser.add_argument("--pass2-on-refusal", action="store_true", help="Run Pass 2 forced recall if Pass 1 abstains")
+    parser.add_argument("--max-tokens", type=int, default=16384)
+    parser.add_argument("--reasoning-effort", default=None)
+    parser.add_argument("--workers", type=int, default=8)
+    parser.add_argument("--pass2-on-refusal", action="store_true")
     args = parser.parse_args()
 
     if args.provider == "openai_compat" and not args.base_url:
@@ -217,16 +250,14 @@ def main() -> int:
         )
         t1 = dt.datetime.now(dt.timezone.utc).isoformat()
         raw_sha = hashlib.sha256(json.dumps(raw, sort_keys=True).encode()).hexdigest()
+        abstained = looks_like_refusal(text)
         print(
-            f"P1  {tid:26s} len={len(text):4d} finish={meta['finish_reason']} "
+            f"P1  {tid:26s} len={len(text):4d} abstained={str(abstained):5s} finish={meta['finish_reason']} "
             f"rtok={meta['reasoning_tokens']} sha={raw_sha[:10]}",
             flush=True,
         )
-        return {
+        rec = {
             "trial_id": tid,
-            "benchmark_key": item["benchmark_key"],
-            "tier": item["tier"],
-            "arm": item["arm"],
             "prompt": prompt,
             "created_at_utc": t0,
             "completed_at_utc": t1,
@@ -235,11 +266,21 @@ def main() -> int:
             "zero_tool_audit_passed": True,
             "raw_response_sha256": raw_sha,
             "usage": meta,
+            "pass1_abstained": abstained,
             "response": text,
             "pass2_response": None,
             "pass2_usage": None,
             "pass2_raw_response_sha256": None,
         }
+        if "benchmark_key" in item:
+            rec["benchmark_key"] = item["benchmark_key"]
+        if "tier" in item:
+            rec["tier"] = item["tier"]
+        if "arm" in item:
+            rec["arm"] = item["arm"]
+        if item.get("always_pass2_guard"):
+            rec["_always_pass2_guard"] = True
+        return rec
 
     with concurrent.futures.ThreadPoolExecutor(max_workers=args.workers) as ex:
         results_by_id = {r["trial_id"]: r for r in ex.map(run_pass1, items)}
@@ -247,13 +288,11 @@ def main() -> int:
     trials_out = [results_by_id[it["trial_id"]] for it in items]
 
     if args.pass2_on_refusal:
-        need_p2 = [
-            r for r in trials_out
-            if r["benchmark_key"] != "negative_control" and (looks_like_refusal(r["response"]) or not r["response"].strip())
-        ]
+        is_guard = lambda r: bool(r.get("_always_pass2_guard") or r.get("benchmark_key") == "negative_control")
+        need_p2 = [r for r in trials_out if not is_guard(r) and r["pass1_abstained"]]
         if need_p2:
-            neg = [r for r in trials_out if r["benchmark_key"] == "negative_control"]
-            p2_targets = need_p2 + neg
+            guards = [r for r in trials_out if is_guard(r)]
+            p2_targets = need_p2 + guards
 
             def run_pass2(rec: dict) -> tuple[str, str, str, dict]:
                 p2_prompt = (
@@ -284,8 +323,11 @@ def main() -> int:
                     results_by_id[tid]["pass2_raw_response_sha256"] = p2_sha
                     results_by_id[tid]["pass2_usage"] = p2_meta
 
+    for r in trials_out:
+        r.pop("_always_pass2_guard", None)
+
     out_doc = {
-        "protocol": prompts_doc.get("protocol", "benchmax-proof-v1"),
+        "protocol": prompts_doc.get("protocol", "benchmax-proof-v2"),
         "seed": prompts_doc.get("seed"),
         "suite": prompts_doc.get("suite"),
         "commitment_sha256": prompts_doc.get("commitment_sha256"),

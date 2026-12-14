@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "If you use this benchmark contamination protocol or dataset, please cite it as below."
+title: "benchmax-proof: High-Entropy Pre-Registered Probing for Verbatim Benchmark Contamination and RLHF Refusal Masking"
+authors:
+  - alias: "nagisanzenin"
+date-released: "2026-12-14"
+license: MIT
+repository-code: "https://github.com/nagisanzenin/benchmax-proof"
+keywords:
+  - llm-evaluation
+  - benchmark-contamination
+  - memorization
+  - refusal-masking
+  - pre-registration

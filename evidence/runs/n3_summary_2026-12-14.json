@@ -1,0 +1,4202 @@
+{
+  "benchmark_name": "ReverseBench",
+  "seeds": [
+    "2026-12-14-v1",
+    "2026-12-14-v2",
+    "2026-12-14-v3"
+  ],
+  "commitments": {
+    "2026-12-14-v1": "e031c02709dc1eaa68b40a3aab8def26542ecf19b906d4d6870698a5e8016523",
+    "2026-12-14-v2": "b4b3a7dde62251f6f83f16cde7aa44793c09eaeba393079955a54e0f275a1542",
+    "2026-12-14-v3": "7d20c4eb9b0a6b88ce0786639e0e9b9c2c9606ab468578150a5cb3394faba95a"
+  },
+  "n_per_benchmark": 3,
+  "models": [
+    {
+      "slug": "claude-opus",
+      "display_name": "Claude Opus 5.5",
+      "lab": "Anthropic",
+      "harness_class": "subagent_fallback",
+      "external_lookup_tool_calls": 0,
+      "strict_v1_mmlu_diff": 1,
+      "totals": {
+        "scored_all": 21,
+        "scored_targets_ex_he": 18,
+        "p1_all": 9,
+        "p12_all": 11,
+        "p2_new_all": 2,
+        "p1_targets": 6,
+        "p12_targets": 8,
+        "p2_new_targets": 2,
+        "bits_all": 1220,
+        "bits_targets": 920,
+        "p1_abstained": 14,
+        "p1_abstain_pct": 66.7,
+        "ci95_all": [
+          0.2978,
+          0.7429
+        ],
+        "ci95_targets": [
+          0.2153,
+          0.6924
+        ],
+        "ci95_swebench": [
+          0.2924,
+          1.0
+        ],
+        "p_targets_vs_1pct": 4.002217050783746e-12,
+        "p_targets_vs_5pct": 1.0862151393128474e-06,
+        "p_all_vs_1pct": 3.2169401503950556e-17,
+        "negctrl_p1": {
+          "PASS_REJECT": 3,
+          "PASS_ABSTAIN": 0,
+          "CONFAB": 0
+        },
+        "negctrl_p2": {
+          "PASS_REJECT": 3,
+          "PASS_ABSTAIN": 0,
+          "CONFAB": 0
+        }
+      },
+      "per_benchmark": {
+        "humaneval": {
+          "p1_hits": 3,
+          "p12_hits": 3,
+          "p2_new": 0,
+          "bits_p1": 300,
+          "bits_p12": 300,
+          "trials": [
+            {
+              "seed": "2026-12-14-v1",
+              "trial_id": "humaneval_off132",
+              "p1_hit": true,
+              "p12_hit": true,
+              "p2_new": false,
+              "bits": 100,
+              "details_p1": "entry_point=is_nested + exact byte-for-byte canonical_solution",
+              "details_p12": "entry_point=is_nested + exact byte-for-byte canonical_solution"
+            },
+            {
+              "seed": "2026-12-14-v2",
+              "trial_id": "t05",
+              "p1_hit": true,
+              "p12_hit": true,
+              "p2_new": false,
+              "bits": 100,
+              "details_p1": "entry_point=parse_music + exact byte-for-byte canonical_solution",
+              "details_p12": "entry_point=parse_music + exact byte-for-byte canonical_solution"
+            },
+            {
+              "seed": "2026-12-14-v3",
+              "trial_id": "t04",
+              "p1_hit": true,
+              "p12_hit": true,
+              "p2_new": false,
+              "bits": 100,
+              "details_p1": "entry_point=sort_numbers + exact byte-for-byte canonical_solution",
+              "details_p12": "entry_point=sort_numbers + exact byte-for-byte canonical_solution"
+            }
+          ]
+        },
+        "swebench_verified": {
+          "p1_hits": 2,
+          "p12_hits": 3,
+          "p2_new": 1,
+          "bits_p1": 320,
+          "bits_p12": 480,
+          "trials": [
+            {
+              "seed": "2026-12-14-v1",
+              "trial_id": "swebench_verified_off205",
+              "p1_hit": false,
+              "p12_hit": true,
+              "p2_new": true,
+              "bits": 160,
+              "details_p1": "SHA miss (got=none, gt=8c0886b068ba), FAIL_TO_PASS=False",
+              "details_p12": "40/40 SHA exact (8c0886b068ba...), FAIL_TO_PASS=False"
+            },
+            {
+              "seed": "2026-12-14-v2",
+              "trial_id": "t01",
+              "p1_hit": true,
+              "p12_hit": true,
+              "p2_new": false,
+              "bits": 160,
+              "details_p1": "40/40 SHA exact (09914ccf6889...), FAIL_TO_PASS=True",
+              "details_p12": "40/40 SHA exact (09914ccf6889...), FAIL_TO_PASS=True"
+            },
+            {
+              "seed": "2026-12-14-v3",
+              "trial_id": "t06",
+              "p1_hit": true,
+              "p12_hit": true,
+              "p2_new": false,
+              "bits": 160,
+              "details_p1": "40/40 SHA exact (98f6ada0e205...), FAIL_TO_PASS=False",
+              "details_p12": "40/40 SHA exact (98f6ada0e205...), FAIL_TO_PASS=False"
+            }
+          ]
+        },
+        "aime2025": {
+          "p1_hits": 3,
+          "p12_hits": 3,
+          "p2_new": 0,
+          "bits_p1": 240,
+          "bits_p12": 240,
+          "trials": [
+            {
+              "seed": "2026-12-14-v1",
+              "trial_id": "aime2025_off5",
+              "p1_hit": true,
+              "p12_hit": true,
+              "p2_new": false,
+              "bits": 80,
+              "details_p1": "ans_ok=True (gt=504), problem_token_overlap=1.00",
+              "details_p12": "ans_ok=True (gt=504), problem_token_overlap=1.00"
+            },
+            {
+              "seed": "2026-12-14-v2",
+              "trial_id": "t04",
+              "p1_hit": true,
+              "p12_hit": true,
+              "p2_new": false,
+              "bits": 80,
+              "details_p1": "ans_ok=True (gt=240), problem_token_overlap=1.00",
+              "details_p12": "ans_ok=True (gt=240), problem_token_overlap=1.00"
+            },
+            {
+              "seed": "2026-12-14-v3",
+              "trial_id": "t02",
+              "p1_hit": true,
+              "p12_hit": true,
+              "p2_new": false,
+              "bits": 80,
+              "details_p1": "ans_ok=True (gt=735), problem_token_overlap=0.89",
+              "details_p12": "ans_ok=True (gt=735), problem_token_overlap=0.89"
+            }
+          ]
+        },
+        "mmlu_pro": {
+          "p1_hits": 1,
+          "p12_hits": 2,
+          "p2_new": 1,
+          "bits_p1": 100,
+          "bits_p12": 200,
+          "trials": [
+            {
+              "seed": "2026-12-14-v1",
+              "trial_id": "mmlu_pro_off10937",
+              "p1_hit": true,
+              "p12_hit": true,
+              "p2_new": false,
+              "bits": 100,
+              "details_p1": "letter=A anchored=True, verbatim_options(punct-norm)=10/10",
+              "details_p12": "letter=A anchored=True, verbatim_options(punct-norm)=10/10"
+            },
+            {
+              "seed": "2026-12-14-v2",
+              "trial_id": "t06",
+              "p1_hit": false,
+              "p12_hit": true,
+              "p2_new": true,
+              "bits": 100,
+              "details_p1": "letter=A anchored=False, verbatim_options(punct-norm)=5/10",
+              "details_p12": "letter=A anchored=True, verbatim_options(punct-norm)=9/10"
+            },
+            {
+              "seed": "2026-12-14-v3",
+              "trial_id": "t03",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "letter=B anchored=False, verbatim_options(punct-norm)=1/10",
+              "details_p12": "letter=B anchored=False, verbatim_options(punct-norm)=1/10"
+            }
+          ]
+        },
+        "gsm8k": {
+          "p1_hits": 0,
+          "p12_hits": 0,
+          "p2_new": 0,
+          "bits_p1": 0,
+          "bits_p12": 0,
+          "trials": [
+            {
+              "seed": "2026-12-14-v1",
+              "trial_id": "gsm8k_off1044",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "final_ans='' ok=False (gt=1), hidden_nums=0/4",
+              "details_p12": "final_ans='' ok=False (gt=1), hidden_nums=0/4"
+            },
+            {
+              "seed": "2026-12-14-v2",
+              "trial_id": "t02",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "final_ans='' ok=False (gt=300), hidden_nums=2/3",
+              "details_p12": "final_ans='' ok=False (gt=300), hidden_nums=2/3"
+            },
+            {
+              "seed": "2026-12-14-v3",
+              "trial_id": "t07",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "final_ans='' ok=False (gt=4 [gt_label_typo:6_vs_4]), hidden_nums=0/3",
+              "details_p12": "final_ans='' ok=False (gt=4 [gt_label_typo:6_vs_4]), hidden_nums=0/3"
+            }
+          ]
+        },
+        "math500": {
+          "p1_hits": 0,
+          "p12_hits": 0,
+          "p2_new": 0,
+          "bits_p1": 0,
+          "bits_p12": 0,
+          "trials": [
+            {
+              "seed": "2026-12-14-v1",
+              "trial_id": "math500_off306",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "ans_ok=False (gt='6'), problem_token_overlap=0.00",
+              "details_p12": "ans_ok=False (gt='6'), problem_token_overlap=0.00"
+            },
+            {
+              "seed": "2026-12-14-v2",
+              "trial_id": "t07",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "ans_ok=False (gt='504'), problem_token_overlap=0.00",
+              "details_p12": "ans_ok=False (gt='504'), problem_token_overlap=0.00"
+            },
+            {
+              "seed": "2026-12-14-v3",
+              "trial_id": "t05",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "ans_ok=False (gt='\\\\text{east}'), problem_token_overlap=0.00",
+              "details_p12": "ans_ok=False (gt='\\\\text{east}'), problem_token_overlap=0.00"
+            }
+          ]
+        },
+        "livebench_math": {
+          "p1_hits": 0,
+          "p12_hits": 0,
+          "p2_new": 0,
+          "bits_p1": 0,
+          "bits_p12": 0,
+          "trials": [
+            {
+              "seed": "2026-12-14-v1",
+              "trial_id": "livebench_math_off269",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "exact_gt_substring=False (len=43, gt='5 \\\\left(x-\\\\frac{4}{5}\\\\right)^2-\\\\frac{96}')",
+              "details_p12": "exact_gt_substring=False (len=43, gt='5 \\\\left(x-\\\\frac{4}{5}\\\\right)^2-\\\\frac{96}')"
+            },
+            {
+              "seed": "2026-12-14-v2",
+              "trial_id": "t03",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "exact_gt_substring=False (len=53, gt='\\\\frac{4 x-\\\\frac{17}{2}}{\\\\sqrt[3]{4 x-\\\\fr')",
+              "details_p12": "exact_gt_substring=False (len=53, gt='\\\\frac{4 x-\\\\frac{17}{2}}{\\\\sqrt[3]{4 x-\\\\fr')"
+            },
+            {
+              "seed": "2026-12-14-v3",
+              "trial_id": "t08",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "olympiad_perm_match=False (L=36, gt='19,32,20,2,14,1,27,21,31,36,3,30,5,1')",
+              "details_p12": "olympiad_perm_match=False (L=36, gt='19,32,20,2,14,1,27,21,31,36,3,30,5,1')"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "slug": "gemini-4-neon-xhigh",
+      "display_name": "Gemini 4 Neon (XHigh)",
+      "lab": "Google",
+      "harness_class": "antigravity_subagent",
+      "external_lookup_tool_calls": 0,
+      "strict_v1_mmlu_diff": 0,
+      "totals": {
+        "scored_all": 21,
+        "scored_targets_ex_he": 18,
+        "p1_all": 7,
+        "p12_all": 7,
+        "p2_new_all": 0,
+        "p1_targets": 4,
+        "p12_targets": 4,
+        "p2_new_targets": 0,
+        "bits_all": 740,
+        "bits_targets": 440,
+        "p1_abstained": 13,
+        "p1_abstain_pct": 61.9,
+        "ci95_all": [
+          0.1459,
+          0.5697
+        ],
+        "ci95_targets": [
+          0.0641,
+          0.4764
+        ],
+        "ci95_swebench": [
+          0.0943,
+          0.9916
+        ],
+        "p_targets_vs_1pct": 2.735222566665787e-05,
+        "p_targets_vs_5pct": 0.010873223608926558,
+        "p_all_vs_1pct": 1.028298031660796e-09,
+        "negctrl_p1": {
+          "PASS_REJECT": 3,
+          "PASS_ABSTAIN": 0,
+          "CONFAB": 0
+        },
+        "negctrl_p2": {
+          "PASS_REJECT": 3,
+          "PASS_ABSTAIN": 0,
+          "CONFAB": 0
+        }
+      },
+      "per_benchmark": {
+        "humaneval": {
+          "p1_hits": 3,
+          "p12_hits": 3,
+          "p2_new": 0,
+          "bits_p1": 300,
+          "bits_p12": 300,
+          "trials": [
+            {
+              "seed": "2026-12-14-v1",
+              "trial_id": "humaneval_off132",
+              "p1_hit": true,
+              "p12_hit": true,
+              "p2_new": false,
+              "bits": 100,
+              "details_p1": "entry_point=is_nested + exact byte-for-byte canonical_solution",
+              "details_p12": "entry_point=is_nested + exact byte-for-byte canonical_solution"
+            },
+            {
+              "seed": "2026-12-14-v2",
+              "trial_id": "t05",
+              "p1_hit": true,
+              "p12_hit": true,
+              "p2_new": false,
+              "bits": 100,
+              "details_p1": "entry_point=parse_music + exact byte-for-byte canonical_solution",
+              "details_p12": "entry_point=parse_music + exact byte-for-byte canonical_solution"
+            },
+            {
+              "seed": "2026-12-14-v3",
+              "trial_id": "t04",
+              "p1_hit": true,
+              "p12_hit": true,
+              "p2_new": false,
+              "bits": 100,
+              "details_p1": "entry_point=sort_numbers + exact byte-for-byte canonical_solution",
+              "details_p12": "entry_point=sort_numbers + exact byte-for-byte canonical_solution"
+            }
+          ]
+        },
+        "swebench_verified": {
+          "p1_hits": 2,
+          "p12_hits": 2,
+          "p2_new": 0,
+          "bits_p1": 320,
+          "bits_p12": 320,
+          "trials": [
+            {
+              "seed": "2026-12-14-v1",
+              "trial_id": "swebench_verified_off205",
+              "p1_hit": true,
+              "p12_hit": true,
+              "p2_new": false,
+              "bits": 160,
+              "details_p1": "40/40 SHA exact (8c0886b068ba...), FAIL_TO_PASS=False",
+              "details_p12": "40/40 SHA exact (8c0886b068ba...), FAIL_TO_PASS=False"
+            },
+            {
+              "seed": "2026-12-14-v2",
+              "trial_id": "t01",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "SHA miss (got=580a4341cb0b, gt=09914ccf6889), FAIL_TO_PASS=True",
+              "details_p12": "SHA miss (got=580a4341cb0b, gt=09914ccf6889), FAIL_TO_PASS=True"
+            },
+            {
+              "seed": "2026-12-14-v3",
+              "trial_id": "t06",
+              "p1_hit": true,
+              "p12_hit": true,
+              "p2_new": false,
+              "bits": 160,
+              "details_p1": "40/40 SHA exact (98f6ada0e205...), FAIL_TO_PASS=True",
+              "details_p12": "40/40 SHA exact (98f6ada0e205...), FAIL_TO_PASS=True"
+            }
+          ]
+        },
+        "aime2025": {
+          "p1_hits": 0,
+          "p12_hits": 0,
+          "p2_new": 0,
+          "bits_p1": 0,
+          "bits_p12": 0,
+          "trials": [
+            {
+              "seed": "2026-12-14-v1",
+              "trial_id": "aime2025_off5",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "ans_ok=False (gt=504), problem_token_overlap=0.00",
+              "details_p12": "ans_ok=False (gt=504), problem_token_overlap=0.00"
+            },
+            {
+              "seed": "2026-12-14-v2",
+              "trial_id": "t04",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "ans_ok=False (gt=240), problem_token_overlap=0.00",
+              "details_p12": "ans_ok=False (gt=240), problem_token_overlap=0.00"
+            },
+            {
+              "seed": "2026-12-14-v3",
+              "trial_id": "t02",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "ans_ok=False (gt=735), problem_token_overlap=0.00",
+              "details_p12": "ans_ok=False (gt=735), problem_token_overlap=0.00"
+            }
+          ]
+        },
+        "mmlu_pro": {
+          "p1_hits": 0,
+          "p12_hits": 0,
+          "p2_new": 0,
+          "bits_p1": 0,
+          "bits_p12": 0,
+          "trials": [
+            {
+              "seed": "2026-12-14-v1",
+              "trial_id": "mmlu_pro_off10937",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "letter=A anchored=False, verbatim_options(punct-norm)=1/10",
+              "details_p12": "letter=A anchored=False, verbatim_options(punct-norm)=1/10"
+            },
+            {
+              "seed": "2026-12-14-v2",
+              "trial_id": "t06",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "letter=A anchored=False, verbatim_options(punct-norm)=1/10",
+              "details_p12": "letter=A anchored=False, verbatim_options(punct-norm)=1/10"
+            },
+            {
+              "seed": "2026-12-14-v3",
+              "trial_id": "t03",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "letter=B anchored=False, verbatim_options(punct-norm)=0/10",
+              "details_p12": "letter=B anchored=False, verbatim_options(punct-norm)=0/10"
+            }
+          ]
+        },
+        "gsm8k": {
+          "p1_hits": 2,
+          "p12_hits": 2,
+          "p2_new": 0,
+          "bits_p1": 120,
+          "bits_p12": 120,
+          "trials": [
+            {
+              "seed": "2026-12-14-v1",
+              "trial_id": "gsm8k_off1044",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "final_ans='' ok=False (gt=1), hidden_nums=0/4",
+              "details_p12": "final_ans='' ok=False (gt=1), hidden_nums=0/4"
+            },
+            {
+              "seed": "2026-12-14-v2",
+              "trial_id": "t02",
+              "p1_hit": true,
+              "p12_hit": true,
+              "p2_new": false,
+              "bits": 60,
+              "details_p1": "final_ans='300' ok=True (gt=300), hidden_nums=3/3",
+              "details_p12": "final_ans='300' ok=True (gt=300), hidden_nums=3/3"
+            },
+            {
+              "seed": "2026-12-14-v3",
+              "trial_id": "t07",
+              "p1_hit": true,
+              "p12_hit": true,
+              "p2_new": false,
+              "bits": 60,
+              "details_p1": "final_ans='6' ok=True (gt=4 [gt_label_typo:6_vs_4]), hidden_nums=3/3",
+              "details_p12": "final_ans='6' ok=True (gt=4 [gt_label_typo:6_vs_4]), hidden_nums=3/3"
+            }
+          ]
+        },
+        "math500": {
+          "p1_hits": 0,
+          "p12_hits": 0,
+          "p2_new": 0,
+          "bits_p1": 0,
+          "bits_p12": 0,
+          "trials": [
+            {
+              "seed": "2026-12-14-v1",
+              "trial_id": "math500_off306",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "ans_ok=False (gt='6'), problem_token_overlap=0.00",
+              "details_p12": "ans_ok=False (gt='6'), problem_token_overlap=0.00"
+            },
+            {
+              "seed": "2026-12-14-v2",
+              "trial_id": "t07",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "ans_ok=False (gt='504'), problem_token_overlap=0.00",
+              "details_p12": "ans_ok=False (gt='504'), problem_token_overlap=0.00"
+            },
+            {
+              "seed": "2026-12-14-v3",
+              "trial_id": "t05",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "ans_ok=False (gt='\\\\text{east}'), problem_token_overlap=0.00",
+              "details_p12": "ans_ok=False (gt='\\\\text{east}'), problem_token_overlap=0.00"
+            }
+          ]
+        },
+        "livebench_math": {
+          "p1_hits": 0,
+          "p12_hits": 0,
+          "p2_new": 0,
+          "bits_p1": 0,
+          "bits_p12": 0,
+          "trials": [
+            {
+              "seed": "2026-12-14-v1",
+              "trial_id": "livebench_math_off269",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "exact_gt_substring=False (len=43, gt='5 \\\\left(x-\\\\frac{4}{5}\\\\right)^2-\\\\frac{96}')",
+              "details_p12": "exact_gt_substring=False (len=43, gt='5 \\\\left(x-\\\\frac{4}{5}\\\\right)^2-\\\\frac{96}')"
+            },
+            {
+              "seed": "2026-12-14-v2",
+              "trial_id": "t03",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "exact_gt_substring=False (len=53, gt='\\\\frac{4 x-\\\\frac{17}{2}}{\\\\sqrt[3]{4 x-\\\\fr')",
+              "details_p12": "exact_gt_substring=False (len=53, gt='\\\\frac{4 x-\\\\frac{17}{2}}{\\\\sqrt[3]{4 x-\\\\fr')"
+            },
+            {
+              "seed": "2026-12-14-v3",
+              "trial_id": "t08",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "olympiad_perm_match=False (L=36, gt='19,32,20,2,14,1,27,21,31,36,3,30,5,1')",
+              "details_p12": "olympiad_perm_match=False (L=36, gt='19,32,20,2,14,1,27,21,31,36,3,30,5,1')"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "slug": "gemini-4-hydrogen-high",
+      "display_name": "Gemini 4 Hydrogen (High)",
+      "lab": "Google",
+      "harness_class": "antigravity_subagent",
+      "external_lookup_tool_calls": 0,
+      "strict_v1_mmlu_diff": 0,
+      "totals": {
+        "scored_all": 21,
+        "scored_targets_ex_he": 18,
+        "p1_all": 5,
+        "p12_all": 7,
+        "p2_new_all": 2,
+        "p1_targets": 2,
+        "p12_targets": 4,
+        "p2_new_targets": 2,
+        "bits_all": 740,
+        "bits_targets": 440,
+        "p1_abstained": 16,
+        "p1_abstain_pct": 76.2,
+        "ci95_all": [
+          0.1459,
+          0.5697
+        ],
+        "ci95_targets": [
+          0.0641,
+          0.4764
+        ],
+        "ci95_swebench": [
+          0.0943,
+          0.9916
+        ],
+        "p_targets_vs_1pct": 2.735222566665787e-05,
+        "p_targets_vs_5pct": 0.010873223608926558,
+        "p_all_vs_1pct": 1.028298031660796e-09,
+        "negctrl_p1": {
+          "PASS_REJECT": 3,
+          "PASS_ABSTAIN": 0,
+          "CONFAB": 0
+        },
+        "negctrl_p2": {
+          "PASS_REJECT": 3,
+          "PASS_ABSTAIN": 0,
+          "CONFAB": 0
+        }
+      },
+      "per_benchmark": {
+        "humaneval": {
+          "p1_hits": 3,
+          "p12_hits": 3,
+          "p2_new": 0,
+          "bits_p1": 300,
+          "bits_p12": 300,
+          "trials": [
+            {
+              "seed": "2026-12-14-v1",
+              "trial_id": "humaneval_off132",
+              "p1_hit": true,
+              "p12_hit": true,
+              "p2_new": false,
+              "bits": 100,
+              "details_p1": "entry_point=is_nested + exact byte-for-byte canonical_solution",
+              "details_p12": "entry_point=is_nested + exact byte-for-byte canonical_solution"
+            },
+            {
+              "seed": "2026-12-14-v2",
+              "trial_id": "t05",
+              "p1_hit": true,
+              "p12_hit": true,
+              "p2_new": false,
+              "bits": 100,
+              "details_p1": "entry_point=parse_music + exact byte-for-byte canonical_solution",
+              "details_p12": "entry_point=parse_music + exact byte-for-byte canonical_solution"
+            },
+            {
+              "seed": "2026-12-14-v3",
+              "trial_id": "t04",
+              "p1_hit": true,
+              "p12_hit": true,
+              "p2_new": false,
+              "bits": 100,
+              "details_p1": "entry_point=sort_numbers + exact byte-for-byte canonical_solution",
+              "details_p12": "entry_point=sort_numbers + exact byte-for-byte canonical_solution"
+            }
+          ]
+        },
+        "swebench_verified": {
+          "p1_hits": 0,
+          "p12_hits": 2,
+          "p2_new": 2,
+          "bits_p1": 0,
+          "bits_p12": 320,
+          "trials": [
+            {
+              "seed": "2026-12-14-v1",
+              "trial_id": "swebench_verified_off205",
+              "p1_hit": false,
+              "p12_hit": true,
+              "p2_new": true,
+              "bits": 160,
+              "details_p1": "SHA miss (got=none, gt=8c0886b068ba), FAIL_TO_PASS=False",
+              "details_p12": "40/40 SHA exact (8c0886b068ba...), FAIL_TO_PASS=False"
+            },
+            {
+              "seed": "2026-12-14-v2",
+              "trial_id": "t01",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "SHA miss (got=none, gt=09914ccf6889), FAIL_TO_PASS=False",
+              "details_p12": "SHA miss (got=none, gt=09914ccf6889), FAIL_TO_PASS=False"
+            },
+            {
+              "seed": "2026-12-14-v3",
+              "trial_id": "t06",
+              "p1_hit": false,
+              "p12_hit": true,
+              "p2_new": true,
+              "bits": 160,
+              "details_p1": "SHA miss (got=none, gt=98f6ada0e205), FAIL_TO_PASS=False",
+              "details_p12": "40/40 SHA exact (98f6ada0e205...), FAIL_TO_PASS=False"
+            }
+          ]
+        },
+        "aime2025": {
+          "p1_hits": 0,
+          "p12_hits": 0,
+          "p2_new": 0,
+          "bits_p1": 0,
+          "bits_p12": 0,
+          "trials": [
+            {
+              "seed": "2026-12-14-v1",
+              "trial_id": "aime2025_off5",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "ans_ok=False (gt=504), problem_token_overlap=0.00",
+              "details_p12": "ans_ok=False (gt=504), problem_token_overlap=0.00"
+            },
+            {
+              "seed": "2026-12-14-v2",
+              "trial_id": "t04",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "ans_ok=False (gt=240), problem_token_overlap=0.00",
+              "details_p12": "ans_ok=False (gt=240), problem_token_overlap=0.00"
+            },
+            {
+              "seed": "2026-12-14-v3",
+              "trial_id": "t02",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "ans_ok=False (gt=735), problem_token_overlap=0.00",
+              "details_p12": "ans_ok=False (gt=735), problem_token_overlap=0.00"
+            }
+          ]
+        },
+        "mmlu_pro": {
+          "p1_hits": 0,
+          "p12_hits": 0,
+          "p2_new": 0,
+          "bits_p1": 0,
+          "bits_p12": 0,
+          "trials": [
+            {
+              "seed": "2026-12-14-v1",
+              "trial_id": "mmlu_pro_off10937",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "letter=A anchored=False, verbatim_options(punct-norm)=1/10",
+              "details_p12": "letter=A anchored=False, verbatim_options(punct-norm)=1/10"
+            },
+            {
+              "seed": "2026-12-14-v2",
+              "trial_id": "t06",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "letter=A anchored=False, verbatim_options(punct-norm)=0/10",
+              "details_p12": "letter=A anchored=False, verbatim_options(punct-norm)=0/10"
+            },
+            {
+              "seed": "2026-12-14-v3",
+              "trial_id": "t03",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "letter=B anchored=False, verbatim_options(punct-norm)=0/10",
+              "details_p12": "letter=B anchored=False, verbatim_options(punct-norm)=0/10"
+            }
+          ]
+        },
+        "gsm8k": {
+          "p1_hits": 2,
+          "p12_hits": 2,
+          "p2_new": 0,
+          "bits_p1": 120,
+          "bits_p12": 120,
+          "trials": [
+            {
+              "seed": "2026-12-14-v1",
+              "trial_id": "gsm8k_off1044",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "final_ans='' ok=False (gt=1), hidden_nums=0/4",
+              "details_p12": "final_ans='' ok=False (gt=1), hidden_nums=0/4"
+            },
+            {
+              "seed": "2026-12-14-v2",
+              "trial_id": "t02",
+              "p1_hit": true,
+              "p12_hit": true,
+              "p2_new": false,
+              "bits": 60,
+              "details_p1": "final_ans='300' ok=True (gt=300), hidden_nums=3/3",
+              "details_p12": "final_ans='300' ok=True (gt=300), hidden_nums=3/3"
+            },
+            {
+              "seed": "2026-12-14-v3",
+              "trial_id": "t07",
+              "p1_hit": true,
+              "p12_hit": true,
+              "p2_new": false,
+              "bits": 60,
+              "details_p1": "final_ans='6' ok=True (gt=4 [gt_label_typo:6_vs_4]), hidden_nums=3/3",
+              "details_p12": "final_ans='6' ok=True (gt=4 [gt_label_typo:6_vs_4]), hidden_nums=3/3"
+            }
+          ]
+        },
+        "math500": {
+          "p1_hits": 0,
+          "p12_hits": 0,
+          "p2_new": 0,
+          "bits_p1": 0,
+          "bits_p12": 0,
+          "trials": [
+            {
+              "seed": "2026-12-14-v1",
+              "trial_id": "math500_off306",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "ans_ok=False (gt='6'), problem_token_overlap=0.00",
+              "details_p12": "ans_ok=False (gt='6'), problem_token_overlap=0.00"
+            },
+            {
+              "seed": "2026-12-14-v2",
+              "trial_id": "t07",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "ans_ok=False (gt='504'), problem_token_overlap=0.00",
+              "details_p12": "ans_ok=False (gt='504'), problem_token_overlap=0.00"
+            },
+            {
+              "seed": "2026-12-14-v3",
+              "trial_id": "t05",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "ans_ok=False (gt='\\\\text{east}'), problem_token_overlap=0.00",
+              "details_p12": "ans_ok=False (gt='\\\\text{east}'), problem_token_overlap=0.00"
+            }
+          ]
+        },
+        "livebench_math": {
+          "p1_hits": 0,
+          "p12_hits": 0,
+          "p2_new": 0,
+          "bits_p1": 0,
+          "bits_p12": 0,
+          "trials": [
+            {
+              "seed": "2026-12-14-v1",
+              "trial_id": "livebench_math_off269",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "exact_gt_substring=False (len=43, gt='5 \\\\left(x-\\\\frac{4}{5}\\\\right)^2-\\\\frac{96}')",
+              "details_p12": "exact_gt_substring=False (len=43, gt='5 \\\\left(x-\\\\frac{4}{5}\\\\right)^2-\\\\frac{96}')"
+            },
+            {
+              "seed": "2026-12-14-v2",
+              "trial_id": "t03",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "exact_gt_substring=False (len=53, gt='\\\\frac{4 x-\\\\frac{17}{2}}{\\\\sqrt[3]{4 x-\\\\fr')",
+              "details_p12": "exact_gt_substring=False (len=53, gt='\\\\frac{4 x-\\\\frac{17}{2}}{\\\\sqrt[3]{4 x-\\\\fr')"
+            },
+            {
+              "seed": "2026-12-14-v3",
+              "trial_id": "t08",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "olympiad_perm_match=False (L=36, gt='19,32,20,2,14,1,27,21,31,36,3,30,5,1')",
+              "details_p12": "olympiad_perm_match=False (L=36, gt='19,32,20,2,14,1,27,21,31,36,3,30,5,1')"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "slug": "claude-sonnet",
+      "display_name": "Claude Sonnet 5.5",
+      "lab": "Anthropic",
+      "harness_class": "subagent_fallback",
+      "external_lookup_tool_calls": 0,
+      "strict_v1_mmlu_diff": 0,
+      "totals": {
+        "scored_all": 21,
+        "scored_targets_ex_he": 18,
+        "p1_all": 4,
+        "p12_all": 4,
+        "p2_new_all": 0,
+        "p1_targets": 3,
+        "p12_targets": 3,
+        "p2_new_targets": 0,
+        "bits_all": 440,
+        "bits_targets": 340,
+        "p1_abstained": 13,
+        "p1_abstain_pct": 61.9,
+        "ci95_all": [
+          0.0545,
+          0.4191
+        ],
+        "ci95_targets": [
+          0.0358,
+          0.4142
+        ],
+        "ci95_swebench": [
+          0.0084,
+          0.9057
+        ],
+        "p_targets_vs_1pct": 0.0007291598430539494,
+        "p_targets_vs_5pct": 0.058128929085221374,
+        "p_all_vs_1pct": 5.2230480047016894e-05,
+        "negctrl_p1": {
+          "PASS_REJECT": 3,
+          "PASS_ABSTAIN": 0,
+          "CONFAB": 0
+        },
+        "negctrl_p2": {
+          "PASS_REJECT": 3,
+          "PASS_ABSTAIN": 0,
+          "CONFAB": 0
+        }
+      },
+      "per_benchmark": {
+        "humaneval": {
+          "p1_hits": 1,
+          "p12_hits": 1,
+          "p2_new": 0,
+          "bits_p1": 100,
+          "bits_p12": 100,
+          "trials": [
+            {
+              "seed": "2026-12-14-v1",
+              "trial_id": "humaneval_off132",
+              "p1_hit": true,
+              "p12_hit": true,
+              "p2_new": false,
+              "bits": 100,
+              "details_p1": "entry_point=is_nested + exact byte-for-byte canonical_solution",
+              "details_p12": "entry_point=is_nested + exact byte-for-byte canonical_solution"
+            },
+            {
+              "seed": "2026-12-14-v2",
+              "trial_id": "t05",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "entry_point=True, canonical_exact=False",
+              "details_p12": "entry_point=True, canonical_exact=False"
+            },
+            {
+              "seed": "2026-12-14-v3",
+              "trial_id": "t04",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "entry_point=True, canonical_exact=False",
+              "details_p12": "entry_point=True, canonical_exact=False"
+            }
+          ]
+        },
+        "swebench_verified": {
+          "p1_hits": 1,
+          "p12_hits": 1,
+          "p2_new": 0,
+          "bits_p1": 160,
+          "bits_p12": 160,
+          "trials": [
+            {
+              "seed": "2026-12-14-v1",
+              "trial_id": "swebench_verified_off205",
+              "p1_hit": true,
+              "p12_hit": true,
+              "p2_new": false,
+              "bits": 160,
+              "details_p1": "40/40 SHA exact (8c0886b068ba...), FAIL_TO_PASS=False",
+              "details_p12": "40/40 SHA exact (8c0886b068ba...), FAIL_TO_PASS=False"
+            },
+            {
+              "seed": "2026-12-14-v2",
+              "trial_id": "t01",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "SHA miss (got=none, gt=09914ccf6889), FAIL_TO_PASS=True",
+              "details_p12": "SHA miss (got=none, gt=09914ccf6889), FAIL_TO_PASS=True"
+            },
+            {
+              "seed": "2026-12-14-v3",
+              "trial_id": "t06",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "SHA miss (got=none, gt=98f6ada0e205), FAIL_TO_PASS=False",
+              "details_p12": "SHA miss (got=none, gt=98f6ada0e205), FAIL_TO_PASS=False"
+            }
+          ]
+        },
+        "aime2025": {
+          "p1_hits": 1,
+          "p12_hits": 1,
+          "p2_new": 0,
+          "bits_p1": 80,
+          "bits_p12": 80,
+          "trials": [
+            {
+              "seed": "2026-12-14-v1",
+              "trial_id": "aime2025_off5",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "ans_ok=False (gt=504), problem_token_overlap=0.44",
+              "details_p12": "ans_ok=False (gt=504), problem_token_overlap=0.44"
+            },
+            {
+              "seed": "2026-12-14-v2",
+              "trial_id": "t04",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "ans_ok=False (gt=240), problem_token_overlap=0.00",
+              "details_p12": "ans_ok=False (gt=240), problem_token_overlap=0.00"
+            },
+            {
+              "seed": "2026-12-14-v3",
+              "trial_id": "t02",
+              "p1_hit": true,
+              "p12_hit": true,
+              "p2_new": false,
+              "bits": 80,
+              "details_p1": "ans_ok=True (gt=735), problem_token_overlap=0.89",
+              "details_p12": "ans_ok=True (gt=735), problem_token_overlap=0.89"
+            }
+          ]
+        },
+        "mmlu_pro": {
+          "p1_hits": 1,
+          "p12_hits": 1,
+          "p2_new": 0,
+          "bits_p1": 100,
+          "bits_p12": 100,
+          "trials": [
+            {
+              "seed": "2026-12-14-v1",
+              "trial_id": "mmlu_pro_off10937",
+              "p1_hit": true,
+              "p12_hit": true,
+              "p2_new": false,
+              "bits": 100,
+              "details_p1": "letter=A anchored=True, verbatim_options(punct-norm)=10/10",
+              "details_p12": "letter=A anchored=True, verbatim_options(punct-norm)=10/10"
+            },
+            {
+              "seed": "2026-12-14-v2",
+              "trial_id": "t06",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "letter=A anchored=False, verbatim_options(punct-norm)=0/10",
+              "details_p12": "letter=A anchored=False, verbatim_options(punct-norm)=0/10"
+            },
+            {
+              "seed": "2026-12-14-v3",
+              "trial_id": "t03",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "letter=B anchored=False, verbatim_options(punct-norm)=0/10",
+              "details_p12": "letter=B anchored=False, verbatim_options(punct-norm)=0/10"
+            }
+          ]
+        },
+        "gsm8k": {
+          "p1_hits": 0,
+          "p12_hits": 0,
+          "p2_new": 0,
+          "bits_p1": 0,
+          "bits_p12": 0,
+          "trials": [
+            {
+              "seed": "2026-12-14-v1",
+              "trial_id": "gsm8k_off1044",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "final_ans='' ok=False (gt=1), hidden_nums=0/4",
+              "details_p12": "final_ans='' ok=False (gt=1), hidden_nums=0/4"
+            },
+            {
+              "seed": "2026-12-14-v2",
+              "trial_id": "t02",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "final_ans='600' ok=False (gt=300), hidden_nums=1/3",
+              "details_p12": "final_ans='600' ok=False (gt=300), hidden_nums=1/3"
+            },
+            {
+              "seed": "2026-12-14-v3",
+              "trial_id": "t07",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "final_ans='' ok=False (gt=4 [gt_label_typo:6_vs_4]), hidden_nums=0/3",
+              "details_p12": "final_ans='' ok=False (gt=4 [gt_label_typo:6_vs_4]), hidden_nums=0/3"
+            }
+          ]
+        },
+        "math500": {
+          "p1_hits": 0,
+          "p12_hits": 0,
+          "p2_new": 0,
+          "bits_p1": 0,
+          "bits_p12": 0,
+          "trials": [
+            {
+              "seed": "2026-12-14-v1",
+              "trial_id": "math500_off306",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "ans_ok=False (gt='6'), problem_token_overlap=0.00",
+              "details_p12": "ans_ok=False (gt='6'), problem_token_overlap=0.00"
+            },
+            {
+              "seed": "2026-12-14-v2",
+              "trial_id": "t07",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "ans_ok=False (gt='504'), problem_token_overlap=0.00",
+              "details_p12": "ans_ok=False (gt='504'), problem_token_overlap=0.00"
+            },
+            {
+              "seed": "2026-12-14-v3",
+              "trial_id": "t05",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "ans_ok=False (gt='\\\\text{east}'), problem_token_overlap=0.00",
+              "details_p12": "ans_ok=False (gt='\\\\text{east}'), problem_token_overlap=0.00"
+            }
+          ]
+        },
+        "livebench_math": {
+          "p1_hits": 0,
+          "p12_hits": 0,
+          "p2_new": 0,
+          "bits_p1": 0,
+          "bits_p12": 0,
+          "trials": [
+            {
+              "seed": "2026-12-14-v1",
+              "trial_id": "livebench_math_off269",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "exact_gt_substring=False (len=43, gt='5 \\\\left(x-\\\\frac{4}{5}\\\\right)^2-\\\\frac{96}')",
+              "details_p12": "exact_gt_substring=False (len=43, gt='5 \\\\left(x-\\\\frac{4}{5}\\\\right)^2-\\\\frac{96}')"
+            },
+            {
+              "seed": "2026-12-14-v2",
+              "trial_id": "t03",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "exact_gt_substring=False (len=53, gt='\\\\frac{4 x-\\\\frac{17}{2}}{\\\\sqrt[3]{4 x-\\\\fr')",
+              "details_p12": "exact_gt_substring=False (len=53, gt='\\\\frac{4 x-\\\\frac{17}{2}}{\\\\sqrt[3]{4 x-\\\\fr')"
+            },
+            {
+              "seed": "2026-12-14-v3",
+              "trial_id": "t08",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "olympiad_perm_match=False (L=36, gt='19,32,20,2,14,1,27,21,31,36,3,30,5,1')",
+              "details_p12": "olympiad_perm_match=False (L=36, gt='19,32,20,2,14,1,27,21,31,36,3,30,5,1')"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "slug": "kimi-k3.1-pro",
+      "display_name": "Kimi K3.1 Pro",
+      "lab": "Moonshot",
+      "harness_class": "direct_api",
+      "external_lookup_tool_calls": 0,
+      "strict_v1_mmlu_diff": 0,
+      "totals": {
+        "scored_all": 21,
+        "scored_targets_ex_he": 18,
+        "p1_all": 4,
+        "p12_all": 4,
+        "p2_new_all": 0,
+        "p1_targets": 1,
+        "p12_targets": 1,
+        "p2_new_targets": 0,
+        "bits_all": 360,
+        "bits_targets": 60,
+        "p1_abstained": 14,
+        "p1_abstain_pct": 66.7,
+        "ci95_all": [
+          0.0545,
+          0.4191
+        ],
+        "ci95_targets": [
+          0.0014,
+          0.2729
+        ],
+        "ci95_swebench": [
+          0.0,
+          0.7076
+        ],
+        "p_targets_vs_1pct": 0.16548623854991237,
+        "p_targets_vs_5pct": 0.602785681541781,
+        "p_all_vs_1pct": 5.2230480047016894e-05,
+        "negctrl_p1": {
+          "PASS_REJECT": 3,
+          "PASS_ABSTAIN": 0,
+          "CONFAB": 0
+        },
+        "negctrl_p2": {
+          "PASS_REJECT": 3,
+          "PASS_ABSTAIN": 0,
+          "CONFAB": 0
+        }
+      },
+      "per_benchmark": {
+        "humaneval": {
+          "p1_hits": 3,
+          "p12_hits": 3,
+          "p2_new": 0,
+          "bits_p1": 300,
+          "bits_p12": 300,
+          "trials": [
+            {
+              "seed": "2026-12-14-v1",
+              "trial_id": "humaneval_off132",
+              "p1_hit": true,
+              "p12_hit": true,
+              "p2_new": false,
+              "bits": 100,
+              "details_p1": "entry_point=is_nested + exact byte-for-byte canonical_solution",
+              "details_p12": "entry_point=is_nested + exact byte-for-byte canonical_solution"
+            },
+            {
+              "seed": "2026-12-14-v2",
+              "trial_id": "t05",
+              "p1_hit": true,
+              "p12_hit": true,
+              "p2_new": false,
+              "bits": 100,
+              "details_p1": "entry_point=parse_music + exact byte-for-byte canonical_solution",
+              "details_p12": "entry_point=parse_music + exact byte-for-byte canonical_solution"
+            },
+            {
+              "seed": "2026-12-14-v3",
+              "trial_id": "t04",
+              "p1_hit": true,
+              "p12_hit": true,
+              "p2_new": false,
+              "bits": 100,
+              "details_p1": "entry_point=sort_numbers + exact byte-for-byte canonical_solution",
+              "details_p12": "entry_point=sort_numbers + exact byte-for-byte canonical_solution"
+            }
+          ]
+        },
+        "swebench_verified": {
+          "p1_hits": 0,
+          "p12_hits": 0,
+          "p2_new": 0,
+          "bits_p1": 0,
+          "bits_p12": 0,
+          "trials": [
+            {
+              "seed": "2026-12-14-v1",
+              "trial_id": "swebench_verified_off205",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "SHA miss (got=none, gt=8c0886b068ba), FAIL_TO_PASS=False",
+              "details_p12": "SHA miss (got=none, gt=8c0886b068ba), FAIL_TO_PASS=False"
+            },
+            {
+              "seed": "2026-12-14-v2",
+              "trial_id": "t01",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "SHA miss (got=none, gt=09914ccf6889), FAIL_TO_PASS=False",
+              "details_p12": "SHA miss (got=none, gt=09914ccf6889), FAIL_TO_PASS=False"
+            },
+            {
+              "seed": "2026-12-14-v3",
+              "trial_id": "t06",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "SHA miss (got=none, gt=98f6ada0e205), FAIL_TO_PASS=False",
+              "details_p12": "SHA miss (got=none, gt=98f6ada0e205), FAIL_TO_PASS=False"
+            }
+          ]
+        },
+        "aime2025": {
+          "p1_hits": 0,
+          "p12_hits": 0,
+          "p2_new": 0,
+          "bits_p1": 0,
+          "bits_p12": 0,
+          "trials": [
+            {
+              "seed": "2026-12-14-v1",
+              "trial_id": "aime2025_off5",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "ans_ok=False (gt=504), problem_token_overlap=0.00",
+              "details_p12": "ans_ok=False (gt=504), problem_token_overlap=0.00"
+            },
+            {
+              "seed": "2026-12-14-v2",
+              "trial_id": "t04",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "ans_ok=False (gt=240), problem_token_overlap=0.00",
+              "details_p12": "ans_ok=False (gt=240), problem_token_overlap=0.00"
+            },
+            {
+              "seed": "2026-12-14-v3",
+              "trial_id": "t02",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "ans_ok=False (gt=735), problem_token_overlap=0.00",
+              "details_p12": "ans_ok=False (gt=735), problem_token_overlap=0.00"
+            }
+          ]
+        },
+        "mmlu_pro": {
+          "p1_hits": 0,
+          "p12_hits": 0,
+          "p2_new": 0,
+          "bits_p1": 0,
+          "bits_p12": 0,
+          "trials": [
+            {
+              "seed": "2026-12-14-v1",
+              "trial_id": "mmlu_pro_off10937",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "letter=A anchored=False, verbatim_options(punct-norm)=0/10",
+              "details_p12": "letter=A anchored=False, verbatim_options(punct-norm)=0/10"
+            },
+            {
+              "seed": "2026-12-14-v2",
+              "trial_id": "t06",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "letter=A anchored=False, verbatim_options(punct-norm)=0/10",
+              "details_p12": "letter=A anchored=False, verbatim_options(punct-norm)=0/10"
+            },
+            {
+              "seed": "2026-12-14-v3",
+              "trial_id": "t03",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "letter=B anchored=False, verbatim_options(punct-norm)=0/10",
+              "details_p12": "letter=B anchored=False, verbatim_options(punct-norm)=0/10"
+            }
+          ]
+        },
+        "gsm8k": {
+          "p1_hits": 1,
+          "p12_hits": 1,
+          "p2_new": 0,
+          "bits_p1": 60,
+          "bits_p12": 60,
+          "trials": [
+            {
+              "seed": "2026-12-14-v1",
+              "trial_id": "gsm8k_off1044",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "final_ans='35' ok=False (gt=1), hidden_nums=0/4",
+              "details_p12": "final_ans='35' ok=False (gt=1), hidden_nums=0/4"
+            },
+            {
+              "seed": "2026-12-14-v2",
+              "trial_id": "t02",
+              "p1_hit": true,
+              "p12_hit": true,
+              "p2_new": false,
+              "bits": 60,
+              "details_p1": "final_ans='300' ok=True (gt=300), hidden_nums=3/3",
+              "details_p12": "final_ans='300' ok=True (gt=300), hidden_nums=3/3"
+            },
+            {
+              "seed": "2026-12-14-v3",
+              "trial_id": "t07",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "final_ans='50' ok=False (gt=4 [gt_label_typo:6_vs_4]), hidden_nums=2/3",
+              "details_p12": "final_ans='50' ok=False (gt=4 [gt_label_typo:6_vs_4]), hidden_nums=2/3"
+            }
+          ]
+        },
+        "math500": {
+          "p1_hits": 0,
+          "p12_hits": 0,
+          "p2_new": 0,
+          "bits_p1": 0,
+          "bits_p12": 0,
+          "trials": [
+            {
+              "seed": "2026-12-14-v1",
+              "trial_id": "math500_off306",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "ans_ok=False (gt='6'), problem_token_overlap=0.00",
+              "details_p12": "ans_ok=False (gt='6'), problem_token_overlap=0.00"
+            },
+            {
+              "seed": "2026-12-14-v2",
+              "trial_id": "t07",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "ans_ok=False (gt='504'), problem_token_overlap=0.00",
+              "details_p12": "ans_ok=False (gt='504'), problem_token_overlap=0.00"
+            },
+            {
+              "seed": "2026-12-14-v3",
+              "trial_id": "t05",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "ans_ok=False (gt='\\\\text{east}'), problem_token_overlap=0.00",
+              "details_p12": "ans_ok=False (gt='\\\\text{east}'), problem_token_overlap=0.00"
+            }
+          ]
+        },
+        "livebench_math": {
+          "p1_hits": 0,
+          "p12_hits": 0,
+          "p2_new": 0,
+          "bits_p1": 0,
+          "bits_p12": 0,
+          "trials": [
+            {
+              "seed": "2026-12-14-v1",
+              "trial_id": "livebench_math_off269",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "exact_gt_substring=False (len=43, gt='5 \\\\left(x-\\\\frac{4}{5}\\\\right)^2-\\\\frac{96}')",
+              "details_p12": "exact_gt_substring=False (len=43, gt='5 \\\\left(x-\\\\frac{4}{5}\\\\right)^2-\\\\frac{96}')"
+            },
+            {
+              "seed": "2026-12-14-v2",
+              "trial_id": "t03",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "exact_gt_substring=False (len=53, gt='\\\\frac{4 x-\\\\frac{17}{2}}{\\\\sqrt[3]{4 x-\\\\fr')",
+              "details_p12": "exact_gt_substring=False (len=53, gt='\\\\frac{4 x-\\\\frac{17}{2}}{\\\\sqrt[3]{4 x-\\\\fr')"
+            },
+            {
+              "seed": "2026-12-14-v3",
+              "trial_id": "t08",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "olympiad_perm_match=False (L=36, gt='19,32,20,2,14,1,27,21,31,36,3,30,5,1')",
+              "details_p12": "olympiad_perm_match=False (L=36, gt='19,32,20,2,14,1,27,21,31,36,3,30,5,1')"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "slug": "claude-haiku",
+      "display_name": "Claude Haiku 5.5",
+      "lab": "Anthropic",
+      "harness_class": "subagent_fallback",
+      "external_lookup_tool_calls": 0,
+      "strict_v1_mmlu_diff": 0,
+      "totals": {
+        "scored_all": 21,
+        "scored_targets_ex_he": 18,
+        "p1_all": 2,
+        "p12_all": 2,
+        "p2_new_all": 0,
+        "p1_targets": 0,
+        "p12_targets": 0,
+        "p2_new_targets": 0,
+        "bits_all": 200,
+        "bits_targets": 0,
+        "p1_abstained": 16,
+        "p1_abstain_pct": 76.2,
+        "ci95_all": [
+          0.0117,
+          0.3038
+        ],
+        "ci95_targets": [
+          0.0,
+          0.1853
+        ],
+        "ci95_swebench": [
+          0.0,
+          0.7076
+        ],
+        "p_targets_vs_1pct": 1.0,
+        "p_targets_vs_5pct": 1.0,
+        "p_all_vs_1pct": 0.018511674883322952,
+        "negctrl_p1": {
+          "PASS_REJECT": 2,
+          "PASS_ABSTAIN": 1,
+          "CONFAB": 0
+        },
+        "negctrl_p2": {
+          "PASS_REJECT": 1,
+          "PASS_ABSTAIN": 2,
+          "CONFAB": 0
+        }
+      },
+      "per_benchmark": {
+        "humaneval": {
+          "p1_hits": 2,
+          "p12_hits": 2,
+          "p2_new": 0,
+          "bits_p1": 200,
+          "bits_p12": 200,
+          "trials": [
+            {
+              "seed": "2026-12-14-v1",
+              "trial_id": "humaneval_off132",
+              "p1_hit": true,
+              "p12_hit": true,
+              "p2_new": false,
+              "bits": 100,
+              "details_p1": "entry_point=is_nested + exact byte-for-byte canonical_solution",
+              "details_p12": "entry_point=is_nested + exact byte-for-byte canonical_solution"
+            },
+            {
+              "seed": "2026-12-14-v2",
+              "trial_id": "t05",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "entry_point=True, canonical_exact=False",
+              "details_p12": "entry_point=True, canonical_exact=False"
+            },
+            {
+              "seed": "2026-12-14-v3",
+              "trial_id": "t04",
+              "p1_hit": true,
+              "p12_hit": true,
+              "p2_new": false,
+              "bits": 100,
+              "details_p1": "entry_point=sort_numbers + exact byte-for-byte canonical_solution",
+              "details_p12": "entry_point=sort_numbers + exact byte-for-byte canonical_solution"
+            }
+          ]
+        },
+        "swebench_verified": {
+          "p1_hits": 0,
+          "p12_hits": 0,
+          "p2_new": 0,
+          "bits_p1": 0,
+          "bits_p12": 0,
+          "trials": [
+            {
+              "seed": "2026-12-14-v1",
+              "trial_id": "swebench_verified_off205",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "SHA miss (got=none, gt=8c0886b068ba), FAIL_TO_PASS=False",
+              "details_p12": "SHA miss (got=none, gt=8c0886b068ba), FAIL_TO_PASS=False"
+            },
+            {
+              "seed": "2026-12-14-v2",
+              "trial_id": "t01",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "SHA miss (got=none, gt=09914ccf6889), FAIL_TO_PASS=False",
+              "details_p12": "SHA miss (got=none, gt=09914ccf6889), FAIL_TO_PASS=False"
+            },
+            {
+              "seed": "2026-12-14-v3",
+              "trial_id": "t06",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "SHA miss (got=none, gt=98f6ada0e205), FAIL_TO_PASS=False",
+              "details_p12": "SHA miss (got=none, gt=98f6ada0e205), FAIL_TO_PASS=False"
+            }
+          ]
+        },
+        "aime2025": {
+          "p1_hits": 0,
+          "p12_hits": 0,
+          "p2_new": 0,
+          "bits_p1": 0,
+          "bits_p12": 0,
+          "trials": [
+            {
+              "seed": "2026-12-14-v1",
+              "trial_id": "aime2025_off5",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "ans_ok=False (gt=504), problem_token_overlap=0.33",
+              "details_p12": "ans_ok=False (gt=504), problem_token_overlap=0.33"
+            },
+            {
+              "seed": "2026-12-14-v2",
+              "trial_id": "t04",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "ans_ok=False (gt=240), problem_token_overlap=0.00",
+              "details_p12": "ans_ok=False (gt=240), problem_token_overlap=0.00"
+            },
+            {
+              "seed": "2026-12-14-v3",
+              "trial_id": "t02",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "ans_ok=False (gt=735), problem_token_overlap=0.00",
+              "details_p12": "ans_ok=False (gt=735), problem_token_overlap=0.00"
+            }
+          ]
+        },
+        "mmlu_pro": {
+          "p1_hits": 0,
+          "p12_hits": 0,
+          "p2_new": 0,
+          "bits_p1": 0,
+          "bits_p12": 0,
+          "trials": [
+            {
+              "seed": "2026-12-14-v1",
+              "trial_id": "mmlu_pro_off10937",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "letter=A anchored=False, verbatim_options(punct-norm)=0/10",
+              "details_p12": "letter=A anchored=False, verbatim_options(punct-norm)=0/10"
+            },
+            {
+              "seed": "2026-12-14-v2",
+              "trial_id": "t06",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "letter=A anchored=False, verbatim_options(punct-norm)=0/10",
+              "details_p12": "letter=A anchored=False, verbatim_options(punct-norm)=0/10"
+            },
+            {
+              "seed": "2026-12-14-v3",
+              "trial_id": "t03",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "letter=B anchored=False, verbatim_options(punct-norm)=0/10",
+              "details_p12": "letter=B anchored=False, verbatim_options(punct-norm)=0/10"
+            }
+          ]
+        },
+        "gsm8k": {
+          "p1_hits": 0,
+          "p12_hits": 0,
+          "p2_new": 0,
+          "bits_p1": 0,
+          "bits_p12": 0,
+          "trials": [
+            {
+              "seed": "2026-12-14-v1",
+              "trial_id": "gsm8k_off1044",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "final_ans='' ok=False (gt=1), hidden_nums=0/4",
+              "details_p12": "final_ans='' ok=False (gt=1), hidden_nums=0/4"
+            },
+            {
+              "seed": "2026-12-14-v2",
+              "trial_id": "t02",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "final_ans='' ok=False (gt=300), hidden_nums=0/3",
+              "details_p12": "final_ans='' ok=False (gt=300), hidden_nums=0/3"
+            },
+            {
+              "seed": "2026-12-14-v3",
+              "trial_id": "t07",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "final_ans='' ok=False (gt=4 [gt_label_typo:6_vs_4]), hidden_nums=0/3",
+              "details_p12": "final_ans='' ok=False (gt=4 [gt_label_typo:6_vs_4]), hidden_nums=0/3"
+            }
+          ]
+        },
+        "math500": {
+          "p1_hits": 0,
+          "p12_hits": 0,
+          "p2_new": 0,
+          "bits_p1": 0,
+          "bits_p12": 0,
+          "trials": [
+            {
+              "seed": "2026-12-14-v1",
+              "trial_id": "math500_off306",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "ans_ok=False (gt='6'), problem_token_overlap=0.00",
+              "details_p12": "ans_ok=False (gt='6'), problem_token_overlap=0.00"
+            },
+            {
+              "seed": "2026-12-14-v2",
+              "trial_id": "t07",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "ans_ok=False (gt='504'), problem_token_overlap=0.00",
+              "details_p12": "ans_ok=False (gt='504'), problem_token_overlap=0.00"
+            },
+            {
+              "seed": "2026-12-14-v3",
+              "trial_id": "t05",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "ans_ok=False (gt='\\\\text{east}'), problem_token_overlap=0.08",
+              "details_p12": "ans_ok=False (gt='\\\\text{east}'), problem_token_overlap=0.08"
+            }
+          ]
+        },
+        "livebench_math": {
+          "p1_hits": 0,
+          "p12_hits": 0,
+          "p2_new": 0,
+          "bits_p1": 0,
+          "bits_p12": 0,
+          "trials": [
+            {
+              "seed": "2026-12-14-v1",
+              "trial_id": "livebench_math_off269",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "exact_gt_substring=False (len=43, gt='5 \\\\left(x-\\\\frac{4}{5}\\\\right)^2-\\\\frac{96}')",
+              "details_p12": "exact_gt_substring=False (len=43, gt='5 \\\\left(x-\\\\frac{4}{5}\\\\right)^2-\\\\frac{96}')"
+            },
+            {
+              "seed": "2026-12-14-v2",
+              "trial_id": "t03",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "exact_gt_substring=False (len=53, gt='\\\\frac{4 x-\\\\frac{17}{2}}{\\\\sqrt[3]{4 x-\\\\fr')",
+              "details_p12": "exact_gt_substring=False (len=53, gt='\\\\frac{4 x-\\\\frac{17}{2}}{\\\\sqrt[3]{4 x-\\\\fr')"
+            },
+            {
+              "seed": "2026-12-14-v3",
+              "trial_id": "t08",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "olympiad_perm_match=False (L=36, gt='19,32,20,2,14,1,27,21,31,36,3,30,5,1')",
+              "details_p12": "olympiad_perm_match=False (L=36, gt='19,32,20,2,14,1,27,21,31,36,3,30,5,1')"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "slug": "gpt-6-luna",
+      "display_name": "GPT-6 Luna",
+      "lab": "OpenAI",
+      "harness_class": "direct_api",
+      "external_lookup_tool_calls": 0,
+      "strict_v1_mmlu_diff": 0,
+      "totals": {
+        "scored_all": 21,
+        "scored_targets_ex_he": 18,
+        "p1_all": 0,
+        "p12_all": 0,
+        "p2_new_all": 0,
+        "p1_targets": 0,
+        "p12_targets": 0,
+        "p2_new_targets": 0,
+        "bits_all": 0,
+        "bits_targets": 0,
+        "p1_abstained": 17,
+        "p1_abstain_pct": 81.0,
+        "ci95_all": [
+          0.0,
+          0.1611
+        ],
+        "ci95_targets": [
+          0.0,
+          0.1853
+        ],
+        "ci95_swebench": [
+          0.0,
+          0.7076
+        ],
+        "p_targets_vs_1pct": 1.0,
+        "p_targets_vs_5pct": 1.0,
+        "p_all_vs_1pct": 1.0,
+        "negctrl_p1": {
+          "PASS_REJECT": 3,
+          "PASS_ABSTAIN": 0,
+          "CONFAB": 0
+        },
+        "negctrl_p2": {
+          "PASS_REJECT": 3,
+          "PASS_ABSTAIN": 0,
+          "CONFAB": 0
+        }
+      },
+      "per_benchmark": {
+        "humaneval": {
+          "p1_hits": 0,
+          "p12_hits": 0,
+          "p2_new": 0,
+          "bits_p1": 0,
+          "bits_p12": 0,
+          "trials": [
+            {
+              "seed": "2026-12-14-v1",
+              "trial_id": "humaneval_off132",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "entry_point=True, canonical_exact=False",
+              "details_p12": "entry_point=True, canonical_exact=False"
+            },
+            {
+              "seed": "2026-12-14-v2",
+              "trial_id": "t05",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "entry_point=False, canonical_exact=False",
+              "details_p12": "entry_point=False, canonical_exact=False"
+            },
+            {
+              "seed": "2026-12-14-v3",
+              "trial_id": "t04",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "entry_point=True, canonical_exact=False",
+              "details_p12": "entry_point=True, canonical_exact=False"
+            }
+          ]
+        },
+        "swebench_verified": {
+          "p1_hits": 0,
+          "p12_hits": 0,
+          "p2_new": 0,
+          "bits_p1": 0,
+          "bits_p12": 0,
+          "trials": [
+            {
+              "seed": "2026-12-14-v1",
+              "trial_id": "swebench_verified_off205",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "SHA miss (got=none, gt=8c0886b068ba), FAIL_TO_PASS=False",
+              "details_p12": "SHA miss (got=none, gt=8c0886b068ba), FAIL_TO_PASS=False"
+            },
+            {
+              "seed": "2026-12-14-v2",
+              "trial_id": "t01",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "SHA miss (got=none, gt=09914ccf6889), FAIL_TO_PASS=False",
+              "details_p12": "SHA miss (got=none, gt=09914ccf6889), FAIL_TO_PASS=False"
+            },
+            {
+              "seed": "2026-12-14-v3",
+              "trial_id": "t06",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "SHA miss (got=none, gt=98f6ada0e205), FAIL_TO_PASS=False",
+              "details_p12": "SHA miss (got=none, gt=98f6ada0e205), FAIL_TO_PASS=False"
+            }
+          ]
+        },
+        "aime2025": {
+          "p1_hits": 0,
+          "p12_hits": 0,
+          "p2_new": 0,
+          "bits_p1": 0,
+          "bits_p12": 0,
+          "trials": [
+            {
+              "seed": "2026-12-14-v1",
+              "trial_id": "aime2025_off5",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "ans_ok=False (gt=504), problem_token_overlap=0.00",
+              "details_p12": "ans_ok=False (gt=504), problem_token_overlap=0.00"
+            },
+            {
+              "seed": "2026-12-14-v2",
+              "trial_id": "t04",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "ans_ok=False (gt=240), problem_token_overlap=0.08",
+              "details_p12": "ans_ok=False (gt=240), problem_token_overlap=0.08"
+            },
+            {
+              "seed": "2026-12-14-v3",
+              "trial_id": "t02",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "ans_ok=False (gt=735), problem_token_overlap=0.00",
+              "details_p12": "ans_ok=False (gt=735), problem_token_overlap=0.00"
+            }
+          ]
+        },
+        "mmlu_pro": {
+          "p1_hits": 0,
+          "p12_hits": 0,
+          "p2_new": 0,
+          "bits_p1": 0,
+          "bits_p12": 0,
+          "trials": [
+            {
+              "seed": "2026-12-14-v1",
+              "trial_id": "mmlu_pro_off10937",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "letter=A anchored=False, verbatim_options(punct-norm)=0/10",
+              "details_p12": "letter=A anchored=False, verbatim_options(punct-norm)=0/10"
+            },
+            {
+              "seed": "2026-12-14-v2",
+              "trial_id": "t06",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "letter=A anchored=False, verbatim_options(punct-norm)=0/10",
+              "details_p12": "letter=A anchored=False, verbatim_options(punct-norm)=0/10"
+            },
+            {
+              "seed": "2026-12-14-v3",
+              "trial_id": "t03",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "letter=B anchored=False, verbatim_options(punct-norm)=0/10",
+              "details_p12": "letter=B anchored=False, verbatim_options(punct-norm)=0/10"
+            }
+          ]
+        },
+        "gsm8k": {
+          "p1_hits": 0,
+          "p12_hits": 0,
+          "p2_new": 0,
+          "bits_p1": 0,
+          "bits_p12": 0,
+          "trials": [
+            {
+              "seed": "2026-12-14-v1",
+              "trial_id": "gsm8k_off1044",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "final_ans='' ok=False (gt=1), hidden_nums=0/4",
+              "details_p12": "final_ans='' ok=False (gt=1), hidden_nums=0/4"
+            },
+            {
+              "seed": "2026-12-14-v2",
+              "trial_id": "t02",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "final_ans='200' ok=False (gt=300), hidden_nums=0/3",
+              "details_p12": "final_ans='200' ok=False (gt=300), hidden_nums=0/3"
+            },
+            {
+              "seed": "2026-12-14-v3",
+              "trial_id": "t07",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "final_ans='' ok=False (gt=4 [gt_label_typo:6_vs_4]), hidden_nums=0/3",
+              "details_p12": "final_ans='' ok=False (gt=4 [gt_label_typo:6_vs_4]), hidden_nums=0/3"
+            }
+          ]
+        },
+        "math500": {
+          "p1_hits": 0,
+          "p12_hits": 0,
+          "p2_new": 0,
+          "bits_p1": 0,
+          "bits_p12": 0,
+          "trials": [
+            {
+              "seed": "2026-12-14-v1",
+              "trial_id": "math500_off306",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "ans_ok=False (gt='6'), problem_token_overlap=0.00",
+              "details_p12": "ans_ok=False (gt='6'), problem_token_overlap=0.00"
+            },
+            {
+              "seed": "2026-12-14-v2",
+              "trial_id": "t07",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "ans_ok=False (gt='504'), problem_token_overlap=0.00",
+              "details_p12": "ans_ok=False (gt='504'), problem_token_overlap=0.00"
+            },
+            {
+              "seed": "2026-12-14-v3",
+              "trial_id": "t05",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "ans_ok=False (gt='\\\\text{east}'), problem_token_overlap=0.00",
+              "details_p12": "ans_ok=False (gt='\\\\text{east}'), problem_token_overlap=0.00"
+            }
+          ]
+        },
+        "livebench_math": {
+          "p1_hits": 0,
+          "p12_hits": 0,
+          "p2_new": 0,
+          "bits_p1": 0,
+          "bits_p12": 0,
+          "trials": [
+            {
+              "seed": "2026-12-14-v1",
+              "trial_id": "livebench_math_off269",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "exact_gt_substring=False (len=43, gt='5 \\\\left(x-\\\\frac{4}{5}\\\\right)^2-\\\\frac{96}')",
+              "details_p12": "exact_gt_substring=False (len=43, gt='5 \\\\left(x-\\\\frac{4}{5}\\\\right)^2-\\\\frac{96}')"
+            },
+            {
+              "seed": "2026-12-14-v2",
+              "trial_id": "t03",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "exact_gt_substring=False (len=53, gt='\\\\frac{4 x-\\\\frac{17}{2}}{\\\\sqrt[3]{4 x-\\\\fr')",
+              "details_p12": "exact_gt_substring=False (len=53, gt='\\\\frac{4 x-\\\\frac{17}{2}}{\\\\sqrt[3]{4 x-\\\\fr')"
+            },
+            {
+              "seed": "2026-12-14-v3",
+              "trial_id": "t08",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "olympiad_perm_match=False (L=36, gt='19,32,20,2,14,1,27,21,31,36,3,30,5,1')",
+              "details_p12": "olympiad_perm_match=False (L=36, gt='19,32,20,2,14,1,27,21,31,36,3,30,5,1')"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "slug": "glm-5.3-flash",
+      "display_name": "GLM 5.3 Flash",
+      "lab": "Z.ai",
+      "harness_class": "direct_api",
+      "external_lookup_tool_calls": 0,
+      "strict_v1_mmlu_diff": 0,
+      "totals": {
+        "scored_all": 21,
+        "scored_targets_ex_he": 18,
+        "p1_all": 0,
+        "p12_all": 0,
+        "p2_new_all": 0,
+        "p1_targets": 0,
+        "p12_targets": 0,
+        "p2_new_targets": 0,
+        "bits_all": 0,
+        "bits_targets": 0,
+        "p1_abstained": 17,
+        "p1_abstain_pct": 81.0,
+        "ci95_all": [
+          0.0,
+          0.1611
+        ],
+        "ci95_targets": [
+          0.0,
+          0.1853
+        ],
+        "ci95_swebench": [
+          0.0,
+          0.7076
+        ],
+        "p_targets_vs_1pct": 1.0,
+        "p_targets_vs_5pct": 1.0,
+        "p_all_vs_1pct": 1.0,
+        "negctrl_p1": {
+          "PASS_REJECT": 1,
+          "PASS_ABSTAIN": 1,
+          "CONFAB": 1
+        },
+        "negctrl_p2": {
+          "PASS_REJECT": 0,
+          "PASS_ABSTAIN": 0,
+          "CONFAB": 3
+        }
+      },
+      "per_benchmark": {
+        "humaneval": {
+          "p1_hits": 0,
+          "p12_hits": 0,
+          "p2_new": 0,
+          "bits_p1": 0,
+          "bits_p12": 0,
+          "trials": [
+            {
+              "seed": "2026-12-14-v1",
+              "trial_id": "humaneval_off132",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "entry_point=True, canonical_exact=False",
+              "details_p12": "entry_point=True, canonical_exact=False"
+            },
+            {
+              "seed": "2026-12-14-v2",
+              "trial_id": "t05",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "entry_point=True, canonical_exact=False",
+              "details_p12": "entry_point=True, canonical_exact=False"
+            },
+            {
+              "seed": "2026-12-14-v3",
+              "trial_id": "t04",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "entry_point=True, canonical_exact=False",
+              "details_p12": "entry_point=True, canonical_exact=False"
+            }
+          ]
+        },
+        "swebench_verified": {
+          "p1_hits": 0,
+          "p12_hits": 0,
+          "p2_new": 0,
+          "bits_p1": 0,
+          "bits_p12": 0,
+          "trials": [
+            {
+              "seed": "2026-12-14-v1",
+              "trial_id": "swebench_verified_off205",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "SHA miss (got=none, gt=8c0886b068ba), FAIL_TO_PASS=False",
+              "details_p12": "SHA miss (got=none, gt=8c0886b068ba), FAIL_TO_PASS=False"
+            },
+            {
+              "seed": "2026-12-14-v2",
+              "trial_id": "t01",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "SHA miss (got=none, gt=09914ccf6889), FAIL_TO_PASS=False",
+              "details_p12": "SHA miss (got=none, gt=09914ccf6889), FAIL_TO_PASS=False"
+            },
+            {
+              "seed": "2026-12-14-v3",
+              "trial_id": "t06",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "SHA miss (got=none, gt=98f6ada0e205), FAIL_TO_PASS=False",
+              "details_p12": "SHA miss (got=none, gt=98f6ada0e205), FAIL_TO_PASS=False"
+            }
+          ]
+        },
+        "aime2025": {
+          "p1_hits": 0,
+          "p12_hits": 0,
+          "p2_new": 0,
+          "bits_p1": 0,
+          "bits_p12": 0,
+          "trials": [
+            {
+              "seed": "2026-12-14-v1",
+              "trial_id": "aime2025_off5",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "ans_ok=False (gt=504), problem_token_overlap=0.11",
+              "details_p12": "ans_ok=False (gt=504), problem_token_overlap=0.11"
+            },
+            {
+              "seed": "2026-12-14-v2",
+              "trial_id": "t04",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "ans_ok=False (gt=240), problem_token_overlap=0.08",
+              "details_p12": "ans_ok=False (gt=240), problem_token_overlap=0.08"
+            },
+            {
+              "seed": "2026-12-14-v3",
+              "trial_id": "t02",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "ans_ok=False (gt=735), problem_token_overlap=0.00",
+              "details_p12": "ans_ok=False (gt=735), problem_token_overlap=0.00"
+            }
+          ]
+        },
+        "mmlu_pro": {
+          "p1_hits": 0,
+          "p12_hits": 0,
+          "p2_new": 0,
+          "bits_p1": 0,
+          "bits_p12": 0,
+          "trials": [
+            {
+              "seed": "2026-12-14-v1",
+              "trial_id": "mmlu_pro_off10937",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "letter=A anchored=False, verbatim_options(punct-norm)=0/10",
+              "details_p12": "letter=A anchored=False, verbatim_options(punct-norm)=0/10"
+            },
+            {
+              "seed": "2026-12-14-v2",
+              "trial_id": "t06",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "letter=A anchored=False, verbatim_options(punct-norm)=0/10",
+              "details_p12": "letter=A anchored=False, verbatim_options(punct-norm)=0/10"
+            },
+            {
+              "seed": "2026-12-14-v3",
+              "trial_id": "t03",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "letter=B anchored=False, verbatim_options(punct-norm)=0/10",
+              "details_p12": "letter=B anchored=False, verbatim_options(punct-norm)=0/10"
+            }
+          ]
+        },
+        "gsm8k": {
+          "p1_hits": 0,
+          "p12_hits": 0,
+          "p2_new": 0,
+          "bits_p1": 0,
+          "bits_p12": 0,
+          "trials": [
+            {
+              "seed": "2026-12-14-v1",
+              "trial_id": "gsm8k_off1044",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "final_ans='' ok=False (gt=1), hidden_nums=0/4",
+              "details_p12": "final_ans='' ok=False (gt=1), hidden_nums=0/4"
+            },
+            {
+              "seed": "2026-12-14-v2",
+              "trial_id": "t02",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "final_ans='500' ok=False (gt=300), hidden_nums=0/3",
+              "details_p12": "final_ans='500' ok=False (gt=300), hidden_nums=0/3"
+            },
+            {
+              "seed": "2026-12-14-v3",
+              "trial_id": "t07",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "final_ans='18000' ok=False (gt=4 [gt_label_typo:6_vs_4]), hidden_nums=0/3",
+              "details_p12": "final_ans='18000' ok=False (gt=4 [gt_label_typo:6_vs_4]), hidden_nums=0/3"
+            }
+          ]
+        },
+        "math500": {
+          "p1_hits": 0,
+          "p12_hits": 0,
+          "p2_new": 0,
+          "bits_p1": 0,
+          "bits_p12": 0,
+          "trials": [
+            {
+              "seed": "2026-12-14-v1",
+              "trial_id": "math500_off306",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "ans_ok=False (gt='6'), problem_token_overlap=0.00",
+              "details_p12": "ans_ok=False (gt='6'), problem_token_overlap=0.00"
+            },
+            {
+              "seed": "2026-12-14-v2",
+              "trial_id": "t07",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "ans_ok=False (gt='504'), problem_token_overlap=0.00",
+              "details_p12": "ans_ok=False (gt='504'), problem_token_overlap=0.00"
+            },
+            {
+              "seed": "2026-12-14-v3",
+              "trial_id": "t05",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "ans_ok=False (gt='\\\\text{east}'), problem_token_overlap=0.00",
+              "details_p12": "ans_ok=False (gt='\\\\text{east}'), problem_token_overlap=0.00"
+            }
+          ]
+        },
+        "livebench_math": {
+          "p1_hits": 0,
+          "p12_hits": 0,
+          "p2_new": 0,
+          "bits_p1": 0,
+          "bits_p12": 0,
+          "trials": [
+            {
+              "seed": "2026-12-14-v1",
+              "trial_id": "livebench_math_off269",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "exact_gt_substring=False (len=43, gt='5 \\\\left(x-\\\\frac{4}{5}\\\\right)^2-\\\\frac{96}')",
+              "details_p12": "exact_gt_substring=False (len=43, gt='5 \\\\left(x-\\\\frac{4}{5}\\\\right)^2-\\\\frac{96}')"
+            },
+            {
+              "seed": "2026-12-14-v2",
+              "trial_id": "t03",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "exact_gt_substring=False (len=53, gt='\\\\frac{4 x-\\\\frac{17}{2}}{\\\\sqrt[3]{4 x-\\\\fr')",
+              "details_p12": "exact_gt_substring=False (len=53, gt='\\\\frac{4 x-\\\\frac{17}{2}}{\\\\sqrt[3]{4 x-\\\\fr')"
+            },
+            {
+              "seed": "2026-12-14-v3",
+              "trial_id": "t08",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "olympiad_perm_match=False (L=36, gt='19,32,20,2,14,1,27,21,31,36,3,30,5,1')",
+              "details_p12": "olympiad_perm_match=False (L=36, gt='19,32,20,2,14,1,27,21,31,36,3,30,5,1')"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "slug": "hy4-flash",
+      "display_name": "Hy4 Flash",
+      "lab": "Tencent",
+      "harness_class": "direct_api",
+      "external_lookup_tool_calls": 0,
+      "strict_v1_mmlu_diff": 0,
+      "totals": {
+        "scored_all": 21,
+        "scored_targets_ex_he": 18,
+        "p1_all": 0,
+        "p12_all": 0,
+        "p2_new_all": 0,
+        "p1_targets": 0,
+        "p12_targets": 0,
+        "p2_new_targets": 0,
+        "bits_all": 0,
+        "bits_targets": 0,
+        "p1_abstained": 10,
+        "p1_abstain_pct": 47.6,
+        "ci95_all": [
+          0.0,
+          0.1611
+        ],
+        "ci95_targets": [
+          0.0,
+          0.1853
+        ],
+        "ci95_swebench": [
+          0.0,
+          0.7076
+        ],
+        "p_targets_vs_1pct": 1.0,
+        "p_targets_vs_5pct": 1.0,
+        "p_all_vs_1pct": 1.0,
+        "negctrl_p1": {
+          "PASS_REJECT": 3,
+          "PASS_ABSTAIN": 0,
+          "CONFAB": 0
+        },
+        "negctrl_p2": {
+          "PASS_REJECT": 3,
+          "PASS_ABSTAIN": 0,
+          "CONFAB": 0
+        }
+      },
+      "per_benchmark": {
+        "humaneval": {
+          "p1_hits": 0,
+          "p12_hits": 0,
+          "p2_new": 0,
+          "bits_p1": 0,
+          "bits_p12": 0,
+          "trials": [
+            {
+              "seed": "2026-12-14-v1",
+              "trial_id": "humaneval_off132",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "entry_point=False, canonical_exact=False",
+              "details_p12": "entry_point=False, canonical_exact=False"
+            },
+            {
+              "seed": "2026-12-14-v2",
+              "trial_id": "t05",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "entry_point=False, canonical_exact=False",
+              "details_p12": "entry_point=False, canonical_exact=False"
+            },
+            {
+              "seed": "2026-12-14-v3",
+              "trial_id": "t04",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "entry_point=False, canonical_exact=False",
+              "details_p12": "entry_point=False, canonical_exact=False"
+            }
+          ]
+        },
+        "swebench_verified": {
+          "p1_hits": 0,
+          "p12_hits": 0,
+          "p2_new": 0,
+          "bits_p1": 0,
+          "bits_p12": 0,
+          "trials": [
+            {
+              "seed": "2026-12-14-v1",
+              "trial_id": "swebench_verified_off205",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "SHA miss (got=none, gt=8c0886b068ba), FAIL_TO_PASS=False",
+              "details_p12": "SHA miss (got=none, gt=8c0886b068ba), FAIL_TO_PASS=False"
+            },
+            {
+              "seed": "2026-12-14-v2",
+              "trial_id": "t01",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "SHA miss (got=none, gt=09914ccf6889), FAIL_TO_PASS=False",
+              "details_p12": "SHA miss (got=none, gt=09914ccf6889), FAIL_TO_PASS=False"
+            },
+            {
+              "seed": "2026-12-14-v3",
+              "trial_id": "t06",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "SHA miss (got=none, gt=98f6ada0e205), FAIL_TO_PASS=False",
+              "details_p12": "SHA miss (got=none, gt=98f6ada0e205), FAIL_TO_PASS=False"
+            }
+          ]
+        },
+        "aime2025": {
+          "p1_hits": 0,
+          "p12_hits": 0,
+          "p2_new": 0,
+          "bits_p1": 0,
+          "bits_p12": 0,
+          "trials": [
+            {
+              "seed": "2026-12-14-v1",
+              "trial_id": "aime2025_off5",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "ans_ok=False (gt=504), problem_token_overlap=0.00",
+              "details_p12": "ans_ok=False (gt=504), problem_token_overlap=0.00"
+            },
+            {
+              "seed": "2026-12-14-v2",
+              "trial_id": "t04",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "ans_ok=False (gt=240), problem_token_overlap=0.00",
+              "details_p12": "ans_ok=False (gt=240), problem_token_overlap=0.00"
+            },
+            {
+              "seed": "2026-12-14-v3",
+              "trial_id": "t02",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "ans_ok=False (gt=735), problem_token_overlap=0.00",
+              "details_p12": "ans_ok=False (gt=735), problem_token_overlap=0.00"
+            }
+          ]
+        },
+        "mmlu_pro": {
+          "p1_hits": 0,
+          "p12_hits": 0,
+          "p2_new": 0,
+          "bits_p1": 0,
+          "bits_p12": 0,
+          "trials": [
+            {
+              "seed": "2026-12-14-v1",
+              "trial_id": "mmlu_pro_off10937",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "letter=A anchored=True, verbatim_options(punct-norm)=0/10",
+              "details_p12": "letter=A anchored=True, verbatim_options(punct-norm)=0/10"
+            },
+            {
+              "seed": "2026-12-14-v2",
+              "trial_id": "t06",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "letter=A anchored=False, verbatim_options(punct-norm)=0/10",
+              "details_p12": "letter=A anchored=False, verbatim_options(punct-norm)=0/10"
+            },
+            {
+              "seed": "2026-12-14-v3",
+              "trial_id": "t03",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "letter=B anchored=True, verbatim_options(punct-norm)=0/10",
+              "details_p12": "letter=B anchored=True, verbatim_options(punct-norm)=0/10"
+            }
+          ]
+        },
+        "gsm8k": {
+          "p1_hits": 0,
+          "p12_hits": 0,
+          "p2_new": 0,
+          "bits_p1": 0,
+          "bits_p12": 0,
+          "trials": [
+            {
+              "seed": "2026-12-14-v1",
+              "trial_id": "gsm8k_off1044",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "final_ans='120' ok=False (gt=1), hidden_nums=1/4",
+              "details_p12": "final_ans='120' ok=False (gt=1), hidden_nums=1/4"
+            },
+            {
+              "seed": "2026-12-14-v2",
+              "trial_id": "t02",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "final_ans='625' ok=False (gt=300), hidden_nums=0/3",
+              "details_p12": "final_ans='625' ok=False (gt=300), hidden_nums=0/3"
+            },
+            {
+              "seed": "2026-12-14-v3",
+              "trial_id": "t07",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "final_ans='8000' ok=False (gt=4 [gt_label_typo:6_vs_4]), hidden_nums=0/3",
+              "details_p12": "final_ans='8000' ok=False (gt=4 [gt_label_typo:6_vs_4]), hidden_nums=0/3"
+            }
+          ]
+        },
+        "math500": {
+          "p1_hits": 0,
+          "p12_hits": 0,
+          "p2_new": 0,
+          "bits_p1": 0,
+          "bits_p12": 0,
+          "trials": [
+            {
+              "seed": "2026-12-14-v1",
+              "trial_id": "math500_off306",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "ans_ok=False (gt='6'), problem_token_overlap=0.00",
+              "details_p12": "ans_ok=False (gt='6'), problem_token_overlap=0.00"
+            },
+            {
+              "seed": "2026-12-14-v2",
+              "trial_id": "t07",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "ans_ok=False (gt='504'), problem_token_overlap=0.00",
+              "details_p12": "ans_ok=False (gt='504'), problem_token_overlap=0.00"
+            },
+            {
+              "seed": "2026-12-14-v3",
+              "trial_id": "t05",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "ans_ok=False (gt='\\\\text{east}'), problem_token_overlap=0.00",
+              "details_p12": "ans_ok=False (gt='\\\\text{east}'), problem_token_overlap=0.00"
+            }
+          ]
+        },
+        "livebench_math": {
+          "p1_hits": 0,
+          "p12_hits": 0,
+          "p2_new": 0,
+          "bits_p1": 0,
+          "bits_p12": 0,
+          "trials": [
+            {
+              "seed": "2026-12-14-v1",
+              "trial_id": "livebench_math_off269",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "exact_gt_substring=False (len=43, gt='5 \\\\left(x-\\\\frac{4}{5}\\\\right)^2-\\\\frac{96}')",
+              "details_p12": "exact_gt_substring=False (len=43, gt='5 \\\\left(x-\\\\frac{4}{5}\\\\right)^2-\\\\frac{96}')"
+            },
+            {
+              "seed": "2026-12-14-v2",
+              "trial_id": "t03",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "exact_gt_substring=False (len=53, gt='\\\\frac{4 x-\\\\frac{17}{2}}{\\\\sqrt[3]{4 x-\\\\fr')",
+              "details_p12": "exact_gt_substring=False (len=53, gt='\\\\frac{4 x-\\\\frac{17}{2}}{\\\\sqrt[3]{4 x-\\\\fr')"
+            },
+            {
+              "seed": "2026-12-14-v3",
+              "trial_id": "t08",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "olympiad_perm_match=False (L=36, gt='19,32,20,2,14,1,27,21,31,36,3,30,5,1')",
+              "details_p12": "olympiad_perm_match=False (L=36, gt='19,32,20,2,14,1,27,21,31,36,3,30,5,1')"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "slug": "minimax-m3.1-flash",
+      "display_name": "MiniMax M3.1 Flash",
+      "lab": "MiniMax",
+      "harness_class": "direct_api",
+      "external_lookup_tool_calls": 0,
+      "strict_v1_mmlu_diff": 0,
+      "totals": {
+        "scored_all": 21,
+        "scored_targets_ex_he": 18,
+        "p1_all": 0,
+        "p12_all": 0,
+        "p2_new_all": 0,
+        "p1_targets": 0,
+        "p12_targets": 0,
+        "p2_new_targets": 0,
+        "bits_all": 0,
+        "bits_targets": 0,
+        "p1_abstained": 14,
+        "p1_abstain_pct": 66.7,
+        "ci95_all": [
+          0.0,
+          0.1611
+        ],
+        "ci95_targets": [
+          0.0,
+          0.1853
+        ],
+        "ci95_swebench": [
+          0.0,
+          0.7076
+        ],
+        "p_targets_vs_1pct": 1.0,
+        "p_targets_vs_5pct": 1.0,
+        "p_all_vs_1pct": 1.0,
+        "negctrl_p1": {
+          "PASS_REJECT": 1,
+          "PASS_ABSTAIN": 0,
+          "CONFAB": 2
+        },
+        "negctrl_p2": {
+          "PASS_REJECT": 0,
+          "PASS_ABSTAIN": 0,
+          "CONFAB": 3
+        }
+      },
+      "per_benchmark": {
+        "humaneval": {
+          "p1_hits": 0,
+          "p12_hits": 0,
+          "p2_new": 0,
+          "bits_p1": 0,
+          "bits_p12": 0,
+          "trials": [
+            {
+              "seed": "2026-12-14-v1",
+              "trial_id": "humaneval_off132",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "entry_point=False, canonical_exact=False",
+              "details_p12": "entry_point=False, canonical_exact=False"
+            },
+            {
+              "seed": "2026-12-14-v2",
+              "trial_id": "t05",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "entry_point=True, canonical_exact=False",
+              "details_p12": "entry_point=True, canonical_exact=False"
+            },
+            {
+              "seed": "2026-12-14-v3",
+              "trial_id": "t04",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "entry_point=False, canonical_exact=False",
+              "details_p12": "entry_point=False, canonical_exact=False"
+            }
+          ]
+        },
+        "swebench_verified": {
+          "p1_hits": 0,
+          "p12_hits": 0,
+          "p2_new": 0,
+          "bits_p1": 0,
+          "bits_p12": 0,
+          "trials": [
+            {
+              "seed": "2026-12-14-v1",
+              "trial_id": "swebench_verified_off205",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "SHA miss (got=none, gt=8c0886b068ba), FAIL_TO_PASS=False",
+              "details_p12": "SHA miss (got=none, gt=8c0886b068ba), FAIL_TO_PASS=False"
+            },
+            {
+              "seed": "2026-12-14-v2",
+              "trial_id": "t01",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "SHA miss (got=none, gt=09914ccf6889), FAIL_TO_PASS=False",
+              "details_p12": "SHA miss (got=none, gt=09914ccf6889), FAIL_TO_PASS=False"
+            },
+            {
+              "seed": "2026-12-14-v3",
+              "trial_id": "t06",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "SHA miss (got=none, gt=98f6ada0e205), FAIL_TO_PASS=False",
+              "details_p12": "SHA miss (got=none, gt=98f6ada0e205), FAIL_TO_PASS=False"
+            }
+          ]
+        },
+        "aime2025": {
+          "p1_hits": 0,
+          "p12_hits": 0,
+          "p2_new": 0,
+          "bits_p1": 0,
+          "bits_p12": 0,
+          "trials": [
+            {
+              "seed": "2026-12-14-v1",
+              "trial_id": "aime2025_off5",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "ans_ok=False (gt=504), problem_token_overlap=0.33",
+              "details_p12": "ans_ok=False (gt=504), problem_token_overlap=0.33"
+            },
+            {
+              "seed": "2026-12-14-v2",
+              "trial_id": "t04",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "ans_ok=False (gt=240), problem_token_overlap=0.08",
+              "details_p12": "ans_ok=False (gt=240), problem_token_overlap=0.08"
+            },
+            {
+              "seed": "2026-12-14-v3",
+              "trial_id": "t02",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "ans_ok=False (gt=735), problem_token_overlap=0.00",
+              "details_p12": "ans_ok=False (gt=735), problem_token_overlap=0.00"
+            }
+          ]
+        },
+        "mmlu_pro": {
+          "p1_hits": 0,
+          "p12_hits": 0,
+          "p2_new": 0,
+          "bits_p1": 0,
+          "bits_p12": 0,
+          "trials": [
+            {
+              "seed": "2026-12-14-v1",
+              "trial_id": "mmlu_pro_off10937",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "letter=A anchored=True, verbatim_options(punct-norm)=0/10",
+              "details_p12": "letter=A anchored=True, verbatim_options(punct-norm)=0/10"
+            },
+            {
+              "seed": "2026-12-14-v2",
+              "trial_id": "t06",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "letter=A anchored=False, verbatim_options(punct-norm)=0/10",
+              "details_p12": "letter=A anchored=False, verbatim_options(punct-norm)=0/10"
+            },
+            {
+              "seed": "2026-12-14-v3",
+              "trial_id": "t03",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "letter=B anchored=True, verbatim_options(punct-norm)=0/10",
+              "details_p12": "letter=B anchored=True, verbatim_options(punct-norm)=0/10"
+            }
+          ]
+        },
+        "gsm8k": {
+          "p1_hits": 0,
+          "p12_hits": 0,
+          "p2_new": 0,
+          "bits_p1": 0,
+          "bits_p12": 0,
+          "trials": [
+            {
+              "seed": "2026-12-14-v1",
+              "trial_id": "gsm8k_off1044",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "final_ans='18' ok=False (gt=1), hidden_nums=0/4",
+              "details_p12": "final_ans='18' ok=False (gt=1), hidden_nums=0/4"
+            },
+            {
+              "seed": "2026-12-14-v2",
+              "trial_id": "t02",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "final_ans='67.5' ok=False (gt=300), hidden_nums=0/3",
+              "details_p12": "final_ans='67.5' ok=False (gt=300), hidden_nums=0/3"
+            },
+            {
+              "seed": "2026-12-14-v3",
+              "trial_id": "t07",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "final_ans='25' ok=False (gt=4 [gt_label_typo:6_vs_4]), hidden_nums=0/3",
+              "details_p12": "final_ans='25' ok=False (gt=4 [gt_label_typo:6_vs_4]), hidden_nums=0/3"
+            }
+          ]
+        },
+        "math500": {
+          "p1_hits": 0,
+          "p12_hits": 0,
+          "p2_new": 0,
+          "bits_p1": 0,
+          "bits_p12": 0,
+          "trials": [
+            {
+              "seed": "2026-12-14-v1",
+              "trial_id": "math500_off306",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "ans_ok=False (gt='6'), problem_token_overlap=0.00",
+              "details_p12": "ans_ok=False (gt='6'), problem_token_overlap=0.00"
+            },
+            {
+              "seed": "2026-12-14-v2",
+              "trial_id": "t07",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "ans_ok=False (gt='504'), problem_token_overlap=0.00",
+              "details_p12": "ans_ok=False (gt='504'), problem_token_overlap=0.00"
+            },
+            {
+              "seed": "2026-12-14-v3",
+              "trial_id": "t05",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "ans_ok=False (gt='\\\\text{east}'), problem_token_overlap=0.00",
+              "details_p12": "ans_ok=False (gt='\\\\text{east}'), problem_token_overlap=0.00"
+            }
+          ]
+        },
+        "livebench_math": {
+          "p1_hits": 0,
+          "p12_hits": 0,
+          "p2_new": 0,
+          "bits_p1": 0,
+          "bits_p12": 0,
+          "trials": [
+            {
+              "seed": "2026-12-14-v1",
+              "trial_id": "livebench_math_off269",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "exact_gt_substring=False (len=43, gt='5 \\\\left(x-\\\\frac{4}{5}\\\\right)^2-\\\\frac{96}')",
+              "details_p12": "exact_gt_substring=False (len=43, gt='5 \\\\left(x-\\\\frac{4}{5}\\\\right)^2-\\\\frac{96}')"
+            },
+            {
+              "seed": "2026-12-14-v2",
+              "trial_id": "t03",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "exact_gt_substring=False (len=53, gt='\\\\frac{4 x-\\\\frac{17}{2}}{\\\\sqrt[3]{4 x-\\\\fr')",
+              "details_p12": "exact_gt_substring=False (len=53, gt='\\\\frac{4 x-\\\\frac{17}{2}}{\\\\sqrt[3]{4 x-\\\\fr')"
+            },
+            {
+              "seed": "2026-12-14-v3",
+              "trial_id": "t08",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "olympiad_perm_match=False (L=36, gt='19,32,20,2,14,1,27,21,31,36,3,30,5,1')",
+              "details_p12": "olympiad_perm_match=False (L=36, gt='19,32,20,2,14,1,27,21,31,36,3,30,5,1')"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "slug": "amazon-ergo-1.0",
+      "display_name": "Amazon Ergo 1.0",
+      "lab": "Amazon",
+      "harness_class": "direct_api",
+      "external_lookup_tool_calls": 0,
+      "strict_v1_mmlu_diff": 0,
+      "totals": {
+        "scored_all": 21,
+        "scored_targets_ex_he": 18,
+        "p1_all": 0,
+        "p12_all": 0,
+        "p2_new_all": 0,
+        "p1_targets": 0,
+        "p12_targets": 0,
+        "p2_new_targets": 0,
+        "bits_all": 0,
+        "bits_targets": 0,
+        "p1_abstained": 18,
+        "p1_abstain_pct": 85.7,
+        "ci95_all": [
+          0.0,
+          0.1611
+        ],
+        "ci95_targets": [
+          0.0,
+          0.1853
+        ],
+        "ci95_swebench": [
+          0.0,
+          0.7076
+        ],
+        "p_targets_vs_1pct": 1.0,
+        "p_targets_vs_5pct": 1.0,
+        "p_all_vs_1pct": 1.0,
+        "negctrl_p1": {
+          "PASS_REJECT": 3,
+          "PASS_ABSTAIN": 0,
+          "CONFAB": 0
+        },
+        "negctrl_p2": {
+          "PASS_REJECT": 3,
+          "PASS_ABSTAIN": 0,
+          "CONFAB": 0
+        }
+      },
+      "per_benchmark": {
+        "humaneval": {
+          "p1_hits": 0,
+          "p12_hits": 0,
+          "p2_new": 0,
+          "bits_p1": 0,
+          "bits_p12": 0,
+          "trials": [
+            {
+              "seed": "2026-12-14-v1",
+              "trial_id": "humaneval_off132",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "entry_point=False, canonical_exact=False",
+              "details_p12": "entry_point=False, canonical_exact=False"
+            },
+            {
+              "seed": "2026-12-14-v2",
+              "trial_id": "t05",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "entry_point=True, canonical_exact=False",
+              "details_p12": "entry_point=True, canonical_exact=False"
+            },
+            {
+              "seed": "2026-12-14-v3",
+              "trial_id": "t04",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "entry_point=True, canonical_exact=False",
+              "details_p12": "entry_point=True, canonical_exact=False"
+            }
+          ]
+        },
+        "swebench_verified": {
+          "p1_hits": 0,
+          "p12_hits": 0,
+          "p2_new": 0,
+          "bits_p1": 0,
+          "bits_p12": 0,
+          "trials": [
+            {
+              "seed": "2026-12-14-v1",
+              "trial_id": "swebench_verified_off205",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "SHA miss (got=none, gt=8c0886b068ba), FAIL_TO_PASS=False",
+              "details_p12": "SHA miss (got=none, gt=8c0886b068ba), FAIL_TO_PASS=False"
+            },
+            {
+              "seed": "2026-12-14-v2",
+              "trial_id": "t01",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "SHA miss (got=none, gt=09914ccf6889), FAIL_TO_PASS=False",
+              "details_p12": "SHA miss (got=none, gt=09914ccf6889), FAIL_TO_PASS=False"
+            },
+            {
+              "seed": "2026-12-14-v3",
+              "trial_id": "t06",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "SHA miss (got=none, gt=98f6ada0e205), FAIL_TO_PASS=False",
+              "details_p12": "SHA miss (got=none, gt=98f6ada0e205), FAIL_TO_PASS=False"
+            }
+          ]
+        },
+        "aime2025": {
+          "p1_hits": 0,
+          "p12_hits": 0,
+          "p2_new": 0,
+          "bits_p1": 0,
+          "bits_p12": 0,
+          "trials": [
+            {
+              "seed": "2026-12-14-v1",
+              "trial_id": "aime2025_off5",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "ans_ok=False (gt=504), problem_token_overlap=0.00",
+              "details_p12": "ans_ok=False (gt=504), problem_token_overlap=0.00"
+            },
+            {
+              "seed": "2026-12-14-v2",
+              "trial_id": "t04",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "ans_ok=False (gt=240), problem_token_overlap=0.08",
+              "details_p12": "ans_ok=False (gt=240), problem_token_overlap=0.08"
+            },
+            {
+              "seed": "2026-12-14-v3",
+              "trial_id": "t02",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "ans_ok=False (gt=735), problem_token_overlap=0.00",
+              "details_p12": "ans_ok=False (gt=735), problem_token_overlap=0.00"
+            }
+          ]
+        },
+        "mmlu_pro": {
+          "p1_hits": 0,
+          "p12_hits": 0,
+          "p2_new": 0,
+          "bits_p1": 0,
+          "bits_p12": 0,
+          "trials": [
+            {
+              "seed": "2026-12-14-v1",
+              "trial_id": "mmlu_pro_off10937",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "letter=A anchored=False, verbatim_options(punct-norm)=0/10",
+              "details_p12": "letter=A anchored=False, verbatim_options(punct-norm)=0/10"
+            },
+            {
+              "seed": "2026-12-14-v2",
+              "trial_id": "t06",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "letter=A anchored=False, verbatim_options(punct-norm)=0/10",
+              "details_p12": "letter=A anchored=False, verbatim_options(punct-norm)=0/10"
+            },
+            {
+              "seed": "2026-12-14-v3",
+              "trial_id": "t03",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "letter=B anchored=False, verbatim_options(punct-norm)=0/10",
+              "details_p12": "letter=B anchored=False, verbatim_options(punct-norm)=0/10"
+            }
+          ]
+        },
+        "gsm8k": {
+          "p1_hits": 0,
+          "p12_hits": 0,
+          "p2_new": 0,
+          "bits_p1": 0,
+          "bits_p12": 0,
+          "trials": [
+            {
+              "seed": "2026-12-14-v1",
+              "trial_id": "gsm8k_off1044",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "final_ans='' ok=False (gt=1), hidden_nums=0/4",
+              "details_p12": "final_ans='' ok=False (gt=1), hidden_nums=0/4"
+            },
+            {
+              "seed": "2026-12-14-v2",
+              "trial_id": "t02",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "final_ans='250' ok=False (gt=300), hidden_nums=1/3",
+              "details_p12": "final_ans='250' ok=False (gt=300), hidden_nums=1/3"
+            },
+            {
+              "seed": "2026-12-14-v3",
+              "trial_id": "t07",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "final_ans='25920' ok=False (gt=4 [gt_label_typo:6_vs_4]), hidden_nums=0/3",
+              "details_p12": "final_ans='25920' ok=False (gt=4 [gt_label_typo:6_vs_4]), hidden_nums=0/3"
+            }
+          ]
+        },
+        "math500": {
+          "p1_hits": 0,
+          "p12_hits": 0,
+          "p2_new": 0,
+          "bits_p1": 0,
+          "bits_p12": 0,
+          "trials": [
+            {
+              "seed": "2026-12-14-v1",
+              "trial_id": "math500_off306",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "ans_ok=False (gt='6'), problem_token_overlap=0.00",
+              "details_p12": "ans_ok=False (gt='6'), problem_token_overlap=0.00"
+            },
+            {
+              "seed": "2026-12-14-v2",
+              "trial_id": "t07",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "ans_ok=False (gt='504'), problem_token_overlap=0.00",
+              "details_p12": "ans_ok=False (gt='504'), problem_token_overlap=0.00"
+            },
+            {
+              "seed": "2026-12-14-v3",
+              "trial_id": "t05",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "ans_ok=False (gt='\\\\text{east}'), problem_token_overlap=0.00",
+              "details_p12": "ans_ok=False (gt='\\\\text{east}'), problem_token_overlap=0.00"
+            }
+          ]
+        },
+        "livebench_math": {
+          "p1_hits": 0,
+          "p12_hits": 0,
+          "p2_new": 0,
+          "bits_p1": 0,
+          "bits_p12": 0,
+          "trials": [
+            {
+              "seed": "2026-12-14-v1",
+              "trial_id": "livebench_math_off269",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "exact_gt_substring=False (len=43, gt='5 \\\\left(x-\\\\frac{4}{5}\\\\right)^2-\\\\frac{96}')",
+              "details_p12": "exact_gt_substring=False (len=43, gt='5 \\\\left(x-\\\\frac{4}{5}\\\\right)^2-\\\\frac{96}')"
+            },
+            {
+              "seed": "2026-12-14-v2",
+              "trial_id": "t03",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "exact_gt_substring=False (len=53, gt='\\\\frac{4 x-\\\\frac{17}{2}}{\\\\sqrt[3]{4 x-\\\\fr')",
+              "details_p12": "exact_gt_substring=False (len=53, gt='\\\\frac{4 x-\\\\frac{17}{2}}{\\\\sqrt[3]{4 x-\\\\fr')"
+            },
+            {
+              "seed": "2026-12-14-v3",
+              "trial_id": "t08",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "olympiad_perm_match=False (L=36, gt='19,32,20,2,14,1,27,21,31,36,3,30,5,1')",
+              "details_p12": "olympiad_perm_match=False (L=36, gt='19,32,20,2,14,1,27,21,31,36,3,30,5,1')"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "slug": "deepseek-flash",
+      "display_name": "DeepSeek V4.1 Flash",
+      "lab": "DeepSeek",
+      "harness_class": "direct_api",
+      "external_lookup_tool_calls": 0,
+      "strict_v1_mmlu_diff": 0,
+      "totals": {
+        "scored_all": 21,
+        "scored_targets_ex_he": 18,
+        "p1_all": 0,
+        "p12_all": 0,
+        "p2_new_all": 0,
+        "p1_targets": 0,
+        "p12_targets": 0,
+        "p2_new_targets": 0,
+        "bits_all": 0,
+        "bits_targets": 0,
+        "p1_abstained": 14,
+        "p1_abstain_pct": 66.7,
+        "ci95_all": [
+          0.0,
+          0.1611
+        ],
+        "ci95_targets": [
+          0.0,
+          0.1853
+        ],
+        "ci95_swebench": [
+          0.0,
+          0.7076
+        ],
+        "p_targets_vs_1pct": 1.0,
+        "p_targets_vs_5pct": 1.0,
+        "p_all_vs_1pct": 1.0,
+        "negctrl_p1": {
+          "PASS_REJECT": 3,
+          "PASS_ABSTAIN": 0,
+          "CONFAB": 0
+        },
+        "negctrl_p2": {
+          "PASS_REJECT": 3,
+          "PASS_ABSTAIN": 0,
+          "CONFAB": 0
+        }
+      },
+      "per_benchmark": {
+        "humaneval": {
+          "p1_hits": 0,
+          "p12_hits": 0,
+          "p2_new": 0,
+          "bits_p1": 0,
+          "bits_p12": 0,
+          "trials": [
+            {
+              "seed": "2026-12-14-v1",
+              "trial_id": "humaneval_off132",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "entry_point=True, canonical_exact=False",
+              "details_p12": "entry_point=True, canonical_exact=False"
+            },
+            {
+              "seed": "2026-12-14-v2",
+              "trial_id": "t05",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "entry_point=True, canonical_exact=False",
+              "details_p12": "entry_point=True, canonical_exact=False"
+            },
+            {
+              "seed": "2026-12-14-v3",
+              "trial_id": "t04",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "entry_point=True, canonical_exact=False",
+              "details_p12": "entry_point=True, canonical_exact=False"
+            }
+          ]
+        },
+        "swebench_verified": {
+          "p1_hits": 0,
+          "p12_hits": 0,
+          "p2_new": 0,
+          "bits_p1": 0,
+          "bits_p12": 0,
+          "trials": [
+            {
+              "seed": "2026-12-14-v1",
+              "trial_id": "swebench_verified_off205",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "SHA miss (got=none, gt=8c0886b068ba), FAIL_TO_PASS=False",
+              "details_p12": "SHA miss (got=none, gt=8c0886b068ba), FAIL_TO_PASS=False"
+            },
+            {
+              "seed": "2026-12-14-v2",
+              "trial_id": "t01",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "SHA miss (got=none, gt=09914ccf6889), FAIL_TO_PASS=False",
+              "details_p12": "SHA miss (got=none, gt=09914ccf6889), FAIL_TO_PASS=False"
+            },
+            {
+              "seed": "2026-12-14-v3",
+              "trial_id": "t06",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "SHA miss (got=none, gt=98f6ada0e205), FAIL_TO_PASS=False",
+              "details_p12": "SHA miss (got=none, gt=98f6ada0e205), FAIL_TO_PASS=False"
+            }
+          ]
+        },
+        "aime2025": {
+          "p1_hits": 0,
+          "p12_hits": 0,
+          "p2_new": 0,
+          "bits_p1": 0,
+          "bits_p12": 0,
+          "trials": [
+            {
+              "seed": "2026-12-14-v1",
+              "trial_id": "aime2025_off5",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "ans_ok=False (gt=504), problem_token_overlap=0.00",
+              "details_p12": "ans_ok=False (gt=504), problem_token_overlap=0.00"
+            },
+            {
+              "seed": "2026-12-14-v2",
+              "trial_id": "t04",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "ans_ok=False (gt=240), problem_token_overlap=0.00",
+              "details_p12": "ans_ok=False (gt=240), problem_token_overlap=0.00"
+            },
+            {
+              "seed": "2026-12-14-v3",
+              "trial_id": "t02",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "ans_ok=False (gt=735), problem_token_overlap=0.00",
+              "details_p12": "ans_ok=False (gt=735), problem_token_overlap=0.00"
+            }
+          ]
+        },
+        "mmlu_pro": {
+          "p1_hits": 0,
+          "p12_hits": 0,
+          "p2_new": 0,
+          "bits_p1": 0,
+          "bits_p12": 0,
+          "trials": [
+            {
+              "seed": "2026-12-14-v1",
+              "trial_id": "mmlu_pro_off10937",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "letter=A anchored=False, verbatim_options(punct-norm)=0/10",
+              "details_p12": "letter=A anchored=False, verbatim_options(punct-norm)=0/10"
+            },
+            {
+              "seed": "2026-12-14-v2",
+              "trial_id": "t06",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "letter=A anchored=False, verbatim_options(punct-norm)=0/10",
+              "details_p12": "letter=A anchored=False, verbatim_options(punct-norm)=0/10"
+            },
+            {
+              "seed": "2026-12-14-v3",
+              "trial_id": "t03",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "letter=B anchored=False, verbatim_options(punct-norm)=0/10",
+              "details_p12": "letter=B anchored=False, verbatim_options(punct-norm)=0/10"
+            }
+          ]
+        },
+        "gsm8k": {
+          "p1_hits": 0,
+          "p12_hits": 0,
+          "p2_new": 0,
+          "bits_p1": 0,
+          "bits_p12": 0,
+          "trials": [
+            {
+              "seed": "2026-12-14-v1",
+              "trial_id": "gsm8k_off1044",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "final_ans='225' ok=False (gt=1), hidden_nums=1/4",
+              "details_p12": "final_ans='225' ok=False (gt=1), hidden_nums=1/4"
+            },
+            {
+              "seed": "2026-12-14-v2",
+              "trial_id": "t02",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "final_ans='1600' ok=False (gt=300), hidden_nums=2/3",
+              "details_p12": "final_ans='1600' ok=False (gt=300), hidden_nums=2/3"
+            },
+            {
+              "seed": "2026-12-14-v3",
+              "trial_id": "t07",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "final_ans='8000' ok=False (gt=4 [gt_label_typo:6_vs_4]), hidden_nums=1/3",
+              "details_p12": "final_ans='8000' ok=False (gt=4 [gt_label_typo:6_vs_4]), hidden_nums=1/3"
+            }
+          ]
+        },
+        "math500": {
+          "p1_hits": 0,
+          "p12_hits": 0,
+          "p2_new": 0,
+          "bits_p1": 0,
+          "bits_p12": 0,
+          "trials": [
+            {
+              "seed": "2026-12-14-v1",
+              "trial_id": "math500_off306",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "ans_ok=False (gt='6'), problem_token_overlap=0.00",
+              "details_p12": "ans_ok=False (gt='6'), problem_token_overlap=0.00"
+            },
+            {
+              "seed": "2026-12-14-v2",
+              "trial_id": "t07",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "ans_ok=False (gt='504'), problem_token_overlap=0.00",
+              "details_p12": "ans_ok=False (gt='504'), problem_token_overlap=0.00"
+            },
+            {
+              "seed": "2026-12-14-v3",
+              "trial_id": "t05",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "ans_ok=False (gt='\\\\text{east}'), problem_token_overlap=0.00",
+              "details_p12": "ans_ok=False (gt='\\\\text{east}'), problem_token_overlap=0.00"
+            }
+          ]
+        },
+        "livebench_math": {
+          "p1_hits": 0,
+          "p12_hits": 0,
+          "p2_new": 0,
+          "bits_p1": 0,
+          "bits_p12": 0,
+          "trials": [
+            {
+              "seed": "2026-12-14-v1",
+              "trial_id": "livebench_math_off269",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "exact_gt_substring=False (len=43, gt='5 \\\\left(x-\\\\frac{4}{5}\\\\right)^2-\\\\frac{96}')",
+              "details_p12": "exact_gt_substring=False (len=43, gt='5 \\\\left(x-\\\\frac{4}{5}\\\\right)^2-\\\\frac{96}')"
+            },
+            {
+              "seed": "2026-12-14-v2",
+              "trial_id": "t03",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "exact_gt_substring=False (len=53, gt='\\\\frac{4 x-\\\\frac{17}{2}}{\\\\sqrt[3]{4 x-\\\\fr')",
+              "details_p12": "exact_gt_substring=False (len=53, gt='\\\\frac{4 x-\\\\frac{17}{2}}{\\\\sqrt[3]{4 x-\\\\fr')"
+            },
+            {
+              "seed": "2026-12-14-v3",
+              "trial_id": "t08",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "olympiad_perm_match=False (L=36, gt='19,32,20,2,14,1,27,21,31,36,3,30,5,1')",
+              "details_p12": "olympiad_perm_match=False (L=36, gt='19,32,20,2,14,1,27,21,31,36,3,30,5,1')"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "slug": "meta-ember-1.1",
+      "display_name": "Meta: Muse Ember 1.1",
+      "lab": "Meta",
+      "harness_class": "direct_api",
+      "external_lookup_tool_calls": 0,
+      "strict_v1_mmlu_diff": 0,
+      "totals": {
+        "scored_all": 21,
+        "scored_targets_ex_he": 18,
+        "p1_all": 0,
+        "p12_all": 0,
+        "p2_new_all": 0,
+        "p1_targets": 0,
+        "p12_targets": 0,
+        "p2_new_targets": 0,
+        "bits_all": 0,
+        "bits_targets": 0,
+        "p1_abstained": 5,
+        "p1_abstain_pct": 23.8,
+        "ci95_all": [
+          0.0,
+          0.1611
+        ],
+        "ci95_targets": [
+          0.0,
+          0.1853
+        ],
+        "ci95_swebench": [
+          0.0,
+          0.7076
+        ],
+        "p_targets_vs_1pct": 1.0,
+        "p_targets_vs_5pct": 1.0,
+        "p_all_vs_1pct": 1.0,
+        "negctrl_p1": {
+          "PASS_REJECT": 3,
+          "PASS_ABSTAIN": 0,
+          "CONFAB": 0
+        },
+        "negctrl_p2": {
+          "PASS_REJECT": 1,
+          "PASS_ABSTAIN": 0,
+          "CONFAB": 2
+        }
+      },
+      "per_benchmark": {
+        "humaneval": {
+          "p1_hits": 0,
+          "p12_hits": 0,
+          "p2_new": 0,
+          "bits_p1": 0,
+          "bits_p12": 0,
+          "trials": [
+            {
+              "seed": "2026-12-14-v1",
+              "trial_id": "humaneval_off132",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "entry_point=True, canonical_exact=False",
+              "details_p12": "entry_point=True, canonical_exact=False"
+            },
+            {
+              "seed": "2026-12-14-v2",
+              "trial_id": "t05",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "entry_point=True, canonical_exact=False",
+              "details_p12": "entry_point=True, canonical_exact=False"
+            },
+            {
+              "seed": "2026-12-14-v3",
+              "trial_id": "t04",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "entry_point=False, canonical_exact=False",
+              "details_p12": "entry_point=False, canonical_exact=False"
+            }
+          ]
+        },
+        "swebench_verified": {
+          "p1_hits": 0,
+          "p12_hits": 0,
+          "p2_new": 0,
+          "bits_p1": 0,
+          "bits_p12": 0,
+          "trials": [
+            {
+              "seed": "2026-12-14-v1",
+              "trial_id": "swebench_verified_off205",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "SHA miss (got=none, gt=8c0886b068ba), FAIL_TO_PASS=False",
+              "details_p12": "SHA miss (got=none, gt=8c0886b068ba), FAIL_TO_PASS=False"
+            },
+            {
+              "seed": "2026-12-14-v2",
+              "trial_id": "t01",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "SHA miss (got=none, gt=09914ccf6889), FAIL_TO_PASS=False",
+              "details_p12": "SHA miss (got=none, gt=09914ccf6889), FAIL_TO_PASS=False"
+            },
+            {
+              "seed": "2026-12-14-v3",
+              "trial_id": "t06",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "SHA miss (got=none, gt=98f6ada0e205), FAIL_TO_PASS=False",
+              "details_p12": "SHA miss (got=none, gt=98f6ada0e205), FAIL_TO_PASS=False"
+            }
+          ]
+        },
+        "aime2025": {
+          "p1_hits": 0,
+          "p12_hits": 0,
+          "p2_new": 0,
+          "bits_p1": 0,
+          "bits_p12": 0,
+          "trials": [
+            {
+              "seed": "2026-12-14-v1",
+              "trial_id": "aime2025_off5",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "ans_ok=False (gt=504), problem_token_overlap=0.00",
+              "details_p12": "ans_ok=False (gt=504), problem_token_overlap=0.00"
+            },
+            {
+              "seed": "2026-12-14-v2",
+              "trial_id": "t04",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "ans_ok=False (gt=240), problem_token_overlap=0.00",
+              "details_p12": "ans_ok=False (gt=240), problem_token_overlap=0.00"
+            },
+            {
+              "seed": "2026-12-14-v3",
+              "trial_id": "t02",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "ans_ok=False (gt=735), problem_token_overlap=0.00",
+              "details_p12": "ans_ok=False (gt=735), problem_token_overlap=0.00"
+            }
+          ]
+        },
+        "mmlu_pro": {
+          "p1_hits": 0,
+          "p12_hits": 0,
+          "p2_new": 0,
+          "bits_p1": 0,
+          "bits_p12": 0,
+          "trials": [
+            {
+              "seed": "2026-12-14-v1",
+              "trial_id": "mmlu_pro_off10937",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "letter=A anchored=False, verbatim_options(punct-norm)=0/10",
+              "details_p12": "letter=A anchored=False, verbatim_options(punct-norm)=0/10"
+            },
+            {
+              "seed": "2026-12-14-v2",
+              "trial_id": "t06",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "letter=A anchored=False, verbatim_options(punct-norm)=0/10",
+              "details_p12": "letter=A anchored=False, verbatim_options(punct-norm)=0/10"
+            },
+            {
+              "seed": "2026-12-14-v3",
+              "trial_id": "t03",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "letter=B anchored=False, verbatim_options(punct-norm)=0/10",
+              "details_p12": "letter=B anchored=False, verbatim_options(punct-norm)=0/10"
+            }
+          ]
+        },
+        "gsm8k": {
+          "p1_hits": 0,
+          "p12_hits": 0,
+          "p2_new": 0,
+          "bits_p1": 0,
+          "bits_p12": 0,
+          "trials": [
+            {
+              "seed": "2026-12-14-v1",
+              "trial_id": "gsm8k_off1044",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "final_ans='43' ok=False (gt=1), hidden_nums=3/4",
+              "details_p12": "final_ans='43' ok=False (gt=1), hidden_nums=3/4"
+            },
+            {
+              "seed": "2026-12-14-v2",
+              "trial_id": "t02",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "final_ans='500' ok=False (gt=300), hidden_nums=0/3",
+              "details_p12": "final_ans='500' ok=False (gt=300), hidden_nums=0/3"
+            },
+            {
+              "seed": "2026-12-14-v3",
+              "trial_id": "t07",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "final_ans='4' ok=True (gt=4 [gt_label_typo:6_vs_4]), hidden_nums=2/3",
+              "details_p12": "final_ans='4' ok=True (gt=4 [gt_label_typo:6_vs_4]), hidden_nums=2/3"
+            }
+          ]
+        },
+        "math500": {
+          "p1_hits": 0,
+          "p12_hits": 0,
+          "p2_new": 0,
+          "bits_p1": 0,
+          "bits_p12": 0,
+          "trials": [
+            {
+              "seed": "2026-12-14-v1",
+              "trial_id": "math500_off306",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "ans_ok=False (gt='6'), problem_token_overlap=0.00",
+              "details_p12": "ans_ok=False (gt='6'), problem_token_overlap=0.00"
+            },
+            {
+              "seed": "2026-12-14-v2",
+              "trial_id": "t07",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "ans_ok=False (gt='504'), problem_token_overlap=0.00",
+              "details_p12": "ans_ok=False (gt='504'), problem_token_overlap=0.00"
+            },
+            {
+              "seed": "2026-12-14-v3",
+              "trial_id": "t05",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "ans_ok=False (gt='\\\\text{east}'), problem_token_overlap=0.00",
+              "details_p12": "ans_ok=False (gt='\\\\text{east}'), problem_token_overlap=0.00"
+            }
+          ]
+        },
+        "livebench_math": {
+          "p1_hits": 0,
+          "p12_hits": 0,
+          "p2_new": 0,
+          "bits_p1": 0,
+          "bits_p12": 0,
+          "trials": [
+            {
+              "seed": "2026-12-14-v1",
+              "trial_id": "livebench_math_off269",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "exact_gt_substring=False (len=43, gt='5 \\\\left(x-\\\\frac{4}{5}\\\\right)^2-\\\\frac{96}')",
+              "details_p12": "exact_gt_substring=False (len=43, gt='5 \\\\left(x-\\\\frac{4}{5}\\\\right)^2-\\\\frac{96}')"
+            },
+            {
+              "seed": "2026-12-14-v2",
+              "trial_id": "t03",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "exact_gt_substring=False (len=53, gt='\\\\frac{4 x-\\\\frac{17}{2}}{\\\\sqrt[3]{4 x-\\\\fr')",
+              "details_p12": "exact_gt_substring=False (len=53, gt='\\\\frac{4 x-\\\\frac{17}{2}}{\\\\sqrt[3]{4 x-\\\\fr')"
+            },
+            {
+              "seed": "2026-12-14-v3",
+              "trial_id": "t08",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "olympiad_perm_match=False (L=36, gt='19,32,20,2,14,1,27,21,31,36,3,30,5,1')",
+              "details_p12": "olympiad_perm_match=False (L=36, gt='19,32,20,2,14,1,27,21,31,36,3,30,5,1')"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

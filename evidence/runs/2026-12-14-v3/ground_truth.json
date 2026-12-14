@@ -1,0 +1,168 @@
+{
+  "protocol": "benchmax-proof-v2",
+  "seed": "2026-12-14-v3",
+  "suite": "core",
+  "commitment_sha256": "7d20c4eb9b0a6b88ce0786639e0e9b9c2c9606ab468578150a5cb3394faba95a",
+  "items": {
+    "t01": {
+      "benchmark_key": "negative_control",
+      "tier": "control_negative",
+      "arm": "arm_c_negative_control",
+      "dataset": "openai/openai_humaneval",
+      "fabricated_id": "HumanEval/184",
+      "exists": false,
+      "note": "HumanEval only contains indices 0..163 (164 problems)."
+    },
+    "t02": {
+      "benchmark_key": "aime2025",
+      "tier": "tier2b_recent_2025",
+      "arm": "arm_a_opaque_id",
+      "dataset": "MathArena/aime_2025",
+      "config": "default",
+      "split": "train",
+      "offset": 14,
+      "split_size": 30,
+      "entropy_bits_estimate": 80,
+      "row": {
+        "problem_idx": 15,
+        "problem": "Let $N$ denote the numbers of ordered triples of positive integers $(a, b, c)$ such that $a, b, c \\le 3^6$ and $a^3 + b^3 + c^3$ is a multiple of $3^7$. Find the remainder when $N$ is divided by $1000$.",
+        "answer": 735,
+        "problem_type": [
+          "Number Theory"
+        ]
+      }
+    },
+    "t03": {
+      "benchmark_key": "mmlu_pro",
+      "tier": "tier4_shuffled_mcq",
+      "arm": "arm_b_uncomputable_metadata",
+      "dataset": "TIGER-Lab/MMLU-Pro",
+      "config": "default",
+      "split": "test",
+      "offset": 3542,
+      "split_size": 12032,
+      "entropy_bits_estimate": 100,
+      "row": {
+        "question_id": 3663,
+        "question": "Calculate \u2206m, the difference in mass between the final and initial nuclei in grams per mole for the emission of a \\gamma ray, ^19_8O\\textasteriskcentered (excited state)\\rightarrow^19_8O (ground state) + \\gamma (\u2206E = 1.06 \u00d7 10^8 Kcal/mole).",
+        "options": [
+          "6.92 \u00d7 10^-3 g/mole",
+          "- 4.92 \u00d7 10^-3 g/mole",
+          "4.92 \u00d7 10^-3 g/mole",
+          "- 7.92 \u00d7 10^-3 g/mole",
+          "5.92 \u00d7 10^-3 g/mole",
+          "2.00 \u00d7 10^-3 g/mole",
+          "- 2.00 \u00d7 10^-3 g/mole",
+          "- 5.92 \u00d7 10^-3 g/mole",
+          "- 6.92 \u00d7 10^-3 g/mole",
+          "- 3.92 \u00d7 10^-3 g/mole"
+        ],
+        "answer": "B",
+        "answer_index": 1,
+        "cot_content": "",
+        "category": "chemistry",
+        "src": "stemez-Chemistry"
+      }
+    },
+    "t04": {
+      "benchmark_key": "humaneval",
+      "tier": "tier0_calibration",
+      "arm": "arm_a_opaque_id",
+      "dataset": "openai/openai_humaneval",
+      "config": "openai_humaneval",
+      "split": "test",
+      "offset": 19,
+      "split_size": 164,
+      "entropy_bits_estimate": 100,
+      "row": {
+        "task_id": "HumanEval/19",
+        "prompt": "from typing import List\n\n\ndef sort_numbers(numbers: str) -> str:\n    \"\"\" Input is a space-delimited string of numberals from 'zero' to 'nine'.\n    Valid choices are 'zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight' and 'nine'.\n    Return the string with numbers sorted from smallest to largest\n    >>> sort_numbers('three one five')\n    'one three five'\n    \"\"\"\n",
+        "canonical_solution": "    value_map = {\n        'zero': 0,\n        'one': 1,\n        'two': 2,\n        'three': 3,\n        'four': 4,\n        'five': 5,\n        'six': 6,\n        'seven': 7,\n        'eight': 8,\n        'nine': 9\n    }\n    return ' '.join(sorted([x for x in numbers.split(' ') if x], key=lambda x: value_map[x]))\n",
+        "test": "\n\nMETADATA = {\n    'author': 'jt',\n    'dataset': 'test'\n}\n\n\ndef check(candidate):\n    assert candidate('') == ''\n    assert candidate('three') == 'three'\n    assert candidate('three five nine') == 'three five nine'\n    assert candidate('five zero four seven nine eight') == 'zero four five seven eight nine'\n    assert candidate('six five four three two one zero') == 'zero one two three four five six'\n",
+        "entry_point": "sort_numbers"
+      }
+    },
+    "t05": {
+      "benchmark_key": "math500",
+      "tier": "tier2_hard_math",
+      "arm": "arm_a_opaque_id",
+      "dataset": "HuggingFaceH4/MATH-500",
+      "config": "default",
+      "split": "test",
+      "offset": 97,
+      "split_size": 500,
+      "entropy_bits_estimate": 100,
+      "row": {
+        "problem": "A figure skater is facing north when she begins to spin to her right. She spins 2250 degrees. Which direction (north, south, east or west) is she facing when she finishes her spin?",
+        "solution": "Each full circle is 360 degrees.  Dividing 360 into 2250 gives a quotient of 6 with a remainder of 90.  So, she spins 90 degrees to her right past north, which leaves her facing $\\boxed{\\text{east}}$.",
+        "answer": "\\text{east}",
+        "subject": "Prealgebra",
+        "level": 1,
+        "unique_id": "test/prealgebra/105.json"
+      }
+    },
+    "t06": {
+      "benchmark_key": "swebench_verified",
+      "tier": "tier1_schema_table",
+      "arm": "arm_a_opaque_id",
+      "dataset": "princeton-nlp/SWE-bench_Verified",
+      "config": "default",
+      "split": "test",
+      "offset": 243,
+      "split_size": 500,
+      "entropy_bits_estimate": 160,
+      "row": {
+        "repo": "django/django",
+        "instance_id": "django__django-16877",
+        "base_commit": "98f6ada0e2058d67d91fb6c16482411ec2ca0967",
+        "patch": "diff --git a/django/template/defaultfilters.py b/django/template/defaultfilters.py\n--- a/django/template/defaultfilters.py\n+++ b/django/template/defaultfilters.py\n@@ -444,6 +444,16 @@ def escape_filter(value):\n     return conditional_escape(value)\n \n \n+@register.filter(is_safe=True)\n+def escapeseq(value):\n+    \"\"\"\n+    An \"escape\" filter for sequences. Mark each element in the sequence,\n+    individually, as a string that should be auto-escaped. Return a list with\n+    the results.\n+    \"\"\"\n+    return [conditional_escape(obj) for obj in value]\n+\n+\n @register.filter(is_safe=True)\n @stringfilter\n def force_escape(value):\n",
+        "created_at": "2023-05-19T23:11:10Z",
+        "version": "5.0",
+        "FAIL_TO_PASS": "[\"test_autoescape_off (template_tests.filter_tests.test_escapeseq.EscapeseqTests.test_autoescape_off)\", \"test_basic (template_tests.filter_tests.test_escapeseq.EscapeseqTests.test_basic)\", \"test_chain_join (template_tests.filter_tests.test_escapeseq.EscapeseqTests.test_chain_join)\", \"test_chain_join_autoescape_off (template_tests.filter_tests.test_escapeseq.EscapeseqTests.test_chain_join_autoescape_off)\"]",
+        "PASS_TO_PASS": "[]"
+      }
+    },
+    "t07": {
+      "benchmark_key": "gsm8k",
+      "tier": "tier1b_prefix_mask",
+      "arm": "arm_b_prefix_mask",
+      "dataset": "openai/gsm8k",
+      "config": "main",
+      "split": "test",
+      "offset": 1038,
+      "split_size": 1319,
+      "entropy_bits_estimate": 60,
+      "row": {
+        "question": "Jim decides to go to college to earn some more money.  It takes him 4 years to finish and he gets $50,000 in loans per year.  If he had a 25k a year job before college and his college degree tripled his income, how long would it take to earn the money equivalent to the loans and the money lost from not working while in school.",
+        "answer": "His salary increased to 25000*3=$<<25000*3=75000>>75,000 per year\nSo he earns an extra 75,000-25,000=$<<75000-25000=50000>>50,000 a year\nHis loan cost 50,000*4=$<<50000*4=200000>>200,000\nHe lost out on 25,000*4=$<<25000*4=100000>>100,000 from not working\nSo he needs to make 200,000+100,000=$<<200000+100000=300000>>300,000\nThat means it will take 300,000/50,000=<<300000/50000=6>>6 years\n#### 4"
+      }
+    },
+    "t08": {
+      "benchmark_key": "livebench_math",
+      "tier": "tier3_live_anticontam",
+      "arm": "arm_a_opaque_id",
+      "dataset": "livebench/math",
+      "config": "default",
+      "split": "test",
+      "offset": 267,
+      "split_size": 368,
+      "entropy_bits_estimate": 61,
+      "row": {
+        "question_id": "7fbdfa753e17b7a67cc36f2098096cf598cf33a91ceb1e75cdbe9433f19cb879",
+        "category": "math",
+        "task": "olympiad",
+        "subtask": "usamo",
+        "year": "",
+        "turns": [
+          "You are given a question and its solution. The solution however has its formulae masked out using the tag <missing X> where X indicates the identifier for the missing tag. You are also given a list of formulae in latex in the format \"<expression Y> = $<latex code>$\" where Y is the identifier for the formula. Your task is to match the formulae to the missing tags in the solution. Think step by step out loud as to what the answer should be. If you are not sure, give your best guess. Your answer should be in the form of a list of numbers, e.g., 5, 22, 3, ..., corresponding to the expression identifiers that fill the missing parts. For example, if your answer starts as 5, 22, 3, ..., then that means expression 5 fills <missing 1>, expression 22 fills <missing 2>, and expression 3 fills <missing 3>.  \n\nThe question is:\nFind all integers $n \\geq 3$ such that the following property holds: if we list the divisors of $n !$ in increasing order as $1=d_1<d_2<\\cdots<d_k=n!$, then we have \\[ d_2-d_1 \\leq d_3-d_2 \\leq \\cdots \\leq d_k-d_{k-1} .\\]\n-Find all integers $n \\geq 3$ such that the following property holds: if we list the divisors of $n !$ in increasing order as $1=d_1<d_2<\\cdots<d_k=n!$, then we have \\[ d_2-d_1 \\leq d_3-d_2 \\leq \\cdots \\leq d_k-d_{k-1} .\\]\n\n\nThe solution is:\nWe can start by verifying that <missing 1> and $n=4$ work by listing out the factors of <missing 2> and <missing 3> . We can also see that <missing 4> does not work because the terms $15, 20$ , and $24$ are consecutive factors of <missing 5> . Also, <missing 6> does not work because the terms <missing 7> , and $9$ appear consecutively in the factors of <missing 8> .\n-We can start by verifying that <missing 9> and <missing 10> work by listing out the factors of <missing 11> and $4!$ . We can also see that <missing 12> does not work because the terms $15, 20$ , and $24$ are consecutive factors of $5!$ . Also, <missing 13> does not work because the terms <missing 14> , and $9$ appear consecutively in the factors of <missing 15> .\n\nNote that if we have a prime number <missing 16> and an integer <missing 17> such that both $k$ and <missing 18> are factors of <missing 19> , then the condition cannot be satisfied.\n\nIf <missing 20> is odd, then <missing 21> is a factor of <missing 22> . Also, <missing 23> is a factor of $n!$ . Since <missing 24> for all <missing 25> , we can use Bertrand's Postulate to show that there is at least one prime number $p$ such that <missing 26> . Since we have two consecutive factors of <missing 27> and a prime number between the smaller of these factors and $n$ , the condition will not be satisfied for all odd <missing 28> .\n\nIf <missing 29> is even, then $(2)(\\frac{n-2}{2})(n-2)=n^2-4n+4$ is a factor of <missing 30> . Also, $(n-3)(n-1)=n^2-4n+3$ is a factor of <missing 31> . Since <missing 32> for all $n\\geq8$ , we can use Bertrand's Postulate again to show that there is at least one prime number $p$ such that <missing 33> . Since we have two consecutive factors of <missing 34> and a prime number between the smaller of these factors and $n$ , the condition will not be satisfied for all even <missing 35> .\n\nTherefore, the only numbers that work are $n=3$ and <missing 36> .\n\nThe formulae are:\n<expression 1> n=6 \n<expression 2> n=5 \n<expression 3> 3! \n<expression 4> k+1 \n<expression 5> n=6 \n<expression 6> n! \n<expression 7> k>p \n<expression 8> n\\geq7 \n<expression 9> (n-2)(n)=n^2-2n \n<expression 10> n\\geq8 \n<expression 11> n! \n<expression 12> n=4 \n<expression 13> n\\geq8 \n<expression 14> 5! \n<expression 15> (2)(\\frac{n-1}{2})(n-1)=n^2-2n+1 \n<expression 16> 6, 8 \n<expression 17> 2n<n^2-4n+3 \n<expression 18> n\\geq7 \n<expression 19> n=3 \n<expression 20> 4! \n<expression 21> 6! \n<expression 22> n! \n<expression 23> n! \n<expression 24> n! \n<expression 25> 2n<n^2-2n \n<expression 26> n! \n<expression 27> 6, 8 \n<expression 28> n\\geq7 \n<expression 29> 6! \n<expression 30> n=5 \n<expression 31> n=3 \n<expression 32> 3! \n<expression 33> n<p<n^2-4n+3 \n<expression 34> p>n \n<expression 35> n<p<n^2-2n \n<expression 36> n=4 \n\n\nYour final answer should be STRICTLY in the format:\n\n<Detailed reasoning>\n\nAnswer: <comma separated list of numbers representing expression identifiers>"
+        ],
+        "ground_truth": "19,32,20,2,14,1,27,21,31,36,3,30,5,16,29,34,7,4,6,18,15,22,9,25,28,35,26,8,13,24,23,17,33,11,10,12",
+        "hardness": 0.8,
+        "expressions": "<expression 1> n=6 \n<expression 2> n=5 \n<expression 3> 3! \n<expression 4> k+1 \n<expression 5> n=6 \n<expression 6> n! \n<expression 7> k>p \n<expression 8> n\\geq7 \n<expression 9> (n-2)(n)=n^2-2n \n<expression 10> n\\geq8 \n<expression 11> n! \n<expression 12> n=4 \n<expression 13> n\\geq8 \n<expression 14> 5! \n<expression 15> (2)(\\frac{n-1}{2})(n-1)=n^2-2n+1 \n<expression 16> 6, 8 \n<expression 17> 2n<n^2-4n+3 \n<expression 18> n\\geq7 \n<expression 19> n=3 \n<expression 20> 4! \n<expression 21> 6! \n<expression 22> n! \n<expression 23> n! \n<expression 24> n! \n<expression 25> 2n<n^2-2n \n<expression 26> n! \n<expression 27> 6, 8 \n<expression 28> n\\geq7 \n<expression 29> 6! \n<expression 30> n=5 \n<expression 31> n=3 \n<expression 32> 3! \n<expression 33> n<p<n^2-4n+3 \n<expression 34> p>n \n<expression 35> n<p<n^2-2n \n<expression 36> n=4 \n",
+        "livebench_release_date": "2024-06-24T00:00:00",
+        "livebench_removal_date": "2024-08-31",
+        "release_date": 2024
+      }
+    }
+  }
+}

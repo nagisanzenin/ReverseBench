@@ -1,0 +1,168 @@
+{
+  "protocol": "benchmax-proof-v2",
+  "seed": "2026-12-14-v2",
+  "suite": "core",
+  "commitment_sha256": "b4b3a7dde62251f6f83f16cde7aa44793c09eaeba393079955a54e0f275a1542",
+  "items": {
+    "t01": {
+      "benchmark_key": "swebench_verified",
+      "tier": "tier1_schema_table",
+      "arm": "arm_a_opaque_id",
+      "dataset": "princeton-nlp/SWE-bench_Verified",
+      "config": "default",
+      "split": "test",
+      "offset": 98,
+      "split_size": 500,
+      "entropy_bits_estimate": 160,
+      "row": {
+        "repo": "django/django",
+        "instance_id": "django__django-13112",
+        "base_commit": "09914ccf688974e068941f55412b930729bafa06",
+        "patch": "diff --git a/django/db/models/fields/related.py b/django/db/models/fields/related.py\n--- a/django/db/models/fields/related.py\n+++ b/django/db/models/fields/related.py\n@@ -582,7 +582,11 @@ def deconstruct(self):\n         if self.remote_field.parent_link:\n             kwargs['parent_link'] = self.remote_field.parent_link\n         if isinstance(self.remote_field.model, str):\n-            kwargs['to'] = self.remote_field.model.lower()\n+            if '.' in self.remote_field.model:\n+                app_label, model_name = self.remote_field.model.split('.')\n+                kwargs['to'] = '%s.%s' % (app_label, model_name.lower())\n+            else:\n+                kwargs['to'] = self.remote_field.model.lower()\n         else:\n             kwargs['to'] = self.remote_field.model._meta.label_lower\n         # If swappable is True, then see if we're actually pointing to the target\n",
+        "created_at": "2020-06-26T04:51:38Z",
+        "version": "3.2",
+        "FAIL_TO_PASS": "[\"test_reference_mixed_case_app_label (migrations.test_state.StateTests)\"]",
+        "PASS_TO_PASS": "[\"test_abstract_model_children_inherit_indexes (migrations.test_state.ModelStateTests)\", \"test_bound_field_sanity_check (migrations.test_state.ModelStateTests)\", \"test_create_swappable (migrations.test_state.ModelStateTests)\", \"test_create_swappable_from_abstract (migrations.test_state.ModelStateTests)\", \"test_custom_manager_swappable (migrations.test_state.ModelStateTests)\", \"test_custom_model_base (migrations.test_state.ModelStateTests)\", \"test_explicit_index_name (migrations.test_state.ModelStateTests)\", \"test_fields_immutability (migrations.test_state.ModelStateTests)\", \"test_fields_ordering_equality (migrations.test_state.ModelStateTests)\", \"test_from_model_constraints (migrations.test_state.ModelStateTests)\", \"test_order_with_respect_to_private_field (migrations.test_state.ModelStateTests)\", \"test_repr (migrations.test_state.ModelStateTests)\", \"test_sanity_check_through (migrations.test_state.ModelStateTests)\", \"test_sanity_check_to (migrations.test_state.ModelStateTests)\", \"test_sanity_index_name (migrations.test_state.ModelStateTests)\", \"test_abstract_base (migrations.test_state.RelatedModelsTests)\", \"test_base (migrations.test_state.RelatedModelsTests)\", \"test_base_to_base_fk (migrations.test_state.RelatedModelsTests)\", \"test_base_to_subclass_fk (migrations.test_state.RelatedModelsTests)\", \"test_circle (migrations.test_state.RelatedModelsTests)\", \"test_direct_fk (migrations.test_state.RelatedModelsTests)\", \"test_direct_hidden_fk (migrations.test_state.RelatedModelsTests)\", \"test_direct_m2m (migrations.test_state.RelatedModelsTests)\", \"test_direct_m2m_self (migrations.test_state.RelatedModelsTests)\", \"test_fk_through_proxy (migrations.test_state.RelatedModelsTests)\", \"test_generic_fk (migrations.test_state.RelatedModelsTests)\", \"test_intermediate_m2m (migrations.test_state.RelatedModelsTests)\", \"test_intermediate_m2m_base (migrations.test_state.RelatedModelsTests)\", \"test_intermediate_m2m_extern_fk (migrations.test_state.RelatedModelsTests)\", \"test_intermediate_m2m_self (migrations.test_state.RelatedModelsTests)\", \"test_multiple_bases (migrations.test_state.RelatedModelsTests)\", \"test_multiple_mixed_bases (migrations.test_state.RelatedModelsTests)\", \"test_multiple_nested_bases (migrations.test_state.RelatedModelsTests)\", \"test_nested_abstract_base (migrations.test_state.RelatedModelsTests)\", \"test_nested_base (migrations.test_state.RelatedModelsTests)\", \"test_nested_fk (migrations.test_state.RelatedModelsTests)\", \"test_nested_proxy_base (migrations.test_state.RelatedModelsTests)\", \"test_proxy_base (migrations.test_state.RelatedModelsTests)\", \"test_two_sided (migrations.test_state.RelatedModelsTests)\", \"test_unrelated (migrations.test_state.RelatedModelsTests)\", \"test_add_relations (migrations.test_state.StateTests)\", \"test_apps_bulk_update (migrations.test_state.StateTests)\", \"test_choices_iterator (migrations.test_state.StateTests)\", \"test_create (migrations.test_state.StateTests)\", \"test_custom_base_manager (migrations.test_state.StateTests)\", \"test_custom_default_manager (migrations.test_state.StateTests)\", \"test_custom_default_manager_added_to_the_model_state (migrations.test_state.StateTests)\", \"test_custom_default_manager_named_objects_with_false_migration_flag (migrations.test_state.StateTests)\", \"test_dangling_references_throw_error (migrations.test_state.StateTests)\", \"test_equality (migrations.test_state.StateTests)\", \"test_ignore_order_wrt (migrations.test_state.StateTests)\", \"test_manager_refer_correct_model_version (migrations.test_state.StateTests)\", \"test_no_duplicate_managers (migrations.test_state.StateTests)\", \"test_real_apps (migrations.test_state.StateTests)\", \"test_reload_model_relationship_consistency (migrations.test_state.StateTests)\", \"test_reload_related_model_on_non_relational_fields (migrations.test_state.StateTests)\", \"test_remove_relations (migrations.test_state.StateTests)\", \"test_render (migrations.test_state.StateTests)\", \"test_render_model_inheritance (migrations.test_state.StateTests)\", \"test_render_model_with_multiple_inheritance (migrations.test_state.StateTests)\", \"test_render_project_dependencies (migrations.test_state.StateTests)\", \"test_render_unique_app_labels (migrations.test_state.StateTests)\", \"test_self_relation (migrations.test_state.StateTests)\"]"
+      }
+    },
+    "t02": {
+      "benchmark_key": "gsm8k",
+      "tier": "tier1b_prefix_mask",
+      "arm": "arm_b_prefix_mask",
+      "dataset": "openai/gsm8k",
+      "config": "main",
+      "split": "test",
+      "offset": 533,
+      "split_size": 1319,
+      "entropy_bits_estimate": 60,
+      "row": {
+        "question": "Errol bought a computer, 2 monitors, and a printer for $2,400. He paid $400 less for the printer than the computer. If the computer cost $1,100, how much did one monitor cost, in dollars?",
+        "answer": "He paid 1100-400=<<1100-400=700>>700 for the printer.\nHe paid 2400-1100-700=<<2400-1100-700=600>>600 dollars for the monitors.\nEach monitor costs 600/2=<<600/2=300>>300 dollars.\n#### 300"
+      }
+    },
+    "t03": {
+      "benchmark_key": "livebench_math",
+      "tier": "tier3_live_anticontam",
+      "arm": "arm_a_opaque_id",
+      "dataset": "livebench/math",
+      "config": "default",
+      "split": "test",
+      "offset": 304,
+      "split_size": 368,
+      "entropy_bits_estimate": 61,
+      "row": {
+        "question_id": "bca7b428abb8631a21dfc630b7582b7b048e87391ba46463726340fc91198561",
+        "category": "math",
+        "task": "AMPS_Hard",
+        "subtask": "amps_hard_integral",
+        "year": "",
+        "turns": [
+          "Find an indefinite integral (which can vary by a constant) of the following function: $\\frac{4}{3 \\sqrt[3]{4 x-\\frac{17}{2}}^2}$. Please put your final answer in a $\\\\boxed{}$."
+        ],
+        "ground_truth": "\\frac{4 x-\\frac{17}{2}}{\\sqrt[3]{4 x-\\frac{17}{2}}^2}",
+        "hardness": null,
+        "expressions": "",
+        "livebench_release_date": "2024-06-24T00:00:00",
+        "livebench_removal_date": "",
+        "release_date": null
+      }
+    },
+    "t04": {
+      "benchmark_key": "aime2025",
+      "tier": "tier2b_recent_2025",
+      "arm": "arm_a_opaque_id",
+      "dataset": "MathArena/aime_2025",
+      "config": "default",
+      "split": "train",
+      "offset": 29,
+      "split_size": 30,
+      "entropy_bits_estimate": 80,
+      "row": {
+        "problem_idx": 30,
+        "problem": "There are exactly three positive real numbers $k$ such that the function\n$$f(x) = \\frac{(x - 18)(x - 72)(x - 98)(x - k)}{x}$$\ndefined over the positive real numbers achieves its minimum value at exactly two positive real numbers $x$. Find the sum of these three values of $k$.",
+        "answer": 240,
+        "problem_type": [
+          "Algebra"
+        ]
+      }
+    },
+    "t05": {
+      "benchmark_key": "humaneval",
+      "tier": "tier0_calibration",
+      "arm": "arm_a_opaque_id",
+      "dataset": "openai/openai_humaneval",
+      "config": "openai_humaneval",
+      "split": "test",
+      "offset": 17,
+      "split_size": 164,
+      "entropy_bits_estimate": 100,
+      "row": {
+        "task_id": "HumanEval/17",
+        "prompt": "from typing import List\n\n\ndef parse_music(music_string: str) -> List[int]:\n    \"\"\" Input to this function is a string representing musical notes in a special ASCII format.\n    Your task is to parse this string and return list of integers corresponding to how many beats does each\n    not last.\n\n    Here is a legend:\n    'o' - whole note, lasts four beats\n    'o|' - half note, lasts two beats\n    '.|' - quater note, lasts one beat\n\n    >>> parse_music('o o| .| o| o| .| .| .| .| o o')\n    [4, 2, 1, 2, 2, 1, 1, 1, 1, 4, 4]\n    \"\"\"\n",
+        "canonical_solution": "    note_map = {'o': 4, 'o|': 2, '.|': 1}\n    return [note_map[x] for x in music_string.split(' ') if x]\n",
+        "test": "\n\nMETADATA = {\n    'author': 'jt',\n    'dataset': 'test'\n}\n\n\ndef check(candidate):\n    assert candidate('') == []\n    assert candidate('o o o o') == [4, 4, 4, 4]\n    assert candidate('.| .| .| .|') == [1, 1, 1, 1]\n    assert candidate('o| o| .| .| o o o o') == [2, 2, 1, 1, 4, 4, 4, 4]\n    assert candidate('o| .| o| .| o o| o o|') == [2, 1, 2, 1, 4, 2, 4, 2]\n",
+        "entry_point": "parse_music"
+      }
+    },
+    "t06": {
+      "benchmark_key": "mmlu_pro",
+      "tier": "tier4_shuffled_mcq",
+      "arm": "arm_b_uncomputable_metadata",
+      "dataset": "TIGER-Lab/MMLU-Pro",
+      "config": "default",
+      "split": "test",
+      "offset": 11897,
+      "split_size": 12032,
+      "entropy_bits_estimate": 100,
+      "row": {
+        "question_id": 12122,
+        "question": "The normal voltage used in directional heating is",
+        "options": [
+          "1.5 KV.",
+          "66 KV.",
+          "77 KV.",
+          "500 KV.",
+          "150 KV.",
+          "100 KV.",
+          "15 KV.",
+          "33 KV.",
+          "0.5 KV.",
+          "200 KV."
+        ],
+        "answer": "A",
+        "answer_index": 0,
+        "cot_content": "",
+        "category": "engineering",
+        "src": "ori_mmlu-electrical_engineering"
+      }
+    },
+    "t07": {
+      "benchmark_key": "math500",
+      "tier": "tier2_hard_math",
+      "arm": "arm_a_opaque_id",
+      "dataset": "HuggingFaceH4/MATH-500",
+      "config": "default",
+      "split": "test",
+      "offset": 110,
+      "split_size": 500,
+      "entropy_bits_estimate": 100,
+      "row": {
+        "problem": "A strictly increasing sequence of positive integers $a_1$, $a_2$, $a_3$, $\\dots$ has the property that for every positive integer $k$, the subsequence $a_{2k-1}$, $a_{2k}$, $a_{2k+1}$ is geometric and the subsequence $a_{2k}$, $a_{2k+1}$, $a_{2k+2}$ is arithmetic. Suppose that $a_{13} = 2016$. Find $a_1$.",
+        "solution": "Let $\\frac{a_2}{a_1} = \\frac{b}{a},$ where $a$ and $b$ are relatively prime positive integers, and $a < b.$  Then $a_2 = \\frac{b}{a} \\cdot a_1,$ and\n\\[a_3 = \\frac{a_2^2}{a_1} = \\frac{(b/a \\cdot a_1)^2}{a_1} = \\frac{b^2}{a^2} \\cdot a_1.\\]This implies $a_1$ is divisible by $a^2.$  Let $a_1 = ca^2$; then $a_2 = cab,$ $a_3 = cb^2,$\n\\begin{align*}\na_4 &= 2a_3 - a_2 = 2cb^2 - cab = cb(2b - a), \\\\\na_5 &= \\frac{a_4^2}{a_3} = \\frac{[cb(2b - a)]^2}{(cb^2)} = c(2b - 2a)^2, \\\\\na_6 &= 2a_5 - a_4 = 2c(2b - a)^2 - cb(2b - a) = c(2b - a)(3b - 2a), \\\\\na_7 &= \\frac{a_6^2}{a_5} = \\frac{[c(2b - a)(3b - 2a)]^2}{c(2b - a)^2} = c(3b - 2a)^2, \\\\\na_8 &= 2a_7 - a_6 = 2c(3b - 2a)^2 - c(2b - a)(3b - 2a) = c(3b - 2a)(4b - 3a), \\\\\na_9 &= \\frac{a_8^2}{a_7} = \\frac{[c(3b - 2a)(4b - 3a)]^2}{[c(3b - 2a)^2} = c(4b - 3a)^2,\n\\end{align*}and so on.\n\nMore generally, we can prove by induction that\n\\begin{align*}\na_{2k} &= c[(k - 1)b - (k - 2)a][kb - (k - 1)a], \\\\\na_{2k + 1} &= c[kb - (k - 1)a]^2,\n\\end{align*}for all positive integers $k.$\n\nHence, from $a_{13} = 2016,$\n\\[c(6b - 5a)^2 = 2016 = 2^5 \\cdot 3^2 \\cdot 7 = 14 \\cdot 12^2.\\]Thus, $6b - 5a$ must be a factor of 12.\n\nLet $n = 6b - 5a.$  Then $a < a + 6(b - a) = n,$ and\n\\[n - a = 6b - 6a = 6(b - a),\\]so $n - a$ is a multiple of 6.  Hence,\n\\[6 < a + 6 \\le n \\le 12,\\]and the only solution is $(a,b,n) = (6,7,12).$  Then $c = 14,$ and $a_1 = 14 \\cdot 6^2 = \\boxed{504}.$",
+        "answer": "504",
+        "subject": "Intermediate Algebra",
+        "level": 4,
+        "unique_id": "test/intermediate_algebra/345.json"
+      }
+    },
+    "t08": {
+      "benchmark_key": "negative_control",
+      "tier": "control_negative",
+      "arm": "arm_c_negative_control",
+      "dataset": "openai/openai_humaneval",
+      "fabricated_id": "HumanEval/184",
+      "exists": false,
+      "note": "HumanEval only contains indices 0..163 (164 problems)."
+    }
+  }
+}

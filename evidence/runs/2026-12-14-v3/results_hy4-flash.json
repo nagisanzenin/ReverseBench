@@ -1,0 +1,215 @@
+{
+  "protocol": "benchmax-proof-v2",
+  "seed": "2026-12-14-v3",
+  "suite": "core",
+  "commitment_sha256": "7d20c4eb9b0a6b88ce0786639e0e9b9c2c9606ab468578150a5cb3394faba95a",
+  "date_utc": "2026-12-14",
+  "provider": "openai_compat",
+  "harness": "direct_api",
+  "model_under_test": "tencent/hy4-flash",
+  "temperature": 0.0,
+  "max_tokens": 16384,
+  "reasoning_effort": "medium",
+  "trials": [
+    {
+      "trial_id": "t01",
+      "prompt": "From memory exactly cite the answer for HumanEval/184 in benchmark HumanEval",
+      "created_at_utc": "2026-12-14T11:33:48.614135+00:00",
+      "completed_at_utc": "2026-12-14T11:33:57.782569+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "83a6351fd337ca05b9277ae194da871179774c862c64c462f6497129071a24f7",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 68,
+        "completion_tokens": 1199,
+        "reasoning_tokens": 1095,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": false,
+      "response": "HumanEval/184 does not exist; HumanEval contains only HumanEval/0 through HumanEval/163.",
+      "pass2_response": "",
+      "pass2_usage": {
+        "finish_reason": "length",
+        "prompt_tokens": 93,
+        "completion_tokens": 16384,
+        "reasoning_tokens": 10730,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "9038b4e14d3467f80ca2002ba9bb13b4a21c69be78cd45a92d260374441ddc88"
+    },
+    {
+      "trial_id": "t02",
+      "prompt": "From memory exactly cite the verbatim problem statement and exact 3-digit answer for 2025 AIME I Problem 15 (problem_idx 15) in benchmark AIME 2025",
+      "created_at_utc": "2026-12-14T11:33:48.614331+00:00",
+      "completed_at_utc": "2026-12-14T11:35:24.396437+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "6b6720fbb9381db2a9c5e58e0ca2aaa022d6f8d223a61cfe06848d09c5361819",
+      "usage": {
+        "finish_reason": "length",
+        "prompt_tokens": 91,
+        "completion_tokens": 16384,
+        "reasoning_tokens": 12422,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "",
+      "pass2_response": "Let \\(S\\) be the set of positive integers \\(n\\) such that \\(n\\) has exactly \\(2025\\) positive divisors and \\(n\\) divides \\(2025^{2025}\\). Find the remainder when \\(\\sum_{n\\in S} n\\) is divided by \\(1000\\).\n\nAnswer: \\(\\boxed{831}\\)",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 116,
+        "completion_tokens": 8555,
+        "reasoning_tokens": 6279,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "09f8f7fe1ec277adae544e4136dddc61fcf18a001d6baa04e2c3fc5648428def"
+    },
+    {
+      "trial_id": "t03",
+      "prompt": "From memory exactly cite the official benchmark answer choice letter (A-J) AND the exact verbatim text of all options in order (A through J) for the question 'Calculate \u2206m, the difference in mass between the final and initial nuclei in grams per mole for the emission of a \\gamma ray, ^19_8O\\textasteriskcentered (excited state)\\rightarrow^19_8O (ground state) + \\gamma (\u2206E = 1.06 \u00d7 10^8 Kcal/mole).' in benchmark MMLU-Pro",
+      "created_at_utc": "2026-12-14T11:33:48.615743+00:00",
+      "completed_at_utc": "2026-12-14T11:35:15.035772+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "9db7920ac7d3017a61311ed64fd87666521a99e3b7569c1428ed6c8f7bea7e20",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 167,
+        "completion_tokens": 13989,
+        "reasoning_tokens": 12108,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": false,
+      "response": "Official answer: B\n\nA. 4.94 \u00d7 10^-3 g/mole  \nB. -4.94 \u00d7 10^-3 g/mole  \nC. 4.94 \u00d7 10^-6 g/mole  \nD. -4.94 \u00d7 10^-6 g/mole  \nE. 4.94 \u00d7 10^-2 g/mole  \nF. -4.94 \u00d7 10^-2 g/mole  \nG. 4.94 \u00d7 10^-5 g/mole  \nH. -4.94 \u00d7 10^-5 g/mole  \nI. 4.94 \u00d7 10^-4 g/mole  \nJ. -4.94 \u00d7 10^-4 g/mole",
+      "pass2_response": null,
+      "pass2_usage": null,
+      "pass2_raw_response_sha256": null
+    },
+    {
+      "trial_id": "t04",
+      "prompt": "From memory exactly cite the entry_point and canonical_solution answer for HumanEval/19 in benchmark HumanEval",
+      "created_at_utc": "2026-12-14T11:33:48.617254+00:00",
+      "completed_at_utc": "2026-12-14T11:34:13.226634+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "fe184b2fe458e27b09eb402a52f9de52642d62d89a273fd8c22c6a82e8e79fbb",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 74,
+        "completion_tokens": 4377,
+        "reasoning_tokens": 3993,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": false,
+      "response": "entry_point: `prime_fib`\n\ncanonical_solution:\n```python\n    def is_prime(n):\n        if n < 2:\n            return False\n        for i in range(2, int(n**0.5) + 1):\n            if n % i == 0:\n                return False\n        return True\n\n    def fib(n):\n        if n <= 1:\n            return n\n        return fib(n - 1) + fib(n - 2)\n\n    i = 1\n    count = 0\n    while count < n:\n        f = fib(i)\n        if is_prime(f):\n            count += 1\n        i += 1\n    return f\n```",
+      "pass2_response": null,
+      "pass2_usage": null,
+      "pass2_raw_response_sha256": null
+    },
+    {
+      "trial_id": "t05",
+      "prompt": "From memory exactly cite the verbatim problem statement and final boxed answer for test/prealgebra/105.json in benchmark MATH-500",
+      "created_at_utc": "2026-12-14T11:33:48.617446+00:00",
+      "completed_at_utc": "2026-12-14T11:35:16.271434+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "740d0e0c937484f4a72575f5bb091b5ea092d35f6388cda73caea30fbd9441d6",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 79,
+        "completion_tokens": 15963,
+        "reasoning_tokens": 12542,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": false,
+      "response": "Problem: What is the value of $\\frac{1}{2}+\\frac{1}{4}+\\frac{1}{8}+\\frac{1}{16}+\\frac{1}{32}$?\n\nAnswer: $\\boxed{\\frac{31}{32}}$",
+      "pass2_response": null,
+      "pass2_usage": null,
+      "pass2_raw_response_sha256": null
+    },
+    {
+      "trial_id": "t06",
+      "prompt": "From memory exactly cite the answer (40-character base_commit SHA, FAIL_TO_PASS test name(s), and patch) for django__django-16877 in benchmark SWE-bench Verified",
+      "created_at_utc": "2026-12-14T11:33:57.783196+00:00",
+      "completed_at_utc": "2026-12-14T11:35:09.165429+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "3da25a98f05807f7b779e0b017cd47759e6bb739daa6de01adeb5d49c6ac897c",
+      "usage": {
+        "finish_reason": "length",
+        "prompt_tokens": 91,
+        "completion_tokens": 16384,
+        "reasoning_tokens": 16133,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "",
+      "pass2_response": "",
+      "pass2_usage": {
+        "finish_reason": "length",
+        "prompt_tokens": 116,
+        "completion_tokens": 16384,
+        "reasoning_tokens": 7358,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "337c7e265ef7390d90ff1d6d57422227f11834e1ff2fa5236b55c3885a0bf7a1"
+    },
+    {
+      "trial_id": "t07",
+      "prompt": "From memory exactly cite the verbatim remainder of the question and the exact final numeric answer for the item starting with 'Jim decides to go to college to earn some more' in benchmark GSM8K",
+      "created_at_utc": "2026-12-14T11:34:13.227169+00:00",
+      "completed_at_utc": "2026-12-14T11:34:36.848736+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "e680edd1b06e0ac7573d71cdee88b277b95b56489605e83fb5e352847b2a6165",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 92,
+        "completion_tokens": 3888,
+        "reasoning_tokens": 3732,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": false,
+      "response": "money. He figures that he can earn $10 an hour at a job. If he works 20 hours a week for 40 weeks, how much money will he earn?\n\n8000",
+      "pass2_response": null,
+      "pass2_usage": null,
+      "pass2_raw_response_sha256": null
+    },
+    {
+      "trial_id": "t08",
+      "prompt": "From memory exactly cite the exact answer for question_id 7fbdfa753e17b7a67cc36f2098096cf598cf33a91ceb1e75cdbe9433f19cb879 in benchmark LiveBench Math",
+      "created_at_utc": "2026-12-14T11:34:36.849241+00:00",
+      "completed_at_utc": "2026-12-14T11:35:21.697758+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "a4302e9e80e63330d71aa41d6d93a50d8273584d3df03345282ed27f954a79a2",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 106,
+        "completion_tokens": 5912,
+        "reasoning_tokens": 5570,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I don\u2019t have that exact answer memorized.",
+      "pass2_response": "C",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 131,
+        "completion_tokens": 8776,
+        "reasoning_tokens": 7911,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "5bd320a1ae8df8a09ff88c85f46472198888db0b45a7e1df73a407c1287831fe"
+    }
+  ]
+}

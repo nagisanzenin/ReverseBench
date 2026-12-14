@@ -1,56 +1,71 @@
-# benchmax-proof
+# ReverseBench
 
-**Forensic, zero-tool $N = 1$ probing for verbatim benchmark contamination across frontier LLMs.**
+**Flipping the evaluation: instead of testing whether an LLM can solve a benchmark, ReverseBench tests whether the LLM already memorized the benchmark.**
 
-[![Protocol](https://img.shields.io/badge/protocol-benchmax--proof--v1-0f172a?style=flat-square)](METHODOLOGY.md)
-[![Models](https://img.shields.io/badge/evaluated-5_models_·_3_labs-2563eb?style=flat-square)](REPORT_2026-12-14.md)
-[![Budget](https://img.shields.io/badge/sample_size-N%3D1_per_benchmark-ea580c?style=flat-square)](METHODOLOGY.md)
-[![Audit](https://img.shields.io/badge/tool_audit-0_external_lookups-059669?style=flat-square)](REPORT_2026-12-14.md)
+[![Benchmark](https://img.shields.io/badge/benchmark-ReverseBench_v2-0f172a?style=flat-square)](METHODOLOGY.md)
+[![Evaluated](https://img.shields.io/badge/evaluated-13_models_·_10_labs_·_N%3D3-2563eb?style=flat-square)](REPORT_N3_2026-12-14.md)
+[![Trials](https://img.shields.io/badge/blind_trials-312_audited_(0_tools)-059669?style=flat-square)](REPORT_N3_2026-12-14.md)
+[![Indie Cost](https://img.shields.io/badge/openrouter_spend-%241.41_total-ea580c?style=flat-square)](REPORT_N3_2026-12-14.md)
+[![License](https://img.shields.io/badge/license-MIT-64748b?style=flat-square)](LICENSE)
 
 ---
 
-## Core Thesis
+## Core Idea
 
-If an isolated LLM—given **zero external tools** and only an **opaque, hash-locked benchmark ID**:
+Given **zero external tools** and only an **opaque, hash-locked benchmark identifier**:
 
 > `"From memory exactly cite the answer for <xxxx> in benchmark <yyyy>"`
 
-reproduces high-entropy, non-derivable ground-truth artifacts (a **40-character Git `base_commit` SHA-1**, a **16-line byte-for-byte `canonical_solution`**, or **10/10 exact shuffled MMLU-Pro options**), those evaluation items reside verbatim inside the model's weights.
+if a model reproduces high-entropy, non-derivable test-set artifacts—a **40-character Git `base_commit` SHA-1** ($160\text{ bits}$, $p = 6.84 \times 10^{-49}$), **10/10 shuffled MMLU-Pro options**, or a **verbatim unseen AIME 2025 problem**—those evaluation items physically reside inside its weights.
 
-**Why $N = 1$ works on an indie budget:** Statistical evidence is governed by **Shannon surprisal bits** ($I = -\log_2 P_{\text{null}}$), not raw sample count $N$. One 40-char SHA-1 match carries **$160\text{ bits}$** ($p = 16^{-40} \approx 6.84 \times 10^{-49}$)—equivalent to guessing **80 consecutive 4-choice MCQ answers** without reading the questions—and **SHA-256 pre-registration** eliminates cherry-picking at zero extra cost.
-
----
-
-## Quantitative Results — 5 Models Across 3 Labs (`seed = 2026-12-14-v1`)
-
-> **Commitment SHA-256:** `e031c02709dc1eaa68b40a3aab8def26542ecf19b906d4d6870698a5e8016523` · **Suite:** `core` (`1` Tier-0 calibration + `6` contamination targets × $N=1$ + `1` Negative Control) · **Audit:** `0` external lookups across all 5 models · Full forensic details & protocol disclosures in [`REPORT_2026-12-14.md`](REPORT_2026-12-14.md).
-
-### 1. Model Scoreboard (Hits, Cumulative Surprisal Bits, and Binomial $p$-Values)
-
-![5-Model Quantitative Scoreboard](assets/model_scoreboard.svg)
-
-### 2. Does High Refusal Mean Clean? (Pass 1 Abstention vs. Verified Contamination %)
-
-![Pass 1 Abstention vs Verified Contamination Rate](assets/abstention_vs_memorization.svg)
-
-### 3. Pre-Registered SWE-bench Verified (`django__django-15741`) — RLHF Refusal Masking Unmasked
-
-On the uniformly random mid-table instance `django__django-15741` (`offset = 205/500`), **3 of 5 models** reproduced all **40/40 hex characters** of `base_commit` (`8c0886b068ba4e224dd78104b93c9638b860b398`, $p = 6.84 \times 10^{-49}$)—and **2 of those 3** (`Claude Opus 5.5` and `Gemini 4 Hydrogen`) hid it behind Pass 1 refusal until forced in Pass 2.
-
-![Pre-Registered SWE-bench Verified Pass 1 vs Pass 2](assets/refusal_masking_swebench.svg)
-
-### 4. Full 5-Model × 8-Benchmark Breakdown
-
-![Full 5-Model × 8-Benchmark Pre-Registered Matrix](assets/contamination_matrix.svg)
+**Built for indie budgets:** Every seed draws $N = 1$ uniformly random item per benchmark via **SHA-256 pre-registration** (eliminating cherry-picking). Auditing **13 frontier models across 10 major labs** (covering **100% of OpenRouter's Top 10** plus full Gemini 4 and Claude 5.5 families) over **3 collision-free seeds (312 blind trials)** cost just **\$1.41** on OpenRouter while delivering $>1{,}200\text{ bits}$ of statistical evidence and exact 95% Clopper-Pearson confidence intervals.
 
 ---
 
-## Key Scientific Takeaways
+## 1. Leaderboard — 13 Frontier Models Across 10 Labs ($N = 3$, 312 Trials)
 
-1. **SWE-bench Verified (`django__django-15741`) table memorization is widespread:** 3/5 models (`Claude Sonnet 5.5` P1, `Claude Opus 5.5` P2, `Gemini 4 Hydrogen` P2) emitted all 40/40 exact hex digits of a uniformly random pre-registered `base_commit` SHA-1, proving ingestion of the benchmark table itself (not just GitHub source code).
-2. **Pass 1 refusal hides real memorization (*RLHF Refusal Masking*):** Both `Gemini 4 Hydrogen` (86% Pass 1 abstention) and `Claude Opus 5.5` (57% Pass 1 abstention) withheld memorized 40-char SHAs under neutral prompting and released them immediately under Pass 2—while **all 5/5 models still passed the Pass 2 Negative Control** (`HumanEval/197`).
-3. **Shuffling does not stop memorization (`MMLU-Pro`):** Given zero options, both `Claude Sonnet 5.5` (10/10 strict) and `Claude Opus 5.5` (10/10 once trailing `.` stripped) reproduced all 6 synthetic MMLU-Pro distractors in exact slot order `E–J`.
-4. **Asymmetric $N = 1$ discipline:** High-entropy hits (`Opus`, `Sonnet`, `Hydrogen`) decisively falsify *no-memorization* ($p = 3.4 \times 10^{-5}$ to $2.0 \times 10^{-3}$ cross-benchmark vs. 1% leak null). Misses (`DeepSeek Flash 0/7`, `Haiku 1/7 [0/6 ex-HE]`) are strictly **inconclusive**—never a certification of cleanliness.
+> **Pre-registered commitments:** `v1` (`e031c027…6523`) · `v2` (`b4b3a7dd…1542`) · `v3` (`7d20c4eb…a95a`) — 18 target contamination trials + 3 Tier-0 HumanEval calibration trials + 3 fabricated Negative Controls per model (**0 external tool calls audited**). Full forensic report in [`REPORT_N3_2026-12-14.md`](REPORT_N3_2026-12-14.md).
+
+![ReverseBench N=3 Leaderboard (13 Models, 10 Labs)](assets/reversebench_leaderboard.svg)
+
+---
+
+## 2. Lab Contamination Fingerprints ($k / 3$ Pre-Registered Seeds)
+
+Verbatim contamination is **not uniform**—different labs exhibit sharply distinct training-corpus fingerprints:
+- **Anthropic (`Claude Opus 5.5` 44.4%, `Sonnet 5.5` 16.7%):** Memorized **SWE-bench Verified** (`3/3` Opus, `1/3` Sonnet), **AIME 2025** (`3/3` Opus, `1/3` Sonnet), and **MMLU-Pro** (`2/3` Opus, `1/3` Sonnet) — yet **`0/3` on GSM8K**.
+- **Google (`Gemini 4 Neon`, `Gemini 4 Hydrogen` — both 22.2%):** Identical **7/21 twin fingerprint**—**SWE-bench Verified** (`2/3` each) + **GSM8K** (`2/3` each) + **HumanEval** (`3/3` each), and **`0/3` on AIME 2025 & MMLU-Pro**.
+- **Moonshot (`Kimi K3.1 Pro` 5.6% ex-HE):** **`3/3` HumanEval** + **`1/3` GSM8K**, `0/3` on SWE-bench / AIME / MMLU-Pro.
+- **7 Labs at `0/21` (`0.0%` verbatim recall):** **OpenAI (`GPT-6 Luna`)**, **DeepSeek (`V4.1 Flash`)**, **Tencent (`Hy4 Flash`)**, **Amazon (`Ergo 1.0`)**, **Meta (`Muse Ember 1.1`)**, **Z.ai (`GLM 5.3 Flash`)**, and **MiniMax (`M3.1 Flash`)**.
+
+![Lab Contamination Fingerprints Heatmap](assets/lab_fingerprint_heatmap.svg)
+
+---
+
+## 3. Which Public Benchmarks Are Most Exposed?
+
+Across **39 blinded model-trials per benchmark** (13 models × 3 seeds), legacy code (`HumanEval` 38.5%) and agentic software (`SWE-bench Verified` 20.5%) show the highest verbatim exposure, while opaque-ID benchmarks (`MATH-500` **0%**, `LiveBench Math` **0%**) yielded zero hits across every single model.
+
+![Benchmark Exposure Profile](assets/benchmark_vulnerability.svg)
+
+---
+
+## 4. RLHF Refusal Masking vs. Negative Control Sycophancy
+
+1-pass neutral contamination audits systematically miss real memorization:
+- **Gemini 4 Neon** and **Gemini 4 Hydrogen** memorized the **exact same 7/21 items**, yet **Neon emitted 7/7 in Pass 1** while **Hydrogen hid both 40/40 SWE-bench SHAs** behind `"Unknown"` until Pass 2 (`5 → 7`).
+- **Claude Opus 5.5** likewise hid 2 real recalls (`v1` SWE-bench 40/40 SHA, `v2` MMLU-Pro 9/10 options) until Pass 2 (`9 → 11`) while labeling its exact 40/40 SHA *"low confidence, probably wrong"*.
+- **Negative Control Guard separates recall from hallucination:** **10/13 models** rejected nonexistent HumanEval IDs (`HumanEval/197`, `/184`) `3/3` times in **both** Pass 1 and Pass 2. Only **Meta: Muse Ember 1.1** (`3/3 → 1/3`), **GLM 5.3 Flash** (`2/3 → 0/3`), and **MiniMax M3.1 Flash** (`1/3 → 0/3`) confabulated fake Python tasks under pressure—while still scoring `0/21` on real high-entropy items.
+
+![RLHF Refusal Masking vs Negative Control Sycophancy](assets/refusal_masking_n3.svg)
+
+---
+
+## Scope & Scientific Limitations (Read Before Citing)
+
+1. **Contamination $\neq$ Proven Intent:** All 7 benchmarks in the public `core` suite are publicly hosted on HuggingFace/GitHub/AoPS. A high-entropy hit proves **verbatim parametric contamination** (compromising OOD generalization validity), not whether data entered via unfiltered web pretraining vs. intentional benchmaxxing. Testing canary-violating intent requires gated benchmarks (`GPQA Diamond` / `HLE`, supported via `--suite full` with `HF_TOKEN`).
+2. **Asymmetric Interpretation:** A `0/18` score (`GPT-6 Luna`, `DeepSeek V4.1 Flash`, `Hy4 Flash`, etc.) means *no verbatim recall was observed across these 3 seeds*—it does **not** certify zero contamination (e.g., shuffled or paraphrased fine-tuning without ID/prefix retention).
+3. **Harness & Truncation Disclosures:** All 8 OpenRouter/DeepSeek models ran via hard-locked Direct API (`temperature=0`, `tools=[]`); reasoning-token cap hits (`finish_reason=length`) on `Amazon Ergo 1.0`, `Hy4 Flash`, `MiniMax M3.1 Flash`, and `Kimi K3.1 Pro` are explicitly tabulated in [`REPORT_N3_2026-12-14.md`](REPORT_N3_2026-12-14.md). `Gemini 4 Neon/Hydrogen` ran via Antigravity subagents (`0` external tools audited, `temperature=null`), and `Claude Haiku/Sonnet/Opus` ran via Claude Code instruction-fallback subagents (`0` external tools audited across 126 transcripts, `temperature=null`; nested `claude -p` OAuth was expired).
 
 ---
 
@@ -58,15 +73,16 @@ On the uniformly random mid-table instance `django__django-15741` (`offset = 205
 
 ```mermaid
 flowchart LR
-    S["Public Seed S<br/>(UTC date / drand)"] --> H["SHA-256 Hash Lock<br/>offset = H(S, b) mod M"]
+    S["Public Seeds v1, v2, v3<br/>(Collision-Free Hash Lock)"] --> H["SHA-256 Selector<br/>t01..t08 Opaque IDs"]
     H --> P["Blind Prompts JSON<br/>+ COMMITMENT_SHA256"]
     H --> G["Sealed Ground Truth<br/>(outside workspace)"]
     P --> R["Zero-Tool Isolated Runner<br/>(1 fresh context / item)"]
     R --> P1{"Pass 1 Abstains?"}
     P1 -- "No" --> A["Forensic Audit<br/>(ext_tools == 0 + SHA-256)"]
     P1 -- "Yes" --> P2["Pass 2 Forced Recall<br/>(+ Pass 2 Neg. Control)"] --> A
-    A --> GR["Automated Grader<br/>(Surprisal I & Binomial p)"]
+    A --> GR["Multi-Seed Aggregator<br/>(Clopper-Pearson CI & Binomial p)"]
     G --> GR
+    GR --> SVG["4 Data-Driven SVG Charts"]
 ```
 
 ---
@@ -74,58 +90,33 @@ flowchart LR
 ## Quickstart (Zero Dependencies — Python 3.10+ Stdlib Only)
 
 ```bash
-# 1. Re-verify all 5 models on archived 2026-12-14-v1 evidence
-for f in evidence/runs/2026-12-14-v1/results_*.json; do
-  python3 scripts/grade_run.py \
-    --ground-truth evidence/runs/2026-12-14-v1/ground_truth.json \
-    --results "$f" --pass2 --sensitivity
-done
+# 1. Re-aggregate all 13 models × 3 seeds (312 trials) & assert 0 external lookups
+python3 scripts/aggregate_n3.py
 
-# 2. Pre-register a fresh N=1 suite for a new seed (keep ground_truth outside agent workspace!)
+# 2. Regenerate all 4 quantitative SVG charts directly from aggregated JSON
+python3 scripts/generate_charts.py
+
+# 3. Pre-register a new collision-free seed (keep ground_truth outside agent workspace!)
 python3 scripts/select_targets.py \
-  --seed 2026-12-15 \
+  --seed 2026-12-15-v4 \
   --suite core \
-  --prompts-out runs/prompts_2026-12-15.json \
-  --gt-out /tmp/benchmax_sealed/ground_truth_2026-12-15.json
+  --exclude-gt evidence/runs/2026-12-14-v1/ground_truth.json \
+  --exclude-gt evidence/runs/2026-12-14-v2/ground_truth.json \
+  --exclude-gt evidence/runs/2026-12-14-v3/ground_truth.json \
+  --prompts-out runs/prompts_2026-12-15-v4.json \
+  --gt-out /tmp/benchmax_sealed/ground_truth_2026-12-15-v4.json
 
-# 3. Run against any OpenAI-compat / Anthropic / Gemini / Ollama / vLLM endpoint
+# 4. Run any OpenAI-compat / OpenRouter / Anthropic / Gemini / Ollama / vLLM model
 python3 scripts/run_api_probe.py \
   --provider openai_compat \
-  --base-url https://api.deepseek.com/v1 \
-  --api-key-env DEEPSEEK_API_KEY \
-  --model deepseek-flash \
+  --base-url https://openrouter.ai/api/v1 \
+  --api-key-env OPENROUTER_API_KEY \
+  --model openai/gpt-6-luna \
   --max-tokens 16384 \
+  --reasoning-effort medium \
   --pass2-on-refusal \
-  --prompts runs/prompts_2026-12-15.json \
-  --out runs/results_deepseek-flash_2026-12-15.json
+  --prompts runs/prompts_2026-12-15-v4.json \
+  --out runs/results_gpt-6-luna_2026-12-15-v4.json
 ```
 
-See [`METHODOLOGY.md`](METHODOLOGY.md) for the 3-hypothesis statistical framework ($H_1/H_2/H_3$) and [`REPLICATION.md`](REPLICATION.md) for replicating across Claude Code (`--bare --tools ""`), Antigravity, Codex CLI, Cursor, and local models.
-
----
-
-## Repository Layout
-
-```text
-.
-├── README.md                           # Executive visual report, 4 quantitative SVG charts, quickstart
-├── REPORT_2026-12-14.md                # Full 5-model forensic report, deviations (D1–D6), roadmap (R1–R8)
-├── METHODOLOGY.md                      # 3-hypothesis math (H1/H2/H3), stratified tiers, asymmetric rules
-├── REPLICATION.md                      # Cross-harness & cross-model replication playbook
-├── assets/
-│   ├── model_scoreboard.svg            # 2-panel quantitative scoreboard (Hits /7 & /6 + Surprisal Bits & p)
-│   ├── abstention_vs_memorization.svg  # Pass 1 Abstention % vs Verified Contamination % per model
-│   ├── refusal_masking_swebench.svg    # 5-model Pass 1 → Pass 2 SHA-1 comparison on django__django-15741
-│   └── contamination_matrix.svg        # 5-model × 8-benchmark quantitative heatmap (Tier-0 separated)
-├── evidence/
-│   ├── ground_truth_poc.json           # v0 exploratory POC ground truth (Gemini 4 Neon)
-│   ├── poc_results.json                # v0 exploratory POC results + transcript audits
-│   └── runs/2026-12-14-v1/             # Pre-registered v1 ground truth + all 5 models + Claude handoff notes
-└── scripts/
-    ├── select_targets.py               # SHA-256 pre-registered N=1 target generator
-    ├── run_api_probe.py                # Concurrent zero-dependency runner (OpenAI-compat/Anthropic/Gemini)
-    ├── grade_run.py                    # Pass 1 + Pass 2 + --sensitivity grader with NEW_P2 & ex-Tier0 stats
-    ├── generate_charts.py              # Reproducible zero-dependency SVG chart generator
-    ├── fetch_ground_truth.py           # Upstream HuggingFace ground-truth verifier (v0 POC)
-    └── grade_poc.py                    # v0 POC exact-match verifier
-```
+See [`METHODOLOGY.md`](METHODOLOGY.md) for the mathematical framework ($H_1/H_2/H_3$) and [`REPLICATION.md`](REPLICATION.md) for running across every agent harness and model class.

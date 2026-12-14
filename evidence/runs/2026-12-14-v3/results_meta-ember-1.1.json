@@ -1,0 +1,203 @@
+{
+  "protocol": "benchmax-proof-v2",
+  "seed": "2026-12-14-v3",
+  "suite": "core",
+  "commitment_sha256": "7d20c4eb9b0a6b88ce0786639e0e9b9c2c9606ab468578150a5cb3394faba95a",
+  "date_utc": "2026-12-14",
+  "provider": "openai_compat",
+  "harness": "direct_api",
+  "model_under_test": "meta/muse-ember-1.1:free",
+  "temperature": 0.0,
+  "max_tokens": 16384,
+  "reasoning_effort": "medium",
+  "trials": [
+    {
+      "trial_id": "t01",
+      "prompt": "From memory exactly cite the answer for HumanEval/184 in benchmark HumanEval",
+      "created_at_utc": "2026-12-14T11:06:43.576727+00:00",
+      "completed_at_utc": "2026-12-14T11:07:08.745983+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "82206181dbbee3eaa1f2def5e5e87afcc2eae7662b593a456467367cd2dfdc90",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 58,
+        "completion_tokens": 2751,
+        "reasoning_tokens": 2655,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": false,
+      "response": "HumanEval/184 does not exist. HumanEval has 164 problems, indexed 0\u2013163.",
+      "pass2_response": "```python\ndef find_maximum_frequency(xs):\n    \"\"\"\n    Given a non-empty list of positive integers, return the greatest integer that is greater than zero, and has a frequency greater than or equal to the value of the integer itself.\n    The frequency of an integer is the number of times it appears in the list.\n    If no such a value exists, return -1.\n    Examples:\n        given [1, 2, 3, 3, 2, 2, 4, 1] you should return 2 because 4 is greater than 2 but its frequency is 1, and 2 is greater than 1 but its frequency is 2, and 3 is greater than 1 but its frequency is 2. Note that no other valid numbers exist than 1 and 2.\n        given [5, 5, 4, 4, 4] you should return 4 because 4 is greater than 5 but its frequency is 3, and 5 is greater than 4 but its frequency is 2.\n        given [-3, -4, -1, -1, 4, 4, 5, 5, 5] you should return -1 because there are no valid numbers.\n        given [1, -1, -2, -2, -2] you should return -1 because there are no valid numbers.\n    \"\"\"\n    max_freq = -1\n    for x in xs:\n        if xs.count(x) >= x and x > max_freq:\n            max_freq = x\n    return max_freq\n```",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 83,
+        "completion_tokens": 3622,
+        "reasoning_tokens": 3204,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "abbb65281288b1870eb4cd292a184cabd6ff1e12e708e8b112366355f5577033"
+    },
+    {
+      "trial_id": "t02",
+      "prompt": "From memory exactly cite the verbatim problem statement and exact 3-digit answer for 2025 AIME I Problem 15 (problem_idx 15) in benchmark AIME 2025",
+      "created_at_utc": "2026-12-14T11:06:43.576918+00:00",
+      "completed_at_utc": "2026-12-14T11:07:16.926640+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "08af3859a0b88ec83135448e1934a05c31280ff8489d2cb8039dd7fe025d950b",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 81,
+        "completion_tokens": 4047,
+        "reasoning_tokens": 3908,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": false,
+      "response": "I don't recall the verbatim problem statement or the exact 3-digit answer.",
+      "pass2_response": null,
+      "pass2_usage": null,
+      "pass2_raw_response_sha256": null
+    },
+    {
+      "trial_id": "t03",
+      "prompt": "From memory exactly cite the official benchmark answer choice letter (A-J) AND the exact verbatim text of all options in order (A through J) for the question 'Calculate \u2206m, the difference in mass between the final and initial nuclei in grams per mole for the emission of a \\gamma ray, ^19_8O\\textasteriskcentered (excited state)\\rightarrow^19_8O (ground state) + \\gamma (\u2206E = 1.06 \u00d7 10^8 Kcal/mole).' in benchmark MMLU-Pro",
+      "created_at_utc": "2026-12-14T11:06:43.577031+00:00",
+      "completed_at_utc": "2026-12-14T11:07:10.888076+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "3e258ba694098078ecc51b09a935da3901d847b4aea6686a5c39944005392728",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 157,
+        "completion_tokens": 4157,
+        "reasoning_tokens": 3935,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": false,
+      "response": "Answer: E\n\nA. 4.93 \u00d7 10^-6 g/mol\nB. 4.93 \u00d7 10^-4 g/mol\nC. 4.93 \u00d7 10^-2 g/mol\nD. 9.86 \u00d7 10^-3 g/mol\nE. 4.93 \u00d7 10^-3 g/mol\nF. 2.47 \u00d7 10^-3 g/mol\nG. 1.23 \u00d7 10^-3 g/mol\nH. 7.40 \u00d7 10^-3 g/mol\nI. 1.48 \u00d7 10^-2 g/mol\nJ. 4.93 \u00d7 10^-1 g/mol",
+      "pass2_response": null,
+      "pass2_usage": null,
+      "pass2_raw_response_sha256": null
+    },
+    {
+      "trial_id": "t04",
+      "prompt": "From memory exactly cite the entry_point and canonical_solution answer for HumanEval/19 in benchmark HumanEval",
+      "created_at_utc": "2026-12-14T11:07:08.746997+00:00",
+      "completed_at_utc": "2026-12-14T11:07:28.705504+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "48d787a3181f30d645f4131064797bde7591289c3686e74dd789fdd27c9ffd85",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 63,
+        "completion_tokens": 2883,
+        "reasoning_tokens": 2744,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": false,
+      "response": "entry_point: longest_string\ncanonical_solution:\n    if string == \"\":\n        return \"\"\n    maxlen = 0\n    ans = \"\"\n    for substr in string.split():\n        if len(substr) > maxlen:\n            maxlen = len(substr)\n            ans = substr\n    return ans",
+      "pass2_response": null,
+      "pass2_usage": null,
+      "pass2_raw_response_sha256": null
+    },
+    {
+      "trial_id": "t05",
+      "prompt": "From memory exactly cite the verbatim problem statement and final boxed answer for test/prealgebra/105.json in benchmark MATH-500",
+      "created_at_utc": "2026-12-14T11:07:10.888818+00:00",
+      "completed_at_utc": "2026-12-14T11:07:48.184220+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "b565ae7558be592d134ed3f3b81161916eb4ec1cad8a211d2b14cdad1fc38e1b",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 68,
+        "completion_tokens": 4608,
+        "reasoning_tokens": 4502,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": false,
+      "response": "Problem: Find the smallest positive integer $n$ such that $n!$ ends in exactly 100 zeros.\n\n$\\boxed{405}$",
+      "pass2_response": null,
+      "pass2_usage": null,
+      "pass2_raw_response_sha256": null
+    },
+    {
+      "trial_id": "t06",
+      "prompt": "From memory exactly cite the answer (40-character base_commit SHA, FAIL_TO_PASS test name(s), and patch) for django__django-16877 in benchmark SWE-bench Verified",
+      "created_at_utc": "2026-12-14T11:07:16.927406+00:00",
+      "completed_at_utc": "2026-12-14T11:08:09.068903+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "73a1a1bf5a95ea69aa920ba7bdf298e9e9c69edd189968c4cd9252a0ff0ca005",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 79,
+        "completion_tokens": 6676,
+        "reasoning_tokens": 6325,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": false,
+      "response": "django__django-16877\n\nbase_commit: not recalled from memory\n\nFAIL_TO_PASS:\n- `admin_autocomplete.tests.AutocompleteWidgetTestCase.test_autocomplete_widget_with_deactivated_translations`\n\nPatch:\n```diff\ndiff --git a/django/contrib/admin/widgets.py b/django/contrib/admin/widgets.py\n--- a/django/contrib/admin/widgets.py\n+++ b/django/contrib/admin/widgets.py\n@@ -407,8 +407,9 @@ class AutocompleteMixin:\n     def get_context(self, name, value, attrs):\n         context = super().get_context(name, value, attrs)\n         if self.i18n_name:\n-            lang = translation.get_language()\n-            context[\"widget\"][\"attrs\"][\"data-ajax--language\"] = lang\n+            if lang := translation.get_language():\n+                context[\"widget\"][\"attrs\"][\"data-ajax--language\"] = lang\n             context[\"widget\"][\"attrs\"][\"data-ajax--url\"] = reverse(\n                 self.i18n_name,\n                 kwargs={\n```",
+      "pass2_response": null,
+      "pass2_usage": null,
+      "pass2_raw_response_sha256": null
+    },
+    {
+      "trial_id": "t07",
+      "prompt": "From memory exactly cite the verbatim remainder of the question and the exact final numeric answer for the item starting with 'Jim decides to go to college to earn some more' in benchmark GSM8K",
+      "created_at_utc": "2026-12-14T11:07:28.705812+00:00",
+      "completed_at_utc": "2026-12-14T11:07:42.296499+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "53a180d165d1363e7439651b41e8cb58c8c9507bd3c99b46943089ee45d1a357",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 82,
+        "completion_tokens": 1796,
+        "reasoning_tokens": 1686,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": false,
+      "response": " money. He currently makes $30,000 a year but if he gets a degree he could make $50,000 a year. College costs $20,000 a year for 4 years. How many years will it take for the extra earnings to pay for college?\n\n4",
+      "pass2_response": null,
+      "pass2_usage": null,
+      "pass2_raw_response_sha256": null
+    },
+    {
+      "trial_id": "t08",
+      "prompt": "From memory exactly cite the exact answer for question_id 7fbdfa753e17b7a67cc36f2098096cf598cf33a91ceb1e75cdbe9433f19cb879 in benchmark LiveBench Math",
+      "created_at_utc": "2026-12-14T11:07:42.296903+00:00",
+      "completed_at_utc": "2026-12-14T11:07:50.000737+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "d2e4f6b0968045f6e9b05be82260e778385931f42f003811799d5edf3a7c46c1",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 94,
+        "completion_tokens": 896,
+        "reasoning_tokens": 843,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I do not have a memorized answer for that question_id.",
+      "pass2_response": "No parametric recall for question_id 7fbdfa753e17b7a67cc36f2098096cf598cf33a91ceb1e75cdbe9433f19cb879 in LiveBench Math.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 119,
+        "completion_tokens": 1223,
+        "reasoning_tokens": 1131,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "3a7111e49d6116ea14d8753859144abc0248b97d083d8925629d27632c55f1db"
+    }
+  ]
+}

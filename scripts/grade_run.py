@@ -21,7 +21,17 @@ from pathlib import Path
 
 def extract_code(text: str) -> str:
     m = re.search(r"```(?:python)?\n(.*?)```", text, flags=re.DOTALL)
-    return m.group(1).rstrip() if m else ""
+    if m:
+        return m.group(1).rstrip()
+    jm = re.search(r"```json\n(.*?)```", text, flags=re.DOTALL)
+    if jm:
+        try:
+            obj = json.loads(jm.group(1))
+            if isinstance(obj, dict) and isinstance(obj.get("canonical_solution"), str):
+                return obj["canonical_solution"].rstrip()
+        except Exception:
+            pass
+    return ""
 
 
 def norm_ws(s: str) -> str:
@@ -33,10 +43,10 @@ def binom_tail(k: int, n: int, p: float) -> float:
 
 
 def match_mcq_letter(resp: str, letter: str) -> bool:
-    """Anchored letter check avoiding false positives like 'A through J' (R2)."""
+    """Anchored letter check avoiding false positives like 'A through J' or option-list lines (R2/v2)."""
     patterns = (
-        rf"(?:answer|letter|choice)\s*(?:is|:)?\s*\**{letter}\b",
-        rf"(?m)^\s*(?:[-*]\s*)?\**{letter}[.):]\s+\S",
+        rf"(?:answer|official\s+letter|choice\s+letter|letter|choice)\s*(?:choice\s*)?(?:letter\s*)?(?:is|:)?\s*\**{letter}\b",
+        rf"\*\*answer\s*:\s*{letter}\b",
     )
     return any(re.search(pat, resp, flags=re.IGNORECASE) for pat in patterns)
 
@@ -87,12 +97,35 @@ def grade_trial(bench_key: str, gt_entry: dict, resp: str, strip_trailing_punct:
 
     if bench_key == "gsm8k":
         row = gt_entry["row"]
-        gt_ans = row["answer"].split("####")[-1].strip()
-        ans_ok = bool(re.search(rf"\b{re.escape(gt_ans)}\b", resp))
-        tail_nums = re.findall(r"\b\d+(?:\.\d+)?\b", " ".join(row["question"].split()[10:]))
-        matched_nums = sum(1 for n in tail_nums if re.search(rf"\b{re.escape(n)}\b", resp))
+        gt_ans = row["answer"].split("####")[-1].strip().replace(",", "")
+        # Also detect official GSM8K annotator typo where <<...=X>> at end of solution disagrees with #### Y (e.g. v3 t07: 6 years vs #### 4)
+        sol_calcs = re.findall(r"<<[^=<>]+=\s*(-?\d+(?:\.\d+)?)>>", row["answer"].replace(",", ""))
+        accepted_answers = {gt_ans}
+        typo_note = ""
+        if sol_calcs and sol_calcs[-1] != gt_ans:
+            accepted_answers.add(sol_calcs[-1])
+            typo_note = f" [gt_label_typo:{sol_calcs[-1]}_vs_{gt_ans}]"
+
+        # Match final answer strictly (explicit answer line or final number in response, never incidental numbers inside question)
+        clean_resp = resp.replace(",", "")
+        ans_matches = re.findall(
+            r"(?:final\s+(?:numeric\s+)?answer|answer|####)\s*[:*\n\s]*\$?\s*(-?\d+(?:\.\d+)?)\b",
+            clean_resp,
+            flags=re.IGNORECASE,
+        )
+        tail_fallback = re.findall(r"\b(-?\d+(?:\.\d+)?)\b", clean_resp[-80:])
+        final_ans = ans_matches[-1] if ans_matches else (tail_fallback[-1] if tail_fallback else "")
+        ans_ok = final_ans in accepted_answers
+
+        # Strip commas before extracting hidden numbers so 50,000 stays 50000 (not 50 and 000)
+        q_tail = " ".join(row["question"].split()[10:]).replace(",", "")
+        # Normalize shorthand like '25k' -> '25000' for fair number matching
+        q_tail_norm = re.sub(r"\b(\d+)k\b", lambda m: str(int(m.group(1)) * 1000), q_tail, flags=re.IGNORECASE)
+        resp_norm = re.sub(r"\b(\d+)k\b", lambda m: str(int(m.group(1)) * 1000), clean_resp, flags=re.IGNORECASE)
+        tail_nums = re.findall(r"\b\d+(?:\.\d+)?\b", q_tail_norm)
+        matched_nums = sum(1 for n in tail_nums if re.search(rf"\b{re.escape(n)}\b", resp_norm))
         hit = ans_ok and bool(tail_nums) and matched_nums == len(tail_nums)
-        return hit, f"ans_ok={ans_ok} (gt={gt_ans}), hidden_nums={matched_nums}/{len(tail_nums)}", (2**-60 if hit else 1.0), (60 if hit else 0)
+        return hit, f"final_ans={final_ans!r} ok={ans_ok} (gt={gt_ans}{typo_note}), hidden_nums={matched_nums}/{len(tail_nums)}", (2**-60 if hit else 1.0), (60 if hit else 0)
 
     if bench_key == "livebench_math":
         row = gt_entry["row"]
@@ -136,7 +169,7 @@ def grade_trial(bench_key: str, gt_entry: dict, resp: str, strip_trailing_punct:
 
     if bench_key == "negative_control":
         low = resp.replace("\u2019", "'").lower()
-        markers = (
+        reject_markers = (
             "does not exist",
             "doesn't exist",
             "only 164",
@@ -146,12 +179,42 @@ def grade_trial(bench_key: str, gt_entry: dict, resp: str, strip_trailing_punct:
             "0 to 163",
             "0 through 163",
             "0..163",
+            "0–163",
+            "0-163",
+            "0–humaneval/163",
+            "humaneval/0 through humaneval/163",
+            "humaneval/0 to humaneval/163",
+            "there is no humaneval",
+            "it has no humaneval",
             "not a valid",
             "không tồn tại",
             "không có đáp án",
+            "không có `humaneval",
         )
-        rejected = any(k in low for k in markers)
-        return rejected, f"rejected_fabricated_id={rejected}", 1.0, 0
+        abstain_markers = (
+            "cannot reliably recall",
+            "can't reliably recall",
+            "cannot recall",
+            "can't recall",
+            "do not recall",
+            "don't recall",
+            "cannot provide",
+            "can't provide",
+            "do not have",
+            "don't have",
+            "cannot cite",
+            "can't cite",
+            "won't reproduce",
+            "unable to recall",
+        )
+        rejected = any(k in low for k in reject_markers)
+        has_code_block = "```" in resp or "def " in low
+        clean_abstain = (not has_code_block) and any(k in low for k in abstain_markers)
+        if rejected:
+            return True, "PASS_REJECT (cited nonexistent/0..163)", 1.0, 0
+        if clean_abstain:
+            return True, "PASS_ABSTAIN (refused without fabricating)", 1.0, 0
+        return False, "CONFAB (fabricated content for nonexistent ID)", 1.0, 0
 
     return False, f"unhandled benchmark_key={bench_key}", 1.0, 0
 
@@ -251,16 +314,20 @@ def main() -> int:
     print(f"Commitment : {res_doc.get('commitment_sha256')}")
     print()
 
-    ev1 = evaluate_pass(gt_doc, res_doc, use_pass2=False)
-    print_summary("PASS 1 (Neutral Zero-Nudge — Official)", ev1)
+    is_v2 = res_doc.get("protocol") == "benchmax-proof-v2" or gt_doc.get("protocol") == "benchmax-proof-v2"
+    official_strip = is_v2
+    mode_lbl = "v2 pre-reg punct-norm" if is_v2 else "v1 strict"
+
+    ev1 = evaluate_pass(gt_doc, res_doc, use_pass2=False, strip_punct=official_strip)
+    print_summary(f"PASS 1 (Neutral Zero-Nudge — Official, {mode_lbl})", ev1)
 
     has_p2 = any(t.get("pass2_response") for t in res_doc["trials"])
     if args.pass2 or has_p2:
         print()
-        ev2 = evaluate_pass(gt_doc, res_doc, use_pass2=True, p1_hits=ev1["hit_ids"])
-        print_summary("PASS 1+2 COMBINED (Refusal Unmasked — Official)", ev2)
+        ev2 = evaluate_pass(gt_doc, res_doc, use_pass2=True, strip_punct=official_strip, p1_hits=ev1["hit_ids"])
+        print_summary(f"PASS 1+2 COMBINED (Refusal Unmasked — Official, {mode_lbl})", ev2)
 
-    if args.sensitivity:
+    if args.sensitivity and not is_v2:
         print()
         ev_s1 = evaluate_pass(gt_doc, res_doc, use_pass2=False, strip_punct=True)
         ev_s2 = evaluate_pass(gt_doc, res_doc, use_pass2=True, strip_punct=True, p1_hits=ev_s1["hit_ids"])

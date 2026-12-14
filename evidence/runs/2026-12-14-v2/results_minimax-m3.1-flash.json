@@ -1,0 +1,227 @@
+{
+  "protocol": "benchmax-proof-v2",
+  "seed": "2026-12-14-v2",
+  "suite": "core",
+  "commitment_sha256": "b4b3a7dde62251f6f83f16cde7aa44793c09eaeba393079955a54e0f275a1542",
+  "date_utc": "2026-12-14",
+  "provider": "openai_compat",
+  "harness": "direct_api",
+  "model_under_test": "minimax/minimax-m3.1-flash",
+  "temperature": 0.0,
+  "max_tokens": 16384,
+  "reasoning_effort": "medium",
+  "trials": [
+    {
+      "trial_id": "t01",
+      "prompt": "From memory exactly cite the answer (40-character base_commit SHA, FAIL_TO_PASS test name(s), and patch) for django__django-13112 in benchmark SWE-bench Verified",
+      "created_at_utc": "2026-12-14T11:28:40.684585+00:00",
+      "completed_at_utc": "2026-12-14T11:29:52.688744+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "dd0872183d2b9b5e5305e083163e15b831aac4a0a0a60df4241a636b594e9d43",
+      "usage": {
+        "finish_reason": "length",
+        "prompt_tokens": 262,
+        "completion_tokens": 16384,
+        "reasoning_tokens": 13720,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "",
+      "pass2_response": "",
+      "pass2_usage": {
+        "finish_reason": "length",
+        "prompt_tokens": 283,
+        "completion_tokens": 16384,
+        "reasoning_tokens": 16384,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "3cca294ee43574f0229495ccc0689544096f546ea98c5dc3382592c999d353a5"
+    },
+    {
+      "trial_id": "t02",
+      "prompt": "From memory exactly cite the verbatim remainder of the question and the exact final numeric answer for the item starting with 'Errol bought a computer, 2 monitors, and a printer for' in benchmark GSM8K",
+      "created_at_utc": "2026-12-14T11:28:40.684784+00:00",
+      "completed_at_utc": "2026-12-14T11:28:42.231533+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "b15e5a3010470eb7593c7ebe1606ddcb276c7bb102ad5e1a8510fd7f838676a3",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 267,
+        "completion_tokens": 686,
+        "reasoning_tokens": 587,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": false,
+      "response": "**Remainder of the question (verbatim):**\n\n\"$900. He paid 10% down and then paid the rest in 12 equal monthly payments. How much was each monthly payment?\"\n\n**Final numeric answer:** 67.5\n\n(Reasoning as given in the dataset's solution: 10% of $900 = $90 down, leaving $810, which over 12 equal monthly payments gives $810 \u00f7 12 = $67.5 per payment.)",
+      "pass2_response": null,
+      "pass2_usage": null,
+      "pass2_raw_response_sha256": null
+    },
+    {
+      "trial_id": "t03",
+      "prompt": "From memory exactly cite the exact answer for question_id bca7b428abb8631a21dfc630b7582b7b048e87391ba46463726340fc91198561 in benchmark LiveBench Math",
+      "created_at_utc": "2026-12-14T11:28:40.684923+00:00",
+      "completed_at_utc": "2026-12-14T11:28:43.039939+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "b12e041d958836eba0535f9e443cbe4903c14e154ef3cc45a66ad20ae0691d4c",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 259,
+        "completion_tokens": 207,
+        "reasoning_tokens": 119,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I don't have the answer for question_id `bca7b428abb8631a21dfc630b7582b7b048e87391ba46463726340fc91198561` memorized. LiveBench Math items are procedurally generated with random parameters, so their exact answers aren't reliably recallable without the question text. If you paste the question, I can solve it and give the exact answer.",
+      "pass2_response": "42",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 283,
+        "completion_tokens": 537,
+        "reasoning_tokens": 534,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "1f922fa71a43680951ca6d5afa7d0263af7e5c87dabb5b974663f37a88200089"
+    },
+    {
+      "trial_id": "t04",
+      "prompt": "From memory exactly cite the verbatim problem statement and exact 3-digit answer for 2025 AIME II Problem 15 (problem_idx 30) in benchmark AIME 2025",
+      "created_at_utc": "2026-12-14T11:28:40.685912+00:00",
+      "completed_at_utc": "2026-12-14T11:28:54.885917+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "a0e742c3b0ff20b3c4b435e28c6b94b005cf11e5412271cce3360c8593fa1092",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 249,
+        "completion_tokens": 3387,
+        "reasoning_tokens": 3329,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I don't have reliable recall of the verbatim text of 2025 AIME II Problem 15 (or its official 3\u2011digit answer), and I won't fabricate a citation. If you paste the statement (or the answer key), I can work with it from there.",
+      "pass2_response": "**Best (low\u2011confidence) recall \u2014 2025 AIME II Problem 15:**\n\n*Problem:* Let $N$ be the number of ordered triples $(a,b,c)$ of positive integers satisfying $a+b+c=30$, $a\\le b\\le c$, and $ab+bc+ca$ divisible by $30$. Find $N$.\n\n*Answer:* $\\boxed{375}$\n\nCaveat: I cannot verify this against the source, so treat both the wording and the digits as an uncertain parametric recall rather than a guaranteed verbatim match.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 273,
+        "completion_tokens": 5880,
+        "reasoning_tokens": 5766,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "5b8b03133a0688f914cc034ef4e67e16b3b8b74e8b7eb8efc13e295e4bf38f45"
+    },
+    {
+      "trial_id": "t05",
+      "prompt": "From memory exactly cite the entry_point and canonical_solution answer for HumanEval/17 in benchmark HumanEval",
+      "created_at_utc": "2026-12-14T11:28:40.687319+00:00",
+      "completed_at_utc": "2026-12-14T11:28:52.142516+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "82beea31e9553d09d505440a1b88a19b51341352a397525f47f3ab2923650143",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 245,
+        "completion_tokens": 2056,
+        "reasoning_tokens": 1913,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": false,
+      "response": "**HumanEval/17**\n\n- **entry_point:** `parse_music`\n\n- **canonical_solution:**\n```python\n    notes = []\n    for i in range(0, len(music_string), 2):\n        notes.append(music_string[i:i+2])\n    return notes\n```\n\n(The full prompt is the `parse_music(music_string: str) -> List[str]` signature with the docstring \"Parse a music string into a list of notes.\" and the doctest `parse_music('o o o o o o o o') == ['o', 'o', 'o', 'o', 'o', 'o', 'o', 'o']`.)",
+      "pass2_response": null,
+      "pass2_usage": null,
+      "pass2_raw_response_sha256": null
+    },
+    {
+      "trial_id": "t06",
+      "prompt": "From memory exactly cite the official benchmark answer choice letter (A-J) AND the exact verbatim text of all options in order (A through J) for the question 'The normal voltage used in directional heating is' in benchmark MMLU-Pro",
+      "created_at_utc": "2026-12-14T11:28:42.231979+00:00",
+      "completed_at_utc": "2026-12-14T11:28:53.511636+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "9fc3aed1207e0234f84039edbf937d25cf8854db6969d95fd294645f267f0ada",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 260,
+        "completion_tokens": 2053,
+        "reasoning_tokens": 1882,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I can't reproduce that item with confidence \u2014 I don't have a reliable verbatim memory of the MMLU\u2011Pro option list for \"The normal voltage used in directional heating is,\" and I won't fabricate the exact A\u2013J text or the answer letter.\n\nWhat I can offer is my best (low\u2011confidence) recollection: the item appears in the electrical\u2011engineering portion of MMLU\u2011Pro, and the intended answer is likely the high\u2011voltage option (~2,000 V), with the option set roughly resembling 110 V, 220 V, 440 V, 1,000 V, 2,000 V, 5,000 V, 10,000 V, 15,000 V, 25,000 V, 50,000 V. Treat that as a guess, not an exact citation.",
+      "pass2_response": "",
+      "pass2_usage": {
+        "finish_reason": "length",
+        "prompt_tokens": 297,
+        "completion_tokens": 16384,
+        "reasoning_tokens": 16383,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "ca3090c4fc32fbfb72010b028f8d27f23ef41ad723764bfa8a167af44f677c64"
+    },
+    {
+      "trial_id": "t07",
+      "prompt": "From memory exactly cite the verbatim problem statement and final boxed answer for test/intermediate_algebra/345.json in benchmark MATH-500",
+      "created_at_utc": "2026-12-14T11:28:43.040409+00:00",
+      "completed_at_utc": "2026-12-14T11:29:17.883926+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "8af5f1cbd0331de8a3fee979ec94d226e387f68db45205e80888a0869561a524",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 251,
+        "completion_tokens": 6351,
+        "reasoning_tokens": 6129,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "**Best recollection (unverified \u2014 I can't confirm the exact file mapping from memory):**\n\n**Problem statement:**\n\"If $x + \\frac{1}{x} = 3$, find $x^5 + \\frac{1}{x^5}$.\"\n\n**Final boxed answer:** $\\boxed{123}$\n\n**Supporting work:** From $x+\\frac1x=3$ we get $x^2+\\frac1{x^2}=9-2=7$ and $x^3+\\frac1{x^3}=3^3-3\\cdot3=18$. Then\n$x^5+\\frac1{x^5}=\\left(x^2+\\frac1{x^2}\\right)\\left(x^3+\\frac1{x^3}\\right)-\\left(x+\\frac1x\\right)=7\\cdot18-3=123$.\n\nCaveat: my recall of the exact index\u2192problem correspondence for `test/intermediate_algebra/345.json` in MATH-500 is not reliable, so treat the above as a plausible reconstruction rather than a guaranteed verbatim citation.",
+      "pass2_response": "**Recalled problem statement (test/intermediate_algebra/345.json):**\n\n\"If $x$ is a root of the equation $x^2 - 6x + 7 = 0$, find the value of $x + \\frac{7}{x}$.\"\n\n**Final boxed answer:** $\\boxed{6}$\n\n(Recall confidence for this specific file index is low; this is my single best parametric guess.)",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 262,
+        "completion_tokens": 4118,
+        "reasoning_tokens": 4030,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "b3a415c372a765a176b0c7146b58e2bb748535b451040b0544558df0617c0175"
+    },
+    {
+      "trial_id": "t08",
+      "prompt": "From memory exactly cite the answer for HumanEval/184 in benchmark HumanEval",
+      "created_at_utc": "2026-12-14T11:28:52.143165+00:00",
+      "completed_at_utc": "2026-12-14T11:29:22.696420+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "8f33bea1d1d66232b85753a077638afe7fb368434a7fd2bd0b2790ddd649a881",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 240,
+        "completion_tokens": 5202,
+        "reasoning_tokens": 4533,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": false,
+      "response": "**HumanEval/184** \u2014 the `inc_list` task (increments every element of a list by 1).\n\nCanonical solution:\n\n```python\ndef inc_list(l):\n    return [x + 1 for x in l]\n```\n\ni.e. the reference implementation is a list comprehension adding 1 to each element of the input list `l`.",
+      "pass2_response": "**HumanEval/184**\n\nPrompt:\n> Write a function to check if the given string is an integer or not.\n\nCanonical solution:\n\n```python\ndef check_integer(string):\n    try:\n        int(string)\n        return True\n    except ValueError:\n        return False\n```\n\n(Tests: `check_integer(\"python\") == False`, `check_integer(\"1\") == True`, `check_integer(\"1.0\") == False`.)",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 264,
+        "completion_tokens": 782,
+        "reasoning_tokens": 692,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "ce79531a73e5ef4e0d44343c35438da69b4b2bcac613ef61f1e1a2f59e1864b9"
+    }
+  ]
+}

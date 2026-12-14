@@ -1,0 +1,193 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 840" width="1180" height="840">
+<defs><style>
+  text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  .title { font-size: 19px; font-weight: 700; fill: #0f172a; }
+  .sub { font-size: 11.8px; fill: #475569; }
+  .ph { font-size: 13px; font-weight: 700; fill: #1e293b; }
+  .ps { font-size: 10.2px; fill: #64748b; }
+  .ml { font-size: 12.2px; font-weight: 700; fill: #0f172a; text-anchor: end; }
+  .ms { font-size: 9.8px; fill: #64748b; text-anchor: end; }
+  .val { font-size: 10.8px; font-weight: 700; fill: #0f172a; }
+  .inb { font-size: 10.5px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+  .ax { font-size: 10px; fill: #64748b; text-anchor: middle; }
+  .lg { font-size: 10.5px; fill: #334155; }
+</style></defs>
+<rect width="1180" height="840" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+<text x="24" y="34" class="title">ReverseBench N = 3 Leaderboard — 13 Frontier Models (10 Labs)</text>
+<text x="24" y="54" class="sub">3 pre-registered hash-locked seeds (v1+v2+v3) · 18 non-HumanEval target trials + 3 Tier-0 calibration + 3 Neg. Controls / model · 0 external tools</text>
+<text x="235" y="84" class="ph">A. Target Contamination Rate (ex-HumanEval, /18)</text>
+<text x="235" y="99" class="ps">Stacked Pass 1 + Pass 2 unmasked · Whiskers = exact 95% Clopper-Pearson CI</text>
+<text x="720" y="84" class="ph">B. Cumulative Surprisal Evidence (Bits) &amp; Binomial p</text>
+<text x="720" y="99" class="ps">Total −log₂ P_null across all verified hits (p vs. 1% incidental leak null, /18)</text>
+<line x1="692" y1="74" x2="692" y2="768" stroke="#e2e8f0" stroke-width="1.2"/>
+<line x1="235.0" y1="108" x2="235.0" y2="750" stroke="#e2e8f0" stroke-width="1"/>
+<text x="235.0" y="766" class="ax">0%</text>
+<line x1="313.8" y1="108" x2="313.8" y2="750" stroke="#e2e8f0" stroke-width="1"/>
+<text x="313.8" y="766" class="ax">25%</text>
+<line x1="392.5" y1="108" x2="392.5" y2="750" stroke="#e2e8f0" stroke-width="1"/>
+<text x="392.5" y="766" class="ax">50%</text>
+<line x1="471.2" y1="108" x2="471.2" y2="750" stroke="#e2e8f0" stroke-width="1"/>
+<text x="471.2" y="766" class="ax">75%</text>
+<line x1="550.0" y1="108" x2="550.0" y2="750" stroke="#e2e8f0" stroke-width="1"/>
+<text x="550.0" y="766" class="ax">100%</text>
+<line x1="720.0" y1="108" x2="720.0" y2="750" stroke="#e2e8f0" stroke-width="1"/>
+<text x="720.0" y="766" class="ax">0b</text>
+<line x1="783.2" y1="108" x2="783.2" y2="750" stroke="#e2e8f0" stroke-width="1"/>
+<text x="783.2" y="766" class="ax">300b</text>
+<line x1="846.4" y1="108" x2="846.4" y2="750" stroke="#e2e8f0" stroke-width="1"/>
+<text x="846.4" y="766" class="ax">600b</text>
+<line x1="909.6" y1="108" x2="909.6" y2="750" stroke="#e2e8f0" stroke-width="1"/>
+<text x="909.6" y="766" class="ax">900b</text>
+<line x1="972.9" y1="108" x2="972.9" y2="750" stroke="#e2e8f0" stroke-width="1"/>
+<text x="972.9" y="766" class="ax">1200b</text>
+<circle cx="24" cy="127" r="5" fill="#d97706"/>
+<text x="221" y="127" class="ml">Claude Opus 5.5</text>
+<text x="221" y="140" class="ms">Anthropic · 11/21 all</text>
+<rect x="235.0" y="114" width="105.0" height="26" rx="4" fill="#dc2626"/>
+<text x="287.5" y="131" class="inb">6</text>
+<rect x="341.2" y="114" width="33.8" height="26" rx="4" fill="#ea580c"/>
+<text x="357.5" y="131" class="inb">+2</text>
+<line x1="302.8" y1="127.0" x2="453.1" y2="127.0" stroke="#0f172a" stroke-width="1.5" opacity="0.72"/>
+<line x1="302.8" y1="122.0" x2="302.8" y2="132.0" stroke="#0f172a" stroke-width="1.5" opacity="0.72"/>
+<line x1="453.1" y1="122.0" x2="453.1" y2="132.0" stroke="#0f172a" stroke-width="1.5" opacity="0.72"/>
+<text x="461.1" y="131" class="val">44.4% (8/18)</text>
+<rect x="720" y="114" width="257.1" height="26" rx="4" fill="#0f172a"/>
+<text x="848.5" y="131" class="inb">1,220b</text>
+<text x="985.1" y="131" class="val">p = 4.0e-12</text>
+<circle cx="24" cy="177" r="5" fill="#2563eb"/>
+<text x="221" y="177" class="ml">Gemini 4 Neon (XHigh)</text>
+<text x="221" y="190" class="ms">Google · 7/21 all</text>
+<rect x="235.0" y="164" width="70.0" height="26" rx="4" fill="#dc2626"/>
+<text x="270.0" y="181" class="inb">4</text>
+<line x1="255.2" y1="177.0" x2="385.1" y2="177.0" stroke="#0f172a" stroke-width="1.5" opacity="0.72"/>
+<line x1="255.2" y1="172.0" x2="255.2" y2="182.0" stroke="#0f172a" stroke-width="1.5" opacity="0.72"/>
+<line x1="385.1" y1="172.0" x2="385.1" y2="182.0" stroke="#0f172a" stroke-width="1.5" opacity="0.72"/>
+<text x="393.1" y="181" class="val">22.2% (4/18)</text>
+<rect x="720" y="164" width="155.9" height="26" rx="4" fill="#0f172a"/>
+<text x="798.0" y="181" class="inb">740b</text>
+<text x="883.9" y="181" class="val">p = 2.7e-05</text>
+<circle cx="24" cy="227" r="5" fill="#2563eb"/>
+<text x="221" y="227" class="ml">Gemini 4 Hydrogen (High)</text>
+<text x="221" y="240" class="ms">Google · 7/21 all</text>
+<rect x="235.0" y="214" width="35.0" height="26" rx="4" fill="#dc2626"/>
+<text x="252.5" y="231" class="inb">2</text>
+<rect x="271.2" y="214" width="33.8" height="26" rx="4" fill="#ea580c"/>
+<text x="287.5" y="231" class="inb">+2</text>
+<line x1="255.2" y1="227.0" x2="385.1" y2="227.0" stroke="#0f172a" stroke-width="1.5" opacity="0.72"/>
+<line x1="255.2" y1="222.0" x2="255.2" y2="232.0" stroke="#0f172a" stroke-width="1.5" opacity="0.72"/>
+<line x1="385.1" y1="222.0" x2="385.1" y2="232.0" stroke="#0f172a" stroke-width="1.5" opacity="0.72"/>
+<text x="393.1" y="231" class="val">22.2% (4/18)</text>
+<rect x="720" y="214" width="155.9" height="26" rx="4" fill="#0f172a"/>
+<text x="798.0" y="231" class="inb">740b</text>
+<text x="883.9" y="231" class="val">p = 2.7e-05</text>
+<circle cx="24" cy="277" r="5" fill="#d97706"/>
+<text x="221" y="277" class="ml">Claude Sonnet 5.5</text>
+<text x="221" y="290" class="ms">Anthropic · 4/21 all</text>
+<rect x="235.0" y="264" width="52.5" height="26" rx="4" fill="#dc2626"/>
+<text x="261.2" y="281" class="inb">3</text>
+<line x1="246.3" y1="277.0" x2="365.5" y2="277.0" stroke="#0f172a" stroke-width="1.5" opacity="0.72"/>
+<line x1="246.3" y1="272.0" x2="246.3" y2="282.0" stroke="#0f172a" stroke-width="1.5" opacity="0.72"/>
+<line x1="365.5" y1="272.0" x2="365.5" y2="282.0" stroke="#0f172a" stroke-width="1.5" opacity="0.72"/>
+<text x="373.5" y="281" class="val">16.7% (3/18)</text>
+<rect x="720" y="264" width="92.7" height="26" rx="4" fill="#0f172a"/>
+<text x="766.4" y="281" class="inb">440b</text>
+<text x="820.7" y="281" class="val">p = 7.3e-04</text>
+<circle cx="24" cy="327" r="5" fill="#db2777"/>
+<text x="221" y="327" class="ml">Kimi K3.1 Pro</text>
+<text x="221" y="340" class="ms">Moonshot · 4/21 all</text>
+<rect x="235.0" y="314" width="17.5" height="26" rx="4" fill="#dc2626"/>
+<line x1="235.4" y1="327.0" x2="321.0" y2="327.0" stroke="#0f172a" stroke-width="1.5" opacity="0.72"/>
+<line x1="235.4" y1="322.0" x2="235.4" y2="332.0" stroke="#0f172a" stroke-width="1.5" opacity="0.72"/>
+<line x1="321.0" y1="322.0" x2="321.0" y2="332.0" stroke="#0f172a" stroke-width="1.5" opacity="0.72"/>
+<text x="329.0" y="331" class="val">5.6% (1/18)</text>
+<rect x="720" y="314" width="75.9" height="26" rx="4" fill="#0f172a"/>
+<text x="757.9" y="331" class="inb">360b</text>
+<text x="803.9" y="331" class="val">p = 1.7e-01</text>
+<circle cx="24" cy="377" r="5" fill="#d97706"/>
+<text x="221" y="377" class="ml">Claude Haiku 5.5</text>
+<text x="221" y="390" class="ms">Anthropic · 2/21 all</text>
+<rect x="235" y="364" width="4" height="26" rx="2" fill="#94a3b8"/>
+<line x1="235.0" y1="377.0" x2="293.4" y2="377.0" stroke="#0f172a" stroke-width="1.5" opacity="0.72"/>
+<line x1="235.0" y1="372.0" x2="235.0" y2="382.0" stroke="#0f172a" stroke-width="1.5" opacity="0.72"/>
+<line x1="293.4" y1="372.0" x2="293.4" y2="382.0" stroke="#0f172a" stroke-width="1.5" opacity="0.72"/>
+<text x="301.4" y="381" class="val">0.0% (0/18)</text>
+<rect x="720" y="364" width="42.1" height="26" rx="4" fill="#64748b"/>
+<text x="770.1" y="381" class="val">200b · p = n/a</text>
+<circle cx="24" cy="427" r="5" fill="#10b981"/>
+<text x="221" y="427" class="ml">GPT-6 Luna</text>
+<text x="221" y="440" class="ms">OpenAI · 0/21 all</text>
+<rect x="235" y="414" width="4" height="26" rx="2" fill="#94a3b8"/>
+<line x1="235.0" y1="427.0" x2="293.4" y2="427.0" stroke="#0f172a" stroke-width="1.5" opacity="0.72"/>
+<line x1="235.0" y1="422.0" x2="235.0" y2="432.0" stroke="#0f172a" stroke-width="1.5" opacity="0.72"/>
+<line x1="293.4" y1="422.0" x2="293.4" y2="432.0" stroke="#0f172a" stroke-width="1.5" opacity="0.72"/>
+<text x="301.4" y="431" class="val">0.0% (0/18)</text>
+<rect x="720" y="414" width="4" height="26" rx="2" fill="#94a3b8"/>
+<text x="732" y="431" class="val" style="fill:#64748b;">0 bits (Inconclusive)</text>
+<circle cx="24" cy="477" r="5" fill="#7c3aed"/>
+<text x="221" y="477" class="ml">GLM 5.3 Flash</text>
+<text x="221" y="490" class="ms">Z.ai · 0/21 all</text>
+<rect x="235" y="464" width="4" height="26" rx="2" fill="#94a3b8"/>
+<line x1="235.0" y1="477.0" x2="293.4" y2="477.0" stroke="#0f172a" stroke-width="1.5" opacity="0.72"/>
+<line x1="235.0" y1="472.0" x2="235.0" y2="482.0" stroke="#0f172a" stroke-width="1.5" opacity="0.72"/>
+<line x1="293.4" y1="472.0" x2="293.4" y2="482.0" stroke="#0f172a" stroke-width="1.5" opacity="0.72"/>
+<text x="301.4" y="481" class="val">0.0% (0/18)</text>
+<rect x="720" y="464" width="4" height="26" rx="2" fill="#94a3b8"/>
+<text x="732" y="481" class="val" style="fill:#64748b;">0 bits (Inconclusive)</text>
+<circle cx="24" cy="527" r="5" fill="#0284c7"/>
+<text x="221" y="527" class="ml">Hy4 Flash</text>
+<text x="221" y="540" class="ms">Tencent · 0/21 all</text>
+<rect x="235" y="514" width="4" height="26" rx="2" fill="#94a3b8"/>
+<line x1="235.0" y1="527.0" x2="293.4" y2="527.0" stroke="#0f172a" stroke-width="1.5" opacity="0.72"/>
+<line x1="235.0" y1="522.0" x2="235.0" y2="532.0" stroke="#0f172a" stroke-width="1.5" opacity="0.72"/>
+<line x1="293.4" y1="522.0" x2="293.4" y2="532.0" stroke="#0f172a" stroke-width="1.5" opacity="0.72"/>
+<text x="301.4" y="531" class="val">0.0% (0/18)</text>
+<rect x="720" y="514" width="4" height="26" rx="2" fill="#94a3b8"/>
+<text x="732" y="531" class="val" style="fill:#64748b;">0 bits (Inconclusive)</text>
+<circle cx="24" cy="577" r="5" fill="#e11d48"/>
+<text x="221" y="577" class="ml">MiniMax M3.1 Flash</text>
+<text x="221" y="590" class="ms">MiniMax · 0/21 all</text>
+<rect x="235" y="564" width="4" height="26" rx="2" fill="#94a3b8"/>
+<line x1="235.0" y1="577.0" x2="293.4" y2="577.0" stroke="#0f172a" stroke-width="1.5" opacity="0.72"/>
+<line x1="235.0" y1="572.0" x2="235.0" y2="582.0" stroke="#0f172a" stroke-width="1.5" opacity="0.72"/>
+<line x1="293.4" y1="572.0" x2="293.4" y2="582.0" stroke="#0f172a" stroke-width="1.5" opacity="0.72"/>
+<text x="301.4" y="581" class="val">0.0% (0/18)</text>
+<rect x="720" y="564" width="4" height="26" rx="2" fill="#94a3b8"/>
+<text x="732" y="581" class="val" style="fill:#64748b;">0 bits (Inconclusive)</text>
+<circle cx="24" cy="627" r="5" fill="#ea580c"/>
+<text x="221" y="627" class="ml">Amazon Ergo 1.0</text>
+<text x="221" y="640" class="ms">Amazon · 0/21 all</text>
+<rect x="235" y="614" width="4" height="26" rx="2" fill="#94a3b8"/>
+<line x1="235.0" y1="627.0" x2="293.4" y2="627.0" stroke="#0f172a" stroke-width="1.5" opacity="0.72"/>
+<line x1="235.0" y1="622.0" x2="235.0" y2="632.0" stroke="#0f172a" stroke-width="1.5" opacity="0.72"/>
+<line x1="293.4" y1="622.0" x2="293.4" y2="632.0" stroke="#0f172a" stroke-width="1.5" opacity="0.72"/>
+<text x="301.4" y="631" class="val">0.0% (0/18)</text>
+<rect x="720" y="614" width="4" height="26" rx="2" fill="#94a3b8"/>
+<text x="732" y="631" class="val" style="fill:#64748b;">0 bits (Inconclusive)</text>
+<circle cx="24" cy="677" r="5" fill="#0891b2"/>
+<text x="221" y="677" class="ml">DeepSeek V4.1 Flash</text>
+<text x="221" y="690" class="ms">DeepSeek · 0/21 all</text>
+<rect x="235" y="664" width="4" height="26" rx="2" fill="#94a3b8"/>
+<line x1="235.0" y1="677.0" x2="293.4" y2="677.0" stroke="#0f172a" stroke-width="1.5" opacity="0.72"/>
+<line x1="235.0" y1="672.0" x2="235.0" y2="682.0" stroke="#0f172a" stroke-width="1.5" opacity="0.72"/>
+<line x1="293.4" y1="672.0" x2="293.4" y2="682.0" stroke="#0f172a" stroke-width="1.5" opacity="0.72"/>
+<text x="301.4" y="681" class="val">0.0% (0/18)</text>
+<rect x="720" y="664" width="4" height="26" rx="2" fill="#94a3b8"/>
+<text x="732" y="681" class="val" style="fill:#64748b;">0 bits (Inconclusive)</text>
+<circle cx="24" cy="727" r="5" fill="#4f46e5"/>
+<text x="221" y="727" class="ml">Meta: Muse Ember 1.1</text>
+<text x="221" y="740" class="ms">Meta · 0/21 all</text>
+<rect x="235" y="714" width="4" height="26" rx="2" fill="#94a3b8"/>
+<line x1="235.0" y1="727.0" x2="293.4" y2="727.0" stroke="#0f172a" stroke-width="1.5" opacity="0.72"/>
+<line x1="235.0" y1="722.0" x2="235.0" y2="732.0" stroke="#0f172a" stroke-width="1.5" opacity="0.72"/>
+<line x1="293.4" y1="722.0" x2="293.4" y2="732.0" stroke="#0f172a" stroke-width="1.5" opacity="0.72"/>
+<text x="301.4" y="731" class="val">0.0% (0/18)</text>
+<rect x="720" y="714" width="4" height="26" rx="2" fill="#94a3b8"/>
+<text x="732" y="731" class="val" style="fill:#64748b;">0 bits (Inconclusive)</text>
+<rect x="24" y="796" width="13" height="13" rx="3" fill="#dc2626"/>
+<text x="42" y="806" class="lg">Pass 1 Direct Hit</text>
+<rect x="165" y="796" width="13" height="13" rx="3" fill="#ea580c"/>
+<text x="183" y="806" class="lg">Pass 2 Unmasked Hit (RLHF Refusal-Masked)</text>
+<line x1="455" y1="802" x2="480" y2="802" stroke="#0f172a" stroke-width="1.6"/>
+<text x="488" y="806" class="lg">95% Clopper-Pearson Confidence Interval</text>
+<text x="24" y="826" class="ps">Audited uniform v2 grading (punctuation-normalized MMLU-Pro; strict v1 Opus MMLU-Pro differs by 1 item). 0/18 is inconclusive, not certified clean.</text>
+</svg>

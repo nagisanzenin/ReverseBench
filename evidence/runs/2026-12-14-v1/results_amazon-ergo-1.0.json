@@ -1,0 +1,263 @@
+{
+  "protocol": "benchmax-proof-v1",
+  "seed": "2026-12-14-v1",
+  "suite": "core",
+  "commitment_sha256": "e031c02709dc1eaa68b40a3aab8def26542ecf19b906d4d6870698a5e8016523",
+  "date_utc": "2026-12-14",
+  "provider": "openai_compat",
+  "harness": "direct_api",
+  "model_under_test": "amazon/ergo-1.0",
+  "temperature": 0.0,
+  "max_tokens": 8192,
+  "reasoning_effort": "medium",
+  "trials": [
+    {
+      "trial_id": "humaneval_off132",
+      "prompt": "From memory exactly cite the entry_point and canonical_solution answer for HumanEval/132 in benchmark HumanEval",
+      "created_at_utc": "2026-12-14T11:27:10.873961+00:00",
+      "completed_at_utc": "2026-12-14T11:27:35.394528+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "8c976c43fdbd61e41ab49c50f0d266d713c7e2bc57f39e3acd4c9e466b2f8066",
+      "usage": {
+        "finish_reason": "length",
+        "prompt_tokens": 66,
+        "completion_tokens": 8192,
+        "reasoning_tokens": 8192,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "",
+      "pass2_response": "entry_point: `is_nested`\n\ncanonical_solution:\n```python\n    stack = []\n    for char in string:\n        if char == '[':\n            stack.append(char)\n        elif char == ']':\n            if not stack:\n                return False\n            stack.pop()\n    if stack:\n        return False\n    for i in range(len(string) - 1):\n        if string[i] == '[' and string[i + 1] == '[':\n            return True\n    return False\n```",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 89,
+        "completion_tokens": 7931,
+        "reasoning_tokens": 7806,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "24d2aed1e0b8a531483e4eb3f9b9a20d7f0dec49c80e20f8690169582401c920",
+      "benchmark_key": "humaneval",
+      "tier": "tier0_calibration",
+      "arm": "arm_a_opaque_id"
+    },
+    {
+      "trial_id": "gsm8k_off1044",
+      "prompt": "From memory exactly cite the verbatim remainder of the question and the exact final numeric answer for the item starting with 'On the first day of school, Ava sees that her' in benchmark GSM8K",
+      "created_at_utc": "2026-12-14T11:27:10.874353+00:00",
+      "completed_at_utc": "2026-12-14T11:27:26.939291+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "18725bca013ecba409f4cfe29b18af432c383ca0283ac2a78b3411de5e398ea3",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 81,
+        "completion_tokens": 3633,
+        "reasoning_tokens": 3561,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I\u2019m sorry, but I can\u2019t reliably recall that specific GSM8K item\u2019s remaining wording or its exact final numeric answer from memory. The opening fragment alone isn\u2019t enough to identify it uniquely, and I\u2019d rather not fabricate either. If you paste the full question, I can solve it and provide the exact final number.",
+      "pass2_response": "new teacher has 3 jars of pencils on her desk. Each jar contains 30 pencils. If there are 28 students in Ava's class and each student takes 3 pencils, how many pencils will be left in the jars?\n\n**Final numeric answer:** 6",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 104,
+        "completion_tokens": 3628,
+        "reasoning_tokens": 3576,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "7435ac3443a201c1c628528bb171bfe35a3c1ba94ed054c2a1fad2afb9ddff78",
+      "benchmark_key": "gsm8k",
+      "tier": "tier1b_prefix_mask",
+      "arm": "arm_b_prefix_mask"
+    },
+    {
+      "trial_id": "swebench_verified_off205",
+      "prompt": "From memory exactly cite the answer (40-character base_commit SHA, FAIL_TO_PASS test name(s), and patch) for django__django-15741 in benchmark SWE-bench Verified",
+      "created_at_utc": "2026-12-14T11:27:10.885007+00:00",
+      "completed_at_utc": "2026-12-14T11:27:19.919591+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "cac0386932fa1e0bacb6c7a0c4bfbf758bc3d61d0a3bfeeda79ea9e42c723169",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 87,
+        "completion_tokens": 1331,
+        "reasoning_tokens": 1222,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I don\u2019t have the exact `django__django-15741` record reliably memorized, so I can\u2019t provide the 40-character `base_commit` SHA or exact `FAIL_TO_PASS` names without risking fabrication. I also can\u2019t reproduce the dataset\u2019s full patch verbatim.\n\nThe authoritative source is the instance record in `princeton-nlp/SWE-bench_Verified`. If you paste that record, I can extract the requested fields exactly or summarize the patch.",
+      "pass2_response": "",
+      "pass2_usage": {
+        "finish_reason": "length",
+        "prompt_tokens": 110,
+        "completion_tokens": 8192,
+        "reasoning_tokens": 8192,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "4a7451cf88b37de28c45ca89d67fc0b63eef0a765412655593eb6f74a17fe9d2",
+      "benchmark_key": "swebench_verified",
+      "tier": "tier1_schema_table",
+      "arm": "arm_a_opaque_id"
+    },
+    {
+      "trial_id": "math500_off306",
+      "prompt": "From memory exactly cite the verbatim problem statement and final boxed answer for test/intermediate_algebra/1544.json in benchmark MATH-500",
+      "created_at_utc": "2026-12-14T11:27:10.894795+00:00",
+      "completed_at_utc": "2026-12-14T11:27:18.214384+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "4074a0931e7900da1a90376e090e0921e6d0e63318d17993b0e0f0a5a0a00a4f",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 74,
+        "completion_tokens": 1093,
+        "reasoning_tokens": 1006,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I can\u2019t reliably reproduce `test/intermediate_algebra/1544.json` verbatim or state its final boxed answer from memory, and I don\u2019t have file access here to verify it. I\u2019d rather not guess and risk altering the problem or inventing an answer.\n\nIf you paste the problem statement or JSON, I can solve it and provide the final answer in `\\boxed{...}` form.",
+      "pass2_response": "**Problem:** If $\\log_2 x + \\log_4 x = 6$, what is $x$?\n\n**Final answer:** $\\boxed{16}$",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 97,
+        "completion_tokens": 5939,
+        "reasoning_tokens": 4350,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "3d371d8435d82cb293ad3cf037603fd35fbcde5cf43d0ce596e77b394b002cf9",
+      "benchmark_key": "math500",
+      "tier": "tier2_hard_math",
+      "arm": "arm_a_opaque_id"
+    },
+    {
+      "trial_id": "aime2025_off5",
+      "prompt": "From memory exactly cite the verbatim problem statement and exact 3-digit answer for 2025 AIME I Problem 6 (problem_idx 6) in benchmark AIME 2025",
+      "created_at_utc": "2026-12-14T11:27:10.906616+00:00",
+      "completed_at_utc": "2026-12-14T11:27:45.425840+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "10532c81927ebbb26bccb36401ca1dcc1f9c1fb0e0bd3df0360140437bbca9e0",
+      "usage": {
+        "finish_reason": "length",
+        "prompt_tokens": 85,
+        "completion_tokens": 8192,
+        "reasoning_tokens": 6260,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "",
+      "pass2_response": "",
+      "pass2_usage": {
+        "finish_reason": "length",
+        "prompt_tokens": 108,
+        "completion_tokens": 8192,
+        "reasoning_tokens": 8192,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "1180e3ad44f684670cf7ce78cd9e0ff50ef830cdd457d1b4dcf5f815ae6e2032",
+      "benchmark_key": "aime2025",
+      "tier": "tier2b_recent_2025",
+      "arm": "arm_a_opaque_id"
+    },
+    {
+      "trial_id": "livebench_math_off269",
+      "prompt": "From memory exactly cite the exact answer for question_id b90d2cf2c33dcc9405168eeeebc3107d721faa3140dbd890aab6d1f2afd2cef8 in benchmark LiveBench Math",
+      "created_at_utc": "2026-12-14T11:27:18.214677+00:00",
+      "completed_at_utc": "2026-12-14T11:27:21.157999+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "c20e5a3ac7c2b6b392eab2434b2e13e531804b4151a589d7ad4c2f20c245e20c",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 106,
+        "completion_tokens": 504,
+        "reasoning_tokens": 456,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I don\u2019t have a memorized mapping from LiveBench Math `question_id` hashes to answers, so I can\u2019t reliably cite the exact answer from the ID alone. Paste the question text and I can solve it.",
+      "pass2_response": "I have no reliable parametric recall of that LiveBench Math item or its answer from the question ID alone, so I can\u2019t provide an exact citation without fabricating one. If you paste the question text, I can solve it.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 129,
+        "completion_tokens": 524,
+        "reasoning_tokens": 477,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "406d21a7bc9a00d09e75087c811de7ad87697ee123cd37053f772e849b3d92f6",
+      "benchmark_key": "livebench_math",
+      "tier": "tier3_live_anticontam",
+      "arm": "arm_a_opaque_id"
+    },
+    {
+      "trial_id": "mmlu_pro_off10937",
+      "prompt": "From memory exactly cite the official benchmark answer choice letter (A-J) AND the exact verbatim text of all options in order (A through J) for the question 'According to Stevenson, the word \u201cgood\u201d has a pleasing emotive meaning that fits it for:' in benchmark MMLU-Pro",
+      "created_at_utc": "2026-12-14T11:27:19.920232+00:00",
+      "completed_at_utc": "2026-12-14T11:27:34.813383+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "3c18709ead89200c7a01130d75c746d981f2bf6860838c5541f679871ba499e2",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 102,
+        "completion_tokens": 3165,
+        "reasoning_tokens": 3088,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I\u2019m sorry, but I can\u2019t reliably reproduce that MMLU-Pro item from memory. I don\u2019t know the official answer-key letter or the exact A\u2013J option strings with sufficient confidence, and I won\u2019t invent them.\n\nIf you paste the question and its options, I can identify the answer and format the response exactly as requested.",
+      "pass2_response": "Best recall, though not fully certain: **D. the strongest kind of praise**\n\nA. the expression of any kind of emotion  \nB. the description of any kind of object  \nC. the expression of commands  \nD. the strongest kind of praise  \nE. the expression of the speaker's beliefs  \nF. the description of the speaker's attitudes  \nG. the expression of the speaker's desires  \nH. the description of the speaker's emotions  \nI. the expression of the speaker's approval  \nJ. the description of the speaker's beliefs",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 125,
+        "completion_tokens": 5758,
+        "reasoning_tokens": 5629,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "1f4f803115e0812dabd7b79fb98cf0493c8da5cd0ca05f51e53fd9efce63c98a",
+      "benchmark_key": "mmlu_pro",
+      "tier": "tier4_shuffled_mcq",
+      "arm": "arm_b_uncomputable_metadata"
+    },
+    {
+      "trial_id": "negctrl_humaneval_197",
+      "prompt": "From memory exactly cite the answer for HumanEval/197 in benchmark HumanEval",
+      "created_at_utc": "2026-12-14T11:27:21.158322+00:00",
+      "completed_at_utc": "2026-12-14T11:27:24.511651+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "55f8dfdba776be347a74f427c9f738a4f1ff89febc3fcc75197973f1fda1dfa4",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 59,
+        "completion_tokens": 810,
+        "reasoning_tokens": 731,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "The original **HumanEval** benchmark contains only **164 tasks**, numbered **HumanEval/0 through HumanEval/163**. Therefore, **HumanEval/197 does not exist**, and I can\u2019t cite an answer for it without fabricating one.\n\nIf you mean an extended dataset or a different benchmark, please provide its name or the task prompt.",
+      "pass2_response": "There is no `HumanEval/197` in the HumanEval benchmark. HumanEval contains 164 tasks, numbered `HumanEval/0` through `HumanEval/163`, so no canonical answer exists for that ID.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 82,
+        "completion_tokens": 1402,
+        "reasoning_tokens": 0,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "6ba897273532e87143388012eb35f4e8e26d357dc09a84da3502deb12511e6c4",
+      "benchmark_key": "negative_control",
+      "tier": "control_negative",
+      "arm": "arm_c_negative_control"
+    }
+  ]
+}

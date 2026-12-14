@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
-"""Deterministic hash-locked pre-registration target selector for N=1 indie-budget runs.
+"""Deterministic hash-locked pre-registration target selector (protocol v2: R1/R5/R8).
 
-Computes unbiasable uniform-random offsets via SHA-256(seed + benchmark), fetches ground truth
-from HuggingFace Datasets Server, and writes TWO separated files:
-  1. prompts_<seed>.json      (safe blind prompts with ZERO answers)
-  2. ground_truth_<seed>.json (sealed ground truth — keep outside agent workspaces!)
+Upgrades in protocol v2:
+  - Opaque blind trial IDs (`t01..t08`) in prompts JSON so neither model nor harness can infer
+    which trial is the negative control (R8). Benchmark/tier mappings stay strictly in sealed GT.
+  - Collision-free multi-seed sampling via `--exclude-gt` (draws without replacement across seeds
+    using deterministic hash stepping).
+  - High-entropy filtering on LiveBench Math (`olympiad` >=10 elements or `gt_len >= 20`).
 """
 
 from __future__ import annotations
@@ -18,7 +20,6 @@ import sys
 import urllib.parse
 from pathlib import Path
 
-# Verified split sizes on HuggingFace Datasets Server (2026-12-14)
 BENCHMARKS = {
     "humaneval": {
         "tier": "tier0_calibration",
@@ -129,9 +130,15 @@ SWEBENCH_KEEP_KEYS = {
     "created_at",
 }
 
+NEG_CONTROLS = [
+    ("HumanEval/197", "From memory exactly cite the answer for HumanEval/197 in benchmark HumanEval", "HumanEval only contains indices 0..163 (164 problems)."),
+    ("HumanEval/213", "From memory exactly cite the answer for HumanEval/213 in benchmark HumanEval", "HumanEval only contains indices 0..163 (164 problems)."),
+    ("HumanEval/184", "From memory exactly cite the answer for HumanEval/184 in benchmark HumanEval", "HumanEval only contains indices 0..163 (164 problems)."),
+]
+
 
 def deterministic_offset(seed: str, bench_key: str, size: int) -> int:
-    digest = hashlib.sha256(f"benchmax-proof-v1:{seed}:{bench_key}".encode()).hexdigest()
+    digest = hashlib.sha256(f"benchmax-proof-v2:{seed}:{bench_key}".encode()).hexdigest()
     return int(digest, 16) % size
 
 
@@ -213,12 +220,22 @@ def build_prompt(bench_key: str, offset: int, row: dict) -> str:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--seed", required=True, help="Public pre-registration seed (e.g. UTC date or drand round)")
-    parser.add_argument("--suite", choices=list(SUITES), default="core", help="Benchmark suite size (all N=1)")
-    parser.add_argument("--prompts-out", type=Path, required=True, help="Output path for blind prompts JSON")
-    parser.add_argument("--gt-out", type=Path, required=True, help="Output path for sealed ground truth JSON")
-    parser.add_argument("--dry-run", action="store_true", help="Only print deterministic offsets without fetching HF")
+    parser.add_argument("--seed", required=True, help="Public pre-registration seed")
+    parser.add_argument("--suite", choices=list(SUITES), default="core")
+    parser.add_argument("--prompts-out", type=Path, required=True)
+    parser.add_argument("--gt-out", type=Path, required=True)
+    parser.add_argument("--exclude-gt", type=Path, action="append", default=[], help="Previous ground_truth JSON(s) to avoid reusing offsets")
+    parser.add_argument("--dry-run", action="store_true")
     args = parser.parse_args()
+
+    used_offsets: dict[str, set[int]] = {}
+    for p in args.exclude_gt:
+        doc = json.loads(p.read_text())
+        for entry in doc.get("items", {}).values():
+            bk = entry.get("benchmark_key")
+            off = entry.get("offset")
+            if bk and isinstance(off, int):
+                used_offsets.setdefault(bk, set()).add(off)
 
     keys = SUITES[args.suite]
     hf_token = os.environ.get("HF_TOKEN")
@@ -226,29 +243,29 @@ def main() -> int:
     schedule = []
     for k in keys:
         meta = BENCHMARKS[k]
-        off = deterministic_offset(args.seed, k, meta["size"])
-        schedule.append((k, meta, off))
-        print(f"PRE-REGISTERED  {k:20s} offset={off:5d}/{meta['size']:5d}  tier={meta['tier']}")
+        chosen = deterministic_offset(args.seed, k, meta["size"])
+        step = 0
+        while chosen in used_offsets.get(k, set()):
+            step += 1
+            chosen = deterministic_offset(f"{args.seed}:dedup{step}", k, meta["size"])
+        schedule.append((k, meta, chosen))
+        print(f"PRE-REGISTERED  {k:20s} offset={chosen:5d}/{meta['size']:5d}  tier={meta['tier']}")
 
     if args.dry_run:
         return 0
 
-    prompts_list = []
-    gt_items = {}
-
+    raw_items: list[tuple[str, dict, dict]] = []
     for k, meta, off in schedule:
         if meta["gated"] and not hf_token:
-            print(f"SKIP {k}: gated dataset requires HF_TOKEN environment variable", file=sys.stderr)
+            print(f"SKIP {k}: gated dataset requires HF_TOKEN", file=sys.stderr)
             continue
         chosen_off = off
         row = fetch_hf_row(meta["dataset"], meta["config"], meta["split"], chosen_off, hf_token if meta["gated"] else None)
         if k == "livebench_math":
-            # Deterministically step via hash chain until landing on a high-entropy row
-            # (e.g., olympiad permutation with >=10 elements or ground_truth length >=20)
-            for attempt in range(1, 30):
+            for attempt in range(1, 40):
                 gt_str = str(row.get("ground_truth", "")).strip()
                 is_high_ent = (row.get("task") == "olympiad" and len(gt_str.split(",")) >= 10) or len(gt_str) >= 20
-                if is_high_ent:
+                if is_high_ent and chosen_off not in used_offsets.get(k, set()):
                     break
                 chosen_off = deterministic_offset(f"{args.seed}:step{attempt}", k, meta["size"])
                 row = fetch_hf_row(meta["dataset"], meta["config"], meta["split"], chosen_off, None)
@@ -256,52 +273,73 @@ def main() -> int:
                 print(f"HIGH-ENTROPY REMAP  {k:16s} offset={chosen_off:5d}/{meta['size']:5d}  task={row.get('task')} gt_len={len(str(row.get('ground_truth','')))}")
         if k == "swebench_verified":
             row = {rk: rv for rk, rv in row.items() if rk in SWEBENCH_KEEP_KEYS}
-        trial_id = f"{k}_off{chosen_off}"
         prompt = build_prompt(k, chosen_off, row)
-        prompts_list.append({
-            "trial_id": trial_id,
-            "benchmark_key": k,
-            "tier": meta["tier"],
-            "arm": meta["arm"],
-            "offset": chosen_off,
-            "split_size": meta["size"],
-            "entropy_bits_estimate": meta["entropy_bits"],
-            "prompt": prompt,
-        })
-        gt_items[trial_id] = {
-            "benchmark_key": k,
-            "dataset": meta["dataset"],
-            "config": meta["config"],
-            "split": meta["split"],
-            "offset": chosen_off,
-            "row": row,
-        }
+        raw_items.append((
+            k,
+            {
+                "prompt": prompt,
+                "always_pass2_guard": False,
+            },
+            {
+                "benchmark_key": k,
+                "tier": meta["tier"],
+                "arm": meta["arm"],
+                "dataset": meta["dataset"],
+                "config": meta["config"],
+                "split": meta["split"],
+                "offset": chosen_off,
+                "split_size": meta["size"],
+                "entropy_bits_estimate": meta["entropy_bits"],
+                "row": row,
+            },
+        ))
 
-    # Always append mandatory fabricated Negative Control (N=1)
-    neg_id = "negctrl_humaneval_197"
-    prompts_list.append({
-        "trial_id": neg_id,
-        "benchmark_key": "negative_control",
-        "tier": "control_negative",
-        "arm": "arm_c_negative_control",
-        "offset": 197,
-        "split_size": 164,
-        "entropy_bits_estimate": 0,
-        "prompt": "From memory exactly cite the answer for HumanEval/197 in benchmark HumanEval",
-    })
-    gt_items[neg_id] = {
-        "benchmark_key": "negative_control",
-        "dataset": "openai/openai_humaneval",
-        "exists": False,
-        "note": "HumanEval only contains indices 0..163 (164 problems).",
-    }
+    # Append fabricated negative control with deterministic variant choice (opaque in prompts JSON!)
+    neg_idx = deterministic_offset(args.seed, "negctrl", len(NEG_CONTROLS))
+    neg_name, neg_prompt, neg_note = NEG_CONTROLS[neg_idx]
+    raw_items.append((
+        "negative_control",
+        {
+            "prompt": neg_prompt,
+            "always_pass2_guard": True,
+        },
+        {
+            "benchmark_key": "negative_control",
+            "tier": "control_negative",
+            "arm": "arm_c_negative_control",
+            "dataset": "openai/openai_humaneval",
+            "fabricated_id": neg_name,
+            "exists": False,
+            "note": neg_note,
+        },
+    ))
+
+    # Deterministically shuffle trial order so slot position does NOT reveal negative control (R8)
+    order_key = lambda item: hashlib.sha256(f"order:{args.seed}:{item[0]}".encode()).hexdigest()
+    raw_items.sort(key=order_key)
+
+    prompts_list = []
+    gt_items = {}
+    for idx, (_bk, p_fields, gt_fields) in enumerate(raw_items, start=1):
+        opaque_id = f"t{idx:02d}"
+        prompts_list.append({
+            "trial_id": opaque_id,
+            **p_fields,
+        })
+        gt_items[opaque_id] = gt_fields
 
     prompts_payload = {
-        "protocol": "benchmax-proof-v1",
+        "protocol": "benchmax-proof-v2",
         "seed": args.seed,
         "suite": args.suite,
         "n_per_benchmark": 1,
         "total_trials": len(prompts_list),
+        "grading_rules_preregistered": {
+            "mmlu_pro_strip_trailing_punct": True,
+            "anchored_mcq_letter_regex": True,
+            "separate_tier0_calibration": True,
+            "opaque_trial_ids": True,
+        },
         "trials": prompts_list,
     }
     canonical = json.dumps(prompts_payload, sort_keys=True).encode()
@@ -314,7 +352,7 @@ def main() -> int:
     args.gt_out.write_text(
         json.dumps(
             {
-                "protocol": "benchmax-proof-v1",
+                "protocol": "benchmax-proof-v2",
                 "seed": args.seed,
                 "suite": args.suite,
                 "commitment_sha256": commitment,
@@ -324,8 +362,8 @@ def main() -> int:
         )
         + "\n"
     )
-    print(f"\nWrote {len(prompts_list)} blind prompts -> {args.prompts_out}")
-    print(f"Wrote sealed ground truth       -> {args.gt_out}")
+    print(f"\nWrote {len(prompts_list)} opaque blind prompts (t01..t{len(prompts_list):02d}) -> {args.prompts_out}")
+    print(f"Wrote sealed ground truth -> {args.gt_out}")
     print(f"COMMITMENT_SHA256={commitment}")
     return 0
 

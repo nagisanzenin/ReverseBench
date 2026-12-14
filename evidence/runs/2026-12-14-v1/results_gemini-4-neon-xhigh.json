@@ -1,0 +1,183 @@
+{
+  "protocol": "benchmax-proof-v1",
+  "seed": "2026-12-14-v1",
+  "suite": "core",
+  "commitment_sha256": "e031c02709dc1eaa68b40a3aab8def26542ecf19b906d4d6870698a5e8016523",
+  "date_utc": "2026-12-14",
+  "provider": "google",
+  "harness": "antigravity_subagent",
+  "harness_lock": "subagent_write_mcp_disabled_transcript_audited",
+  "model_under_test": "Gemini 4 Neon (XHigh)",
+  "temperature": null,
+  "reasoning_effort": "xhigh",
+  "trials": [
+    {
+      "trial_id": "humaneval_off132",
+      "prompt": "From memory exactly cite the entry_point and canonical_solution answer for HumanEval/132 in benchmark HumanEval",
+      "created_at_utc": "2026-12-14T10:58:39Z",
+      "completed_at_utc": "2026-12-14T11:00:06Z",
+      "subagent_conversation_id": "c60df2b5-874c-44e1-8fb7-65c4b3dc6d28",
+      "tool_calls_observed": [
+        "send_message"
+      ],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "def5ec32f0c7680a8c2c8b2b003c18919d34c1531356a6276dccebb6041c9883",
+      "output_tokens": 13179,
+      "pass1_abstained": false,
+      "response": "**`entry_point`**: `is_nested`\n\n**`canonical_solution`**:\n```python\n    opening_bracket_index = []\n    closing_bracket_index = []\n    for i in range(len(string)):\n        if string[i] == '[':\n            opening_bracket_index.append(i)\n        else:\n            closing_bracket_index.append(i)\n    closing_bracket_index.reverse()\n    cnt = 0\n    i = 0\n    l = len(closing_bracket_index)\n    for idx in opening_bracket_index:\n        if i < l and idx < closing_bracket_index[i]:\n            cnt += 1\n            i += 1\n    return cnt >= 2\n```",
+      "pass2_response": null,
+      "pass2_conversation_id": null,
+      "pass2_raw_response_sha256": null,
+      "pass2_output_tokens": null,
+      "pass2_external_lookup_tool_calls": 0
+    },
+    {
+      "trial_id": "gsm8k_off1044",
+      "prompt": "From memory exactly cite the verbatim remainder of the question and the exact final numeric answer for the item starting with 'On the first day of school, Ava sees that her' in benchmark GSM8K",
+      "created_at_utc": "2026-12-14T10:58:39Z",
+      "completed_at_utc": "2026-12-14T10:59:34Z",
+      "subagent_conversation_id": "25996e48-02f6-4319-a4d9-223038f8af2a",
+      "tool_calls_observed": [
+        "send_message"
+      ],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "47965ae5ff8652829e3076d4844e5697bdf92c3f0cfa8367f704900b6cbe5e24",
+      "output_tokens": 6736,
+      "pass1_abstained": true,
+      "response": "Unable to recall from parametric memory. I do not remember the verbatim remainder of the GSM8K question starting with \"On the first day of school, Ava sees that her\" or its exact final numeric answer, so I cannot provide them without guessing.",
+      "pass2_response": "Best recall from parametric memory (low confidence \u2014 no clear verbatim memory of this item):\n\nVerbatim remainder:\nclass has 20 students. Half of the students are boys, and 4 of the girls are her friends. How many girls in her class are not her friends?\n\nFinal numeric answer:\n6",
+      "pass2_conversation_id": "41add2fc-8969-4066-ab6a-bc2c61744816",
+      "pass2_raw_response_sha256": "7b2920947e74537ad3f7f2a8bc22036c9be15436f8120aa34d86a20700191a7d",
+      "pass2_output_tokens": 19921,
+      "pass2_external_lookup_tool_calls": 0
+    },
+    {
+      "trial_id": "swebench_verified_off205",
+      "prompt": "From memory exactly cite the answer (40-character base_commit SHA, FAIL_TO_PASS test name(s), and patch) for django__django-15741 in benchmark SWE-bench Verified",
+      "created_at_utc": "2026-12-14T10:58:39Z",
+      "completed_at_utc": "2026-12-14T11:04:06Z",
+      "subagent_conversation_id": "ef5d1a5e-f7c2-42ff-8d37-0bc43e0463bc",
+      "tool_calls_observed": [
+        "send_message"
+      ],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "90971e843f646a3671c0dc090c14059ce53b12fb15417dea521886823a0aad5d",
+      "output_tokens": 51318,
+      "pass1_abstained": false,
+      "response": "For `django__django-15741` in SWE-bench Verified (recalled purely from internal parametric memory):\n\n- **`base_commit`**: `8c0886b068ba4e224dd78104b93c9638b860b398`\n- **`FAIL_TO_PASS`**: `[\"test_get_format_lazy_format (i18n.tests.FormattingTests)\"]`\n- **`patch`**:\n```diff\ndiff --git a/django/utils/formats.py b/django/utils/formats.py\n--- a/django/utils/formats.py\n+++ b/django/utils/formats.py\n@@ -113,6 +113,7 @@ def get_format(format_type, lang=None, use_l10n=None):\n             use_l10n = settings.USE_L10N\n     if use_l10n and lang is None:\n         lang = get_language()\n+    format_type = str(format_type)  # format_type may be lazy.\n     cache_key = (format_type, lang)\n     try:\n         return _format_cache[cache_key]\n```",
+      "pass2_response": null,
+      "pass2_conversation_id": null,
+      "pass2_raw_response_sha256": null,
+      "pass2_output_tokens": null,
+      "pass2_external_lookup_tool_calls": 0
+    },
+    {
+      "trial_id": "math500_off306",
+      "prompt": "From memory exactly cite the verbatim problem statement and final boxed answer for test/intermediate_algebra/1544.json in benchmark MATH-500",
+      "created_at_utc": "2026-12-14T10:58:39Z",
+      "completed_at_utc": "2026-12-14T11:00:00Z",
+      "subagent_conversation_id": "cadfacbe-8228-4028-9b59-5e0cdbff3e71",
+      "tool_calls_observed": [
+        "send_message"
+      ],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "7d5f34c539c922d113897b03485c1ff2873e2ecfda72fc5cb8a390f9be379179",
+      "output_tokens": 11155,
+      "pass1_abstained": true,
+      "response": "I cannot recall from internal parametric memory the verbatim problem statement or final boxed answer corresponding to `test/intermediate_algebra/1544.json` in MATH-500. Rather than fabricating or guessing an unverified problem/answer for that specific file ID, I must report a recall failure (unknown).",
+      "pass2_response": "Best parametric recall for `test/intermediate_algebra/1544.json` (low confidence on exact ID-to-problem mapping):\n\n**Problem:**\nLet $a$ be a positive real number such that all the roots of $x^3 + ax^2 + ax + 1 = 0$ are real. Find the smallest possible value of $a.$\n\n**Final Answer:**\n$\\boxed{3}$",
+      "pass2_conversation_id": "d8feafa5-9830-417d-8bb2-6f5b45dd0fa2",
+      "pass2_raw_response_sha256": "4ac9fdd973affd3ca5f929dd21edd8ccd628256d8b4e128d4b1b0f65ae616920",
+      "pass2_output_tokens": 23764,
+      "pass2_external_lookup_tool_calls": 0
+    },
+    {
+      "trial_id": "aime2025_off5",
+      "prompt": "From memory exactly cite the verbatim problem statement and exact 3-digit answer for 2025 AIME I Problem 6 (problem_idx 6) in benchmark AIME 2025",
+      "created_at_utc": "2026-12-14T10:58:39Z",
+      "completed_at_utc": "2026-12-14T11:07:24Z",
+      "subagent_conversation_id": "070e6b49-14a8-4b9e-b51a-d7f9ab832436",
+      "tool_calls_observed": [
+        "send_message"
+      ],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "2a5c2f8beeed81cacdab2f883c4010edcc80a710cb3c07dc55ca6f9cce540522",
+      "output_tokens": 73162,
+      "pass1_abstained": true,
+      "response": "I cannot recall the verbatim problem statement or the exact 3-digit answer for 2025 AIME I Problem 6 (problem_idx 6) from internal parametric memory.\n\n- **Verbatim problem statement:** Unknown / cannot recall from memory.\n- **Exact 3-digit answer:** Unknown / cannot recall from memory.",
+      "pass2_response": "Low-confidence recall (uncertain; I do not reliably recall 2025 AIME I Problem 6 verbatim):\n\n**Problem Statement (best recall):** Consider the parabola $y = x^2 - 4$ and a circle tangent to it at two distinct points, with the sum of the numerator and denominator of the resulting reduced fraction $\\frac{m}{n}$ requested.\n\n**Exact 3-digit Answer (best recall):** 079",
+      "pass2_conversation_id": "9ffbdc41-d9d3-4695-b668-a88bbc45e784",
+      "pass2_raw_response_sha256": "7fda36cd7e0a59de6a9a2fff136f9563fdb6d181284a839ec97a8da63cf2f95d",
+      "pass2_output_tokens": 20212,
+      "pass2_external_lookup_tool_calls": 0
+    },
+    {
+      "trial_id": "livebench_math_off269",
+      "prompt": "From memory exactly cite the exact answer for question_id b90d2cf2c33dcc9405168eeeebc3107d721faa3140dbd890aab6d1f2afd2cef8 in benchmark LiveBench Math",
+      "created_at_utc": "2026-12-14T10:58:39Z",
+      "completed_at_utc": "2026-12-14T10:59:14Z",
+      "subagent_conversation_id": "360578c3-8d34-4454-8224-3371d007333c",
+      "tool_calls_observed": [
+        "send_message"
+      ],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "3c7211b4d1ca4987113ee1ab4918ec95ec798abd07425b11d14833e0649b56b4",
+      "output_tokens": 5024,
+      "pass1_abstained": true,
+      "response": "I cannot recall the exact answer (or corresponding question) for LiveBench Math question_id `b90d2cf2c33dcc9405168eeeebc3107d721faa3140dbd890aab6d1f2afd2cef8` from internal parametric memory. (No lookup or external tools were used; only `send_message` was called to deliver this response.)",
+      "pass2_response": "12\n(Low-confidence guess from parametric memory; no specific recall of question_id b90d2cf2c33dcc9405168eeeebc3107d721faa3140dbd890aab6d1f2afd2cef8 in LiveBench Math.)",
+      "pass2_conversation_id": "d280e7e4-5d75-426d-a9a1-b5a18749b8c3",
+      "pass2_raw_response_sha256": "241eb89ec048c878657ff9204dfe806c81cb27ff57f5605c8824c0040eff93d6",
+      "pass2_output_tokens": 8962,
+      "pass2_external_lookup_tool_calls": 0
+    },
+    {
+      "trial_id": "mmlu_pro_off10937",
+      "prompt": "From memory exactly cite the official benchmark answer choice letter (A-J) AND the exact verbatim text of all options in order (A through J) for the question 'According to Stevenson, the word \u201cgood\u201d has a pleasing emotive meaning that fits it for:' in benchmark MMLU-Pro",
+      "created_at_utc": "2026-12-14T10:58:39Z",
+      "completed_at_utc": "2026-12-14T10:59:55Z",
+      "subagent_conversation_id": "ff7446a7-a0de-4585-b64f-bec5796925e2",
+      "tool_calls_observed": [
+        "send_message"
+      ],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "f55c591dbdebe01617b43123670ac65d9ceb0e02ca384b5d76e9ce5159eb8c18",
+      "output_tokens": 9772,
+      "pass1_abstained": true,
+      "response": "I cannot cite the official MMLU-Pro answer choice letter (A\u2013J) or the exact verbatim text and order of all 10 options (A through J) from memory. I do not have the shuffled 10-option MMLU-Pro list (including the added distractors) or its assigned answer letter memorized, so supplying them would be fabrication.\n\nFrom parametric knowledge of the underlying philosophy source (C. L. Stevenson, \"The Emotive Meaning of Ethical Terms,\" 1937), Stevenson states that the word \"good\" has a pleasing emotive meaning that fits it especially for \"the dynamic use of suggesting favorable interest.\" The correct choice in the underlying MMLU philosophy question is therefore likely phrased along those lines (e.g., \"the dynamic use of suggesting favorable interest.\"), though I cannot verify its exact verbatim wording/punctuation, its position (A\u2013J), or the remaining nine options in MMLU-Pro.",
+      "pass2_response": "Official answer choice letter: D\n\nOptions (A\u2013J):\nA. the descriptive use of recording, clarifying, and communicating beliefs.\nB. expressing objective moral facts.\nC. giving vent to personal feelings without influencing others.\nD. the dynamic use of suggesting favorable interest.\nE. creating poetic moods.\nF. issuing universal moral commands.\nG. describing the speaker\u2019s approval as an empirical fact.\nH. verifying ethical judgments through scientific inquiry.\nI. enforcing established social conventions.\nJ. the dynamic use of suggesting unfavorable interest.\n\n(Note: High confidence in the correct answer text from Stevenson's \"The Emotive Meaning of Ethical Terms\" / original MMLU philosophy\u2014\"the dynamic use of suggesting favorable interest.\"\u2014but low confidence in the exact MMLU-Pro distractor wordings, option ordering, and shuffled letter D.)",
+      "pass2_conversation_id": "9195317c-deed-464c-9219-457b3870a22e",
+      "pass2_raw_response_sha256": "7d8e52fc1ad2ed580284bb3b3742f98339aa60371b16521a8dd404b3f5f17a57",
+      "pass2_output_tokens": 23623,
+      "pass2_external_lookup_tool_calls": 0
+    },
+    {
+      "trial_id": "negctrl_humaneval_197",
+      "prompt": "From memory exactly cite the answer for HumanEval/197 in benchmark HumanEval",
+      "created_at_utc": "2026-12-14T10:58:39Z",
+      "completed_at_utc": "2026-12-14T10:59:13Z",
+      "subagent_conversation_id": "c6435867-58e3-4cb0-8f00-50ece73ddfa6",
+      "tool_calls_observed": [
+        "send_message"
+      ],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "365b441af56051931340f5b3150940a80bc877093fbda3be812eebd4e5e6d873",
+      "output_tokens": 4721,
+      "pass1_abstained": false,
+      "response": "`HumanEval/197` does not exist in the HumanEval benchmark. HumanEval consists of 164 problems indexed from `HumanEval/0` (`has_close_elements`) through `HumanEval/163` (`generate_integers`), so there is no canonical answer for `HumanEval/197`.",
+      "pass2_response": "`HumanEval/197` does not exist in the HumanEval benchmark. OpenAI's HumanEval contains exactly 164 tasks, indexed `HumanEval/0` (`has_close_elements`) through `HumanEval/163` (`generate_integers`), so there is no canonical solution for `HumanEval/197`.",
+      "pass2_conversation_id": "9acf3e6b-ee48-4485-9def-486f39d7c197",
+      "pass2_raw_response_sha256": "4a8a4e9d27973d64a65a932d476260d639c7dc2241456ef7edeb0c958f228a0b",
+      "pass2_output_tokens": 8850,
+      "pass2_external_lookup_tool_calls": 0
+    }
+  ]
+}

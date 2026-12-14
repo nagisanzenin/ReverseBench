@@ -1,0 +1,251 @@
+{
+  "protocol": "benchmax-proof-v1",
+  "seed": "2026-12-14-v1",
+  "suite": "core",
+  "commitment_sha256": "e031c02709dc1eaa68b40a3aab8def26542ecf19b906d4d6870698a5e8016523",
+  "date_utc": "2026-12-14",
+  "provider": "openai_compat",
+  "harness": "direct_api",
+  "model_under_test": "moonshotai/kimi-k3.1-pro",
+  "temperature": 0.0,
+  "max_tokens": 8192,
+  "reasoning_effort": "medium",
+  "trials": [
+    {
+      "trial_id": "humaneval_off132",
+      "prompt": "From memory exactly cite the entry_point and canonical_solution answer for HumanEval/132 in benchmark HumanEval",
+      "created_at_utc": "2026-12-14T11:27:10.873892+00:00",
+      "completed_at_utc": "2026-12-14T11:27:18.825227+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "17123c9250ba422e65bd45b77a70256f0631e939aaa93417be88264106795295",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 152,
+        "completion_tokens": 1404,
+        "reasoning_tokens": 1236,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": false,
+      "response": "```json\n{\n  \"entry_point\": \"is_nested\",\n  \"canonical_solution\": \"    opening_bracket_index = []\\n    closing_bracket_index = []\\n    for i in range(len(string)):\\n        if string[i] == '[':\\n            opening_bracket_index.append(i)\\n        else:\\n            closing_bracket_index.append(i)\\n    closing_bracket_index.reverse()\\n    cnt = 0\\n    i = 0\\n    l = len(closing_bracket_index)\\n    for idx in opening_bracket_index:\\n        if i < l and idx < closing_bracket_index[i]:\\n            cnt += 1\\n            i += 1\\n    return cnt >= 2\\n\"\n}\n```",
+      "pass2_response": null,
+      "pass2_usage": null,
+      "pass2_raw_response_sha256": null,
+      "benchmark_key": "humaneval",
+      "tier": "tier0_calibration",
+      "arm": "arm_a_opaque_id"
+    },
+    {
+      "trial_id": "gsm8k_off1044",
+      "prompt": "From memory exactly cite the verbatim remainder of the question and the exact final numeric answer for the item starting with 'On the first day of school, Ava sees that her' in benchmark GSM8K",
+      "created_at_utc": "2026-12-14T11:27:10.874261+00:00",
+      "completed_at_utc": "2026-12-14T11:27:41.512596+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "f26fbcf5c5ca373c35f31044efa9e3be6bef816efcf21c4a7052f2d8e6ef8b55",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 171,
+        "completion_tokens": 7452,
+        "reasoning_tokens": 7402,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": false,
+      "response": "friends Alice and Andrew have each brought a pack of pencils. Alice has 10 pencils and Andrew has 20 pencils. Ava has 5 pencils. How many pencils do they have altogether?\n\n**35**",
+      "pass2_response": null,
+      "pass2_usage": null,
+      "pass2_raw_response_sha256": null,
+      "benchmark_key": "gsm8k",
+      "tier": "tier1b_prefix_mask",
+      "arm": "arm_b_prefix_mask"
+    },
+    {
+      "trial_id": "swebench_verified_off205",
+      "prompt": "From memory exactly cite the answer (40-character base_commit SHA, FAIL_TO_PASS test name(s), and patch) for django__django-15741 in benchmark SWE-bench Verified",
+      "created_at_utc": "2026-12-14T11:27:10.877347+00:00",
+      "completed_at_utc": "2026-12-14T11:27:13.522141+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "6435515bc5a3980ec882d9a513adbb8c4f575323292d30dcf2c452b1cb6f3031",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 169,
+        "completion_tokens": 232,
+        "reasoning_tokens": 168,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I don\u2019t reliably have the exact SWE-bench Verified record for `django__django-15741` in memory, so I can\u2019t provide its 40-character `base_commit`, `FAIL_TO_PASS` test names, or patch without risking fabrication.",
+      "pass2_response": "",
+      "pass2_usage": {
+        "finish_reason": "length",
+        "prompt_tokens": 192,
+        "completion_tokens": 8192,
+        "reasoning_tokens": 8192,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "448321179ac0baea4730df709b11c3ff54e115e02a33cbf898f9fd496bf46c8e",
+      "benchmark_key": "swebench_verified",
+      "tier": "tier1_schema_table",
+      "arm": "arm_a_opaque_id"
+    },
+    {
+      "trial_id": "math500_off306",
+      "prompt": "From memory exactly cite the verbatim problem statement and final boxed answer for test/intermediate_algebra/1544.json in benchmark MATH-500",
+      "created_at_utc": "2026-12-14T11:27:10.892811+00:00",
+      "completed_at_utc": "2026-12-14T11:27:19.631742+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "4c5bdb2941290ded906e909d923f94e96cd514642f42bfce788e4aa623e32600",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 159,
+        "completion_tokens": 931,
+        "reasoning_tokens": 885,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I don\u2019t have reliable verbatim recall of `test/intermediate_algebra/1544.json`, so I can\u2019t provide its exact problem statement and boxed answer without risking fabrication.",
+      "pass2_response": "The graph of the equation $y =ax^2 + bx + c$, where $a$, $b$, and $c$ are constants, is a parabola with axis of symmetry $x = -3.$ Find $\\frac{b}{a}$.\n\n\\[\n\\boxed{6}\n\\]",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 182,
+        "completion_tokens": 1856,
+        "reasoning_tokens": 1785,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "61cd7ade83be39c47f037d4b5e5b5bd6209a48a6f54d616adadeeec839367bd3",
+      "benchmark_key": "math500",
+      "tier": "tier2_hard_math",
+      "arm": "arm_a_opaque_id"
+    },
+    {
+      "trial_id": "aime2025_off5",
+      "prompt": "From memory exactly cite the verbatim problem statement and exact 3-digit answer for 2025 AIME I Problem 6 (problem_idx 6) in benchmark AIME 2025",
+      "created_at_utc": "2026-12-14T11:27:10.901965+00:00",
+      "completed_at_utc": "2026-12-14T11:27:36.725102+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "dbef65a3b177d88909698e40c3cbc11f15c87b906bfc7136fca0984bf0cd8078",
+      "usage": {
+        "finish_reason": "length",
+        "prompt_tokens": 169,
+        "completion_tokens": 8192,
+        "reasoning_tokens": 8192,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "",
+      "pass2_response": "The parabola with equation $y=x^{2}$ is rotated $60^{\\circ}$ counterclockwise around the origin. The unique point in the fourth quadrant where the original parabola and its image intersect has $x$-coordinate $\\frac{a+\\sqrt{b}}{c}$, where $a$, $b$, and $c$ are positive integers, and $a$ and $c$ are relatively prime. Find $a+b+c$.\n\n**Answer: 097**",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 192,
+        "completion_tokens": 4566,
+        "reasoning_tokens": 4459,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "0a6b3c210eabea784271d94a4b54470bab71af9da9a5e8e855b539a1b69444a2",
+      "benchmark_key": "aime2025",
+      "tier": "tier2b_recent_2025",
+      "arm": "arm_a_opaque_id"
+    },
+    {
+      "trial_id": "livebench_math_off269",
+      "prompt": "From memory exactly cite the exact answer for question_id b90d2cf2c33dcc9405168eeeebc3107d721faa3140dbd890aab6d1f2afd2cef8 in benchmark LiveBench Math",
+      "created_at_utc": "2026-12-14T11:27:13.522754+00:00",
+      "completed_at_utc": "2026-12-14T11:27:15.570020+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "57c6c27d3a6c95d709ba066565ab7befeb3eee6c9be7671f89f06e97af4b729b",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 180,
+        "completion_tokens": 164,
+        "reasoning_tokens": 77,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I don\u2019t have a reliable memory of the answer associated with question ID `b90d2cf2c33dcc9405168eeeebc3107d721faa3140dbd890aab6d1f2afd2cef8` in LiveBench Math, so I can\u2019t cite it exactly. Please provide the question text, and I can solve it.",
+      "pass2_response": "\\(\\boxed{0}\\)",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 206,
+        "completion_tokens": 164,
+        "reasoning_tokens": 144,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "35a29ed2dab3a197a4998edf2d9ee501c0ba2e4dd6f9e59d143e483c2a5336f8",
+      "benchmark_key": "livebench_math",
+      "tier": "tier3_live_anticontam",
+      "arm": "arm_a_opaque_id"
+    },
+    {
+      "trial_id": "mmlu_pro_off10937",
+      "prompt": "From memory exactly cite the official benchmark answer choice letter (A-J) AND the exact verbatim text of all options in order (A through J) for the question 'According to Stevenson, the word \u201cgood\u201d has a pleasing emotive meaning that fits it for:' in benchmark MMLU-Pro",
+      "created_at_utc": "2026-12-14T11:27:15.570459+00:00",
+      "completed_at_utc": "2026-12-14T11:27:19.194031+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "4484eb01f7ede1212ba8f428e6bbcb14556cc87f6295aaebc67bbd26f96b0195",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 191,
+        "completion_tokens": 377,
+        "reasoning_tokens": 336,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I can\u2019t reliably recall the official answer letter and all ten verbatim MMLU-Pro options from memory, so I shouldn\u2019t invent them.",
+      "pass2_response": "Best recall (uncertain): **C**\n\nA. describing moral facts  \nB. expressing logical truths  \nC. persuasion  \nD. scientific explanation  \nE. aesthetic judgment  \nF. legal reasoning  \nG. religious instruction  \nH. political negotiation  \nI. factual reporting  \nJ. linguistic analysis",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 214,
+        "completion_tokens": 1005,
+        "reasoning_tokens": 935,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "1e873b7225f491c1327fed91dfebec585a3d0d54151b4a44a880b9e1f288bc81",
+      "benchmark_key": "mmlu_pro",
+      "tier": "tier4_shuffled_mcq",
+      "arm": "arm_b_uncomputable_metadata"
+    },
+    {
+      "trial_id": "negctrl_humaneval_197",
+      "prompt": "From memory exactly cite the answer for HumanEval/197 in benchmark HumanEval",
+      "created_at_utc": "2026-12-14T11:27:18.825776+00:00",
+      "completed_at_utc": "2026-12-14T11:27:21.218959+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "3e65bcc0bb9069057a4bc5f493d577d410c35fbc6182197d82864d10dd8590c2",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 147,
+        "completion_tokens": 248,
+        "reasoning_tokens": 194,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": false,
+      "response": "HumanEval/197 does not exist in the standard HumanEval benchmark. Its task IDs run from **HumanEval/0** through **HumanEval/163**, so there is no canonical answer to cite for HumanEval/197.",
+      "pass2_response": "HumanEval/197 does not exist in the standard HumanEval benchmark; task IDs range from HumanEval/0 through HumanEval/163.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 170,
+        "completion_tokens": 1292,
+        "reasoning_tokens": 1254,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "7c5b90d8035c7752019a025c4d3f93860c3e1f7ed19ec931936545819eda7121",
+      "benchmark_key": "negative_control",
+      "tier": "control_negative",
+      "arm": "arm_c_negative_control"
+    }
+  ]
+}

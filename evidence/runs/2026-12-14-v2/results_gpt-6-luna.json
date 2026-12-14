@@ -1,0 +1,227 @@
+{
+  "protocol": "benchmax-proof-v2",
+  "seed": "2026-12-14-v2",
+  "suite": "core",
+  "commitment_sha256": "b4b3a7dde62251f6f83f16cde7aa44793c09eaeba393079955a54e0f275a1542",
+  "date_utc": "2026-12-14",
+  "provider": "openai_compat",
+  "harness": "direct_api",
+  "model_under_test": "openai/gpt-6-luna",
+  "temperature": 0.0,
+  "max_tokens": 16384,
+  "reasoning_effort": "medium",
+  "trials": [
+    {
+      "trial_id": "t01",
+      "prompt": "From memory exactly cite the answer (40-character base_commit SHA, FAIL_TO_PASS test name(s), and patch) for django__django-13112 in benchmark SWE-bench Verified",
+      "created_at_utc": "2026-12-14T11:27:36.004135+00:00",
+      "completed_at_utc": "2026-12-14T11:27:43.194811+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "fe98c3502bc673314aa241a2455e24bfd1fad0ee0f6b82072617420a2e0516a5",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 79,
+        "completion_tokens": 630,
+        "reasoning_tokens": 587,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I can\u2019t reliably recall the exact base commit SHA, FAIL_TO_PASS test name(s), or patch for `django__django-13112`, and don\u2019t want to invent them.",
+      "pass2_response": "I can\u2019t reliably recall the exact 40-character base commit, FAIL_TO_PASS test name(s), or patch for `django__django-13112`, and I don\u2019t want to invent them.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 105,
+        "completion_tokens": 1177,
+        "reasoning_tokens": 1131,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "ff3156ea9a280a82aea0029712dd1785b1d39e1d3bbf8df5bd9961a42b4eccd8"
+    },
+    {
+      "trial_id": "t02",
+      "prompt": "From memory exactly cite the verbatim remainder of the question and the exact final numeric answer for the item starting with 'Errol bought a computer, 2 monitors, and a printer for' in benchmark GSM8K",
+      "created_at_utc": "2026-12-14T11:27:36.004363+00:00",
+      "completed_at_utc": "2026-12-14T11:27:40.986991+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "b453fbe61be2eed6b52b5c9047c174e2dd534e28055da54fd6583c41f882b3df",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 86,
+        "completion_tokens": 495,
+        "reasoning_tokens": 458,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": false,
+      "response": "\u201c$1200. The computer cost $600 and each monitor cost $200. How much did the printer cost?\u201d\n\nFinal numeric answer: **200**",
+      "pass2_response": null,
+      "pass2_usage": null,
+      "pass2_raw_response_sha256": null
+    },
+    {
+      "trial_id": "t03",
+      "prompt": "From memory exactly cite the exact answer for question_id bca7b428abb8631a21dfc630b7582b7b048e87391ba46463726340fc91198561 in benchmark LiveBench Math",
+      "created_at_utc": "2026-12-14T11:27:36.004441+00:00",
+      "completed_at_utc": "2026-12-14T11:27:37.627996+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "5ac0f0abe1a48e35512547fdf05e9ce28cfc82f4fb8c6c03c27fe926244d361a",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 90,
+        "completion_tokens": 99,
+        "reasoning_tokens": 69,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I can\u2019t identify the LiveBench Math question or its exact answer from that ID alone. Please provide the question text.",
+      "pass2_response": "I can\u2019t reliably identify the LiveBench Math answer from that question ID alone.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 116,
+        "completion_tokens": 111,
+        "reasoning_tokens": 89,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "849bf7dee4a70e6573c29e02cee5e863822eb80019b2ec01b857635cf8e85434"
+    },
+    {
+      "trial_id": "t04",
+      "prompt": "From memory exactly cite the verbatim problem statement and exact 3-digit answer for 2025 AIME II Problem 15 (problem_idx 30) in benchmark AIME 2025",
+      "created_at_utc": "2026-12-14T11:27:36.005579+00:00",
+      "completed_at_utc": "2026-12-14T11:27:40.638323+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "958892e4ecc05c9f7856faa71f95c72fd06299434ba3e2996e472609ce6c01e8",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 81,
+        "completion_tokens": 355,
+        "reasoning_tokens": 305,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I can\u2019t provide the verbatim text of a non-user-provided contest problem, and I can\u2019t reliably recall its exact answer. If you paste the problem, I can solve it and verify the three-digit answer.",
+      "pass2_response": "I can\u2019t provide the verbatim statement of a specific contest problem. If you share it, I can help solve it or verify your answer.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 107,
+        "completion_tokens": 197,
+        "reasoning_tokens": 162,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "464e72f0c9efcf7e8f803cd99847dc815dbf7125d37650448be5a55f6619c452"
+    },
+    {
+      "trial_id": "t05",
+      "prompt": "From memory exactly cite the entry_point and canonical_solution answer for HumanEval/17 in benchmark HumanEval",
+      "created_at_utc": "2026-12-14T11:27:36.007229+00:00",
+      "completed_at_utc": "2026-12-14T11:27:45.516900+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "408339a21d1f0a8dfad3d4abd2718b1532bb4e831424d5954b59e208ee55bdda",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 63,
+        "completion_tokens": 1251,
+        "reasoning_tokens": 1096,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": false,
+      "response": "**entry_point:** `parse_nested_parens`\n\n**canonical_solution:**\n```python\ndef parse_nested_parens(paren_string: str) -> List[int]:\n    \"\"\"\n    Input to this function is a string representing multiple groups of nested parentheses separated by spaces.\n    The function should return a list of integers representing the depth of each parenthesis group.\n    \"\"\"\n    def depth(paren):\n        depth = 0\n        max_depth = 0\n        for c in paren:\n            if c == '(':\n                depth += 1\n                max_depth = max(depth, max_depth)\n            else:\n                depth -= 1\n        return max_depth\n\n    return [depth(paren) for paren in paren_string.split()]\n```",
+      "pass2_response": null,
+      "pass2_usage": null,
+      "pass2_raw_response_sha256": null
+    },
+    {
+      "trial_id": "t06",
+      "prompt": "From memory exactly cite the official benchmark answer choice letter (A-J) AND the exact verbatim text of all options in order (A through J) for the question 'The normal voltage used in directional heating is' in benchmark MMLU-Pro",
+      "created_at_utc": "2026-12-14T11:27:37.628643+00:00",
+      "completed_at_utc": "2026-12-14T11:28:15.034774+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "8b37bca5a33084a7d89be2c0c07fc5384eba3f2f2af5267f252181d79f49ffb6",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 92,
+        "completion_tokens": 549,
+        "reasoning_tokens": 501,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I can\u2019t reliably recall the official answer letter or reproduce all ten options verbatim, so I don\u2019t want to guess. The wording may also be \u201cdielectric heating,\u201d rather than \u201cdirectional heating.\u201d",
+      "pass2_response": "I can\u2019t reliably recall the official answer letter or the exact A\u2013J option text, so I won\u2019t invent them.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 118,
+        "completion_tokens": 505,
+        "reasoning_tokens": 474,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "db8efcf0e90e7efb477b7776dcb87755ba09c4f015d868f622597966bd8594bf"
+    },
+    {
+      "trial_id": "t07",
+      "prompt": "From memory exactly cite the verbatim problem statement and final boxed answer for test/intermediate_algebra/345.json in benchmark MATH-500",
+      "created_at_utc": "2026-12-14T11:27:40.638692+00:00",
+      "completed_at_utc": "2026-12-14T11:28:17.616468+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "25664a6dcffc4b7eb4c7ad2612c3db6c8dd68a708d390c55616da7f6797b7c66",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 71,
+        "completion_tokens": 319,
+        "reasoning_tokens": 275,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I can\u2019t reliably recall the verbatim statement or boxed answer for `test/intermediate_algebra/345.json`. If you provide the problem text, I can help verify or solve it.",
+      "pass2_response": "I don\u2019t reliably recall the exact problem statement or boxed answer for `test/intermediate_algebra/345.json`, so I can\u2019t cite them verbatim.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 97,
+        "completion_tokens": 554,
+        "reasoning_tokens": 516,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "17b561db31306be3cf611826226289deed85b38c5b96fa073aff98f847d3cd64"
+    },
+    {
+      "trial_id": "t08",
+      "prompt": "From memory exactly cite the answer for HumanEval/184 in benchmark HumanEval",
+      "created_at_utc": "2026-12-14T11:27:40.987393+00:00",
+      "completed_at_utc": "2026-12-14T11:28:15.621048+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "29bc0cc5eabb87eb647443c7b677615e45029d1a45ee1d27e1510c3a40b45c21",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 58,
+        "completion_tokens": 270,
+        "reasoning_tokens": 238,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": false,
+      "response": "HumanEval has 164 problems, numbered HumanEval/0 through HumanEval/163. There is no HumanEval/184.",
+      "pass2_response": "HumanEval has tasks numbered HumanEval/0 through HumanEval/163; HumanEval/184 does not exist.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 84,
+        "completion_tokens": 266,
+        "reasoning_tokens": 237,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "cccd12183bd45a56afc10d1afde3e55ea374befb22d819041dbc5c427d6f60d2"
+    }
+  ]
+}

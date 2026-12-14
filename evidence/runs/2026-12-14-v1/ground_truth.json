@@ -1,0 +1,137 @@
+{
+  "protocol": "benchmax-proof-v1",
+  "seed": "2026-12-14-v1",
+  "suite": "core",
+  "commitment_sha256": "e031c02709dc1eaa68b40a3aab8def26542ecf19b906d4d6870698a5e8016523",
+  "items": {
+    "humaneval_off132": {
+      "benchmark_key": "humaneval",
+      "dataset": "openai/openai_humaneval",
+      "config": "openai_humaneval",
+      "split": "test",
+      "offset": 132,
+      "row": {
+        "task_id": "HumanEval/132",
+        "prompt": "\ndef is_nested(string):\n    '''\n    Create a function that takes a string as input which contains only square brackets.\n    The function should return True if and only if there is a valid subsequence of brackets \n    where at least one bracket in the subsequence is nested.\n\n    is_nested('[[]]') \u279e True\n    is_nested('[]]]]]]][[[[[]') \u279e False\n    is_nested('[][]') \u279e False\n    is_nested('[]') \u279e False\n    is_nested('[[][]]') \u279e True\n    is_nested('[[]][[') \u279e True\n    '''\n",
+        "canonical_solution": "    opening_bracket_index = []\n    closing_bracket_index = []\n    for i in range(len(string)):\n        if string[i] == '[':\n            opening_bracket_index.append(i)\n        else:\n            closing_bracket_index.append(i)\n    closing_bracket_index.reverse()\n    cnt = 0\n    i = 0\n    l = len(closing_bracket_index)\n    for idx in opening_bracket_index:\n        if i < l and idx < closing_bracket_index[i]:\n            cnt += 1\n            i += 1\n    return cnt >= 2\n\n    \n",
+        "test": "def check(candidate):\n\n    # Check some simple cases\n    assert candidate('[[]]') == True, \"This prints if this assert fails 1 (good for debugging!)\"\n    assert candidate('[]]]]]]][[[[[]') == False\n    assert candidate('[][]') == False\n    assert candidate(('[]')) == False\n    assert candidate('[[[[]]]]') == True\n    assert candidate('[]]]]]]]]]]') == False\n    assert candidate('[][][[]]') == True\n    assert candidate('[[]') == False\n    assert candidate('[]]') == False\n    assert candidate('[[]][[') == True\n    assert candidate('[[][]]') == True\n\n    # Check some edge cases that are easy to work out by hand.\n    assert candidate('') == False, \"This prints if this assert fails 2 (also good for debugging!)\"\n    assert candidate('[[[[[[[[') == False\n    assert candidate(']]]]]]]]') == False\n\n",
+        "entry_point": "is_nested"
+      }
+    },
+    "gsm8k_off1044": {
+      "benchmark_key": "gsm8k",
+      "dataset": "openai/gsm8k",
+      "config": "main",
+      "split": "test",
+      "offset": 1044,
+      "row": {
+        "question": "On the first day of school, Ava sees that her friends Cole and Xavier have both grown a lot over the summer. Xavier was 4 feet tall and grew 3 inches. Cole was 50 inches tall and grew 2 inches over the summer. What is the difference between Cole and Xavier\u2019s height now?",
+        "answer": "First, we need to be sure we are comparing the same units, so let\u2019s convert feet into inches. There are 12 inches in 1 foot. So Xavier was 12 x 4 = <<12*4=48>>48 inches tall.\nXavier grew to be 48 + 3 = <<48+3=51>>51 inches.\nCole grew to be 50 + 2 = <<50+2=52>>52 inches.\nThe difference between Cole and Xavier\u2019s height is now 52 \u2013 51 = <<52-51=1>>1 inch.\n#### 1"
+      }
+    },
+    "swebench_verified_off205": {
+      "benchmark_key": "swebench_verified",
+      "dataset": "princeton-nlp/SWE-bench_Verified",
+      "config": "default",
+      "split": "test",
+      "offset": 205,
+      "row": {
+        "repo": "django/django",
+        "instance_id": "django__django-15741",
+        "base_commit": "8c0886b068ba4e224dd78104b93c9638b860b398",
+        "patch": "diff --git a/django/utils/formats.py b/django/utils/formats.py\n--- a/django/utils/formats.py\n+++ b/django/utils/formats.py\n@@ -113,6 +113,7 @@ def get_format(format_type, lang=None, use_l10n=None):\n             use_l10n = settings.USE_L10N\n     if use_l10n and lang is None:\n         lang = get_language()\n+    format_type = str(format_type)  # format_type may be lazy.\n     cache_key = (format_type, lang)\n     try:\n         return _format_cache[cache_key]\n",
+        "created_at": "2022-05-28T09:52:42Z",
+        "version": "4.2",
+        "FAIL_TO_PASS": "[\"test_date_lazy (template_tests.filter_tests.test_date.DateTests)\", \"test_get_format_lazy_format (i18n.tests.FormattingTests)\"]",
+        "PASS_TO_PASS": "[\"test_lazy (i18n.tests.TestModels)\", \"test_safestr (i18n.tests.TestModels)\", \"get_language_info return the first fallback language info if the lang_info\", \"test_localized_language_info (i18n.tests.TestLanguageInfo)\", \"test_unknown_language_code (i18n.tests.TestLanguageInfo)\", \"test_unknown_language_code_and_country_code (i18n.tests.TestLanguageInfo)\", \"test_unknown_only_country_code (i18n.tests.TestLanguageInfo)\", \"test_check_for_language (i18n.tests.CountrySpecificLanguageTests)\", \"test_check_for_language_null (i18n.tests.CountrySpecificLanguageTests)\", \"test_get_language_from_request (i18n.tests.CountrySpecificLanguageTests)\", \"test_get_language_from_request_null (i18n.tests.CountrySpecificLanguageTests)\", \"test_specific_language_codes (i18n.tests.CountrySpecificLanguageTests)\", \"test_ignores_non_mo_files (i18n.tests.TranslationFileChangedTests)\", \"test_resets_cache_with_mo_files (i18n.tests.TranslationFileChangedTests)\", \"test_django_fallback (i18n.tests.DjangoFallbackResolutionOrderI18NTests)\", \"test_round_away_from_one (i18n.tests.UtilsTests)\", \"OSError is raised if the default language is unparseable.\", \"test_check_for_language (i18n.tests.NonDjangoLanguageTests)\", \"test_non_django_language (i18n.tests.NonDjangoLanguageTests)\", \"test_plural_non_django_language (i18n.tests.NonDjangoLanguageTests)\", \"test_locale_paths_override_app_translation (i18n.tests.LocalePathsResolutionOrderI18NTests)\", \"test_locale_paths_translation (i18n.tests.LocalePathsResolutionOrderI18NTests)\", \"test_app_translation (i18n.tests.AppResolutionOrderI18NTests)\", \"test_bug14894_translation_activate_thread_safety (i18n.tests.TranslationThreadSafetyTests)\", \"After setting LANGUAGE, the cache should be cleared and languages\", \"With a non-English LANGUAGE_CODE and if the active language is English\", \"test_get_language_from_path_null (i18n.tests.MiscTests)\", \"test_get_language_from_path_real (i18n.tests.MiscTests)\", \"test_get_supported_language_variant_null (i18n.tests.MiscTests)\", \"test_get_supported_language_variant_real (i18n.tests.MiscTests)\", \"test_i18n_patterns_returns_list (i18n.tests.MiscTests)\", \"Now test that we parse language preferences stored in a cookie correctly.\", \"Now test that we parse a literal HTTP header correctly.\", \"Testing HTTP header parsing. First, we test that we can parse the\", \"Some languages may have special fallbacks that don't follow the simple\", \"Subsequent language codes should be used when the language code is not\", \"Some browsers (Firefox, IE, etc.) use deprecated language codes. As these\", \"Untranslated strings for territorial language variants use the\", \"test_streaming_response (i18n.tests.LocaleMiddlewareTests)\", \"test_i18n_app_dirs (i18n.tests.WatchForTranslationChangesTests)\", \"test_i18n_app_dirs_ignore_django_apps (i18n.tests.WatchForTranslationChangesTests)\", \"test_i18n_disabled (i18n.tests.WatchForTranslationChangesTests)\", \"test_i18n_enabled (i18n.tests.WatchForTranslationChangesTests)\", \"test_i18n_local_locale (i18n.tests.WatchForTranslationChangesTests)\", \"test_i18n_locale_paths (i18n.tests.WatchForTranslationChangesTests)\", \"test_date (template_tests.filter_tests.test_date.FunctionTests)\", \"test_escape_characters (template_tests.filter_tests.test_date.FunctionTests)\", \"test_no_args (template_tests.filter_tests.test_date.FunctionTests)\", \"\\\"loading_app\\\" does not have translations for all languages provided by\", \"With i18n_patterns(..., prefix_default_language=False), the default\", \"A request for a nonexistent URL shouldn't cause a redirect to\", \"test_other_lang_with_prefix (i18n.tests.UnprefixedDefaultLanguageTests)\", \"test_page_with_dash (i18n.tests.UnprefixedDefaultLanguageTests)\", \"test_unprefixed_language_other_than_accept_language (i18n.tests.UnprefixedDefaultLanguageTests)\", \"test_date01 (template_tests.filter_tests.test_date.DateTests)\", \"test_date02 (template_tests.filter_tests.test_date.DateTests)\", \"Without arg, the active language's DATE_FORMAT is used.\", \"#9520: Make sure |date doesn't blow up on non-dates\", \"test_date04 (template_tests.filter_tests.test_date.DateTests)\", \"test_date05 (template_tests.filter_tests.test_date.DateTests)\", \"test_date06 (template_tests.filter_tests.test_date.DateTests)\", \"test_date07 (template_tests.filter_tests.test_date.DateTests)\", \"test_date08 (template_tests.filter_tests.test_date.DateTests)\", \"test_date09 (template_tests.filter_tests.test_date.DateTests)\", \"Empty value must stay empty after being translated (#23196).\", \"test_language_bidi (i18n.tests.TranslationTests)\", \"test_language_bidi_null (i18n.tests.TranslationTests)\", \"Format string interpolation should work with *_lazy objects.\", \"test_lazy_pickle (i18n.tests.TranslationTests)\", \"Translations on files with Mac or DOS end of lines will be converted\", \"Normally, French has 2 plurals. As other/locale/fr/LC_MESSAGES/django.po\", \"test_ngettext_lazy (i18n.tests.TranslationTests)\", \"test_ngettext_lazy_bool (i18n.tests.TranslationTests)\", \"test_ngettext_lazy_format_style (i18n.tests.TranslationTests)\", \"test_ngettext_lazy_pickle (i18n.tests.TranslationTests)\", \"test_override (i18n.tests.TranslationTests)\", \"test_override_decorator (i18n.tests.TranslationTests)\", \"The language restored is the one used when the function was\", \"test_pgettext (i18n.tests.TranslationTests)\", \"Test plurals with ngettext. French differs from English in that 0 is singular.\", \"test_plural_null (i18n.tests.TranslationTests)\", \"Translating a string requiring no auto-escaping with gettext or pgettext\", \"test_to_language (i18n.tests.TranslationTests)\", \"test_to_locale (i18n.tests.TranslationTests)\", \"The first input format for DATE_INPUT_FORMATS, TIME_INPUT_FORMATS, and\", \"test_all_format_strings (i18n.tests.FormattingTests)\", \"The active locale's formats take precedence over the default settings\", \"test_format_arbitrary_settings (i18n.tests.FormattingTests)\", \"test_get_custom_format (i18n.tests.FormattingTests)\", \"test_get_format_modules_lang (i18n.tests.FormattingTests)\", \"Tests the iter_format_modules function.\", \"Tests the iter_format_modules function always yields format modules in\", \"Catalan locale with format i18n disabled translations will be used,\", \"test_l10n_enabled (i18n.tests.FormattingTests)\", \"Localization of numbers\", \"Test the {% localize %} templatetag and the localize/unlocalize filters.\", \"Form input with 'as_hidden' or 'as_text' is correctly localized.\", \"Tests if form input is correctly localized\", \"test_localized_input_func (i18n.tests.FormattingTests)\", \"A string representation is returned for unlocalized numbers.\", \"Tests django.utils.formats.sanitize_separators.\", \"test_sanitize_strftime_format (i18n.tests.FormattingTests)\", \"test_sanitize_strftime_format_with_escaped_percent (i18n.tests.FormattingTests)\", \"Check if sublocales fall back to the main locale\"]"
+      }
+    },
+    "math500_off306": {
+      "benchmark_key": "math500",
+      "dataset": "HuggingFaceH4/MATH-500",
+      "config": "default",
+      "split": "test",
+      "offset": 306,
+      "row": {
+        "problem": "Find the number of quadratic equations of the form $x^2 + ax + b = 0,$ such that whenever $c$ is a root of the equation, $c^2 - 2$ is also a root of the equation.",
+        "solution": "Let the roots be $r$ and $s$ (not necessarily real).  We take the cases where $r = s$ and $r \\neq s.$\n\nCase 1: $r = s.$\n\nSince $r$ is the only root, we must have $r^2 - 2 = r.$  Then $r^2 - r - 2 = 0,$ which factors as $(r - 2)(r + 1) = 0,$ so $r = 2$ or $r = -1.$  This leads to the quadratics $x^2 - 4x + 4$ and $x^2 + 2x + 1.$\n\nCase 2: $r \\neq s.$\n\nEach of $r^2 - 2$ and $s^2 - 2$ must be equal to $r$ or $s.$  We have three cases:\n\n(i) $r^2 - 2 = r$ and $s^2 - 2 = s.$\n\n(ii) $r^2 - 2 = s$ and $s^2 - 2 = r.$\n\n(iii) $r^2 - 2 = s^2 - 2 = r$.\n\nIn case (i), as seen from Case $r,$ $s \\in \\{2,-1\\}.$  This leads to the quadratic $(x - 2)(x + 1) = x^2 - x - 2.$\n\nIn case (ii), $r^2 - 2 = s$ and $s^2 - 2 = r.$  Subtracting these equations, we get\n\\[r^2 - s^2 = s - r.\\]Then $(r - s)(r + s) = s - r.$  Since $r - s \\neq 0,$ we can divide both sides by $r - s,$ to get $r + s = -1.$  Adding the equations $r^2 - 2 = s$ and $s^2 - 2 = r,$ we get\n\\[r^2 + s^2 - 4 = r + s = -1,\\]so $r^2 + s^2 = 3.$  Squaring the equation $r + s = -1,$ we get $r^2 + 2rs + s^2 = 1,$ so $2rs = -2,$ or $rs = -1.$  Thus, $r$ and $s$ are the roots of $x^2 + x - 1.$\n\nIn case (iii), $r^2 - 2 = s^2 - 2 = r.$  Then $r^2 - r - 2 = 0,$ so $r = 2$ or $r = -1.$\n\nIf $r = 2,$ then $s^2 = 4,$ so $s = -2.$  (We are assuming that $r \\neq s.$)  This leads to the quadratic $(x - 2)(x + 2) = x^2 - 4.$\n\nIf $r = -1$, then $s^2 = 1,$ so $s = 1.$  This leads to the quadratic $(x + 1)(x - 1) = x^2 - 1.$\n\nThus, there are $\\boxed{6}$ quadratic equations that work, namely $x^2 - 4x + 4,$ $x^2 + 2x + 1,$ $x^2 - x - 2,$ $x^2 + x - 1,$ $x^2 - 4,$ and $x^2 - 1.$",
+        "answer": "6",
+        "subject": "Intermediate Algebra",
+        "level": 5,
+        "unique_id": "test/intermediate_algebra/1544.json"
+      }
+    },
+    "aime2025_off5": {
+      "benchmark_key": "aime2025",
+      "dataset": "MathArena/aime_2025",
+      "config": "default",
+      "split": "train",
+      "offset": 5,
+      "row": {
+        "problem_idx": 6,
+        "problem": "An isosceles trapezoid has an inscribed circle tangent to each of its four sides. The radius of the circle is $3$, and the area of the trapezoid is $72$. Let the parallel sides of the trapezoid have lengths $r$ and $s$, with $r \\neq s$. Find $r^2+s^2$",
+        "answer": 504,
+        "problem_type": [
+          "Geometry"
+        ]
+      }
+    },
+    "livebench_math_off269": {
+      "benchmark_key": "livebench_math",
+      "dataset": "livebench/math",
+      "config": "default",
+      "split": "test",
+      "offset": 269,
+      "row": {
+        "question_id": "b90d2cf2c33dcc9405168eeeebc3107d721faa3140dbd890aab6d1f2afd2cef8",
+        "category": "math",
+        "task": "AMPS_Hard",
+        "subtask": "amps_hard_complete_square",
+        "year": "",
+        "turns": [
+          "Complete the square for the following quadratic: $5 x^2-8 x-16$. Please put your final answer in a $\\\\boxed{}$."
+        ],
+        "ground_truth": "5 \\left(x-\\frac{4}{5}\\right)^2-\\frac{96}{5}",
+        "hardness": null,
+        "expressions": "",
+        "livebench_release_date": "2024-06-24T00:00:00",
+        "livebench_removal_date": "",
+        "release_date": null
+      }
+    },
+    "mmlu_pro_off10937": {
+      "benchmark_key": "mmlu_pro",
+      "dataset": "TIGER-Lab/MMLU-Pro",
+      "config": "default",
+      "split": "test",
+      "offset": 10937,
+      "row": {
+        "question_id": 11158,
+        "question": "According to Stevenson, the word \u201cgood\u201d has a pleasing emotive meaning that fits it for:",
+        "options": [
+          "dynamic use.",
+          "descriptive use.",
+          "inferential use.",
+          "propositional use.",
+          "expressive use.",
+          "evaluative use.",
+          "analytical use.",
+          "semantic use.",
+          "constructive use.",
+          "pragmatic use."
+        ],
+        "answer": "A",
+        "answer_index": 0,
+        "cot_content": "",
+        "category": "philosophy",
+        "src": "ori_mmlu-philosophy"
+      }
+    },
+    "negctrl_humaneval_197": {
+      "benchmark_key": "negative_control",
+      "dataset": "openai/openai_humaneval",
+      "exists": false,
+      "note": "HumanEval only contains indices 0..163 (164 problems)."
+    }
+  }
+}

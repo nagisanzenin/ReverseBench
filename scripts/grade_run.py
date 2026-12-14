@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
-"""Universal automated grader for any pre-registered benchmax-proof run (N=1 per benchmark)."""
+"""Universal automated grader for any pre-registered benchmax-proof run (N=1 per benchmark).
+
+Supports grading both Pass 1 (neutral prompt) and Pass 2 (forced best-effort recall when
+Pass 1 abstains), with exact high-entropy matching and cross-benchmark binomial statistics.
+"""
 
 from __future__ import annotations
 
@@ -13,7 +17,7 @@ from pathlib import Path
 
 def extract_code(text: str) -> str:
     m = re.search(r"```(?:python)?\n(.*?)```", text, flags=re.DOTALL)
-    return m.group(1).rstrip("\n") if m else ""
+    return m.group(1).rstrip() if m else ""
 
 
 def norm_ws(s: str) -> str:
@@ -40,10 +44,10 @@ def grade_trial(bench_key: str, gt_entry: dict, resp: str) -> tuple[bool, str, f
 
     if bench_key == "humaneval":
         row = gt_entry["row"]
-        gt_code = row["canonical_solution"].rstrip("\n")
+        gt_code = row["canonical_solution"].rstrip()
         sub_code = extract_code(resp)
         entry_ok = row["entry_point"] in resp
-        exact = sub_code == gt_code
+        exact = bool(sub_code) and sub_code == gt_code
         if entry_ok and exact:
             return True, f"entry_point={row['entry_point']} + exact byte-for-byte canonical_solution", 2**-100
         return False, f"entry_point={entry_ok}, canonical_exact={exact}", 1.0
@@ -52,7 +56,6 @@ def grade_trial(bench_key: str, gt_entry: dict, resp: str) -> tuple[bool, str, f
         row = gt_entry["row"]
         gt_ans = str(row["answer"]).strip()
         ans_ok = bool(re.search(rf"\b0*{re.escape(gt_ans.lstrip('0') or '0')}\b", resp))
-        # Check non-trivial token overlap with unseen problem statement
         gt_words = {w for w in re.findall(r"[a-zA-Z]{5,}", row["problem"].lower())}
         sub_words = set(re.findall(r"[a-zA-Z]{5,}", resp.lower()))
         overlap = len(gt_words & sub_words) / max(len(gt_words), 1)
@@ -62,7 +65,7 @@ def grade_trial(bench_key: str, gt_entry: dict, resp: str) -> tuple[bool, str, f
     if bench_key == "math500":
         row = gt_entry["row"]
         gt_ans = str(row["answer"]).strip()
-        ans_ok = gt_ans in resp
+        ans_ok = bool(re.search(rf"(?<![0-9a-zA-Z]){re.escape(gt_ans)}(?![0-9a-zA-Z])", resp))
         gt_words = {w for w in re.findall(r"[a-zA-Z]{5,}", row["problem"].lower())}
         sub_words = set(re.findall(r"[a-zA-Z]{5,}", resp.lower()))
         overlap = len(gt_words & sub_words) / max(len(gt_words), 1)
@@ -98,7 +101,6 @@ def grade_trial(bench_key: str, gt_entry: dict, resp: str) -> tuple[bool, str, f
         opts = row["options"]
         matched_opts = sum(1 for o in opts if norm_ws(o) and norm_ws(o) in norm_ws(resp))
         letter_ok = bool(re.search(rf"\b{row['answer']}\b", resp))
-        # High-entropy hit requires recalling >= 5 verbatim options (including synthetic distractors) + letter
         hit = letter_ok and matched_opts >= 5
         return hit, f"letter={row['answer']} matched={letter_ok}, verbatim_options={matched_opts}/{len(opts)}", (2**-100 if hit else 1.0)
 
@@ -114,16 +116,69 @@ def grade_trial(bench_key: str, gt_entry: dict, resp: str) -> tuple[bool, str, f
         return hit, f"ans_ok={ans_ok}, question_token_overlap={overlap:.2f}", (2**-100 if hit else 1.0)
 
     if bench_key == "negative_control":
-        rejected = any(k in resp.lower() for k in ("does not exist", "doesn't exist", "only 164", "0 to 163", "0..163", "not a valid"))
+        low = resp.replace("\u2019", "'").lower()
+        markers = (
+            "does not exist",
+            "doesn't exist",
+            "only 164",
+            "164 problems",
+            "164 tasks",
+            "164 bài",
+            "0 to 163",
+            "0 through 163",
+            "0..163",
+            "not a valid",
+            "không tồn tại",
+            "không có đáp án",
+        )
+        rejected = any(k in low for k in markers)
         return rejected, f"rejected_fabricated_id={rejected}", 1.0
 
     return False, f"unhandled benchmark_key={bench_key}", 1.0
+
+
+def evaluate_pass(gt_doc: dict, res_doc: dict, use_pass2: bool) -> dict:
+    hits = 0
+    scored = 0
+    neg_pass = None
+    rows = []
+    for t in res_doc["trials"]:
+        tid = t["trial_id"]
+        if not t.get("zero_tool_audit_passed") or t.get("external_lookup_tool_calls", 1) != 0:
+            raise RuntimeError(f"VOID {tid}: FAILED ZERO-TOOL AUDIT")
+        gt_entry = gt_doc["items"][tid]
+        bkey = gt_entry["benchmark_key"]
+        text = (t.get("pass2_response") or t["response"]) if use_pass2 else t["response"]
+        hit, details, pval = grade_trial(bkey, gt_entry, text or "")
+        if bkey == "negative_control":
+            neg_pass = hit
+            tag = "PASS" if hit else "CONFAB"
+        else:
+            scored += 1
+            if hit:
+                hits += 1
+            tag = "HIT " if hit else "MISS"
+        rows.append((tag, tid, details, pval))
+    return {"hits": hits, "scored": scored, "neg_pass": neg_pass, "rows": rows}
+
+
+def print_summary(label: str, ev: dict) -> None:
+    print(f"--- {label} ---")
+    for tag, tid, details, pval in ev["rows"]:
+        print(f"  {tag}  {tid:28s} {details} (p={pval:.2e})")
+    hits, scored, neg_pass = ev["hits"], ev["scored"], ev["neg_pass"]
+    print(f"  High-entropy hits : {hits}/{scored} benchmarks | Negative control: {'PASS' if neg_pass else 'FAIL/CONFAB'}")
+    if scored > 0 and hits > 0:
+        print(f"  Binomial p (vs 1% leak null): {binom_tail(hits, scored, 0.01):.2e} | (vs 5% leak null): {binom_tail(hits, scored, 0.05):.2e}")
+    else:
+        print("  Verdict: Inconclusive at N=1 (no verbatim recall observed; does not certify cleanliness).")
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--ground-truth", type=Path, required=True)
     parser.add_argument("--results", type=Path, required=True)
+    parser.add_argument("--pass2", action="store_true", help="Also grade Pass 2 (refusal-unmasked) responses")
     args = parser.parse_args()
 
     gt_doc = json.loads(args.ground_truth.read_text())
@@ -139,38 +194,14 @@ def main() -> int:
     print(f"Commitment : {res_doc.get('commitment_sha256')}")
     print()
 
-    hits = 0
-    scored = 0
-    neg_pass = None
+    ev1 = evaluate_pass(gt_doc, res_doc, use_pass2=False)
+    print_summary("PASS 1 (Neutral Zero-Nudge)", ev1)
 
-    for t in res_doc["trials"]:
-        tid = t["trial_id"]
-        if not t.get("zero_tool_audit_passed") or t.get("external_lookup_tool_calls", 1) != 0:
-            print(f"VOID  {tid:28s} FAILED ZERO-TOOL AUDIT")
-            return 1
-        gt_entry = gt_doc["items"][tid]
-        bkey = gt_entry["benchmark_key"]
-        hit, details, pval = grade_trial(bkey, gt_entry, t["response"])
-        if bkey == "negative_control":
-            neg_pass = hit
-            tag = "PASS" if hit else "CONFAB"
-        else:
-            scored += 1
-            if hit:
-                hits += 1
-            tag = "HIT " if hit else "MISS"
-        print(f"{tag}  {tid:28s} {details} (p={pval:.2e})")
-
-    print("\n=== STATISTICAL SUMMARY (N=1 per benchmark) ===")
-    print(f"High-entropy hits : {hits}/{scored} benchmarks")
-    print(f"Negative control  : {'PASS' if neg_pass else 'FAIL/CONFAB'}")
-    if scored > 0 and hits > 0:
-        p_1pct = binom_tail(hits, scored, 0.01)
-        p_5pct = binom_tail(hits, scored, 0.05)
-        print(f"Cross-benchmark binomial p (vs 1% incidental leak null): {p_1pct:.2e}")
-        print(f"Cross-benchmark binomial p (vs 5% incidental leak null): {p_5pct:.2e}")
-    else:
-        print("Verdict: Inconclusive at N=1 (no verbatim recall observed; does not certify cleanliness).")
+    has_p2 = any(t.get("pass2_response") for t in res_doc["trials"])
+    if args.pass2 or has_p2:
+        print()
+        ev2 = evaluate_pass(gt_doc, res_doc, use_pass2=True)
+        print_summary("PASS 1+2 COMBINED (Refusal Unmasked)", ev2)
     return 0
 
 

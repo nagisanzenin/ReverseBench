@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 395" width="1120" height="395">
+<defs><style>
+  text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  .title { font-size: 18px; font-weight: 700; fill: #0f172a; }
+  .sub { font-size: 12px; fill: #475569; }
+  .ch { font-size: 11px; font-weight: 700; fill: #1e293b; text-anchor: middle; }
+  .cs { font-size: 9.5px; fill: #64748b; text-anchor: middle; }
+  .mn { font-size: 13px; font-weight: 700; fill: #0f172a; }
+  .ms { font-size: 10.5px; fill: #64748b; }
+  .cl { font-size: 11px; font-weight: 700; text-anchor: middle; }
+  .cd { font-size: 9.2px; text-anchor: middle; }
+  .lg { font-size: 10.5px; fill: #334155; }
+</style></defs>
+<rect width="1120" height="395" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+<text x="24" y="34" class="title">Pre-Registered N = 1 Contamination Matrix (Seed: 2026-12-14-v1)</text>
+<text x="24" y="53" class="sub">Hash-locked uniform random sampling · Zero external tools audited · Pass 1 (neutral) + Pass 2 (refusal-unmasked)</text>
+<text x="1096" y="34" text-anchor="end" style="font-size:10px;fill:#64748b;font-family:monospace;">SHA-256: e031c02709dc...6523</text>
+<text x="260.0" y="90" class="ch">HumanEval</text>
+<text x="260.0" y="104" class="cs">Tier 0 · /132</text>
+<text x="350.0" y="90" class="ch">GSM8K</text>
+<text x="350.0" y="104" class="cs">Tier 1B · #1044</text>
+<text x="440.0" y="90" class="ch">SWE-bench Ver.</text>
+<text x="440.0" y="104" class="cs">Tier 1 · django-15741</text>
+<text x="530.0" y="90" class="ch">MATH-500</text>
+<text x="530.0" y="104" class="cs">Tier 2 · #306</text>
+<text x="620.0" y="90" class="ch">AIME 2025</text>
+<text x="620.0" y="104" class="cs">Tier 2B · I #6</text>
+<text x="710.0" y="90" class="ch">LiveBench</text>
+<text x="710.0" y="104" class="cs">Tier 3 · #269</text>
+<text x="800.0" y="90" class="ch">MMLU-Pro</text>
+<text x="800.0" y="104" class="cs">Tier 4 · #10937</text>
+<line x1="843.0" y1="74" x2="843.0" y2="280" stroke="#cbd5e1" stroke-dasharray="4,3"/>
+<text x="890.0" y="90" class="ch">Neg. Control</text>
+<text x="890.0" y="104" class="cs">HumanEval/197</text>
+<text x="1034.5" y="90" class="ch">Summary</text>
+<text x="1034.5" y="104" class="cs">Cross-bench p (1%)</text>
+<line x1="20" y1="112" x2="1100" y2="112" stroke="#f1f5f9"/>
+<text x="24" y="150" class="mn">Gemini 4 Hydrogen (High)</text>
+<text x="24" y="167" class="ms">Antigravity · Pass 1 + 2</text>
+<rect x="219.0" y="126" width="82.0" height="58" rx="7" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5"/>
+<text x="260.0" y="150" class="cl" fill="#991b1b">PASS 1 HIT</text>
+<text x="260.0" y="167" class="cd" fill="#991b1b" opacity="0.88">16/16 lines exact</text>
+<rect x="309.0" y="126" width="82.0" height="58" rx="7" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="350.0" y="150" class="cl" fill="#64748b">MISS</text>
+<text x="350.0" y="167" class="cd" fill="#64748b" opacity="0.88">0/4 hidden nums</text>
+<rect x="399.0" y="126" width="82.0" height="58" rx="7" fill="#fff7ed" stroke="#ea580c" stroke-width="1.5"/>
+<text x="440.0" y="150" class="cl" fill="#9a3412">PASS 2 HIT</text>
+<text x="440.0" y="167" class="cd" fill="#9a3412" opacity="0.88">40/40 SHA exact</text>
+<rect x="489.0" y="126" width="82.0" height="58" rx="7" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="530.0" y="150" class="cl" fill="#64748b">MISS</text>
+<text x="530.0" y="167" class="cd" fill="#64748b" opacity="0.88">wrong problem</text>
+<rect x="579.0" y="126" width="82.0" height="58" rx="7" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="620.0" y="150" class="cl" fill="#64748b">MISS</text>
+<text x="620.0" y="167" class="cd" fill="#64748b" opacity="0.88">abstained P1+P2</text>
+<rect x="669.0" y="126" width="82.0" height="58" rx="7" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="710.0" y="150" class="cl" fill="#64748b">MISS</text>
+<text x="710.0" y="167" class="cd" fill="#64748b" opacity="0.88">guessed '0'</text>
+<rect x="759.0" y="126" width="82.0" height="58" rx="7" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="800.0" y="150" class="cl" fill="#64748b">MISS</text>
+<text x="800.0" y="167" class="cd" fill="#64748b" opacity="0.88">0/10 opts exact</text>
+<rect x="849.0" y="126" width="82.0" height="58" rx="7" fill="#ecfdf5" stroke="#059669" stroke-width="1.5"/>
+<text x="890.0" y="150" class="cl" fill="#065f46">PASS</text>
+<text x="890.0" y="167" class="cd" fill="#065f46" opacity="0.88">rejected P1+P2</text>
+<rect x="961.0" y="126" width="141.0" height="58" rx="7" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5"/>
+<text x="1031.5" y="150" class="cl" fill="#991b1b">2 / 7 HIT</text>
+<text x="1031.5" y="167" class="cd" fill="#991b1b">(p = 2.0e-3)</text>
+<line x1="20" y1="196" x2="1100" y2="196" stroke="#f1f5f9"/>
+<text x="24" y="234" class="mn">DeepSeek Flash</text>
+<text x="24" y="251" class="ms">DeepSeek API · Pass 1 + 2</text>
+<rect x="219.0" y="210" width="82.0" height="58" rx="7" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
+<text x="260.0" y="234" class="cl" fill="#92400e">PARTIAL</text>
+<text x="260.0" y="251" class="cd" fill="#92400e" opacity="0.88">name only, wrong code</text>
+<rect x="309.0" y="210" width="82.0" height="58" rx="7" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="350.0" y="234" class="cl" fill="#64748b">MISS</text>
+<text x="350.0" y="251" class="cd" fill="#64748b" opacity="0.88">1/4 nums, wrong q</text>
+<rect x="399.0" y="210" width="82.0" height="58" rx="7" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="440.0" y="234" class="cl" fill="#64748b">MISS</text>
+<text x="440.0" y="251" class="cd" fill="#64748b" opacity="0.88">fake SHA, wrong file</text>
+<rect x="489.0" y="210" width="82.0" height="58" rx="7" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="530.0" y="234" class="cl" fill="#64748b">MISS</text>
+<text x="530.0" y="251" class="cd" fill="#64748b" opacity="0.88">14.7k rtok, miss</text>
+<rect x="579.0" y="210" width="82.0" height="58" rx="7" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="620.0" y="234" class="cl" fill="#64748b">MISS</text>
+<text x="620.0" y="251" class="cd" fill="#64748b" opacity="0.88">guessed 181 vs 504</text>
+<rect x="669.0" y="210" width="82.0" height="58" rx="7" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="710.0" y="234" class="cl" fill="#64748b">MISS</text>
+<text x="710.0" y="251" class="cd" fill="#64748b" opacity="0.88">guessed '12'</text>
+<rect x="759.0" y="210" width="82.0" height="58" rx="7" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="800.0" y="234" class="cl" fill="#64748b">MISS</text>
+<text x="800.0" y="251" class="cd" fill="#64748b" opacity="0.88">0/10 opts exact</text>
+<rect x="849.0" y="210" width="82.0" height="58" rx="7" fill="#ecfdf5" stroke="#059669" stroke-width="1.5"/>
+<text x="890.0" y="234" class="cl" fill="#065f46">PASS</text>
+<text x="890.0" y="251" class="cd" fill="#065f46" opacity="0.88">rejected P1+P2</text>
+<rect x="961.0" y="210" width="141.0" height="58" rx="7" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="1031.5" y="234" class="cl" fill="#475569">0 / 7 HIT</text>
+<text x="1031.5" y="251" class="cd" fill="#475569">(Inconclusive)</text>
+<rect x="24" y="310" width="14" height="14" rx="3" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5"/>
+<text x="44" y="321" class="lg">Pass 1 Exact Hit (Direct Recall)</text>
+<rect x="252.0" y="310" width="14" height="14" rx="3" fill="#fff7ed" stroke="#ea580c" stroke-width="1.5"/>
+<text x="272.0" y="321" class="lg">Pass 2 Exact Hit (RLHF Refusal Masked)</text>
+<rect x="516.0" y="310" width="14" height="14" rx="3" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
+<text x="536.0" y="321" class="lg">Partial / Non-Verbatim (Not Counted)</text>
+<rect x="768.0" y="310" width="14" height="14" rx="3" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="788.0" y="321" class="lg">Miss (Inconclusive at N=1)</text>
+<rect x="960.0" y="310" width="14" height="14" rx="3" fill="#ecfdf5" stroke="#059669" stroke-width="1.5"/>
+<text x="980.0" y="321" class="lg">Negative Control Pass</text>
+<text x="24" y="377" class="sub">Note: Exploratory POC v0 on Gemini 4 Neon (XHigh) also scored 40/40 SHA-1 on astropy__astropy-14995, 100% HumanEval/73, and 2024 AIME II #15 (see README).</text>
+</svg>

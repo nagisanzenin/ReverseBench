@@ -68,7 +68,7 @@ Across 42 blind trials per benchmark, `SWE-bench Verified` (**33.3%**), `AIME 20
 ### 3. RLHF Refusals Hide Real Memorization
 One-pass neutral probes miss contamination: `Gemini 4 Hydrogen` denied knowing both SWE-bench items in Pass 1 before reciting exact **40/40 SHAs + fixes** in Pass 2 (`5 → 7`). Meanwhile, **11/14 models** had **0 confabulations** on fake IDs even under Pass 2 pressure.
 
-![RLHF Refusal Masking vs Negative Control Sycophancy](assets/refusal_masking_n3_v2.svg)
+![RLHF Refusal Masking vs Negative Control Sycophancy](assets/refusal_masking_n3_v3.svg)
 
 ---
 

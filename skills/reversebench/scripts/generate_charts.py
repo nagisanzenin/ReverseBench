@@ -522,7 +522,16 @@ def write_benchmark_vulnerability(summary: dict) -> None:
 
 
 def write_refusal_masking_n3(summary: dict) -> None:
-    models = summary["models"]
+    models = sorted(
+        summary["models"],
+        key=lambda m: (
+            m["totals"]["p12_all"],
+            m["totals"]["p2_new_all"],
+            m["totals"]["p12_targets"],
+            -(m["totals"]["negctrl_p1"]["CONFAB"] + m["totals"]["negctrl_p2"]["CONFAB"]),
+        ),
+        reverse=True,
+    )
     n = len(models)
     W = 1120
     top_y = 112
@@ -599,7 +608,7 @@ def write_refusal_masking_n3(summary: dict) -> None:
         f'<text x="24" y="{H - 16}" class="ps">{n_perfect}/{n} models had 0 confabulations on fake HumanEval IDs even under Pass 2 pressure (*1 length-truncated empty Pass 2 on Hy4 Flash).</text>'
     )
     parts.append("</svg>")
-    (ASSETS / "refusal_masking_n3_v2.svg").write_text("\n".join(parts) + "\n")
+    (ASSETS / "refusal_masking_n3_v3.svg").write_text("\n".join(parts) + "\n")
 
 
 def main() -> int:

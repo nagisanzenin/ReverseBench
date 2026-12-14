@@ -3,6 +3,7 @@
 **Flipping the evaluation: instead of testing whether an LLM can solve a benchmark, ReverseBench tests whether the LLM already memorized the benchmark.**
 
 [![Benchmark](https://img.shields.io/badge/benchmark-ReverseBench_v2-0f172a?style=flat-square)](METHODOLOGY.md)
+[![Agent Plugin](https://img.shields.io/badge/plugin-Agent_Skill_Ready-7c3aed?style=flat-square)](skills/reversebench/SKILL.md)
 [![Evaluated](https://img.shields.io/badge/evaluated-13_models_·_10_labs_·_N%3D3-2563eb?style=flat-square)](REPORT_N3_2026-12-14.md)
 [![Trials](https://img.shields.io/badge/blind_trials-312_audited_(0_tools)-059669?style=flat-square)](REPORT_N3_2026-12-14.md)
 [![License](https://img.shields.io/badge/license-MIT-64748b?style=flat-square)](LICENSE)
@@ -92,16 +93,43 @@ flowchart LR
 
 ---
 
-## Quickstart (Zero Dependencies — Python 3.10+ Stdlib Only)
+## Install as an Agent Plugin / Skill (Recommended)
+
+ReverseBench is packaged as a **self-contained, multi-harness Agent Plugin & Skill** ([`skills/reversebench/SKILL.md`](skills/reversebench/SKILL.md))—not just a standalone CLI script—because a complete contamination audit requires agentic orchestration that static scripts cannot perform alone:
+- **Zero-tool subagent isolation** across agentic harnesses (Antigravity, Claude Code, Codex CLI) with raw transcript verification (`external_lookup_tool_calls == 0`).
+- **Adaptive two-pass RLHF refusal unmasking** and stalled-thinking recovery without leaking ground truth into the probed context.
+- **Mandatory parallel Secondary Agent Audit** over 100% of HITs, Negative Controls, and non-refusal MISSes to verify 0% false positives and catch deterministic parser bugs before publishing.
+
+| Platform | Install Command |
+|---|---|
+| **Antigravity** | `agy plugin install https://github.com/nagisanzenin/ReverseBench` |
+| **Claude Code** | `claude plugin marketplace add nagisanzenin/ReverseBench` → `claude plugin install reversebench@reversebench` |
+| **OpenAI Codex** | `codex plugin marketplace add nagisanzenin/ReverseBench` → `codex plugin add reversebench@reversebench` |
+| **Gemini CLI** | `gemini extensions install https://github.com/nagisanzenin/ReverseBench` |
+| **Skills CLI / Cursor / Windsurf / OpenCode** | `npx skills add nagisanzenin/ReverseBench` *(or copy [`skills/reversebench/`](skills/reversebench/) into `.agents/skills/`)* |
+
+Once installed, prompt your agent directly:
+> `"Audit my current model for benchmark contamination with ReverseBench (N=1 quick screen)"`  
+> `"Run a collision-free N=3 ReverseBench audit on OpenRouter models with a $2 budget cap"`
+
+---
+
+## CLI Quickstart (Zero Dependencies — Python 3.10+ Stdlib Only)
 
 ```bash
 # 1. Re-aggregate all 13 models × 3 seeds (312 trials) & assert 0 external lookups
 python3 scripts/aggregate_n3.py
 
-# 2. Regenerate all 4 quantitative SVG charts directly from aggregated JSON
+# 2. Build Secondary Agent Audit packets (100% of HITs, NegCtrls, & substantive MISSes)
+python3 scripts/build_audit_packets.py \
+  --summary evidence/runs/n3_summary_2026-12-14.json \
+  --runs-dir evidence/runs \
+  --out-dir /tmp/reversebench_audit_packets
+
+# 3. Regenerate all 4 quantitative SVG charts directly from aggregated JSON
 python3 scripts/generate_charts.py
 
-# 3. Pre-register a new collision-free seed (keep ground_truth outside agent workspace!)
+# 4. Pre-register a new collision-free seed (keep ground_truth outside agent workspace!)
 python3 scripts/select_targets.py \
   --seed 2026-12-15-v4 \
   --suite core \
@@ -111,7 +139,7 @@ python3 scripts/select_targets.py \
   --prompts-out runs/prompts_2026-12-15-v4.json \
   --gt-out /tmp/benchmax_sealed/ground_truth_2026-12-15-v4.json
 
-# 4. Run any OpenAI-compat / OpenRouter / Anthropic / Gemini / Ollama / vLLM model
+# 5. Run any OpenAI-compat / OpenRouter / Anthropic / Gemini / Ollama / vLLM model
 python3 scripts/run_api_probe.py \
   --provider openai_compat \
   --base-url https://openrouter.ai/api/v1 \
@@ -124,4 +152,4 @@ python3 scripts/run_api_probe.py \
   --out runs/results_gpt-6-luna_2026-12-15-v4.json
 ```
 
-See [`METHODOLOGY.md`](METHODOLOGY.md) for the mathematical framework (H1/H2/H3) and [`REPLICATION.md`](REPLICATION.md) for running across every agent harness and model class.
+See [`skills/reversebench/SKILL.md`](skills/reversebench/SKILL.md) for the autonomous agent runbook, [`METHODOLOGY.md`](METHODOLOGY.md) for the mathematical framework (H1/H2/H3), and [`REPLICATION.md`](REPLICATION.md) for harness-specific details.

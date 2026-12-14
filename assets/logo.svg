@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <rect x="12" y="12" width="104" height="104" rx="24" fill="#0f172a" stroke="#334155" stroke-width="3"/>
+  <!-- Counter-clockwise "Reverse" circular arc (center 64,64, radius 32) -->
+  <path d="M 41.4 41.4 A 32 32 0 1 1 36.3 80" fill="none" stroke="#10b981" stroke-width="7.5" stroke-linecap="round"/>
+  <!-- Crisp counter-clockwise arrowhead pointing down-left from top-left -->
+  <polygon points="31,46 47,30 48,50" fill="#10b981"/>
+  <!-- Centered forensic contamination bars inside the ring -->
+  <rect x="47" y="54" width="34" height="7.5" rx="3.75" fill="#ef4444"/>
+  <rect x="47" y="66.5" width="21" height="7.5" rx="3.75" fill="#f97316"/>
+  <circle cx="76.5" cy="70.25" r="4" fill="#f8fafc"/>
+</svg>

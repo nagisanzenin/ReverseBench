@@ -1,0 +1,12 @@
+{
+  "name": "reversebench",
+  "description": "Agent-orchestrated LLM benchmark contamination auditor with SHA-256 pre-registration, zero-tool probing, and mandatory multi-agent audit.",
+  "owner": { "name": "Quan Duong" },
+  "plugins": [
+    {
+      "name": "reversebench",
+      "source": "./",
+      "description": "Agent-orchestrated LLM benchmark contamination auditor: SHA-256 pre-registered zero-tool probing, two-pass RLHF refusal unmasking, deterministic high-entropy grading, and mandatory parallel multi-agent audit."
+    }
+  ]
+}

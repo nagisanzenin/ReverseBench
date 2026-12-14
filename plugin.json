@@ -1,0 +1,18 @@
+{
+  "name": "reversebench",
+  "displayName": "ReverseBench",
+  "version": "2.0.0",
+  "description": "Agent-orchestrated LLM benchmark contamination auditor: SHA-256 pre-registered zero-tool probing, two-pass RLHF refusal unmasking, deterministic high-entropy grading, and mandatory parallel multi-agent audit.",
+  "logo": "assets/logo.svg",
+  "author": {
+    "name": "Quan Duong",
+    "url": "https://github.com/nagisanzenin"
+  },
+  "homepage": "https://github.com/nagisanzenin/ReverseBench",
+  "repository": "https://github.com/nagisanzenin/ReverseBench",
+  "suggestedPrompts": [
+    "Audit my current model for benchmark contamination with ReverseBench (N=1 quick screen)",
+    "Run a collision-free N=3 ReverseBench audit on OpenRouter models with a $2 budget cap",
+    "Run the parallel Secondary Agent Audit on an existing ReverseBench run to verify 0% false positives"
+  ]
+}

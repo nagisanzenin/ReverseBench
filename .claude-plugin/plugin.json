@@ -1,0 +1,10 @@
+{
+  "name": "reversebench",
+  "version": "2.0.0",
+  "description": "Agent-orchestrated LLM benchmark contamination auditor: SHA-256 pre-registered zero-tool probing, two-pass RLHF refusal unmasking, deterministic high-entropy grading, and mandatory parallel multi-agent audit.",
+  "author": { "name": "Quan Duong" },
+  "homepage": "https://github.com/nagisanzenin/ReverseBench",
+  "repository": "https://github.com/nagisanzenin/ReverseBench",
+  "license": "MIT",
+  "keywords": ["benchmark", "contamination", "evaluation", "llm-audit", "memorization", "agent-skills"]
+}

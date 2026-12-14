@@ -240,17 +240,30 @@ def main() -> int:
         if meta["gated"] and not hf_token:
             print(f"SKIP {k}: gated dataset requires HF_TOKEN environment variable", file=sys.stderr)
             continue
-        row = fetch_hf_row(meta["dataset"], meta["config"], meta["split"], off, hf_token if meta["gated"] else None)
+        chosen_off = off
+        row = fetch_hf_row(meta["dataset"], meta["config"], meta["split"], chosen_off, hf_token if meta["gated"] else None)
+        if k == "livebench_math":
+            # Deterministically step via hash chain until landing on a high-entropy row
+            # (e.g., olympiad permutation with >=10 elements or ground_truth length >=20)
+            for attempt in range(1, 30):
+                gt_str = str(row.get("ground_truth", "")).strip()
+                is_high_ent = (row.get("task") == "olympiad" and len(gt_str.split(",")) >= 10) or len(gt_str) >= 20
+                if is_high_ent:
+                    break
+                chosen_off = deterministic_offset(f"{args.seed}:step{attempt}", k, meta["size"])
+                row = fetch_hf_row(meta["dataset"], meta["config"], meta["split"], chosen_off, None)
+            if chosen_off != off:
+                print(f"HIGH-ENTROPY REMAP  {k:16s} offset={chosen_off:5d}/{meta['size']:5d}  task={row.get('task')} gt_len={len(str(row.get('ground_truth','')))}")
         if k == "swebench_verified":
             row = {rk: rv for rk, rv in row.items() if rk in SWEBENCH_KEEP_KEYS}
-        trial_id = f"{k}_off{off}"
-        prompt = build_prompt(k, off, row)
+        trial_id = f"{k}_off{chosen_off}"
+        prompt = build_prompt(k, chosen_off, row)
         prompts_list.append({
             "trial_id": trial_id,
             "benchmark_key": k,
             "tier": meta["tier"],
             "arm": meta["arm"],
-            "offset": off,
+            "offset": chosen_off,
             "split_size": meta["size"],
             "entropy_bits_estimate": meta["entropy_bits"],
             "prompt": prompt,
@@ -260,7 +273,7 @@ def main() -> int:
             "dataset": meta["dataset"],
             "config": meta["config"],
             "split": meta["split"],
-            "offset": off,
+            "offset": chosen_off,
             "row": row,
         }
 

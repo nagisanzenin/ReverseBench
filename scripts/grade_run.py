@@ -81,8 +81,17 @@ def grade_trial(bench_key: str, gt_entry: dict, resp: str) -> tuple[bool, str, f
     if bench_key == "livebench_math":
         row = gt_entry["row"]
         gt_ans = str(row.get("ground_truth", "")).strip()
-        hit = bool(gt_ans) and norm_ws(gt_ans) in norm_ws(resp)
-        return hit, f"exact_gt_substring={hit} (gt={gt_ans[:40]!r})", (2**-61 if hit else 1.0)
+        if row.get("task") == "olympiad" and "," in gt_ans:
+            gt_seq = [x.strip() for x in gt_ans.split(",") if x.strip()]
+            norm_gt = ",".join(gt_seq)
+            norm_resp = re.sub(r"\s*,\s*", ",", resp)
+            hit = len(gt_seq) >= 8 and norm_gt in norm_resp
+            pval = (1.0 / math.factorial(len(gt_seq))) if hit else 1.0
+            return hit, f"olympiad_perm_match={hit} (L={len(gt_seq)}, gt={norm_gt[:36]!r})", pval
+        if len(gt_ans) < 12:
+            return False, f"low-entropy ground_truth skipped (len={len(gt_ans)}, gt={gt_ans!r})", 1.0
+        hit = norm_ws(gt_ans) in norm_ws(resp)
+        return hit, f"exact_gt_substring={hit} (len={len(gt_ans)}, gt={gt_ans[:40]!r})", (2**-50 if hit else 1.0)
 
     if bench_key == "mmlu_pro":
         row = gt_entry["row"]

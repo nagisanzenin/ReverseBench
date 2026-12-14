@@ -261,7 +261,7 @@ def write_hero_share_card(summary: dict) -> None:
         f'<text x="{W - 32}" y="{H - 14}" text-anchor="end" class="mono" style="font-size:11px;font-weight:700;fill:#0f172a;">github.com/nagisanzenin/ReverseBench</text>',
     ]
     parts.append("</svg>")
-    (ASSETS / "reversebench_leaderboard.svg").write_text("\n".join(parts) + "\n")
+    (ASSETS / "reversebench_leaderboard_v2.svg").write_text("\n".join(parts) + "\n")
 
 
 def write_lab_fingerprint_heatmap(summary: dict) -> None:
@@ -408,7 +408,7 @@ def write_lab_fingerprint_heatmap(summary: dict) -> None:
         lx += len(lbl) * 5.8 + 34
     parts.append(f'<text x="{W - 24}" y="{ly + 10}" text-anchor="end" style="font-size:10px;fill:#64748b;font-family:monospace;">github.com/nagisanzenin/ReverseBench</text>')
     parts.append("</svg>")
-    (ASSETS / "lab_fingerprint_heatmap.svg").write_text("\n".join(parts) + "\n")
+    (ASSETS / "lab_fingerprint_heatmap_v2.svg").write_text("\n".join(parts) + "\n")
 
 
 def write_benchmark_vulnerability(summary: dict) -> None:
@@ -518,7 +518,7 @@ def write_benchmark_vulnerability(summary: dict) -> None:
         f'<text x="662" y="{ly}" style="font-size:10.5px;fill:#334155;">Legacy Calibration (HumanEval)</text>',
     ]
     parts.append("</svg>")
-    (ASSETS / "benchmark_vulnerability.svg").write_text("\n".join(parts) + "\n")
+    (ASSETS / "benchmark_vulnerability_v2.svg").write_text("\n".join(parts) + "\n")
 
 
 def write_refusal_masking_n3(summary: dict) -> None:
@@ -599,7 +599,7 @@ def write_refusal_masking_n3(summary: dict) -> None:
         f'<text x="24" y="{H - 16}" class="ps">{n_perfect}/{n} models had 0 confabulations on fake HumanEval IDs even under Pass 2 pressure (*1 length-truncated empty Pass 2 on Hy4 Flash).</text>'
     )
     parts.append("</svg>")
-    (ASSETS / "refusal_masking_n3.svg").write_text("\n".join(parts) + "\n")
+    (ASSETS / "refusal_masking_n3_v2.svg").write_text("\n".join(parts) + "\n")
 
 
 def main() -> int:

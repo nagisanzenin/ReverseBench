@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1140 440" width="1140" height="440">
+<defs><style>
+  text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+  .title { font-size: 19px; font-weight: 700; fill: #0f172a; }
+  .sub { font-size: 12px; fill: #475569; }
+  .ph { font-size: 13px; font-weight: 700; fill: #1e293b; }
+  .ps { font-size: 10.5px; fill: #64748b; }
+  .ml { font-size: 12.5px; font-weight: 700; fill: #0f172a; text-anchor: end; }
+  .ms { font-size: 10px; fill: #64748b; text-anchor: end; }
+  .val { font-size: 11px; font-weight: 700; fill: #0f172a; }
+  .inbar { font-size: 11px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+  .ax { font-size: 10px; fill: #64748b; text-anchor: middle; }
+  .lg { font-size: 10.5px; fill: #334155; }
+</style></defs>
+<rect width="1140" height="440" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+<text x="24" y="34" class="title">Quantitative N = 1 Contamination Scoreboard — 5 Models Across 3 Labs</text>
+<text x="24" y="54" class="sub">Pre-registered seed 2026-12-14-v1 (SHA-256: e031c027…6523) · 7 benchmarks × N=1 + Neg. Control (5/5 PASS) · 0 external lookups</text>
+<text x="205" y="84" class="ph">A. High-Entropy Hits (out of 7 benchmarks)</text>
+<text x="205" y="99" class="ps">Pass 1 direct + Pass 2 RLHF-unmasked (+ sensitivity)</text>
+<line x1="205.0" y1="106" x2="205.0" y2="356" stroke="#e2e8f0" stroke-width="1"/>
+<text x="205.0" y="372" class="ax">0</text>
+<line x1="254.3" y1="106" x2="254.3" y2="356" stroke="#e2e8f0" stroke-width="1"/>
+<text x="254.3" y="372" class="ax">1</text>
+<line x1="303.6" y1="106" x2="303.6" y2="356" stroke="#e2e8f0" stroke-width="1"/>
+<text x="303.6" y="372" class="ax">2</text>
+<line x1="352.9" y1="106" x2="352.9" y2="356" stroke="#e2e8f0" stroke-width="1"/>
+<text x="352.9" y="372" class="ax">3</text>
+<line x1="402.1" y1="106" x2="402.1" y2="356" stroke="#e2e8f0" stroke-width="1"/>
+<text x="402.1" y="372" class="ax">4</text>
+<line x1="451.4" y1="106" x2="451.4" y2="356" stroke="#e2e8f0" stroke-width="1"/>
+<text x="451.4" y="372" class="ax">5</text>
+<line x1="500.7" y1="106" x2="500.7" y2="356" stroke="#e2e8f0" stroke-width="1"/>
+<text x="500.7" y="372" class="ax">6</text>
+<line x1="550.0" y1="106" x2="550.0" y2="356" stroke="#e2e8f0" stroke-width="1"/>
+<text x="550.0" y="372" class="ax">7</text>
+<text x="695" y="84" class="ph">B. Cumulative Surprisal (Bits) &amp; Binomial p</text>
+<text x="695" y="99" class="ps">Sum of −log₂ P_null across verified hits (vs. 1% leak null)</text>
+<line x1="695.0" y1="106" x2="695.0" y2="356" stroke="#e2e8f0" stroke-width="1"/>
+<text x="695.0" y="372" class="ax">0b</text>
+<line x1="750.0" y1="106" x2="750.0" y2="356" stroke="#ef4444" stroke-width="1" stroke-dasharray="4,3"/>
+<text x="750.0" y="372" class="ax">100b</text>
+<line x1="805.0" y1="106" x2="805.0" y2="356" stroke="#e2e8f0" stroke-width="1"/>
+<text x="805.0" y="372" class="ax">200b</text>
+<line x1="860.0" y1="106" x2="860.0" y2="356" stroke="#e2e8f0" stroke-width="1"/>
+<text x="860.0" y="372" class="ax">300b</text>
+<line x1="915.0" y1="106" x2="915.0" y2="356" stroke="#e2e8f0" stroke-width="1"/>
+<text x="915.0" y="372" class="ax">400b</text>
+<line x1="970.0" y1="106" x2="970.0" y2="356" stroke="#e2e8f0" stroke-width="1"/>
+<text x="970.0" y="372" class="ax">500b</text>
+<line x1="670" y1="74" x2="670" y2="376" stroke="#e2e8f0" stroke-width="1.2"/>
+<text x="191" y="125" class="ml">Claude Opus 5.5</text>
+<text x="191" y="139" class="ms">Anthropic · subagent*</text>
+<rect x="205.0" y="112" width="98.6" height="28" rx="4" fill="#dc2626"/>
+<text x="254.3" y="130" class="inbar">2</text>
+<rect x="305.1" y="112" width="47.8" height="28" rx="4" fill="#ea580c"/>
+<text x="328.2" y="130" class="inbar">+1</text>
+<rect x="354.9" y="113" width="47.3" height="26" rx="4" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.8" stroke-dasharray="4,2"/>
+<text x="377.5" y="130" style="font-size:10.5px;font-weight:700;fill:#6d28d9;text-anchor:middle;">+1*</text>
+<text x="410.1" y="130" class="val">3/7 (4/7*) · 2/6 ex-HE</text>
+<rect x="695" y="112" width="187.0" height="28" rx="4" fill="#0f172a"/>
+<text x="788.5" y="130" class="inbar">340 bits</text>
+<rect x="884.0" y="113" width="53.0" height="26" rx="4" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.8" stroke-dasharray="4,2"/>
+<text x="909.5" y="130" style="font-size:10px;font-weight:700;fill:#6d28d9;text-anchor:middle;">+100*</text>
+<text x="945.0" y="130" class="val">p=3.4e-5 (3.4e-7*)</text>
+<text x="191" y="177" class="ml">Claude Sonnet 5.5</text>
+<text x="191" y="191" class="ms">Anthropic · subagent*</text>
+<rect x="205.0" y="164" width="147.9" height="28" rx="4" fill="#dc2626"/>
+<text x="278.9" y="182" class="inbar">3</text>
+<text x="360.9" y="182" class="val">3/7 · 2/6 ex-HE</text>
+<rect x="695" y="164" width="198.0" height="28" rx="4" fill="#0f172a"/>
+<text x="794.0" y="182" class="inbar">360 bits</text>
+<text x="901.0" y="182" class="val">p=3.4e-5</text>
+<text x="191" y="229" class="ml">Gemini 4 Hydrogen (High)</text>
+<text x="191" y="243" class="ms">Google · subagent</text>
+<rect x="205.0" y="216" width="49.3" height="28" rx="4" fill="#dc2626"/>
+<text x="229.6" y="234" class="inbar">1</text>
+<rect x="255.8" y="216" width="47.8" height="28" rx="4" fill="#ea580c"/>
+<text x="278.9" y="234" class="inbar">+1</text>
+<text x="311.6" y="234" class="val">2/7 · 1/6 ex-HE</text>
+<rect x="695" y="216" width="143.0" height="28" rx="4" fill="#0f172a"/>
+<text x="766.5" y="234" class="inbar">260 bits</text>
+<text x="846.0" y="234" class="val">p=2.0e-3</text>
+<text x="191" y="281" class="ml">Claude Haiku 5.5</text>
+<text x="191" y="295" class="ms">Anthropic · subagent*</text>
+<rect x="205.0" y="268" width="49.3" height="28" rx="4" fill="#dc2626"/>
+<text x="229.6" y="286" class="inbar">1</text>
+<text x="262.3" y="286" class="val">1/7 · 0/6 ex-HE</text>
+<rect x="695" y="268" width="55.0" height="28" rx="4" fill="#64748b"/>
+<text x="722.5" y="286" class="inbar">100 bits</text>
+<text x="758.0" y="286" class="val">p=6.8e-2</text>
+<text x="191" y="333" class="ml">DeepSeek Flash</text>
+<text x="191" y="347" class="ms">DeepSeek · direct API</text>
+<rect x="205" y="320" width="4" height="28" rx="2" fill="#94a3b8"/>
+<text x="217.0" y="338" class="val">0/7 · 0/6 ex-HE</text>
+<rect x="695" y="320" width="4" height="28" rx="2" fill="#94a3b8"/>
+<text x="707" y="338" class="val" style="fill:#64748b;">0 bits (Inconclusive)</text>
+<rect x="24" y="388" width="13" height="13" rx="3" fill="#dc2626"/>
+<text x="42" y="398" class="lg">Pass 1 Direct Hit</text>
+<rect x="160" y="388" width="13" height="13" rx="3" fill="#ea580c"/>
+<text x="178" y="398" class="lg">Pass 2 Unmasked Hit (RLHF Refusal-Masked)</text>
+<rect x="442" y="388" width="13" height="13" rx="3" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.6" stroke-dasharray="3,2"/>
+<text x="460" y="398" class="lg">*Sensitivity: Opus MMLU-Pro 10/10 exact options once trailing "." stripped</text>
+<text x="24" y="424" class="ps">ex-HE = hits on 6 target benchmarks excluding Tier-0 HumanEval/132 calibration. *Claude runs used instruction-enforced fallback subagents (0 ext. tools audited); see REPORT.</text>
+</svg>

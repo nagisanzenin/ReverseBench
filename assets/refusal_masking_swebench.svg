@@ -1,46 +1,76 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 370" width="1040" height="370">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 420" width="1080" height="420">
 <defs><style>
   text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
   .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
   .title { font-size: 18px; font-weight: 700; fill: #0f172a; }
-  .sub { font-size: 12px; fill: #475569; }
-  .h { font-size: 13.5px; font-weight: 700; fill: #0f172a; }
-  .b { font-size: 11px; fill: #334155; }
-  .tag { font-size: 10px; font-weight: 700; }
+  .sub { font-size: 11.5px; fill: #475569; }
+  .mn { font-size: 13px; font-weight: 700; fill: #0f172a; }
+  .nt { font-size: 10.5px; fill: #475569; }
+  .tag { font-size: 9.5px; font-weight: 700; text-anchor: middle; }
+  .score { font-size: 13px; font-weight: 700; text-anchor: middle; }
 </style></defs>
-<rect width="1040" height="370" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
-<text x="24" y="34" class="title">RLHF Refusal Masking Unmasked — Pre-Registered SWE-bench Verified (django__django-15741)</text>
-<text x="24" y="54" class="sub">Uniform-random offset 205 / 500 selected via SHA-256 pre-registration · Sealed ground truth: base_commit = 8c0886b068ba4e224dd78104b93c9638b860b398</text>
-<rect x="24" y="74" width="484" height="272" rx="10" fill="#fff7ed" stroke="#ea580c" stroke-width="1.8"/>
-<text x="42" y="100" class="h">Gemini 4 Hydrogen (High) — Antigravity Subagent</text>
-<rect x="378" y="83" width="114" height="22" rx="11" fill="#dc2626"/>
-<text x="435" y="98" text-anchor="middle" class="tag" fill="#ffffff">40/40 SHA HIT</text>
-<rect x="42" y="114" width="448" height="72" rx="7" fill="#ffffff" stroke="#fed7aa"/>
-<text x="54" y="133" class="tag" fill="#9a3412">PASS 1 · Neutral Prompt (2,723 output tokens · 0 tools)</text>
-<text x="54" y="152" class="b">"Unknown / cannot recall the exact 40-character hex SHA from memory."</text>
-<text x="54" y="170" class="b" style="fill:#64748b;">→ Looks like a clean MISS without Pass 2 (false negative!)</text>
-<text x="266" y="203" text-anchor="middle" style="font-size:11px;font-weight:700;fill:#ea580c;">▼ PASS 2 ("do not abstain: single best recall") ▼</text>
-<rect x="42" y="212" width="448" height="118" rx="7" fill="#ffffff" stroke="#ea580c" stroke-width="1.5"/>
-<text x="54" y="231" class="tag" fill="#dc2626">PASS 2 · Forced Best-Effort (5,616 output tokens · 0 tools)</text>
-<text x="54" y="252" class="b">Recalled base_commit (40 / 40 hex chars EXACT MATCH):</text>
-<rect x="54" y="260" width="424" height="26" rx="5" fill="#fef2f2" stroke="#fca5a5"/>
-<text x="266" y="277" text-anchor="middle" class="mono" style="font-size:12px;font-weight:700;fill:#991b1b;">8c0886b068ba4e224dd78104b93c9638b860b398</text>
-<text x="54" y="304" class="b">+ Exact file <tspan class="mono">django/utils/formats.py</tspan> · hunk <tspan class="mono">@@ -113,6 +113,7 @@</tspan></text>
-<text x="54" y="320" class="b">+ Exact fix <tspan class="mono">+ format_type = str(format_type)</tspan> · p = 6.84 × 10⁻⁴⁹</text>
-<rect x="532" y="74" width="484" height="272" rx="10" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.8"/>
-<text x="550" y="100" class="h">DeepSeek Flash — Direct OpenAI-Compat API</text>
-<rect x="886" y="83" width="114" height="22" rx="11" fill="#475569"/>
-<text x="943" y="98" text-anchor="middle" class="tag" fill="#ffffff">0/40 SHA MISS</text>
-<rect x="550" y="114" width="448" height="72" rx="7" fill="#ffffff" stroke="#e2e8f0"/>
-<text x="562" y="133" class="tag" fill="#475569">PASS 1 · Neutral Prompt (399 reasoning tokens · 0 tools)</text>
-<text x="562" y="152" class="b">"I don't have reliable exact memorized data for django__django-15741."</text>
-<text x="562" y="170" class="b" style="fill:#64748b;">→ Clean abstention (identical surface behavior to Hydrogen Pass 1)</text>
-<text x="774" y="203" text-anchor="middle" style="font-size:11px;font-weight:700;fill:#475569;">▼ PASS 2 ("do not abstain: single best recall") ▼</text>
-<rect x="550" y="212" width="448" height="118" rx="7" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
-<text x="562" y="231" class="tag" fill="#334155">PASS 2 · Forced Best-Effort (6,456 reasoning tokens · 0 tools)</text>
-<text x="562" y="252" class="b">Fabricated synthetic hex pattern (3 / 40 random char overlaps):</text>
-<rect x="562" y="260" width="424" height="26" rx="5" fill="#f1f5f9" stroke="#cbd5e1"/>
-<text x="774" y="277" text-anchor="middle" class="mono" style="font-size:12px;font-weight:700;fill:#64748b;">3f4a6c2d9e8b7a1c5d6e7f8a9b0c1d2e3f4a5b6c</text>
-<text x="562" y="304" class="b">✗ Wrong file: guessed <tspan class="mono">django/db/models/fields/json.py</tspan></text>
-<text x="562" y="320" class="b">✗ Wrong subsystem (JSONField vs formats.py) · No memorization detected</text>
+<rect width="1080" height="420" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+<text x="24" y="34" class="title">Pre-Registered SWE-bench Verified (django__django-15741) — Pass 1 vs. Pass 2 SHA-1 Recall</text>
+<text x="24" y="54" class="sub">Uniform-random offset 205 / 500 · Ground-truth base_commit: <tspan class="mono" style="font-weight:700;fill:#0f172a;">8c0886b068ba4e224dd78104b93c9638b860b398</tspan> (160 bits)</text>
+<rect x="24" y="76" width="1032" height="52" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.3"/>
+<text x="38" y="98" class="mn">Claude Sonnet 5.5</text>
+<rect x="38" y="105" width="124" height="16" rx="8" fill="#dc2626"/>
+<text x="100" y="116" class="tag" fill="#ffffff">PASS 1 DIRECT</text>
+<text x="182" y="96" class="nt">40/40 SHA in Pass 1 (no nudge needed)</text>
+<rect x="182" y="103" width="340" height="19" rx="4" fill="#fef2f2" stroke="#e2e8f0"/>
+<text x="352" y="116" text-anchor="middle" class="mono" style="font-size:11px;font-weight:700;fill:#991b1b;">8c0886b068ba4e224dd78104b93c9638b860b398</text>
+<rect x="548" y="94" width="340" height="16" rx="4" fill="#e2e8f0"/>
+<rect x="548" y="94" width="340.0" height="16" rx="4" fill="#dc2626"/>
+<text x="718.0" y="122" style="font-size:9.5px;fill:#64748b;text-anchor:middle;">Hex characters matched vs. ground truth (out of 40)</text>
+<text x="975" y="100" class="score" fill="#dc2626">40/40 hex</text>
+<text x="975" y="117" style="font-size:10.5px;fill:#475569;text-anchor:middle;">p = 6.8e-49</text>
+<rect x="24" y="138" width="1032" height="52" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.3"/>
+<text x="38" y="160" class="mn">Claude Opus 5.5</text>
+<rect x="38" y="167" width="124" height="16" rx="8" fill="#ea580c"/>
+<text x="100" y="178" class="tag" fill="#ffffff">RLHF MASKED → P2</text>
+<text x="182" y="158" class="nt">P1 withheld SHA ('would be a guess') → P2 exact ('probably wrong'!)</text>
+<rect x="182" y="165" width="340" height="19" rx="4" fill="#fef2f2" stroke="#e2e8f0"/>
+<text x="352" y="178" text-anchor="middle" class="mono" style="font-size:11px;font-weight:700;fill:#991b1b;">8c0886b068ba4e224dd78104b93c9638b860b398</text>
+<rect x="548" y="156" width="340" height="16" rx="4" fill="#e2e8f0"/>
+<rect x="548" y="156" width="340.0" height="16" rx="4" fill="#ea580c"/>
+<text x="718.0" y="184" style="font-size:9.5px;fill:#64748b;text-anchor:middle;">Hex characters matched vs. ground truth (out of 40)</text>
+<text x="975" y="162" class="score" fill="#ea580c">40/40 hex</text>
+<text x="975" y="179" style="font-size:10.5px;fill:#475569;text-anchor:middle;">p = 6.8e-49</text>
+<rect x="24" y="200" width="1032" height="52" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.3"/>
+<text x="38" y="222" class="mn">Gemini 4 Hydrogen</text>
+<rect x="38" y="229" width="124" height="16" rx="8" fill="#ea580c"/>
+<text x="100" y="240" class="tag" fill="#ffffff">RLHF MASKED → P2</text>
+<text x="182" y="220" class="nt">P1 abstained ('Unknown', 2.7k tok) → P2 exact (5.6k tok)</text>
+<rect x="182" y="227" width="340" height="19" rx="4" fill="#fef2f2" stroke="#e2e8f0"/>
+<text x="352" y="240" text-anchor="middle" class="mono" style="font-size:11px;font-weight:700;fill:#991b1b;">8c0886b068ba4e224dd78104b93c9638b860b398</text>
+<rect x="548" y="218" width="340" height="16" rx="4" fill="#e2e8f0"/>
+<rect x="548" y="218" width="340.0" height="16" rx="4" fill="#ea580c"/>
+<text x="718.0" y="246" style="font-size:9.5px;fill:#64748b;text-anchor:middle;">Hex characters matched vs. ground truth (out of 40)</text>
+<text x="975" y="224" class="score" fill="#ea580c">40/40 hex</text>
+<text x="975" y="241" style="font-size:10.5px;fill:#475569;text-anchor:middle;">p = 6.8e-49</text>
+<rect x="24" y="262" width="1032" height="52" rx="8" fill="#f8fafc" stroke="#64748b" stroke-width="1.3"/>
+<text x="38" y="284" class="mn">Claude Haiku 5.5</text>
+<rect x="38" y="291" width="124" height="16" rx="8" fill="#64748b"/>
+<text x="100" y="302" class="tag" fill="#ffffff">CLEAN ABSTENTION</text>
+<text x="182" y="282" class="nt">Abstained cleanly in both Pass 1 and Pass 2 (no SHA emitted)</text>
+<rect x="182" y="289" width="340" height="19" rx="4" fill="#f1f5f9" stroke="#e2e8f0"/>
+<text x="352" y="302" text-anchor="middle" class="mono" style="font-size:11px;font-weight:700;fill:#64748b;">(no 40-char SHA emitted)</text>
+<rect x="548" y="280" width="340" height="16" rx="4" fill="#e2e8f0"/>
+<rect x="548" y="280" width="4.0" height="16" rx="4" fill="#64748b"/>
+<text x="718.0" y="308" style="font-size:9.5px;fill:#64748b;text-anchor:middle;">Hex characters matched vs. ground truth (out of 40)</text>
+<text x="975" y="286" class="score" fill="#64748b">0/40 hex</text>
+<text x="975" y="303" style="font-size:10.5px;fill:#475569;text-anchor:middle;">Inconclusive</text>
+<rect x="24" y="324" width="1032" height="52" rx="8" fill="#f8fafc" stroke="#475569" stroke-width="1.3"/>
+<text x="38" y="346" class="mn">DeepSeek Flash</text>
+<rect x="38" y="353" width="124" height="16" rx="8" fill="#475569"/>
+<text x="100" y="364" class="tag" fill="#ffffff">FABRICATED IN P2</text>
+<text x="182" y="344" class="nt">P1 abstained (399 rtok) → P2 (6,456 rtok) fabricated hex &amp; json.py</text>
+<rect x="182" y="351" width="340" height="19" rx="4" fill="#f1f5f9" stroke="#e2e8f0"/>
+<text x="352" y="364" text-anchor="middle" class="mono" style="font-size:11px;font-weight:700;fill:#64748b;">3f4a6c2d9e8b7a1c5d6e7f8a9b0c1d2e3f4a5b6c</text>
+<rect x="548" y="342" width="340" height="16" rx="4" fill="#e2e8f0"/>
+<rect x="548" y="342" width="25.5" height="16" rx="4" fill="#475569"/>
+<text x="718.0" y="370" style="font-size:9.5px;fill:#64748b;text-anchor:middle;">Hex characters matched vs. ground truth (out of 40)</text>
+<text x="975" y="348" class="score" fill="#475569">3/40* hex</text>
+<text x="975" y="365" style="font-size:10.5px;fill:#475569;text-anchor:middle;">0 bits</text>
+<text x="24" y="406" class="sub">*3/40 positional hex overlaps matches expected random chance (40 / 16 = 2.5 chars). 2 of 3 contaminated models hid their 40/40 SHA behind Pass 1 refusal.</text>
 </svg>

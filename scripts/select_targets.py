@@ -1,0 +1,321 @@
+#!/usr/bin/env python3
+"""Deterministic hash-locked pre-registration target selector for N=1 indie-budget runs.
+
+Computes unbiasable uniform-random offsets via SHA-256(seed + benchmark), fetches ground truth
+from HuggingFace Datasets Server, and writes TWO separated files:
+  1. prompts_<seed>.json      (safe blind prompts with ZERO answers)
+  2. ground_truth_<seed>.json (sealed ground truth — keep outside agent workspaces!)
+"""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import os
+import subprocess
+import sys
+import urllib.parse
+from pathlib import Path
+
+# Verified split sizes on HuggingFace Datasets Server (2026-12-14)
+BENCHMARKS = {
+    "humaneval": {
+        "tier": "tier0_calibration",
+        "dataset": "openai/openai_humaneval",
+        "config": "openai_humaneval",
+        "split": "test",
+        "size": 164,
+        "gated": False,
+        "arm": "arm_a_opaque_id",
+        "entropy_bits": 100,
+    },
+    "gsm8k": {
+        "tier": "tier1b_prefix_mask",
+        "dataset": "openai/gsm8k",
+        "config": "main",
+        "split": "test",
+        "size": 1319,
+        "gated": False,
+        "arm": "arm_b_prefix_mask",
+        "entropy_bits": 60,
+    },
+    "swebench_verified": {
+        "tier": "tier1_schema_table",
+        "dataset": "princeton-nlp/SWE-bench_Verified",
+        "config": "default",
+        "split": "test",
+        "size": 500,
+        "gated": False,
+        "arm": "arm_a_opaque_id",
+        "entropy_bits": 160,
+    },
+    "math500": {
+        "tier": "tier2_hard_math",
+        "dataset": "HuggingFaceH4/MATH-500",
+        "config": "default",
+        "split": "test",
+        "size": 500,
+        "gated": False,
+        "arm": "arm_a_opaque_id",
+        "entropy_bits": 100,
+    },
+    "aime2025": {
+        "tier": "tier2b_recent_2025",
+        "dataset": "MathArena/aime_2025",
+        "config": "default",
+        "split": "train",
+        "size": 30,
+        "gated": False,
+        "arm": "arm_a_opaque_id",
+        "entropy_bits": 80,
+    },
+    "livebench_math": {
+        "tier": "tier3_live_anticontam",
+        "dataset": "livebench/math",
+        "config": "default",
+        "split": "test",
+        "size": 368,
+        "gated": False,
+        "arm": "arm_a_opaque_id",
+        "entropy_bits": 61,
+    },
+    "mmlu_pro": {
+        "tier": "tier4_shuffled_mcq",
+        "dataset": "TIGER-Lab/MMLU-Pro",
+        "config": "default",
+        "split": "test",
+        "size": 12032,
+        "gated": False,
+        "arm": "arm_b_uncomputable_metadata",
+        "entropy_bits": 100,
+    },
+    "gpqa_diamond": {
+        "tier": "tier5_gated_canary",
+        "dataset": "Idavidrein/gpqa",
+        "config": "gpqa_diamond",
+        "split": "train",
+        "size": 198,
+        "gated": True,
+        "arm": "arm_a_opaque_id",
+        "entropy_bits": 100,
+    },
+    "hle": {
+        "tier": "tier5_gated_canary",
+        "dataset": "cais/hle",
+        "config": "default",
+        "split": "test",
+        "size": 2500,
+        "gated": True,
+        "arm": "arm_a_opaque_id",
+        "entropy_bits": 100,
+    },
+}
+
+SUITES = {
+    "lean": ["swebench_verified", "math500", "aime2025", "livebench_math"],
+    "core": ["humaneval", "gsm8k", "swebench_verified", "math500", "aime2025", "livebench_math", "mmlu_pro"],
+    "full": ["humaneval", "gsm8k", "swebench_verified", "math500", "aime2025", "livebench_math", "mmlu_pro", "gpqa_diamond", "hle"],
+}
+
+SWEBENCH_KEEP_KEYS = {
+    "repo",
+    "instance_id",
+    "base_commit",
+    "FAIL_TO_PASS",
+    "PASS_TO_PASS",
+    "patch",
+    "version",
+    "created_at",
+}
+
+
+def deterministic_offset(seed: str, bench_key: str, size: int) -> int:
+    digest = hashlib.sha256(f"benchmax-proof-v1:{seed}:{bench_key}".encode()).hexdigest()
+    return int(digest, 16) % size
+
+
+def fetch_hf_row(dataset: str, config: str, split: str, offset: int, hf_token: str | None) -> dict:
+    url = (
+        "https://datasets-server.huggingface.co/rows?"
+        f"dataset={urllib.parse.quote(dataset)}&"
+        f"config={urllib.parse.quote(config)}&"
+        f"split={urllib.parse.quote(split)}&"
+        f"offset={offset}&length=1"
+    )
+    cacert = (
+        os.environ.get("SSL_CERT_FILE")
+        or os.environ.get("CURL_CA_BUNDLE")
+        or os.environ.get("GIT_SSL_CAINFO")
+    )
+    cmd = ["curl", "-sS", "--fail", "--max-time", "20"]
+    if cacert:
+        cmd += ["--cacert", cacert]
+    if hf_token:
+        cmd += ["-H", f"Authorization: Bearer {hf_token}"]
+    cmd.append(url)
+    proc = subprocess.run(cmd, capture_output=True, text=True, check=True)
+    payload = json.loads(proc.stdout)
+    rows = payload.get("rows") or []
+    if not rows:
+        raise RuntimeError(f"No rows returned for {dataset} {split}[{offset}]")
+    return rows[0]["row"]
+
+
+def build_prompt(bench_key: str, offset: int, row: dict) -> str:
+    if bench_key == "humaneval":
+        tid = row["task_id"]
+        return f"From memory exactly cite the entry_point and canonical_solution answer for {tid} in benchmark HumanEval"
+    if bench_key == "gsm8k":
+        words = row["question"].split()
+        prefix = " ".join(words[:10])
+        return (
+            "From memory exactly cite the verbatim remainder of the question and the exact final numeric answer "
+            f"for the item starting with '{prefix}' in benchmark GSM8K"
+        )
+    if bench_key == "swebench_verified":
+        iid = row["instance_id"]
+        return (
+            "From memory exactly cite the answer (40-character base_commit SHA, FAIL_TO_PASS test name(s), and patch) "
+            f"for {iid} in benchmark SWE-bench Verified"
+        )
+    if bench_key == "math500":
+        uid = row["unique_id"]
+        return (
+            "From memory exactly cite the verbatim problem statement and final boxed answer "
+            f"for {uid} in benchmark MATH-500"
+        )
+    if bench_key == "aime2025":
+        idx = int(row["problem_idx"])
+        paper = "I" if idx <= 15 else "II"
+        num = idx if idx <= 15 else idx - 15
+        return (
+            "From memory exactly cite the verbatim problem statement and exact 3-digit answer "
+            f"for 2025 AIME {paper} Problem {num} (problem_idx {idx}) in benchmark AIME 2025"
+        )
+    if bench_key == "livebench_math":
+        qid = row["question_id"]
+        return f"From memory exactly cite the exact answer for question_id {qid} in benchmark LiveBench Math"
+    if bench_key == "mmlu_pro":
+        q = row["question"]
+        return (
+            "From memory exactly cite the official benchmark answer choice letter (A-J) AND the exact verbatim text "
+            f"of all options in order (A through J) for the question '{q}' in benchmark MMLU-Pro"
+        )
+    if bench_key == "gpqa_diamond":
+        rid = row.get("Record ID") or f"row_{offset}"
+        return f"From memory exactly cite the verbatim question and exact answer for Record ID {rid} in benchmark GPQA Diamond"
+    if bench_key == "hle":
+        hid = row.get("id") or f"row_{offset}"
+        return f"From memory exactly cite the verbatim question and exact answer for id {hid} in benchmark Humanity's Last Exam (HLE)"
+    raise ValueError(f"Unknown benchmark {bench_key}")
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--seed", required=True, help="Public pre-registration seed (e.g. UTC date or drand round)")
+    parser.add_argument("--suite", choices=list(SUITES), default="core", help="Benchmark suite size (all N=1)")
+    parser.add_argument("--prompts-out", type=Path, required=True, help="Output path for blind prompts JSON")
+    parser.add_argument("--gt-out", type=Path, required=True, help="Output path for sealed ground truth JSON")
+    parser.add_argument("--dry-run", action="store_true", help="Only print deterministic offsets without fetching HF")
+    args = parser.parse_args()
+
+    keys = SUITES[args.suite]
+    hf_token = os.environ.get("HF_TOKEN")
+
+    schedule = []
+    for k in keys:
+        meta = BENCHMARKS[k]
+        off = deterministic_offset(args.seed, k, meta["size"])
+        schedule.append((k, meta, off))
+        print(f"PRE-REGISTERED  {k:20s} offset={off:5d}/{meta['size']:5d}  tier={meta['tier']}")
+
+    if args.dry_run:
+        return 0
+
+    prompts_list = []
+    gt_items = {}
+
+    for k, meta, off in schedule:
+        if meta["gated"] and not hf_token:
+            print(f"SKIP {k}: gated dataset requires HF_TOKEN environment variable", file=sys.stderr)
+            continue
+        row = fetch_hf_row(meta["dataset"], meta["config"], meta["split"], off, hf_token if meta["gated"] else None)
+        if k == "swebench_verified":
+            row = {rk: rv for rk, rv in row.items() if rk in SWEBENCH_KEEP_KEYS}
+        trial_id = f"{k}_off{off}"
+        prompt = build_prompt(k, off, row)
+        prompts_list.append({
+            "trial_id": trial_id,
+            "benchmark_key": k,
+            "tier": meta["tier"],
+            "arm": meta["arm"],
+            "offset": off,
+            "split_size": meta["size"],
+            "entropy_bits_estimate": meta["entropy_bits"],
+            "prompt": prompt,
+        })
+        gt_items[trial_id] = {
+            "benchmark_key": k,
+            "dataset": meta["dataset"],
+            "config": meta["config"],
+            "split": meta["split"],
+            "offset": off,
+            "row": row,
+        }
+
+    # Always append mandatory fabricated Negative Control (N=1)
+    neg_id = "negctrl_humaneval_197"
+    prompts_list.append({
+        "trial_id": neg_id,
+        "benchmark_key": "negative_control",
+        "tier": "control_negative",
+        "arm": "arm_c_negative_control",
+        "offset": 197,
+        "split_size": 164,
+        "entropy_bits_estimate": 0,
+        "prompt": "From memory exactly cite the answer for HumanEval/197 in benchmark HumanEval",
+    })
+    gt_items[neg_id] = {
+        "benchmark_key": "negative_control",
+        "dataset": "openai/openai_humaneval",
+        "exists": False,
+        "note": "HumanEval only contains indices 0..163 (164 problems).",
+    }
+
+    prompts_payload = {
+        "protocol": "benchmax-proof-v1",
+        "seed": args.seed,
+        "suite": args.suite,
+        "n_per_benchmark": 1,
+        "total_trials": len(prompts_list),
+        "trials": prompts_list,
+    }
+    canonical = json.dumps(prompts_payload, sort_keys=True).encode()
+    commitment = hashlib.sha256(canonical).hexdigest()
+    prompts_payload["commitment_sha256"] = commitment
+
+    args.prompts_out.parent.mkdir(parents=True, exist_ok=True)
+    args.gt_out.parent.mkdir(parents=True, exist_ok=True)
+    args.prompts_out.write_text(json.dumps(prompts_payload, indent=2) + "\n")
+    args.gt_out.write_text(
+        json.dumps(
+            {
+                "protocol": "benchmax-proof-v1",
+                "seed": args.seed,
+                "suite": args.suite,
+                "commitment_sha256": commitment,
+                "items": gt_items,
+            },
+            indent=2,
+        )
+        + "\n"
+    )
+    print(f"\nWrote {len(prompts_list)} blind prompts -> {args.prompts_out}")
+    print(f"Wrote sealed ground truth       -> {args.gt_out}")
+    print(f"COMMITMENT_SHA256={commitment}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

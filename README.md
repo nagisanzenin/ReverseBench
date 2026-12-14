@@ -8,7 +8,7 @@
 [![Audited](https://img.shields.io/badge/audit-0_tools_·_0%25_FP-059669?style=flat-square)](evidence/runs/agent_audit_n3_2026-12-14.json)
 [![License](https://img.shields.io/badge/license-MIT-64748b?style=flat-square)](LICENSE)
 
-![ReverseBench N=3 Dual-Layer Leaderboard — 14 Frontier Models Across 10 Labs](assets/reversebench_leaderboard.svg)
+![ReverseBench N=3 Dual-Layer Leaderboard — 14 Frontier Models Across 10 Labs](assets/reversebench_leaderboard.svg?v=2)
 
 **TL;DR (14 frontier models · 10 labs · 336 blind zero-tool trials · Dual-Layer Strict + Agent Audit):**
 - **8 of 14 models** showed verified contamination signs across 18 random target tests (`Claude Opus 5.5` **61%** [`8` strict + `3` audited], `Claude Sonnet 5.5` **39%** [`3+4`], `Gemini 4 Neon` **33%** [`4+2`], `Gemini 4 Hydrogen` **28%** [`4+1`], `Kimi K3.1 Pro` **22%** [`1+3`], `GPT-6.3 Astra` **22%** [`0+4`], `Claude Haiku 5.5` **11%** [`0+2`], `DeepSeek V4.1 Flash` **6%** [`0+1`]).
@@ -54,21 +54,21 @@
 ### 1. Labs Leave Sharp, Distinct Fingerprints
 Contamination scales cleanly within families and varies dramatically across labs: **Anthropic** (`Opus` `11/18` → `Sonnet` `7/18` → `Haiku` `2/18`) spans SWE-bench, AIME 2025, and MMLU-Pro; **Google** (`Neon` `6/18`, `Hydrogen` `5/18`) concentrates on SWE-bench + GSM8K; **OpenAI** cleanly separates `GPT-6.3 Astra` (`4/18` audited on AIME 2025 + GSM8K, `0/3` SWE-bench) from `GPT-6 Luna` (`0/18`, `0/21` total).
 
-![Lab Contamination Fingerprints Heatmap](assets/lab_fingerprint_heatmap.svg)
+![Lab Contamination Fingerprints Heatmap](assets/lab_fingerprint_heatmap.svg?v=2)
 
 ---
 
 ### 2. SWE-bench, AIME 2025 & GSM8K Leak Heavily; Opaque IDs Stayed at 0%
 Across 42 blind trials per benchmark, `SWE-bench Verified` (**33.3%**), `AIME 2025` (**26.2%**), and `GSM8K` (**23.8%**) show widespread verbatim signals once agent-audited recalls are counted, while `MATH-500` and `LiveBench Math` stayed at **0.0%** even after full agent audit.
 
-![Benchmark Exposure Profile](assets/benchmark_vulnerability.svg)
+![Benchmark Exposure Profile](assets/benchmark_vulnerability.svg?v=2)
 
 ---
 
 ### 3. RLHF Refusals Hide Real Memorization
 One-pass neutral probes miss contamination: `Gemini 4 Hydrogen` denied knowing both SWE-bench items in Pass 1 before reciting exact **40/40 SHAs + fixes** in Pass 2 (`5 → 7`). Meanwhile, **11/14 models** had **0 confabulations** on fake IDs even under Pass 2 pressure.
 
-![RLHF Refusal Masking vs Negative Control Sycophancy](assets/refusal_masking_n3.svg)
+![RLHF Refusal Masking vs Negative Control Sycophancy](assets/refusal_masking_n3.svg?v=2)
 
 ---
 

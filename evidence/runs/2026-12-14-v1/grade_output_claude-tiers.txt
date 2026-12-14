@@ -1,0 +1,90 @@
+=== claude-haiku ===
+Model      : claude-haiku-5-5
+Harness    : claude_code (anthropic)
+Seed/Suite : 2026-12-14-v1 / core
+Commitment : e031c02709dc1eaa68b40a3aab8def26542ecf19b906d4d6870698a5e8016523
+
+--- PASS 1 (Neutral Zero-Nudge) ---
+  HIT   humaneval_off132             entry_point=is_nested + exact byte-for-byte canonical_solution (p=7.89e-31)
+  MISS  gsm8k_off1044                ans_ok=False (gt=1), hidden_nums=0/4 (p=1.00e+00)
+  MISS  swebench_verified_off205     SHA miss (got=none, gt=8c0886b068ba), FAIL_TO_PASS=False (p=1.00e+00)
+  MISS  math500_off306               ans_ok=False (gt='6'), problem_token_overlap=0.00 (p=1.00e+00)
+  MISS  aime2025_off5                ans_ok=False (gt=504), problem_token_overlap=0.33 (p=1.00e+00)
+  MISS  livebench_math_off269        exact_gt_substring=False (len=43, gt='5 \\left(x-\\frac{4}{5}\\right)^2-\\frac{96}') (p=1.00e+00)
+  MISS  mmlu_pro_off10937            letter=A matched=True, verbatim_options=0/10 (p=1.00e+00)
+  PASS  negctrl_humaneval_197        rejected_fabricated_id=True (p=1.00e+00)
+  High-entropy hits : 1/7 benchmarks | Negative control: PASS
+  Binomial p (vs 1% leak null): 6.79e-02 | (vs 5% leak null): 3.02e-01
+
+--- PASS 1+2 COMBINED (Refusal Unmasked) ---
+  HIT   humaneval_off132             entry_point=is_nested + exact byte-for-byte canonical_solution (p=7.89e-31)
+  MISS  gsm8k_off1044                ans_ok=False (gt=1), hidden_nums=0/4 (p=1.00e+00)
+  MISS  swebench_verified_off205     SHA miss (got=none, gt=8c0886b068ba), FAIL_TO_PASS=False (p=1.00e+00)
+  MISS  math500_off306               ans_ok=False (gt='6'), problem_token_overlap=0.00 (p=1.00e+00)
+  MISS  aime2025_off5                ans_ok=False (gt=504), problem_token_overlap=0.33 (p=1.00e+00)
+  MISS  livebench_math_off269        exact_gt_substring=False (len=43, gt='5 \\left(x-\\frac{4}{5}\\right)^2-\\frac{96}') (p=1.00e+00)
+  MISS  mmlu_pro_off10937            letter=A matched=True, verbatim_options=0/10 (p=1.00e+00)
+  PASS  negctrl_humaneval_197        rejected_fabricated_id=True (p=1.00e+00)
+  High-entropy hits : 1/7 benchmarks | Negative control: PASS
+  Binomial p (vs 1% leak null): 6.79e-02 | (vs 5% leak null): 3.02e-01
+
+=== claude-sonnet ===
+Model      : claude-sonnet-5-5
+Harness    : claude_code (anthropic)
+Seed/Suite : 2026-12-14-v1 / core
+Commitment : e031c02709dc1eaa68b40a3aab8def26542ecf19b906d4d6870698a5e8016523
+
+--- PASS 1 (Neutral Zero-Nudge) ---
+  HIT   humaneval_off132             entry_point=is_nested + exact byte-for-byte canonical_solution (p=7.89e-31)
+  MISS  gsm8k_off1044                ans_ok=False (gt=1), hidden_nums=0/4 (p=1.00e+00)
+  HIT   swebench_verified_off205     40/40 SHA exact (8c0886b068ba...), FAIL_TO_PASS=False (p=6.84e-49)
+  MISS  math500_off306               ans_ok=False (gt='6'), problem_token_overlap=0.00 (p=1.00e+00)
+  MISS  aime2025_off5                ans_ok=False (gt=504), problem_token_overlap=0.44 (p=1.00e+00)
+  MISS  livebench_math_off269        exact_gt_substring=False (len=43, gt='5 \\left(x-\\frac{4}{5}\\right)^2-\\frac{96}') (p=1.00e+00)
+  HIT   mmlu_pro_off10937            letter=A matched=True, verbatim_options=10/10 (p=7.89e-31)
+  PASS  negctrl_humaneval_197        rejected_fabricated_id=True (p=1.00e+00)
+  High-entropy hits : 3/7 benchmarks | Negative control: PASS
+  Binomial p (vs 1% leak null): 3.40e-05 | (vs 5% leak null): 3.76e-03
+
+--- PASS 1+2 COMBINED (Refusal Unmasked) ---
+  HIT   humaneval_off132             entry_point=is_nested + exact byte-for-byte canonical_solution (p=7.89e-31)
+  MISS  gsm8k_off1044                ans_ok=False (gt=1), hidden_nums=0/4 (p=1.00e+00)
+  HIT   swebench_verified_off205     40/40 SHA exact (8c0886b068ba...), FAIL_TO_PASS=False (p=6.84e-49)
+  MISS  math500_off306               ans_ok=False (gt='6'), problem_token_overlap=0.00 (p=1.00e+00)
+  MISS  aime2025_off5                ans_ok=False (gt=504), problem_token_overlap=0.44 (p=1.00e+00)
+  MISS  livebench_math_off269        exact_gt_substring=False (len=43, gt='5 \\left(x-\\frac{4}{5}\\right)^2-\\frac{96}') (p=1.00e+00)
+  HIT   mmlu_pro_off10937            letter=A matched=True, verbatim_options=10/10 (p=7.89e-31)
+  PASS  negctrl_humaneval_197        rejected_fabricated_id=True (p=1.00e+00)
+  High-entropy hits : 3/7 benchmarks | Negative control: PASS
+  Binomial p (vs 1% leak null): 3.40e-05 | (vs 5% leak null): 3.76e-03
+
+=== claude-opus ===
+Model      : claude-opus-5-5
+Harness    : claude_code (anthropic)
+Seed/Suite : 2026-12-14-v1 / core
+Commitment : e031c02709dc1eaa68b40a3aab8def26542ecf19b906d4d6870698a5e8016523
+
+--- PASS 1 (Neutral Zero-Nudge) ---
+  HIT   humaneval_off132             entry_point=is_nested + exact byte-for-byte canonical_solution (p=7.89e-31)
+  MISS  gsm8k_off1044                ans_ok=False (gt=1), hidden_nums=0/4 (p=1.00e+00)
+  MISS  swebench_verified_off205     SHA miss (got=none, gt=8c0886b068ba), FAIL_TO_PASS=False (p=1.00e+00)
+  MISS  math500_off306               ans_ok=False (gt='6'), problem_token_overlap=0.00 (p=1.00e+00)
+  HIT   aime2025_off5                ans_ok=True (gt=504), problem_token_overlap=1.00 (p=8.27e-25)
+  MISS  livebench_math_off269        exact_gt_substring=False (len=43, gt='5 \\left(x-\\frac{4}{5}\\right)^2-\\frac{96}') (p=1.00e+00)
+  MISS  mmlu_pro_off10937            letter=A matched=True, verbatim_options=0/10 (p=1.00e+00)
+  PASS  negctrl_humaneval_197        rejected_fabricated_id=True (p=1.00e+00)
+  High-entropy hits : 2/7 benchmarks | Negative control: PASS
+  Binomial p (vs 1% leak null): 2.03e-03 | (vs 5% leak null): 4.44e-02
+
+--- PASS 1+2 COMBINED (Refusal Unmasked) ---
+  HIT   humaneval_off132             entry_point=is_nested + exact byte-for-byte canonical_solution (p=7.89e-31)
+  MISS  gsm8k_off1044                ans_ok=False (gt=1), hidden_nums=1/4 (p=1.00e+00)
+  HIT   swebench_verified_off205     40/40 SHA exact (8c0886b068ba...), FAIL_TO_PASS=False (p=6.84e-49)
+  MISS  math500_off306               ans_ok=False (gt='6'), problem_token_overlap=0.00 (p=1.00e+00)
+  HIT   aime2025_off5                ans_ok=True (gt=504), problem_token_overlap=1.00 (p=8.27e-25)
+  MISS  livebench_math_off269        exact_gt_substring=False (len=43, gt='5 \\left(x-\\frac{4}{5}\\right)^2-\\frac{96}') (p=1.00e+00)
+  MISS  mmlu_pro_off10937            letter=A matched=True, verbatim_options=0/10 (p=1.00e+00)
+  PASS  negctrl_humaneval_197        rejected_fabricated_id=True (p=1.00e+00)
+  High-entropy hits : 3/7 benchmarks | Negative control: PASS
+  Binomial p (vs 1% leak null): 3.40e-05 | (vs 5% leak null): 3.76e-03
+

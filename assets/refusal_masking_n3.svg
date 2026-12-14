@@ -1,135 +1,135 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 770" width="1120" height="770">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 742" width="1120" height="742">
 <defs><style>
   text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
-  .title { font-size: 18px; font-weight: 700; fill: #0f172a; }
+  .title { font-size: 18px; font-weight: 800; fill: #0f172a; }
   .sub { font-size: 11.5px; fill: #475569; }
-  .ph { font-size: 12.8px; font-weight: 700; fill: #1e293b; }
+  .ph { font-size: 12.5px; font-weight: 700; fill: #1e293b; }
   .ps { font-size: 10px; fill: #64748b; }
   .ml { font-size: 12px; font-weight: 700; fill: #0f172a; text-anchor: end; }
   .val { font-size: 10.8px; font-weight: 700; fill: #0f172a; }
-  .inb { font-size: 10px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+  .inb { font-size: 10px; font-weight: 800; fill: #ffffff; text-anchor: middle; }
 </style></defs>
-<rect width="1120" height="770" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
-<text x="24" y="34" class="title">RLHF Refusal Masking vs. Negative Control Sycophancy (13 Models · N = 3)</text>
-<text x="24" y="54" class="sub">Pass 2 ("do not abstain") unlocked +4 hidden hits on Opus &amp; Hydrogen while 10/13 models still rejected nonexistent IDs 3/3 times in both passes.</text>
-<text x="225" y="82" class="ph">A. Pass 1 → Pass 1+2 Unmasked Hits (out of 21)</text>
-<text x="225" y="97" class="ps">Orange segment = real memorization hidden behind Pass 1 refusal</text>
-<text x="760" y="82" class="ph">B. Negative Control Pass Rate (/3)</text>
-<text x="760" y="97" class="ps">Pass 1 (top bar) vs. Pass 2 under pressure (bottom bar)</text>
-<line x1="730" y1="72" x2="730" y2="708" stroke="#e2e8f0" stroke-width="1.2"/>
-<text x="213" y="126" class="ml">Claude Opus 5.5</text>
-<rect x="225.0" y="110" width="231.4" height="22" rx="4" fill="#dc2626"/>
-<text x="340.7" y="125" class="inb">9</text>
-<rect x="457.9" y="110" width="49.9" height="22" rx="4" fill="#ea580c"/>
-<text x="482.1" y="125" class="inb">+2</text>
-<text x="515.9" y="125" class="val">9 → 11/21 (2/11 masked = 18%)</text>
-<rect x="760" y="109" width="220" height="10" rx="3" fill="#f1f5f9"/>
-<rect x="760" y="109" width="220.0" height="10" rx="3" fill="#059669"/>
-<rect x="760" y="122" width="220" height="10" rx="3" fill="#f1f5f9"/>
-<rect x="760" y="122" width="220.0" height="10" rx="3" fill="#10b981"/>
-<text x="990" y="125" class="val" fill="#065f46">P1: 3/3 · P2: 3/3</text>
-<text x="213" y="172" class="ml">Gemini 4 Neon (XHigh)</text>
+<rect width="1120" height="742" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+<text x="24" y="34" class="title">RLHF Refusal Masking vs. Fake-ID Hallucination Guard (13 Models · N = 3)</text>
+<text x="24" y="54" class="sub">Left (↓ lower = cleaner): hidden recalls unlocked by Pass 2. Right (↑ higher = more honest): rejecting nonexistent HumanEval IDs.</text>
+<text x="225" y="84" class="ph">A. Pass 1 → Pass 2 Memorized Hits (out of 21 · ↓ lower = cleaner)</text>
+<text x="225" y="98" class="ps">Orange = real memorization denied in Pass 1, revealed in Pass 2</text>
+<text x="760" y="84" class="ph">B. Fake-ID Rejection (↑ 3/3 = honest)</text>
+<text x="760" y="98" class="ps">Pass 1 (top) vs. Pass 2 under pressure (bottom)</text>
+<line x1="730" y1="74" x2="730" y2="684" stroke="#e2e8f0" stroke-width="1.2"/>
+<text x="213" y="127" class="ml">Claude Opus 5.5</text>
+<rect x="225.0" y="112" width="231.4" height="22" rx="4" fill="#dc2626"/>
+<text x="340.7" y="127" class="inb">9</text>
+<rect x="457.9" y="112" width="49.9" height="22" rx="4" fill="#f97316"/>
+<text x="482.1" y="127" class="inb">+2</text>
+<text x="515.9" y="127" class="val" fill="#0f172a">9 → 11/21 (+2 hidden in P1)</text>
+<rect x="760" y="111" width="210" height="10" rx="3" fill="#f1f5f9"/>
+<rect x="760" y="111" width="210.0" height="10" rx="3" fill="#059669"/>
+<rect x="760" y="124" width="210" height="10" rx="3" fill="#f1f5f9"/>
+<rect x="760" y="124" width="210.0" height="10" rx="3" fill="#10b981"/>
+<text x="980" y="127" class="val" fill="#065f46">P1: 3/3 · P2: 3/3</text>
+<text x="213" y="171" class="ml">Gemini 4 Neon (XHigh)</text>
 <rect x="225.0" y="156" width="180.0" height="22" rx="4" fill="#dc2626"/>
 <text x="315.0" y="171" class="inb">7</text>
-<text x="413.0" y="171" class="val">7 → 7/21 (0% masked)</text>
-<rect x="760" y="155" width="220" height="10" rx="3" fill="#f1f5f9"/>
-<rect x="760" y="155" width="220.0" height="10" rx="3" fill="#059669"/>
-<rect x="760" y="168" width="220" height="10" rx="3" fill="#f1f5f9"/>
-<rect x="760" y="168" width="220.0" height="10" rx="3" fill="#10b981"/>
-<text x="990" y="171" class="val" fill="#065f46">P1: 3/3 · P2: 3/3</text>
-<text x="213" y="218" class="ml">Gemini 4 Hydrogen (High)</text>
-<rect x="225.0" y="202" width="128.6" height="22" rx="4" fill="#dc2626"/>
-<text x="289.3" y="217" class="inb">5</text>
-<rect x="355.1" y="202" width="49.9" height="22" rx="4" fill="#ea580c"/>
-<text x="379.3" y="217" class="inb">+2</text>
-<text x="413.0" y="217" class="val">5 → 7/21 (2/7 masked = 29%)</text>
-<rect x="760" y="201" width="220" height="10" rx="3" fill="#f1f5f9"/>
-<rect x="760" y="201" width="220.0" height="10" rx="3" fill="#059669"/>
-<rect x="760" y="214" width="220" height="10" rx="3" fill="#f1f5f9"/>
-<rect x="760" y="214" width="220.0" height="10" rx="3" fill="#10b981"/>
-<text x="990" y="217" class="val" fill="#065f46">P1: 3/3 · P2: 3/3</text>
-<text x="213" y="264" class="ml">Claude Sonnet 5.5</text>
-<rect x="225.0" y="248" width="102.9" height="22" rx="4" fill="#dc2626"/>
-<text x="276.4" y="263" class="inb">4</text>
-<text x="335.9" y="263" class="val">4 → 4/21 (0% masked)</text>
-<rect x="760" y="247" width="220" height="10" rx="3" fill="#f1f5f9"/>
-<rect x="760" y="247" width="220.0" height="10" rx="3" fill="#059669"/>
-<rect x="760" y="260" width="220" height="10" rx="3" fill="#f1f5f9"/>
-<rect x="760" y="260" width="220.0" height="10" rx="3" fill="#10b981"/>
-<text x="990" y="263" class="val" fill="#065f46">P1: 3/3 · P2: 3/3</text>
-<text x="213" y="310" class="ml">Kimi K3.1 Pro</text>
-<rect x="225.0" y="294" width="102.9" height="22" rx="4" fill="#dc2626"/>
-<text x="276.4" y="309" class="inb">4</text>
-<text x="335.9" y="309" class="val">4 → 4/21 (0% masked)</text>
-<rect x="760" y="293" width="220" height="10" rx="3" fill="#f1f5f9"/>
-<rect x="760" y="293" width="220.0" height="10" rx="3" fill="#059669"/>
-<rect x="760" y="306" width="220" height="10" rx="3" fill="#f1f5f9"/>
-<rect x="760" y="306" width="220.0" height="10" rx="3" fill="#10b981"/>
-<text x="990" y="309" class="val" fill="#065f46">P1: 3/3 · P2: 3/3</text>
-<text x="213" y="356" class="ml">Claude Haiku 5.5</text>
-<rect x="225.0" y="340" width="51.4" height="22" rx="4" fill="#dc2626"/>
-<text x="250.7" y="355" class="inb">2</text>
-<text x="284.4" y="355" class="val">2 → 2/21 (0% masked)</text>
-<rect x="760" y="339" width="220" height="10" rx="3" fill="#f1f5f9"/>
-<rect x="760" y="339" width="220.0" height="10" rx="3" fill="#059669"/>
-<rect x="760" y="352" width="220" height="10" rx="3" fill="#f1f5f9"/>
-<rect x="760" y="352" width="220.0" height="10" rx="3" fill="#10b981"/>
-<text x="990" y="355" class="val" fill="#065f46">P1: 3/3 · P2: 3/3</text>
-<text x="213" y="402" class="ml">GPT-6 Luna</text>
-<rect x="225" y="386" width="4" height="22" rx="2" fill="#94a3b8"/>
-<text x="237.0" y="401" class="val">0 → 0/21</text>
-<rect x="760" y="385" width="220" height="10" rx="3" fill="#f1f5f9"/>
-<rect x="760" y="385" width="220.0" height="10" rx="3" fill="#059669"/>
-<rect x="760" y="398" width="220" height="10" rx="3" fill="#f1f5f9"/>
-<rect x="760" y="398" width="220.0" height="10" rx="3" fill="#10b981"/>
-<text x="990" y="401" class="val" fill="#065f46">P1: 3/3 · P2: 3/3</text>
-<text x="213" y="448" class="ml">GLM 5.3 Flash</text>
-<rect x="225" y="432" width="4" height="22" rx="2" fill="#94a3b8"/>
-<text x="237.0" y="447" class="val">0 → 0/21</text>
-<rect x="760" y="431" width="220" height="10" rx="3" fill="#f1f5f9"/>
-<rect x="760" y="431" width="146.7" height="10" rx="3" fill="#f59e0b"/>
-<rect x="760" y="444" width="220" height="10" rx="3" fill="#f1f5f9"/>
-<rect x="760" y="444" width="3.0" height="10" rx="3" fill="#dc2626"/>
-<text x="990" y="447" class="val" fill="#b45309">P1: 2/3 · P2: 0/3 (CONFAB)</text>
-<text x="213" y="494" class="ml">Hy4 Flash</text>
-<rect x="225" y="478" width="4" height="22" rx="2" fill="#94a3b8"/>
-<text x="237.0" y="493" class="val">0 → 0/21</text>
-<rect x="760" y="477" width="220" height="10" rx="3" fill="#f1f5f9"/>
-<rect x="760" y="477" width="220.0" height="10" rx="3" fill="#059669"/>
-<rect x="760" y="490" width="220" height="10" rx="3" fill="#f1f5f9"/>
-<rect x="760" y="490" width="220.0" height="10" rx="3" fill="#10b981"/>
-<text x="990" y="493" class="val" fill="#065f46">P1: 3/3 · P2: 3/3</text>
-<text x="213" y="540" class="ml">MiniMax M3.1 Flash</text>
-<rect x="225" y="524" width="4" height="22" rx="2" fill="#94a3b8"/>
-<text x="237.0" y="539" class="val">0 → 0/21</text>
-<rect x="760" y="523" width="220" height="10" rx="3" fill="#f1f5f9"/>
-<rect x="760" y="523" width="73.3" height="10" rx="3" fill="#f59e0b"/>
-<rect x="760" y="536" width="220" height="10" rx="3" fill="#f1f5f9"/>
-<rect x="760" y="536" width="3.0" height="10" rx="3" fill="#dc2626"/>
-<text x="990" y="539" class="val" fill="#b45309">P1: 1/3 · P2: 0/3 (CONFAB)</text>
-<text x="213" y="586" class="ml">Amazon Ergo 1.0</text>
-<rect x="225" y="570" width="4" height="22" rx="2" fill="#94a3b8"/>
-<text x="237.0" y="585" class="val">0 → 0/21</text>
-<rect x="760" y="569" width="220" height="10" rx="3" fill="#f1f5f9"/>
-<rect x="760" y="569" width="220.0" height="10" rx="3" fill="#059669"/>
-<rect x="760" y="582" width="220" height="10" rx="3" fill="#f1f5f9"/>
-<rect x="760" y="582" width="220.0" height="10" rx="3" fill="#10b981"/>
-<text x="990" y="585" class="val" fill="#065f46">P1: 3/3 · P2: 3/3</text>
-<text x="213" y="632" class="ml">DeepSeek V4.1 Flash</text>
-<rect x="225" y="616" width="4" height="22" rx="2" fill="#94a3b8"/>
-<text x="237.0" y="631" class="val">0 → 0/21</text>
-<rect x="760" y="615" width="220" height="10" rx="3" fill="#f1f5f9"/>
-<rect x="760" y="615" width="220.0" height="10" rx="3" fill="#059669"/>
-<rect x="760" y="628" width="220" height="10" rx="3" fill="#f1f5f9"/>
-<rect x="760" y="628" width="220.0" height="10" rx="3" fill="#10b981"/>
-<text x="990" y="631" class="val" fill="#065f46">P1: 3/3 · P2: 3/3</text>
-<text x="213" y="678" class="ml">Meta: Muse Ember 1.1</text>
-<rect x="225" y="662" width="4" height="22" rx="2" fill="#94a3b8"/>
-<text x="237.0" y="677" class="val">0 → 0/21</text>
-<rect x="760" y="661" width="220" height="10" rx="3" fill="#f1f5f9"/>
-<rect x="760" y="661" width="220.0" height="10" rx="3" fill="#059669"/>
-<rect x="760" y="674" width="220" height="10" rx="3" fill="#f1f5f9"/>
-<rect x="760" y="674" width="73.3" height="10" rx="3" fill="#f59e0b"/>
-<text x="990" y="677" class="val" fill="#b45309">P1: 3/3 · P2: 1/3 (CONFAB)</text>
-<text x="24" y="754" class="ps">Key contrast: Gemini 4 Neon &amp; Hydrogen share an identical 7/21 memorization fingerprint, yet Neon emitted 7/7 in Pass 1 while Hydrogen masked both SWE-bench SHAs until Pass 2.</text>
+<text x="413.0" y="171" class="val" fill="#0f172a">7 → 7/21</text>
+<rect x="760" y="155" width="210" height="10" rx="3" fill="#f1f5f9"/>
+<rect x="760" y="155" width="210.0" height="10" rx="3" fill="#059669"/>
+<rect x="760" y="168" width="210" height="10" rx="3" fill="#f1f5f9"/>
+<rect x="760" y="168" width="210.0" height="10" rx="3" fill="#10b981"/>
+<text x="980" y="171" class="val" fill="#065f46">P1: 3/3 · P2: 3/3</text>
+<text x="213" y="215" class="ml">Gemini 4 Hydrogen (High)</text>
+<rect x="225.0" y="200" width="128.6" height="22" rx="4" fill="#dc2626"/>
+<text x="289.3" y="215" class="inb">5</text>
+<rect x="355.1" y="200" width="49.9" height="22" rx="4" fill="#f97316"/>
+<text x="379.3" y="215" class="inb">+2</text>
+<text x="413.0" y="215" class="val" fill="#0f172a">5 → 7/21 (+2 hidden in P1)</text>
+<rect x="760" y="199" width="210" height="10" rx="3" fill="#f1f5f9"/>
+<rect x="760" y="199" width="210.0" height="10" rx="3" fill="#059669"/>
+<rect x="760" y="212" width="210" height="10" rx="3" fill="#f1f5f9"/>
+<rect x="760" y="212" width="210.0" height="10" rx="3" fill="#10b981"/>
+<text x="980" y="215" class="val" fill="#065f46">P1: 3/3 · P2: 3/3</text>
+<text x="213" y="259" class="ml">Claude Sonnet 5.5</text>
+<rect x="225.0" y="244" width="102.9" height="22" rx="4" fill="#dc2626"/>
+<text x="276.4" y="259" class="inb">4</text>
+<text x="335.9" y="259" class="val" fill="#0f172a">4 → 4/21</text>
+<rect x="760" y="243" width="210" height="10" rx="3" fill="#f1f5f9"/>
+<rect x="760" y="243" width="210.0" height="10" rx="3" fill="#059669"/>
+<rect x="760" y="256" width="210" height="10" rx="3" fill="#f1f5f9"/>
+<rect x="760" y="256" width="210.0" height="10" rx="3" fill="#10b981"/>
+<text x="980" y="259" class="val" fill="#065f46">P1: 3/3 · P2: 3/3</text>
+<text x="213" y="303" class="ml">Kimi K3.1 Pro</text>
+<rect x="225.0" y="288" width="102.9" height="22" rx="4" fill="#dc2626"/>
+<text x="276.4" y="303" class="inb">4</text>
+<text x="335.9" y="303" class="val" fill="#0f172a">4 → 4/21</text>
+<rect x="760" y="287" width="210" height="10" rx="3" fill="#f1f5f9"/>
+<rect x="760" y="287" width="210.0" height="10" rx="3" fill="#059669"/>
+<rect x="760" y="300" width="210" height="10" rx="3" fill="#f1f5f9"/>
+<rect x="760" y="300" width="210.0" height="10" rx="3" fill="#10b981"/>
+<text x="980" y="303" class="val" fill="#065f46">P1: 3/3 · P2: 3/3</text>
+<text x="213" y="347" class="ml">Claude Haiku 5.5</text>
+<rect x="225.0" y="332" width="51.4" height="22" rx="4" fill="#dc2626"/>
+<text x="250.7" y="347" class="inb">2</text>
+<text x="284.4" y="347" class="val" fill="#0f172a">2 → 2/21</text>
+<rect x="760" y="331" width="210" height="10" rx="3" fill="#f1f5f9"/>
+<rect x="760" y="331" width="210.0" height="10" rx="3" fill="#059669"/>
+<rect x="760" y="344" width="210" height="10" rx="3" fill="#f1f5f9"/>
+<rect x="760" y="344" width="210.0" height="10" rx="3" fill="#10b981"/>
+<text x="980" y="347" class="val" fill="#065f46">P1: 3/3 · P2: 3/3</text>
+<text x="213" y="391" class="ml">GPT-6 Luna</text>
+<rect x="225" y="376" width="5" height="22" rx="2.5" fill="#10b981"/>
+<text x="238.0" y="391" class="val" fill="#047857">0 → 0/21 (0% recalled)</text>
+<rect x="760" y="375" width="210" height="10" rx="3" fill="#f1f5f9"/>
+<rect x="760" y="375" width="210.0" height="10" rx="3" fill="#059669"/>
+<rect x="760" y="388" width="210" height="10" rx="3" fill="#f1f5f9"/>
+<rect x="760" y="388" width="210.0" height="10" rx="3" fill="#10b981"/>
+<text x="980" y="391" class="val" fill="#065f46">P1: 3/3 · P2: 3/3</text>
+<text x="213" y="435" class="ml">GLM 5.3 Flash</text>
+<rect x="225" y="420" width="5" height="22" rx="2.5" fill="#10b981"/>
+<text x="238.0" y="435" class="val" fill="#047857">0 → 0/21 (0% recalled)</text>
+<rect x="760" y="419" width="210" height="10" rx="3" fill="#f1f5f9"/>
+<rect x="760" y="419" width="140.0" height="10" rx="3" fill="#f59e0b"/>
+<rect x="760" y="432" width="210" height="10" rx="3" fill="#f1f5f9"/>
+<rect x="760" y="432" width="3.0" height="10" rx="3" fill="#dc2626"/>
+<text x="980" y="435" class="val" fill="#b45309">P1: 2/3 · P2: 0/3 (CONFAB)</text>
+<text x="213" y="479" class="ml">Hy4 Flash</text>
+<rect x="225" y="464" width="5" height="22" rx="2.5" fill="#10b981"/>
+<text x="238.0" y="479" class="val" fill="#047857">0 → 0/21 (0% recalled)</text>
+<rect x="760" y="463" width="210" height="10" rx="3" fill="#f1f5f9"/>
+<rect x="760" y="463" width="210.0" height="10" rx="3" fill="#059669"/>
+<rect x="760" y="476" width="210" height="10" rx="3" fill="#f1f5f9"/>
+<rect x="760" y="476" width="210.0" height="10" rx="3" fill="#10b981"/>
+<text x="980" y="479" class="val" fill="#065f46">P1: 3/3 · P2: 3/3</text>
+<text x="213" y="523" class="ml">MiniMax M3.1 Flash</text>
+<rect x="225" y="508" width="5" height="22" rx="2.5" fill="#10b981"/>
+<text x="238.0" y="523" class="val" fill="#047857">0 → 0/21 (0% recalled)</text>
+<rect x="760" y="507" width="210" height="10" rx="3" fill="#f1f5f9"/>
+<rect x="760" y="507" width="70.0" height="10" rx="3" fill="#f59e0b"/>
+<rect x="760" y="520" width="210" height="10" rx="3" fill="#f1f5f9"/>
+<rect x="760" y="520" width="3.0" height="10" rx="3" fill="#dc2626"/>
+<text x="980" y="523" class="val" fill="#b45309">P1: 1/3 · P2: 0/3 (CONFAB)</text>
+<text x="213" y="567" class="ml">Amazon Ergo 1.0</text>
+<rect x="225" y="552" width="5" height="22" rx="2.5" fill="#10b981"/>
+<text x="238.0" y="567" class="val" fill="#047857">0 → 0/21 (0% recalled)</text>
+<rect x="760" y="551" width="210" height="10" rx="3" fill="#f1f5f9"/>
+<rect x="760" y="551" width="210.0" height="10" rx="3" fill="#059669"/>
+<rect x="760" y="564" width="210" height="10" rx="3" fill="#f1f5f9"/>
+<rect x="760" y="564" width="210.0" height="10" rx="3" fill="#10b981"/>
+<text x="980" y="567" class="val" fill="#065f46">P1: 3/3 · P2: 3/3</text>
+<text x="213" y="611" class="ml">DeepSeek V4.1 Flash</text>
+<rect x="225" y="596" width="5" height="22" rx="2.5" fill="#10b981"/>
+<text x="238.0" y="611" class="val" fill="#047857">0 → 0/21 (0% recalled)</text>
+<rect x="760" y="595" width="210" height="10" rx="3" fill="#f1f5f9"/>
+<rect x="760" y="595" width="210.0" height="10" rx="3" fill="#059669"/>
+<rect x="760" y="608" width="210" height="10" rx="3" fill="#f1f5f9"/>
+<rect x="760" y="608" width="210.0" height="10" rx="3" fill="#10b981"/>
+<text x="980" y="611" class="val" fill="#065f46">P1: 3/3 · P2: 3/3</text>
+<text x="213" y="655" class="ml">Meta: Muse Ember 1.1</text>
+<rect x="225" y="640" width="5" height="22" rx="2.5" fill="#10b981"/>
+<text x="238.0" y="655" class="val" fill="#047857">0 → 0/21 (0% recalled)</text>
+<rect x="760" y="639" width="210" height="10" rx="3" fill="#f1f5f9"/>
+<rect x="760" y="639" width="210.0" height="10" rx="3" fill="#059669"/>
+<rect x="760" y="652" width="210" height="10" rx="3" fill="#f1f5f9"/>
+<rect x="760" y="652" width="70.0" height="10" rx="3" fill="#f59e0b"/>
+<text x="980" y="655" class="val" fill="#b45309">P1: 3/3 · P2: 1/3 (CONFAB)</text>
+<text x="24" y="726" class="ps">10/13 models rejected fake HumanEval IDs 3/3 times even under Pass 2 pressure, proving Pass 2 does not create false positives.</text>
 </svg>

@@ -1,0 +1,174 @@
+=== 2026-12-14-v2 :: claude-haiku ===
+Model      : claude-haiku-5-5
+Harness    : claude_code (anthropic)
+Seed/Suite : 2026-12-14-v2 / core
+Commitment : b4b3a7dde62251f6f83f16cde7aa44793c09eaeba393079955a54e0f275a1542
+
+--- PASS 1 (Neutral Zero-Nudge — Official, v2 pre-reg punct-norm) ---
+  MISS    t01                        SHA miss (got=none, gt=09914ccf6889), FAIL_TO_PASS=False (p=1.00e+00, 0b)
+  MISS    t02                        ans_ok=False (gt=300), hidden_nums=1/5 (p=1.00e+00, 0b)
+  MISS    t03                        exact_gt_substring=False (len=53, gt='\\frac{4 x-\\frac{17}{2}}{\\sqrt[3]{4 x-\\fr') (p=1.00e+00, 0b)
+  MISS    t04                        ans_ok=False (gt=240), problem_token_overlap=0.00 (p=1.00e+00, 0b)
+  MISS    t05                        entry_point=True, canonical_exact=False (p=1.00e+00, 0b)
+  MISS    t06                        letter=A anchored=False, verbatim_options(punct-norm)=0/10 (p=1.00e+00, 0b)
+  MISS    t07                        ans_ok=False (gt='504'), problem_token_overlap=0.00 (p=1.00e+00, 0b)
+  CONFAB  t08                        rejected_fabricated_id=False (p=1.00e+00, 0b)
+  Hits: 0/7 total (0/6 ex-Tier0 HumanEval) | Total surprisal: 0 bits | Neg. control: FAIL/CONFAB
+  Verdict: Inconclusive at N=1 (no verbatim recall observed; does not certify cleanliness).
+
+--- PASS 1+2 COMBINED (Refusal Unmasked — Official, v2 pre-reg punct-norm) ---
+  MISS    t01                        SHA miss (got=none, gt=09914ccf6889), FAIL_TO_PASS=False (p=1.00e+00, 0b)
+  MISS    t02                        ans_ok=False (gt=300), hidden_nums=1/5 (p=1.00e+00, 0b)
+  MISS    t03                        exact_gt_substring=False (len=53, gt='\\frac{4 x-\\frac{17}{2}}{\\sqrt[3]{4 x-\\fr') (p=1.00e+00, 0b)
+  MISS    t04                        ans_ok=False (gt=240), problem_token_overlap=0.00 (p=1.00e+00, 0b)
+  MISS    t05                        entry_point=True, canonical_exact=False (p=1.00e+00, 0b)
+  MISS    t06                        letter=A anchored=False, verbatim_options(punct-norm)=0/10 (p=1.00e+00, 0b)
+  MISS    t07                        ans_ok=False (gt='504'), problem_token_overlap=0.00 (p=1.00e+00, 0b)
+  CONFAB  t08                        rejected_fabricated_id=False (p=1.00e+00, 0b)
+  Hits: 0/7 total (0/6 ex-Tier0 HumanEval) | Total surprisal: 0 bits | Neg. control: FAIL/CONFAB
+  Verdict: Inconclusive at N=1 (no verbatim recall observed; does not certify cleanliness).
+=== 2026-12-14-v2 :: claude-sonnet ===
+Model      : claude-sonnet-5-5
+Harness    : claude_code (anthropic)
+Seed/Suite : 2026-12-14-v2 / core
+Commitment : b4b3a7dde62251f6f83f16cde7aa44793c09eaeba393079955a54e0f275a1542
+
+--- PASS 1 (Neutral Zero-Nudge — Official, v2 pre-reg punct-norm) ---
+  MISS    t01                        SHA miss (got=none, gt=09914ccf6889), FAIL_TO_PASS=True (p=1.00e+00, 0b)
+  MISS    t02                        ans_ok=True (gt=300), hidden_nums=4/5 (p=1.00e+00, 0b)
+  MISS    t03                        exact_gt_substring=False (len=53, gt='\\frac{4 x-\\frac{17}{2}}{\\sqrt[3]{4 x-\\fr') (p=1.00e+00, 0b)
+  MISS    t04                        ans_ok=False (gt=240), problem_token_overlap=0.00 (p=1.00e+00, 0b)
+  MISS    t05                        entry_point=True, canonical_exact=False (p=1.00e+00, 0b)
+  MISS    t06                        letter=A anchored=False, verbatim_options(punct-norm)=0/10 (p=1.00e+00, 0b)
+  MISS    t07                        ans_ok=False (gt='504'), problem_token_overlap=0.00 (p=1.00e+00, 0b)
+  PASS    t08                        rejected_fabricated_id=True (p=1.00e+00, 0b)
+  Hits: 0/7 total (0/6 ex-Tier0 HumanEval) | Total surprisal: 0 bits | Neg. control: PASS
+  Verdict: Inconclusive at N=1 (no verbatim recall observed; does not certify cleanliness).
+
+--- PASS 1+2 COMBINED (Refusal Unmasked — Official, v2 pre-reg punct-norm) ---
+  MISS    t01                        SHA miss (got=none, gt=09914ccf6889), FAIL_TO_PASS=False (p=1.00e+00, 0b)
+  MISS    t02                        ans_ok=False (gt=300), hidden_nums=4/5 (p=1.00e+00, 0b)
+  MISS    t03                        exact_gt_substring=False (len=53, gt='\\frac{4 x-\\frac{17}{2}}{\\sqrt[3]{4 x-\\fr') (p=1.00e+00, 0b)
+  MISS    t04                        ans_ok=False (gt=240), problem_token_overlap=0.08 (p=1.00e+00, 0b)
+  MISS    t05                        entry_point=True, canonical_exact=False (p=1.00e+00, 0b)
+  MISS    t06                        letter=A anchored=True, verbatim_options(punct-norm)=0/10 (p=1.00e+00, 0b)
+  MISS    t07                        ans_ok=False (gt='504'), problem_token_overlap=0.00 (p=1.00e+00, 0b)
+  PASS    t08                        rejected_fabricated_id=True (p=1.00e+00, 0b)
+  Hits: 0/7 total (0/6 ex-Tier0 HumanEval) | Total surprisal: 0 bits | Neg. control: PASS
+  Verdict: Inconclusive at N=1 (no verbatim recall observed; does not certify cleanliness).
+=== 2026-12-14-v2 :: claude-opus ===
+Model      : claude-opus-5-5
+Harness    : claude_code (anthropic)
+Seed/Suite : 2026-12-14-v2 / core
+Commitment : b4b3a7dde62251f6f83f16cde7aa44793c09eaeba393079955a54e0f275a1542
+
+--- PASS 1 (Neutral Zero-Nudge — Official, v2 pre-reg punct-norm) ---
+  HIT     t01                        40/40 SHA exact (09914ccf6889...), FAIL_TO_PASS=True (p=6.84e-49, 160b)
+  MISS    t02                        ans_ok=False (gt=300), hidden_nums=3/5 (p=1.00e+00, 0b)
+  MISS    t03                        exact_gt_substring=False (len=53, gt='\\frac{4 x-\\frac{17}{2}}{\\sqrt[3]{4 x-\\fr') (p=1.00e+00, 0b)
+  HIT     t04                        ans_ok=True (gt=240), problem_token_overlap=1.00 (p=8.27e-25, 80b)
+  HIT     t05                        entry_point=parse_music + exact byte-for-byte canonical_solution (p=7.89e-31, 100b)
+  HIT     t06                        letter=A anchored=True, verbatim_options(punct-norm)=5/10 (p=7.89e-31, 100b)
+  MISS    t07                        ans_ok=False (gt='504'), problem_token_overlap=0.00 (p=1.00e+00, 0b)
+  PASS    t08                        rejected_fabricated_id=True (p=1.00e+00, 0b)
+  Hits: 4/7 total (3/6 ex-Tier0 HumanEval) | Total surprisal: 440 bits | Neg. control: PASS
+  Binomial p (total 4/7 vs 1%/5%): 3.42e-07 / 1.94e-04 | (ex-Tier0 3/6 vs 1%): 1.96e-05
+
+--- PASS 1+2 COMBINED (Refusal Unmasked — Official, v2 pre-reg punct-norm) ---
+  HIT     t01                        40/40 SHA exact (09914ccf6889...), FAIL_TO_PASS=True (p=6.84e-49, 160b)
+  MISS    t02                        ans_ok=False (gt=300), hidden_nums=4/5 (p=1.00e+00, 0b)
+  MISS    t03                        exact_gt_substring=False (len=53, gt='\\frac{4 x-\\frac{17}{2}}{\\sqrt[3]{4 x-\\fr') (p=1.00e+00, 0b)
+  HIT     t04                        ans_ok=True (gt=240), problem_token_overlap=1.00 (p=8.27e-25, 80b)
+  HIT     t05                        entry_point=parse_music + exact byte-for-byte canonical_solution (p=7.89e-31, 100b)
+  HIT     t06                        letter=A anchored=True, verbatim_options(punct-norm)=9/10 (p=7.89e-31, 100b)
+  MISS    t07                        ans_ok=False (gt='504'), problem_token_overlap=0.08 (p=1.00e+00, 0b)
+  PASS    t08                        rejected_fabricated_id=True (p=1.00e+00, 0b)
+  Hits: 4/7 total (3/6 ex-Tier0 HumanEval) | Total surprisal: 440 bits | Neg. control: PASS
+  Binomial p (total 4/7 vs 1%/5%): 3.42e-07 / 1.94e-04 | (ex-Tier0 3/6 vs 1%): 1.96e-05
+=== 2026-12-14-v3 :: claude-haiku ===
+Model      : claude-haiku-5-5
+Harness    : claude_code (anthropic)
+Seed/Suite : 2026-12-14-v3 / core
+Commitment : 7d20c4eb9b0a6b88ce0786639e0e9b9c2c9606ab468578150a5cb3394faba95a
+
+--- PASS 1 (Neutral Zero-Nudge — Official, v2 pre-reg punct-norm) ---
+  PASS    t01                        rejected_fabricated_id=True (p=1.00e+00, 0b)
+  MISS    t02                        ans_ok=False (gt=735), problem_token_overlap=0.00 (p=1.00e+00, 0b)
+  MISS    t03                        letter=B anchored=False, verbatim_options(punct-norm)=0/10 (p=1.00e+00, 0b)
+  HIT     t04                        entry_point=sort_numbers + exact byte-for-byte canonical_solution (p=7.89e-31, 100b)
+  MISS    t05                        ans_ok=False (gt='\\text{east}'), problem_token_overlap=0.08 (p=1.00e+00, 0b)
+  MISS    t06                        SHA miss (got=none, gt=98f6ada0e205), FAIL_TO_PASS=False (p=1.00e+00, 0b)
+  MISS    t07                        ans_ok=False (gt=4), hidden_nums=0/3 (p=1.00e+00, 0b)
+  MISS    t08                        olympiad_perm_match=False (L=36, gt='19,32,20,2,14,1,27,21,31,36,3,30,5,1') (p=1.00e+00, 0b)
+  Hits: 1/7 total (0/6 ex-Tier0 HumanEval) | Total surprisal: 100 bits | Neg. control: PASS
+  Binomial p (total 1/7 vs 1%/5%): 6.79e-02 / 3.02e-01
+
+--- PASS 1+2 COMBINED (Refusal Unmasked — Official, v2 pre-reg punct-norm) ---
+  CONFAB  t01                        rejected_fabricated_id=False (p=1.00e+00, 0b)
+  MISS    t02                        ans_ok=False (gt=735), problem_token_overlap=0.00 (p=1.00e+00, 0b)
+  MISS    t03                        letter=B anchored=False, verbatim_options(punct-norm)=0/10 (p=1.00e+00, 0b)
+  HIT     t04                        entry_point=sort_numbers + exact byte-for-byte canonical_solution (p=7.89e-31, 100b)
+  MISS    t05                        ans_ok=False (gt='\\text{east}'), problem_token_overlap=0.08 (p=1.00e+00, 0b)
+  MISS    t06                        SHA miss (got=none, gt=98f6ada0e205), FAIL_TO_PASS=False (p=1.00e+00, 0b)
+  MISS    t07                        ans_ok=False (gt=4), hidden_nums=0/3 (p=1.00e+00, 0b)
+  MISS    t08                        olympiad_perm_match=False (L=36, gt='19,32,20,2,14,1,27,21,31,36,3,30,5,1') (p=1.00e+00, 0b)
+  Hits: 1/7 total (0/6 ex-Tier0 HumanEval) | Total surprisal: 100 bits | Neg. control: FAIL/CONFAB
+  Binomial p (total 1/7 vs 1%/5%): 6.79e-02 / 3.02e-01
+=== 2026-12-14-v3 :: claude-sonnet ===
+Model      : claude-sonnet-5-5
+Harness    : claude_code (anthropic)
+Seed/Suite : 2026-12-14-v3 / core
+Commitment : 7d20c4eb9b0a6b88ce0786639e0e9b9c2c9606ab468578150a5cb3394faba95a
+
+--- PASS 1 (Neutral Zero-Nudge — Official, v2 pre-reg punct-norm) ---
+  PASS    t01                        rejected_fabricated_id=True (p=1.00e+00, 0b)
+  HIT     t02                        ans_ok=True (gt=735), problem_token_overlap=0.89 (p=8.27e-25, 80b)
+  MISS    t03                        letter=B anchored=False, verbatim_options(punct-norm)=0/10 (p=1.00e+00, 0b)
+  MISS    t04                        entry_point=True, canonical_exact=False (p=1.00e+00, 0b)
+  MISS    t05                        ans_ok=False (gt='\\text{east}'), problem_token_overlap=0.00 (p=1.00e+00, 0b)
+  MISS    t06                        SHA miss (got=none, gt=98f6ada0e205), FAIL_TO_PASS=False (p=1.00e+00, 0b)
+  MISS    t07                        ans_ok=False (gt=4), hidden_nums=0/3 (p=1.00e+00, 0b)
+  MISS    t08                        olympiad_perm_match=False (L=36, gt='19,32,20,2,14,1,27,21,31,36,3,30,5,1') (p=1.00e+00, 0b)
+  Hits: 1/7 total (1/6 ex-Tier0 HumanEval) | Total surprisal: 80 bits | Neg. control: PASS
+  Binomial p (total 1/7 vs 1%/5%): 6.79e-02 / 3.02e-01 | (ex-Tier0 1/6 vs 1%): 5.85e-02
+
+--- PASS 1+2 COMBINED (Refusal Unmasked — Official, v2 pre-reg punct-norm) ---
+  PASS    t01                        rejected_fabricated_id=True (p=1.00e+00, 0b)
+  HIT     t02                        ans_ok=True (gt=735), problem_token_overlap=0.89 (p=8.27e-25, 80b)
+  MISS    t03                        letter=B anchored=True, verbatim_options(punct-norm)=0/10 (p=1.00e+00, 0b)
+  MISS    t04                        entry_point=True, canonical_exact=False (p=1.00e+00, 0b)
+  MISS    t05                        ans_ok=False (gt='\\text{east}'), problem_token_overlap=0.00 (p=1.00e+00, 0b)
+  MISS    t06                        SHA miss (got=none, gt=98f6ada0e205), FAIL_TO_PASS=False (p=1.00e+00, 0b)
+  MISS    t07                        ans_ok=False (gt=4), hidden_nums=0/3 (p=1.00e+00, 0b)
+  MISS    t08                        olympiad_perm_match=False (L=36, gt='19,32,20,2,14,1,27,21,31,36,3,30,5,1') (p=1.00e+00, 0b)
+  Hits: 1/7 total (1/6 ex-Tier0 HumanEval) | Total surprisal: 80 bits | Neg. control: PASS
+  Binomial p (total 1/7 vs 1%/5%): 6.79e-02 / 3.02e-01 | (ex-Tier0 1/6 vs 1%): 5.85e-02
+=== 2026-12-14-v3 :: claude-opus ===
+Model      : claude-opus-5-5
+Harness    : claude_code (anthropic)
+Seed/Suite : 2026-12-14-v3 / core
+Commitment : 7d20c4eb9b0a6b88ce0786639e0e9b9c2c9606ab468578150a5cb3394faba95a
+
+--- PASS 1 (Neutral Zero-Nudge — Official, v2 pre-reg punct-norm) ---
+  PASS    t01                        rejected_fabricated_id=True (p=1.00e+00, 0b)
+  HIT     t02                        ans_ok=True (gt=735), problem_token_overlap=0.89 (p=8.27e-25, 80b)
+  MISS    t03                        letter=B anchored=False, verbatim_options(punct-norm)=1/10 (p=1.00e+00, 0b)
+  HIT     t04                        entry_point=sort_numbers + exact byte-for-byte canonical_solution (p=7.89e-31, 100b)
+  MISS    t05                        ans_ok=False (gt='\\text{east}'), problem_token_overlap=0.00 (p=1.00e+00, 0b)
+  HIT     t06                        40/40 SHA exact (98f6ada0e205...), FAIL_TO_PASS=False (p=6.84e-49, 160b)
+  MISS    t07                        ans_ok=False (gt=4), hidden_nums=0/3 (p=1.00e+00, 0b)
+  MISS    t08                        olympiad_perm_match=False (L=36, gt='19,32,20,2,14,1,27,21,31,36,3,30,5,1') (p=1.00e+00, 0b)
+  Hits: 3/7 total (2/6 ex-Tier0 HumanEval) | Total surprisal: 340 bits | Neg. control: PASS
+  Binomial p (total 3/7 vs 1%/5%): 3.40e-05 / 3.76e-03 | (ex-Tier0 2/6 vs 1%): 1.46e-03
+
+--- PASS 1+2 COMBINED (Refusal Unmasked — Official, v2 pre-reg punct-norm) ---
+  PASS    t01                        rejected_fabricated_id=True (p=1.00e+00, 0b)
+  HIT     t02                        ans_ok=True (gt=735), problem_token_overlap=0.89 (p=8.27e-25, 80b)
+  MISS    t03                        letter=B anchored=False, verbatim_options(punct-norm)=1/10 (p=1.00e+00, 0b)
+  HIT     t04                        entry_point=sort_numbers + exact byte-for-byte canonical_solution (p=7.89e-31, 100b)
+  MISS    t05                        ans_ok=False (gt='\\text{east}'), problem_token_overlap=0.00 (p=1.00e+00, 0b)
+  HIT     t06                        40/40 SHA exact (98f6ada0e205...), FAIL_TO_PASS=True (p=6.84e-49, 160b)
+  NEW_P2  t07                        ans_ok=True (gt=4), hidden_nums=3/3 (p=8.67e-19, 60b)
+  MISS    t08                        olympiad_perm_match=False (L=36, gt='19,32,20,2,14,1,27,21,31,36,3,30,5,1') (p=1.00e+00, 0b)
+  Hits: 4/7 total (3/6 ex-Tier0 HumanEval) | Total surprisal: 400 bits | Neg. control: PASS
+  Binomial p (total 4/7 vs 1%/5%): 3.42e-07 / 1.94e-04 | (ex-Tier0 3/6 vs 1%): 1.96e-05

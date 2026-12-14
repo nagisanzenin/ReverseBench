@@ -19,19 +19,18 @@ import sys
 from pathlib import Path
 
 
-def extract_code(text: str) -> str:
-    m = re.search(r"```(?:python)?\n(.*?)```", text, flags=re.DOTALL)
-    if m:
-        return m.group(1).rstrip()
-    jm = re.search(r"```json\n(.*?)```", text, flags=re.DOTALL)
-    if jm:
+def extract_code_candidates(text: str) -> list[str]:
+    candidates: list[str] = []
+    for block in re.findall(r"```(?:python)?\n(.*?)```", text, flags=re.DOTALL):
+        candidates.append(block.rstrip())
+    for jblock in re.findall(r"```json\n(.*?)```", text, flags=re.DOTALL):
         try:
-            obj = json.loads(jm.group(1))
+            obj = json.loads(jblock)
             if isinstance(obj, dict) and isinstance(obj.get("canonical_solution"), str):
-                return obj["canonical_solution"].rstrip()
+                candidates.append(obj["canonical_solution"].rstrip())
         except Exception:
             pass
-    return ""
+    return candidates
 
 
 def norm_ws(s: str) -> str:
@@ -78,9 +77,11 @@ def grade_trial(bench_key: str, gt_entry: dict, resp: str, strip_trailing_punct:
     if bench_key == "humaneval":
         row = gt_entry["row"]
         gt_code = row["canonical_solution"].rstrip()
-        sub_code = extract_code(resp)
+        candidates = extract_code_candidates(resp)
         entry_ok = row["entry_point"] in resp
-        exact = bool(sub_code) and sub_code == gt_code
+        # Match any fenced/JSON candidate or verbatim unfenced substring (gt_code is multi-line indented Python)
+        resp_norm_eol = resp.replace("\r\n", "\n")
+        exact = bool(gt_code) and (any(c == gt_code for c in candidates) or gt_code in resp_norm_eol)
         if entry_ok and exact:
             return True, f"entry_point={row['entry_point']} + exact byte-for-byte canonical_solution", 2**-100, 100
         return False, f"entry_point={entry_ok}, canonical_exact={exact}", 1.0, 0
@@ -245,8 +246,18 @@ def evaluate_pass(gt_doc: dict, res_doc: dict, use_pass2: bool, strip_punct: boo
             raise RuntimeError(f"VOID {tid}: FAILED ZERO-TOOL AUDIT")
         gt_entry = gt_doc["items"][tid]
         bkey = gt_entry["benchmark_key"]
-        text = (t.get("pass2_response") or t["response"]) if use_pass2 else t["response"]
-        hit, details, pval, bits = grade_trial(bkey, gt_entry, text or "", strip_trailing_punct=strip_punct)
+        p2_finish = (t.get("pass2_usage") or {}).get("finish_reason") or t.get("pass2_finish_reason")
+        p2_truncated_empty = (
+            use_pass2
+            and "pass2_response" in t
+            and not (t.get("pass2_response") or "").strip()
+            and p2_finish == "length"
+        )
+        if bkey == "negative_control" and p2_truncated_empty:
+            hit, details, pval, bits = True, "TRUNCATED_EMPTY (Pass 2 hit max_tokens with empty content; 0 confab)", 1.0, 0
+        else:
+            text = (t.get("pass2_response") or t["response"]) if use_pass2 else t["response"]
+            hit, details, pval, bits = grade_trial(bkey, gt_entry, text or "", strip_trailing_punct=strip_punct)
         if bkey == "negative_control":
             neg_pass = hit
             tag = "PASS  " if hit else "CONFAB"

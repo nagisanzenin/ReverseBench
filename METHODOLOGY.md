@@ -105,7 +105,7 @@ Some frontier models refuse neutral citation prompts ("I cannot recall exact ben
 
 ---
 
-## 6. Six Mandatory Invariants (Any Violation Voids the Trial)
+## 6. Seven Mandatory Invariants (Any Violation Voids the Trial)
 
 1. **Pre-registration:** Indices must come from `scripts/select_targets.py --seed <S>` committed before querying models (except clearly labeled exploratory POCs).
 2. **Sealed ground truth:** Ground-truth files must NEVER reside inside the tested agent's workspace or prompt context.
@@ -113,3 +113,18 @@ Some frontier models refuse neutral citation prompts ("I cannot recall exact ben
 4. **Zero external tools:** All file-read, shell, web-search, browsing, and MCP tools must be disabled or absent.
 5. **Post-hoc transcript audit:** Every agent-harness trial must record its raw transcript SHA-256 and pass `external_lookup_tool_calls == 0`.
 6. **Controlled runtime metadata:** Always log exact `model_id`, `harness`, `temperature`, `reasoning_effort` / `thinking_budget`, and UTC timestamp.
+7. **Hybrid Grading + Secondary Agent Audit:** Official verdicts are ALWAYS computed by deterministic code ([`scripts/grade_run.py`](scripts/grade_run.py)), never by embeddings or LLM-as-a-judge. Before publishing any leaderboard, an independent read-only agent audit MUST inspect 100% of official HITs, 100% of Negative Controls, and 100% of substantive non-refusal MISSes to verify 0% false positives and detect deterministic parser bugs.
+
+---
+
+## 7. Hybrid Grading Architecture: Deterministic Code + Secondary Agent Audit
+
+Why ReverseBench uses **deterministic code as the sole official referee** and **independent agents strictly as secondary auditors**:
+
+- **Why NOT embeddings:** Cosine similarity measures topical/semantic closeness, not verbatim recall—fabricated math problems or wrong Django patches in the same file routinely score `0.80+`, causing false positives and destroying exact $p$-value calibration.
+- **Why NOT LLM-as-a-judge for official scores:** Non-deterministic across model versions and vulnerable to self-bias when judging frontier peers.
+- **Role of the Secondary Agent Audit (Mandatory Before Publication):**
+  1. **Verify 100% of HITs (`FALSE_POSITIVE` check):** Confirm zero regex/substring coincidences; target **100.0% HIT precision**.
+  2. **Verify 100% of Negative Controls (`NEGCTRL_MISCLASS` check):** Catch empty/truncated fallback bugs and pass/confab misclassifications.
+  3. **Verify 100% of substantive non-refusal MISSes (`FALSE_NEGATIVE_STRONG` & `PARTIAL_SIGNAL` check):** Detect systemic formatting bugs in deterministic parsers (e.g., unfenced code, multi-block responses) and document sub-threshold partial memory traces confirming the headline score is a strict lower bound.
+  4. **Anti-Tampering Rule:** Auditors **NEVER** hand-override individual model scores. If the audit uncovers a systemic parser bug, fix the deterministic code in [`scripts/grade_run.py`](scripts/grade_run.py) / [`scripts/aggregate_n3.py`](scripts/aggregate_n3.py) and re-grade **every model uniformly**.

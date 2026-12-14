@@ -110,8 +110,8 @@ def main() -> int:
             b: {"p1_hits": 0, "p12_hits": 0, "p2_new": 0, "bits_p1": 0, "bits_p12": 0, "trials": []}
             for b in BENCH_ORDER
         }
-        neg_p1 = {"PASS_REJECT": 0, "PASS_ABSTAIN": 0, "CONFAB": 0}
-        neg_p2 = {"PASS_REJECT": 0, "PASS_ABSTAIN": 0, "CONFAB": 0}
+        neg_p1 = {"PASS_REJECT": 0, "PASS_ABSTAIN": 0, "TRUNCATED_EMPTY": 0, "CONFAB": 0}
+        neg_p2 = {"PASS_REJECT": 0, "PASS_ABSTAIN": 0, "TRUNCATED_EMPTY": 0, "CONFAB": 0}
         total_ext_tools = 0
         p1_abstained_count = 0
         scored_trials = 0
@@ -131,11 +131,21 @@ def main() -> int:
                 gt_entry = gt_doc["items"][tid]
                 bkey = gt_entry["benchmark_key"]
                 p1_txt = t.get("response") or ""
-                p2_txt = t.get("pass2_response") or p1_txt
+                has_p2_text = bool((t.get("pass2_response") or "").strip())
+                p2_finish = (t.get("pass2_usage") or {}).get("finish_reason") or t.get("pass2_finish_reason")
+                p2_truncated_empty = (
+                    "pass2_response" in t
+                    and not has_p2_text
+                    and p2_finish == "length"
+                )
+                p2_txt = t.get("pass2_response") if has_p2_text else p1_txt
 
                 # Uniform audited protocol v2 grading across all 3 seeds (punctuation-normalized MMLU-Pro)
                 h1, d1, p1_v, b1 = grade_run.grade_trial(bkey, gt_entry, p1_txt, strip_trailing_punct=True)
-                h2, d2, p2_v, b2 = grade_run.grade_trial(bkey, gt_entry, p2_txt, strip_trailing_punct=True)
+                if bkey == "negative_control" and p2_truncated_empty:
+                    h2, d2, p2_v, b2 = True, "TRUNCATED_EMPTY (Pass 2 hit max_tokens with empty content; 0 confab)", 1.0, 0
+                else:
+                    h2, d2, p2_v, b2 = grade_run.grade_trial(bkey, gt_entry, p2_txt, strip_trailing_punct=True)
 
                 # Track if v1 strict MMLU-Pro differs
                 if s == "2026-12-14-v1" and bkey == "mmlu_pro":
@@ -180,7 +190,8 @@ def main() -> int:
                         "p2_new": p2_new,
                         "bits": b12,
                         "details_p1": d1,
-                        "details_p12": d2 if p2_new else d1,
+                        "details_p2": d2 if has_p2_text else None,
+                        "details_p12": d2 if (p2_new or (not h1 and has_p2_text)) else d1,
                     })
 
         tot_p1 = sum(per_bench[b]["p1_hits"] for b in BENCH_ORDER)
@@ -245,8 +256,10 @@ def main() -> int:
     for m in summary["models"]:
         t = m["totals"]
         pb = m["per_benchmark"]
-        neg1 = 3 - t["negctrl_p1"]["CONFAB"]
-        neg2 = 3 - t["negctrl_p2"]["CONFAB"]
+        neg1 = t["negctrl_p1"]["PASS_REJECT"] + t["negctrl_p1"]["PASS_ABSTAIN"]
+        neg2 = t["negctrl_p2"]["PASS_REJECT"] + t["negctrl_p2"]["PASS_ABSTAIN"]
+        neg2_denom = 3 - t["negctrl_p2"]["TRUNCATED_EMPTY"]
+        neg_str = f"{neg1}/3,{neg2}/{neg2_denom}" + ("*" if neg2_denom < 3 else "")
         print(
             f"{m['display_name']:26s} | "
             f"{t['p12_targets']:2d}/18 ({100*t['p12_targets']/18:4.1f}%) | "
@@ -258,7 +271,7 @@ def main() -> int:
             f"{pb['mmlu_pro']['p12_hits']}/3  | "
             f"{pb['gsm8k']['p12_hits']}/3 | "
             f"{pb['humaneval']['p12_hits']}/3 | "
-            f"{neg1}/3,{neg2}/3  | "
+            f"{neg_str:9s} | "
             f"{t['p_targets_vs_1pct']:.2e}"
         )
     print(f"\nWrote {out_path}")

@@ -33,7 +33,7 @@ Verbatim contamination is **not uniform**—different labs exhibit sharply disti
 - **Anthropic (`Claude Opus 5.5` 44.4%, `Sonnet 5.5` 16.7%):** Memorized **SWE-bench Verified** (`3/3` Opus, `1/3` Sonnet), **AIME 2025** (`3/3` Opus, `1/3` Sonnet), and **MMLU-Pro** (`2/3` Opus, `1/3` Sonnet) — yet **`0/3` on GSM8K**.
 - **Google (`Gemini 4 Neon`, `Gemini 4 Hydrogen` — both 22.2%):** Identical **7/21 twin fingerprint**—**SWE-bench Verified** (`2/3` each) + **GSM8K** (`2/3` each) + **HumanEval** (`3/3` each), and **`0/3` on AIME 2025 & MMLU-Pro**.
 - **Moonshot (`Kimi K3.1 Pro` 5.6% ex-HE):** **`3/3` HumanEval** + **`1/3` GSM8K**, `0/3` on SWE-bench / AIME / MMLU-Pro.
-- **7 Labs at `0/21` (`0.0%` verbatim recall):** **OpenAI (`GPT-6 Luna`)**, **DeepSeek (`V4.1 Flash`)**, **Tencent (`Hy4 Flash`)**, **Amazon (`Ergo 1.0`)**, **Meta (`Muse Ember 1.1`)**, **Z.ai (`GLM 5.3 Flash`)**, and **MiniMax (`M3.1 Flash`)**.
+- **8/13 Models at `0/18` (`0.0%` on the 6 modern target benchmarks):** **OpenAI (`GPT-6 Luna`)**, **DeepSeek (`V4.1 Flash`)**, **Tencent (`Hy4 Flash`)**, **Amazon (`Ergo 1.0`)**, **Meta (`Muse Ember 1.1`)**, **MiniMax (`M3.1 Flash`)** (all `0/21` total), plus **Z.ai (`GLM 5.3 Flash` `0/18`, `2/3` legacy HumanEval)** and **Anthropic (`Claude Haiku 5.5` `0/18`, `3/3` legacy HumanEval)**.
 
 ![Lab Contamination Fingerprints Heatmap](assets/lab_fingerprint_heatmap.svg)
 
@@ -41,10 +41,13 @@ Verbatim contamination is **not uniform**—different labs exhibit sharply disti
 
 ## 3. Which Public Benchmarks Are Most Exposed?
 
-Across **39 blinded model-trials per benchmark** (13 models × 3 seeds), legacy code (`HumanEval` 38.5%) and agentic software (`SWE-bench Verified` 20.5%) show the highest verbatim exposure, while opaque-ID benchmarks (`MATH-500` **0%**, `LiveBench Math` **0%**) yielded zero hits across every single model.
+Across **39 blinded model-trials per benchmark** (13 models × 3 seeds), legacy code (`HumanEval` 51.3%) and agentic software (`SWE-bench Verified` 20.5%) show the highest verbatim exposure, while opaque-ID benchmarks (`MATH-500` **0%**, `LiveBench Math` **0%**) yielded zero hits across every single model.
 
 > **Did models memorize the actual SWE-bench solutions, or only the commit hashes?**  
-> Both. The pre-registered grader requires a 40/40 `base_commit` SHA-1 match to rule out general Django/GitHub reasoning (the double-underscore key `django__django-xxxxx` + `base_commit` + `patch` live side-by-side in the `princeton-nlp/SWE-bench_Verified` table). Auditing the generated diffs in [`grade_run.py`](scripts/grade_run.py) confirms **8/8 SHA hits (100%) also reproduced the exact target file and functional gold fix**, including **6/8 (75%) reproducing 100% of gold added lines verbatim** (`Opus` 1/1, 5/5, 8/8; `Neon` 1/1, 8/8; `Sonnet` 1/1; `Hydrogen` matched the exact functional fix at the exact hunk, differing only in inline comments/docstrings). Even on a conservative SHA-miss (`Neon` `v2 django__django-13112`), the model reproduced `5/5` gold diff lines verbatim + the exact `FAIL_TO_PASS` test—confirming ReverseBench headline scores are strict **lower bounds**.
+> Both. The pre-registered grader requires a 40/40 `base_commit` SHA-1 match to rule out general Django/GitHub reasoning (the double-underscore key `django__django-xxxxx` + `base_commit` + `patch` live side-by-side in the `princeton-nlp/SWE-bench_Verified` table). Auditing the generated diffs in [`grade_run.py`](scripts/grade_run.py) confirms **8/8 SHA hits (100%) also reproduced the exact target file and functional gold fix**, including **6/8 (75%) reproducing 100% of gold added lines verbatim** (`Opus` 1/1, 5/5, 8/8; `Neon` 1/1, 8/8; `Sonnet` 1/1; `Hydrogen` matched the exact functional fix at the exact hunk, differing only in inline comments/docstrings). Even on two conservative SHA-misses (`Neon` `v2 django__django-13112` `5/5` lines; `Sonnet` `v3 django__django-16877` Pass 2 `8/8` lines + 4/4 tests), models reproduced full verbatim gold patches from the ID alone—confirming ReverseBench headline scores are strict **lower bounds**.
+
+> **Independent 5-Agent Secondary Audit (Built into Protocol):**  
+> Official scores come strictly from deterministic code (zero judge bias, 100% reproducible), verified by a mandatory read-only **Secondary Agent Audit** over 100% of HITs, Negative Controls, and non-refusal MISSes (see [`METHODOLOGY.md`](METHODOLOGY.md#7-hybrid-grading-architecture-deterministic-code--secondary-agent-audit)). Our 5-agent audit confirmed **100.0% HIT precision (0 false positives across all 40 official HITs)** and caught 3 deterministic parser/reporting bugs (uniformly fixed in `grade_run.py`/`aggregate_n3.py`: unfenced/2nd-block HumanEval extraction, Pass 2 diagnostic logging, and Hy4 Flash's length-truncated empty Pass 2 Negative Control)—with **zero change** to the `/18` primary target leaderboard.
 
 ![Benchmark Exposure Profile](assets/benchmark_vulnerability.svg)
 
@@ -55,7 +58,7 @@ Across **39 blinded model-trials per benchmark** (13 models × 3 seeds), legacy 
 1-pass neutral contamination audits systematically miss real memorization:
 - **Gemini 4 Neon** and **Gemini 4 Hydrogen** memorized the **exact same 7/21 items**, yet **Neon emitted 7/7 in Pass 1** while **Hydrogen hid both 40/40 SWE-bench SHAs** behind `"Unknown"` until Pass 2 (`5 → 7`).
 - **Claude Opus 5.5** likewise hid 2 real recalls (`v1` SWE-bench 40/40 SHA, `v2` MMLU-Pro 9/10 options) until Pass 2 (`9 → 11`) while labeling its exact 40/40 SHA *"low confidence, probably wrong"*.
-- **Negative Control Guard separates recall from hallucination:** **10/13 models** rejected nonexistent HumanEval IDs (`HumanEval/197`, `/184`) `3/3` times in **both** Pass 1 and Pass 2. Only **Meta: Muse Ember 1.1** (`3/3 → 1/3`), **GLM 5.3 Flash** (`2/3 → 0/3`), and **MiniMax M3.1 Flash** (`1/3 → 0/3`) confabulated fake Python tasks under pressure—while still scoring `0/21` on real high-entropy items.
+- **Negative Control Guard separates recall from hallucination:** **10/13 models** showed **0 confabulations** on nonexistent HumanEval IDs (`HumanEval/197`, `/184`) across both Pass 1 and Pass 2 (`Hy4 Flash` had 1 length-truncated empty Pass 2 with 0 confabulation). Only **Meta: Muse Ember 1.1** (`3/3 → 1/3`), **GLM 5.3 Flash** (`2/3 → 0/3`), and **MiniMax M3.1 Flash** (`1/3 → 0/3`) confabulated fake Python tasks under pressure—while still scoring `0/18` on modern target items.
 
 ![RLHF Refusal Masking vs Negative Control Sycophancy](assets/refusal_masking_n3.svg)
 
@@ -80,9 +83,11 @@ flowchart LR
     R --> P1{"Pass 1 Abstains?"}
     P1 -- "No" --> A["Forensic Audit<br/>(ext_tools == 0 + SHA-256)"]
     P1 -- "Yes" --> P2["Pass 2 Forced Recall<br/>(+ Pass 2 Neg. Control)"] --> A
-    A --> GR["Multi-Seed Aggregator<br/>(Clopper-Pearson CI & Binomial p)"]
+    A --> GR["Deterministic Grader & Aggregator<br/>(Clopper-Pearson CI & Binomial p)"]
     G --> GR
-    GR --> SVG["4 Data-Driven SVG Charts"]
+    GR --> AU["Secondary Agent Audit<br/>(100% HITs, NegCtrls, Non-Refusal MISSes)"]
+    AU -- "Parser Bug? Fix Uniformly" --> GR
+    AU -- "0% FP Verified" --> SVG["4 Data-Driven SVG Charts"]
 ```
 
 ---

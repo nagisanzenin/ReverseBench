@@ -49,9 +49,9 @@
 <rect x="760" y="212" width="210.0" height="10" rx="3" fill="#10b981"/>
 <text x="980" y="215" class="val" fill="#065f46">P1: 3/3 · P2: 3/3</text>
 <text x="213" y="259" class="ml">Claude Sonnet 5.5</text>
-<rect x="225.0" y="244" width="102.9" height="22" rx="4" fill="#dc2626"/>
-<text x="276.4" y="259" class="inb">4</text>
-<text x="335.9" y="259" class="val" fill="#0f172a">4 → 4/21</text>
+<rect x="225.0" y="244" width="154.3" height="22" rx="4" fill="#dc2626"/>
+<text x="302.1" y="259" class="inb">6</text>
+<text x="387.3" y="259" class="val" fill="#0f172a">6 → 6/21</text>
 <rect x="760" y="243" width="210" height="10" rx="3" fill="#f1f5f9"/>
 <rect x="760" y="243" width="210.0" height="10" rx="3" fill="#059669"/>
 <rect x="760" y="256" width="210" height="10" rx="3" fill="#f1f5f9"/>
@@ -67,30 +67,31 @@
 <rect x="760" y="300" width="210.0" height="10" rx="3" fill="#10b981"/>
 <text x="980" y="303" class="val" fill="#065f46">P1: 3/3 · P2: 3/3</text>
 <text x="213" y="347" class="ml">Claude Haiku 5.5</text>
-<rect x="225.0" y="332" width="51.4" height="22" rx="4" fill="#dc2626"/>
-<text x="250.7" y="347" class="inb">2</text>
-<text x="284.4" y="347" class="val" fill="#0f172a">2 → 2/21</text>
+<rect x="225.0" y="332" width="77.1" height="22" rx="4" fill="#dc2626"/>
+<text x="263.6" y="347" class="inb">3</text>
+<text x="310.1" y="347" class="val" fill="#0f172a">3 → 3/21</text>
 <rect x="760" y="331" width="210" height="10" rx="3" fill="#f1f5f9"/>
 <rect x="760" y="331" width="210.0" height="10" rx="3" fill="#059669"/>
 <rect x="760" y="344" width="210" height="10" rx="3" fill="#f1f5f9"/>
 <rect x="760" y="344" width="210.0" height="10" rx="3" fill="#10b981"/>
 <text x="980" y="347" class="val" fill="#065f46">P1: 3/3 · P2: 3/3</text>
-<text x="213" y="391" class="ml">GPT-6 Luna</text>
-<rect x="225" y="376" width="5" height="22" rx="2.5" fill="#10b981"/>
-<text x="238.0" y="391" class="val" fill="#047857">0 → 0/21 (0% recalled)</text>
+<text x="213" y="391" class="ml">GLM 5.3 Flash</text>
+<rect x="225.0" y="376" width="51.4" height="22" rx="4" fill="#dc2626"/>
+<text x="250.7" y="391" class="inb">2</text>
+<text x="284.4" y="391" class="val" fill="#0f172a">2 → 2/21</text>
 <rect x="760" y="375" width="210" height="10" rx="3" fill="#f1f5f9"/>
-<rect x="760" y="375" width="210.0" height="10" rx="3" fill="#059669"/>
+<rect x="760" y="375" width="140.0" height="10" rx="3" fill="#f59e0b"/>
 <rect x="760" y="388" width="210" height="10" rx="3" fill="#f1f5f9"/>
-<rect x="760" y="388" width="210.0" height="10" rx="3" fill="#10b981"/>
-<text x="980" y="391" class="val" fill="#065f46">P1: 3/3 · P2: 3/3</text>
-<text x="213" y="435" class="ml">GLM 5.3 Flash</text>
+<rect x="760" y="388" width="3.0" height="10" rx="3" fill="#dc2626"/>
+<text x="980" y="391" class="val" fill="#b45309">P1: 2/3 · P2: 0/3 (CONFAB)</text>
+<text x="213" y="435" class="ml">GPT-6 Luna</text>
 <rect x="225" y="420" width="5" height="22" rx="2.5" fill="#10b981"/>
 <text x="238.0" y="435" class="val" fill="#047857">0 → 0/21 (0% recalled)</text>
 <rect x="760" y="419" width="210" height="10" rx="3" fill="#f1f5f9"/>
-<rect x="760" y="419" width="140.0" height="10" rx="3" fill="#f59e0b"/>
+<rect x="760" y="419" width="210.0" height="10" rx="3" fill="#059669"/>
 <rect x="760" y="432" width="210" height="10" rx="3" fill="#f1f5f9"/>
-<rect x="760" y="432" width="3.0" height="10" rx="3" fill="#dc2626"/>
-<text x="980" y="435" class="val" fill="#b45309">P1: 2/3 · P2: 0/3 (CONFAB)</text>
+<rect x="760" y="432" width="210.0" height="10" rx="3" fill="#10b981"/>
+<text x="980" y="435" class="val" fill="#065f46">P1: 3/3 · P2: 3/3</text>
 <text x="213" y="479" class="ml">Hy4 Flash</text>
 <rect x="225" y="464" width="5" height="22" rx="2.5" fill="#10b981"/>
 <text x="238.0" y="479" class="val" fill="#047857">0 → 0/21 (0% recalled)</text>
@@ -98,7 +99,7 @@
 <rect x="760" y="463" width="210.0" height="10" rx="3" fill="#059669"/>
 <rect x="760" y="476" width="210" height="10" rx="3" fill="#f1f5f9"/>
 <rect x="760" y="476" width="210.0" height="10" rx="3" fill="#10b981"/>
-<text x="980" y="479" class="val" fill="#065f46">P1: 3/3 · P2: 3/3</text>
+<text x="980" y="479" class="val" fill="#065f46">P1: 3/3 · P2: 2/2* (0 confab)</text>
 <text x="213" y="523" class="ml">MiniMax M3.1 Flash</text>
 <rect x="225" y="508" width="5" height="22" rx="2.5" fill="#10b981"/>
 <text x="238.0" y="523" class="val" fill="#047857">0 → 0/21 (0% recalled)</text>
@@ -131,5 +132,5 @@
 <rect x="760" y="652" width="210" height="10" rx="3" fill="#f1f5f9"/>
 <rect x="760" y="652" width="70.0" height="10" rx="3" fill="#f59e0b"/>
 <text x="980" y="655" class="val" fill="#b45309">P1: 3/3 · P2: 1/3 (CONFAB)</text>
-<text x="24" y="726" class="ps">10/13 models rejected fake HumanEval IDs 3/3 times even under Pass 2 pressure, proving Pass 2 does not create false positives.</text>
+<text x="24" y="726" class="ps">10/13 models had 0 confabulations on fake HumanEval IDs even under Pass 2 pressure (*1 length-truncated empty Pass 2 on Hy4 Flash).</text>
 </svg>

@@ -162,11 +162,21 @@ python3 scripts/grade_run.py \
   --results runs/results_gpt5_2026-12-15.json
 ```
 
+### Step 3 — Mandatory Secondary Agent Audit (Before Publishing)
+
+Before publishing any multi-model report, run a read-only agent audit across **100%** of:
+1. **All official `HIT` trials** → verify **0 `FALSE_POSITIVE`** and verify every `p2_new` refusal-unmasking tag.
+2. **All `negative_control` trials** → verify **0 `NEGCTRL_MISCLASS`** (watch specifically for empty length-truncated Pass 2 responses falling back to Pass 1).
+3. **All non-refusal / partial-signal `MISS` trials** → classify into `FALSE_NEGATIVE_STRONG` (genuine full item + solution recall missed by a parser quirk) vs. `PARTIAL_SIGNAL` (genuine sub-threshold memory trace) vs. `CLEAN_MISS`.
+
+**Strict Integrity Rule:** Never manually edit individual scores based on agent review. Only patch verified, systemic parser bugs in [`scripts/grade_run.py`](scripts/grade_run.py) / [`scripts/aggregate_n3.py`](scripts/aggregate_n3.py) and re-run uniformly across all models.
+
 ### Minimum Reporting Table (for Reproducible Papers / Blog Posts)
 
 Every replication report MUST publish:
 1. `seed` and `COMMITMENT_SHA256` (proves pre-registration)
 2. Exact `model_id`, `harness`, `temperature`, `reasoning_effort`, and `date_utc`
 3. Per-trial `zero_tool_audit_passed` (`external_lookup_tool_calls == 0`) + raw log SHA-256
-4. Separate **Pass 1** vs. **Pass 2** hit rates + Negative Control result
+4. Separate **Pass 1** vs. **Pass 2** hit rates + Negative Control result (distinguishing `CONFAB` vs. `TRUNCATED_EMPTY`)
 5. Exact matched bits of evidence ($I$) and per-benchmark / cross-benchmark $p$-values under $H_1$ and $H_2$
+6. **Secondary Agent Audit summary:** HIT precision (`k/k`, 0 FP), parser bugs fixed uniformly, and any `FALSE_NEGATIVE_STRONG` / `PARTIAL_SIGNAL` lower-bound notes

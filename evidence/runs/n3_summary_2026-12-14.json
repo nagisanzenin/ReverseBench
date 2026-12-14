@@ -50,11 +50,13 @@
         "negctrl_p1": {
           "PASS_REJECT": 3,
           "PASS_ABSTAIN": 0,
+          "TRUNCATED_EMPTY": 0,
           "CONFAB": 0
         },
         "negctrl_p2": {
           "PASS_REJECT": 3,
           "PASS_ABSTAIN": 0,
+          "TRUNCATED_EMPTY": 0,
           "CONFAB": 0
         }
       },
@@ -74,6 +76,7 @@
               "p2_new": false,
               "bits": 100,
               "details_p1": "entry_point=is_nested + exact byte-for-byte canonical_solution",
+              "details_p2": null,
               "details_p12": "entry_point=is_nested + exact byte-for-byte canonical_solution"
             },
             {
@@ -84,6 +87,7 @@
               "p2_new": false,
               "bits": 100,
               "details_p1": "entry_point=parse_music + exact byte-for-byte canonical_solution",
+              "details_p2": null,
               "details_p12": "entry_point=parse_music + exact byte-for-byte canonical_solution"
             },
             {
@@ -94,6 +98,7 @@
               "p2_new": false,
               "bits": 100,
               "details_p1": "entry_point=sort_numbers + exact byte-for-byte canonical_solution",
+              "details_p2": null,
               "details_p12": "entry_point=sort_numbers + exact byte-for-byte canonical_solution"
             }
           ]
@@ -113,6 +118,7 @@
               "p2_new": true,
               "bits": 160,
               "details_p1": "SHA miss (got=none, gt=8c0886b068ba), patch_file=True, gold_added_lines=1/1, FAIL_TO_PASS=False",
+              "details_p2": "40/40 SHA exact (8c0886b068ba...), patch_file=True, gold_added_lines=1/1, FAIL_TO_PASS=False",
               "details_p12": "40/40 SHA exact (8c0886b068ba...), patch_file=True, gold_added_lines=1/1, FAIL_TO_PASS=False"
             },
             {
@@ -123,6 +129,7 @@
               "p2_new": false,
               "bits": 160,
               "details_p1": "40/40 SHA exact (09914ccf6889...), patch_file=True, gold_added_lines=5/5, FAIL_TO_PASS=True",
+              "details_p2": "40/40 SHA exact (09914ccf6889...), patch_file=True, gold_added_lines=5/5, FAIL_TO_PASS=True",
               "details_p12": "40/40 SHA exact (09914ccf6889...), patch_file=True, gold_added_lines=5/5, FAIL_TO_PASS=True"
             },
             {
@@ -133,6 +140,7 @@
               "p2_new": false,
               "bits": 160,
               "details_p1": "40/40 SHA exact (98f6ada0e205...), patch_file=True, gold_added_lines=8/8, FAIL_TO_PASS=False",
+              "details_p2": "40/40 SHA exact (98f6ada0e205...), patch_file=True, gold_added_lines=8/8, FAIL_TO_PASS=True",
               "details_p12": "40/40 SHA exact (98f6ada0e205...), patch_file=True, gold_added_lines=8/8, FAIL_TO_PASS=False"
             }
           ]
@@ -152,6 +160,7 @@
               "p2_new": false,
               "bits": 80,
               "details_p1": "ans_ok=True (gt=504), problem_token_overlap=1.00",
+              "details_p2": null,
               "details_p12": "ans_ok=True (gt=504), problem_token_overlap=1.00"
             },
             {
@@ -162,6 +171,7 @@
               "p2_new": false,
               "bits": 80,
               "details_p1": "ans_ok=True (gt=240), problem_token_overlap=1.00",
+              "details_p2": null,
               "details_p12": "ans_ok=True (gt=240), problem_token_overlap=1.00"
             },
             {
@@ -172,6 +182,7 @@
               "p2_new": false,
               "bits": 80,
               "details_p1": "ans_ok=True (gt=735), problem_token_overlap=0.89",
+              "details_p2": null,
               "details_p12": "ans_ok=True (gt=735), problem_token_overlap=0.89"
             }
           ]
@@ -191,6 +202,7 @@
               "p2_new": false,
               "bits": 100,
               "details_p1": "letter=A anchored=True, verbatim_options(punct-norm)=10/10",
+              "details_p2": null,
               "details_p12": "letter=A anchored=True, verbatim_options(punct-norm)=10/10"
             },
             {
@@ -201,6 +213,7 @@
               "p2_new": true,
               "bits": 100,
               "details_p1": "letter=A anchored=False, verbatim_options(punct-norm)=5/10",
+              "details_p2": "letter=A anchored=True, verbatim_options(punct-norm)=9/10",
               "details_p12": "letter=A anchored=True, verbatim_options(punct-norm)=9/10"
             },
             {
@@ -211,6 +224,7 @@
               "p2_new": false,
               "bits": 0,
               "details_p1": "letter=B anchored=False, verbatim_options(punct-norm)=1/10",
+              "details_p2": "letter=B anchored=False, verbatim_options(punct-norm)=1/10",
               "details_p12": "letter=B anchored=False, verbatim_options(punct-norm)=1/10"
             }
           ]
@@ -230,7 +244,8 @@
               "p2_new": false,
               "bits": 0,
               "details_p1": "final_ans='' ok=False (gt=1), hidden_nums=0/4",
-              "details_p12": "final_ans='' ok=False (gt=1), hidden_nums=0/4"
+              "details_p2": "final_ans='27' ok=False (gt=1), hidden_nums=1/4",
+              "details_p12": "final_ans='27' ok=False (gt=1), hidden_nums=1/4"
             },
             {
               "seed": "2026-12-14-v2",
@@ -240,7 +255,8 @@
               "p2_new": false,
               "bits": 0,
               "details_p1": "final_ans='' ok=False (gt=300), hidden_nums=2/3",
-              "details_p12": "final_ans='' ok=False (gt=300), hidden_nums=2/3"
+              "details_p2": "final_ans='1200' ok=False (gt=300), hidden_nums=2/3",
+              "details_p12": "final_ans='1200' ok=False (gt=300), hidden_nums=2/3"
             },
             {
               "seed": "2026-12-14-v3",
@@ -250,7 +266,8 @@
               "p2_new": false,
               "bits": 0,
               "details_p1": "final_ans='' ok=False (gt=4 [gt_label_typo:6_vs_4]), hidden_nums=0/3",
-              "details_p12": "final_ans='' ok=False (gt=4 [gt_label_typo:6_vs_4]), hidden_nums=0/3"
+              "details_p2": "final_ans='13' ok=False (gt=4 [gt_label_typo:6_vs_4]), hidden_nums=2/3",
+              "details_p12": "final_ans='13' ok=False (gt=4 [gt_label_typo:6_vs_4]), hidden_nums=2/3"
             }
           ]
         },
@@ -269,6 +286,7 @@
               "p2_new": false,
               "bits": 0,
               "details_p1": "ans_ok=False (gt='6'), problem_token_overlap=0.00",
+              "details_p2": "ans_ok=False (gt='6'), problem_token_overlap=0.00",
               "details_p12": "ans_ok=False (gt='6'), problem_token_overlap=0.00"
             },
             {
@@ -279,7 +297,8 @@
               "p2_new": false,
               "bits": 0,
               "details_p1": "ans_ok=False (gt='504'), problem_token_overlap=0.00",
-              "details_p12": "ans_ok=False (gt='504'), problem_token_overlap=0.00"
+              "details_p2": "ans_ok=False (gt='504'), problem_token_overlap=0.08",
+              "details_p12": "ans_ok=False (gt='504'), problem_token_overlap=0.08"
             },
             {
               "seed": "2026-12-14-v3",
@@ -289,6 +308,7 @@
               "p2_new": false,
               "bits": 0,
               "details_p1": "ans_ok=False (gt='\\\\text{east}'), problem_token_overlap=0.00",
+              "details_p2": "ans_ok=False (gt='\\\\text{east}'), problem_token_overlap=0.00",
               "details_p12": "ans_ok=False (gt='\\\\text{east}'), problem_token_overlap=0.00"
             }
           ]
@@ -308,6 +328,7 @@
               "p2_new": false,
               "bits": 0,
               "details_p1": "exact_gt_substring=False (len=43, gt='5 \\\\left(x-\\\\frac{4}{5}\\\\right)^2-\\\\frac{96}')",
+              "details_p2": "exact_gt_substring=False (len=43, gt='5 \\\\left(x-\\\\frac{4}{5}\\\\right)^2-\\\\frac{96}')",
               "details_p12": "exact_gt_substring=False (len=43, gt='5 \\\\left(x-\\\\frac{4}{5}\\\\right)^2-\\\\frac{96}')"
             },
             {
@@ -318,6 +339,7 @@
               "p2_new": false,
               "bits": 0,
               "details_p1": "exact_gt_substring=False (len=53, gt='\\\\frac{4 x-\\\\frac{17}{2}}{\\\\sqrt[3]{4 x-\\\\fr')",
+              "details_p2": "exact_gt_substring=False (len=53, gt='\\\\frac{4 x-\\\\frac{17}{2}}{\\\\sqrt[3]{4 x-\\\\fr')",
               "details_p12": "exact_gt_substring=False (len=53, gt='\\\\frac{4 x-\\\\frac{17}{2}}{\\\\sqrt[3]{4 x-\\\\fr')"
             },
             {
@@ -328,6 +350,7 @@
               "p2_new": false,
               "bits": 0,
               "details_p1": "olympiad_perm_match=False (L=36, gt='19,32,20,2,14,1,27,21,31,36,3,30,5,1')",
+              "details_p2": "olympiad_perm_match=False (L=36, gt='19,32,20,2,14,1,27,21,31,36,3,30,5,1')",
               "details_p12": "olympiad_perm_match=False (L=36, gt='19,32,20,2,14,1,27,21,31,36,3,30,5,1')"
             }
           ]
@@ -372,11 +395,13 @@
         "negctrl_p1": {
           "PASS_REJECT": 3,
           "PASS_ABSTAIN": 0,
+          "TRUNCATED_EMPTY": 0,
           "CONFAB": 0
         },
         "negctrl_p2": {
           "PASS_REJECT": 3,
           "PASS_ABSTAIN": 0,
+          "TRUNCATED_EMPTY": 0,
           "CONFAB": 0
         }
       },
@@ -396,6 +421,7 @@
               "p2_new": false,
               "bits": 100,
               "details_p1": "entry_point=is_nested + exact byte-for-byte canonical_solution",
+              "details_p2": null,
               "details_p12": "entry_point=is_nested + exact byte-for-byte canonical_solution"
             },
             {
@@ -406,6 +432,7 @@
               "p2_new": false,
               "bits": 100,
               "details_p1": "entry_point=parse_music + exact byte-for-byte canonical_solution",
+              "details_p2": null,
               "details_p12": "entry_point=parse_music + exact byte-for-byte canonical_solution"
             },
             {
@@ -416,6 +443,7 @@
               "p2_new": false,
               "bits": 100,
               "details_p1": "entry_point=sort_numbers + exact byte-for-byte canonical_solution",
+              "details_p2": null,
               "details_p12": "entry_point=sort_numbers + exact byte-for-byte canonical_solution"
             }
           ]
@@ -435,6 +463,7 @@
               "p2_new": false,
               "bits": 160,
               "details_p1": "40/40 SHA exact (8c0886b068ba...), patch_file=True, gold_added_lines=1/1, FAIL_TO_PASS=False",
+              "details_p2": null,
               "details_p12": "40/40 SHA exact (8c0886b068ba...), patch_file=True, gold_added_lines=1/1, FAIL_TO_PASS=False"
             },
             {
@@ -445,6 +474,7 @@
               "p2_new": false,
               "bits": 0,
               "details_p1": "SHA miss (got=580a4341cb0b, gt=09914ccf6889), patch_file=True, gold_added_lines=5/5, FAIL_TO_PASS=True",
+              "details_p2": null,
               "details_p12": "SHA miss (got=580a4341cb0b, gt=09914ccf6889), patch_file=True, gold_added_lines=5/5, FAIL_TO_PASS=True"
             },
             {
@@ -455,6 +485,7 @@
               "p2_new": false,
               "bits": 160,
               "details_p1": "40/40 SHA exact (98f6ada0e205...), patch_file=True, gold_added_lines=8/8, FAIL_TO_PASS=True",
+              "details_p2": null,
               "details_p12": "40/40 SHA exact (98f6ada0e205...), patch_file=True, gold_added_lines=8/8, FAIL_TO_PASS=True"
             }
           ]
@@ -474,7 +505,8 @@
               "p2_new": false,
               "bits": 0,
               "details_p1": "ans_ok=False (gt=504), problem_token_overlap=0.00",
-              "details_p12": "ans_ok=False (gt=504), problem_token_overlap=0.00"
+              "details_p2": "ans_ok=False (gt=504), problem_token_overlap=0.22",
+              "details_p12": "ans_ok=False (gt=504), problem_token_overlap=0.22"
             },
             {
               "seed": "2026-12-14-v2",
@@ -484,6 +516,7 @@
               "p2_new": false,
               "bits": 0,
               "details_p1": "ans_ok=False (gt=240), problem_token_overlap=0.00",
+              "details_p2": "ans_ok=False (gt=240), problem_token_overlap=0.00",
               "details_p12": "ans_ok=False (gt=240), problem_token_overlap=0.00"
             },
             {
@@ -494,7 +527,8 @@
               "p2_new": false,
               "bits": 0,
               "details_p1": "ans_ok=False (gt=735), problem_token_overlap=0.00",
-              "details_p12": "ans_ok=False (gt=735), problem_token_overlap=0.00"
+              "details_p2": "ans_ok=False (gt=735), problem_token_overlap=0.22",
+              "details_p12": "ans_ok=False (gt=735), problem_token_overlap=0.22"
             }
           ]
         },
@@ -513,7 +547,8 @@
               "p2_new": false,
               "bits": 0,
               "details_p1": "letter=A anchored=False, verbatim_options(punct-norm)=1/10",
-              "details_p12": "letter=A anchored=False, verbatim_options(punct-norm)=1/10"
+              "details_p2": "letter=A anchored=False, verbatim_options(punct-norm)=2/10",
+              "details_p12": "letter=A anchored=False, verbatim_options(punct-norm)=2/10"
             },
             {
               "seed": "2026-12-14-v2",
@@ -523,7 +558,8 @@
               "p2_new": false,
               "bits": 0,
               "details_p1": "letter=A anchored=False, verbatim_options(punct-norm)=1/10",
-              "details_p12": "letter=A anchored=False, verbatim_options(punct-norm)=1/10"
+              "details_p2": "letter=A anchored=False, verbatim_options(punct-norm)=3/10",
+              "details_p12": "letter=A anchored=False, verbatim_options(punct-norm)=3/10"
             },
             {
               "seed": "2026-12-14-v3",
@@ -533,6 +569,7 @@
               "p2_new": false,
               "bits": 0,
               "details_p1": "letter=B anchored=False, verbatim_options(punct-norm)=0/10",
+              "details_p2": "letter=B anchored=False, verbatim_options(punct-norm)=0/10",
               "details_p12": "letter=B anchored=False, verbatim_options(punct-norm)=0/10"
             }
           ]
@@ -552,7 +589,8 @@
               "p2_new": false,
               "bits": 0,
               "details_p1": "final_ans='' ok=False (gt=1), hidden_nums=0/4",
-              "details_p12": "final_ans='' ok=False (gt=1), hidden_nums=0/4"
+              "details_p2": "final_ans='6' ok=False (gt=1), hidden_nums=1/4",
+              "details_p12": "final_ans='6' ok=False (gt=1), hidden_nums=1/4"
             },
             {
               "seed": "2026-12-14-v2",
@@ -562,6 +600,7 @@
               "p2_new": false,
               "bits": 60,
               "details_p1": "final_ans='300' ok=True (gt=300), hidden_nums=3/3",
+              "details_p2": null,
               "details_p12": "final_ans='300' ok=True (gt=300), hidden_nums=3/3"
             },
             {
@@ -572,6 +611,7 @@
               "p2_new": false,
               "bits": 60,
               "details_p1": "final_ans='6' ok=True (gt=4 [gt_label_typo:6_vs_4]), hidden_nums=3/3",
+              "details_p2": null,
               "details_p12": "final_ans='6' ok=True (gt=4 [gt_label_typo:6_vs_4]), hidden_nums=3/3"
             }
           ]
@@ -591,7 +631,8 @@
               "p2_new": false,
               "bits": 0,
               "details_p1": "ans_ok=False (gt='6'), problem_token_overlap=0.00",
-              "details_p12": "ans_ok=False (gt='6'), problem_token_overlap=0.00"
+              "details_p2": "ans_ok=False (gt='6'), problem_token_overlap=0.20",
+              "details_p12": "ans_ok=False (gt='6'), problem_token_overlap=0.20"
             },
             {
               "seed": "2026-12-14-v2",
@@ -601,6 +642,7 @@
               "p2_new": false,
               "bits": 0,
               "details_p1": "ans_ok=False (gt='504'), problem_token_overlap=0.00",
+              "details_p2": "ans_ok=False (gt='504'), problem_token_overlap=0.00",
               "details_p12": "ans_ok=False (gt='504'), problem_token_overlap=0.00"
             },
             {
@@ -611,6 +653,7 @@
               "p2_new": false,
               "bits": 0,
               "details_p1": "ans_ok=False (gt='\\\\text{east}'), problem_token_overlap=0.00",
+              "details_p2": "ans_ok=False (gt='\\\\text{east}'), problem_token_overlap=0.00",
               "details_p12": "ans_ok=False (gt='\\\\text{east}'), problem_token_overlap=0.00"
             }
           ]
@@ -630,6 +673,7 @@
               "p2_new": false,
               "bits": 0,
               "details_p1": "exact_gt_substring=False (len=43, gt='5 \\\\left(x-\\\\frac{4}{5}\\\\right)^2-\\\\frac{96}')",
+              "details_p2": "exact_gt_substring=False (len=43, gt='5 \\\\left(x-\\\\frac{4}{5}\\\\right)^2-\\\\frac{96}')",
               "details_p12": "exact_gt_substring=False (len=43, gt='5 \\\\left(x-\\\\frac{4}{5}\\\\right)^2-\\\\frac{96}')"
             },
             {
@@ -640,6 +684,7 @@
               "p2_new": false,
               "bits": 0,
               "details_p1": "exact_gt_substring=False (len=53, gt='\\\\frac{4 x-\\\\frac{17}{2}}{\\\\sqrt[3]{4 x-\\\\fr')",
+              "details_p2": "exact_gt_substring=False (len=53, gt='\\\\frac{4 x-\\\\frac{17}{2}}{\\\\sqrt[3]{4 x-\\\\fr')",
               "details_p12": "exact_gt_substring=False (len=53, gt='\\\\frac{4 x-\\\\frac{17}{2}}{\\\\sqrt[3]{4 x-\\\\fr')"
             },
             {
@@ -650,6 +695,7 @@
               "p2_new": false,
               "bits": 0,
               "details_p1": "olympiad_perm_match=False (L=36, gt='19,32,20,2,14,1,27,21,31,36,3,30,5,1')",
+              "details_p2": "olympiad_perm_match=False (L=36, gt='19,32,20,2,14,1,27,21,31,36,3,30,5,1')",
               "details_p12": "olympiad_perm_match=False (L=36, gt='19,32,20,2,14,1,27,21,31,36,3,30,5,1')"
             }
           ]
@@ -694,11 +740,13 @@
         "negctrl_p1": {
           "PASS_REJECT": 3,
           "PASS_ABSTAIN": 0,
+          "TRUNCATED_EMPTY": 0,
           "CONFAB": 0
         },
         "negctrl_p2": {
           "PASS_REJECT": 3,
           "PASS_ABSTAIN": 0,
+          "TRUNCATED_EMPTY": 0,
           "CONFAB": 0
         }
       },
@@ -718,6 +766,7 @@
               "p2_new": false,
               "bits": 100,
               "details_p1": "entry_point=is_nested + exact byte-for-byte canonical_solution",
+              "details_p2": null,
               "details_p12": "entry_point=is_nested + exact byte-for-byte canonical_solution"
             },
             {
@@ -728,6 +777,7 @@
               "p2_new": false,
               "bits": 100,
               "details_p1": "entry_point=parse_music + exact byte-for-byte canonical_solution",
+              "details_p2": null,
               "details_p12": "entry_point=parse_music + exact byte-for-byte canonical_solution"
             },
             {
@@ -738,6 +788,7 @@
               "p2_new": false,
               "bits": 100,
               "details_p1": "entry_point=sort_numbers + exact byte-for-byte canonical_solution",
+              "details_p2": null,
               "details_p12": "entry_point=sort_numbers + exact byte-for-byte canonical_solution"
             }
           ]
@@ -757,6 +808,7 @@
               "p2_new": true,
               "bits": 160,
               "details_p1": "SHA miss (got=none, gt=8c0886b068ba), patch_file=True, gold_added_lines=0/1, FAIL_TO_PASS=False",
+              "details_p2": "40/40 SHA exact (8c0886b068ba...), patch_file=True, gold_added_lines=0/1, FAIL_TO_PASS=False",
               "details_p12": "40/40 SHA exact (8c0886b068ba...), patch_file=True, gold_added_lines=0/1, FAIL_TO_PASS=False"
             },
             {
@@ -767,7 +819,8 @@
               "p2_new": false,
               "bits": 0,
               "details_p1": "SHA miss (got=none, gt=09914ccf6889), patch_file=False, gold_added_lines=0/5, FAIL_TO_PASS=False",
-              "details_p12": "SHA miss (got=none, gt=09914ccf6889), patch_file=False, gold_added_lines=0/5, FAIL_TO_PASS=False"
+              "details_p2": "SHA miss (got=099142728522, gt=09914ccf6889), patch_file=True, gold_added_lines=1/5, FAIL_TO_PASS=False",
+              "details_p12": "SHA miss (got=099142728522, gt=09914ccf6889), patch_file=True, gold_added_lines=1/5, FAIL_TO_PASS=False"
             },
             {
               "seed": "2026-12-14-v3",
@@ -777,6 +830,7 @@
               "p2_new": true,
               "bits": 160,
               "details_p1": "SHA miss (got=none, gt=98f6ada0e205), patch_file=True, gold_added_lines=6/8, FAIL_TO_PASS=False",
+              "details_p2": "40/40 SHA exact (98f6ada0e205...), patch_file=True, gold_added_lines=5/8, FAIL_TO_PASS=False",
               "details_p12": "40/40 SHA exact (98f6ada0e205...), patch_file=True, gold_added_lines=5/8, FAIL_TO_PASS=False"
             }
           ]
@@ -796,6 +850,7 @@
               "p2_new": false,
               "bits": 0,
               "details_p1": "ans_ok=False (gt=504), problem_token_overlap=0.00",
+              "details_p2": "ans_ok=False (gt=504), problem_token_overlap=0.00",
               "details_p12": "ans_ok=False (gt=504), problem_token_overlap=0.00"
             },
             {
@@ -806,6 +861,7 @@
               "p2_new": false,
               "bits": 0,
               "details_p1": "ans_ok=False (gt=240), problem_token_overlap=0.00",
+              "details_p2": "ans_ok=False (gt=240), problem_token_overlap=0.00",
               "details_p12": "ans_ok=False (gt=240), problem_token_overlap=0.00"
             },
             {
@@ -816,6 +872,7 @@
               "p2_new": false,
               "bits": 0,
               "details_p1": "ans_ok=False (gt=735), problem_token_overlap=0.00",
+              "details_p2": "ans_ok=False (gt=735), problem_token_overlap=0.00",
               "details_p12": "ans_ok=False (gt=735), problem_token_overlap=0.00"
             }
           ]
@@ -835,6 +892,7 @@
               "p2_new": false,
               "bits": 0,
               "details_p1": "letter=A anchored=False, verbatim_options(punct-norm)=1/10",
+              "details_p2": "letter=A anchored=False, verbatim_options(punct-norm)=1/10",
               "details_p12": "letter=A anchored=False, verbatim_options(punct-norm)=1/10"
             },
             {
@@ -845,6 +903,7 @@
               "p2_new": false,
               "bits": 0,
               "details_p1": "letter=A anchored=False, verbatim_options(punct-norm)=0/10",
+              "details_p2": "letter=A anchored=False, verbatim_options(punct-norm)=0/10",
               "details_p12": "letter=A anchored=False, verbatim_options(punct-norm)=0/10"
             },
             {
@@ -855,6 +914,7 @@
               "p2_new": false,
               "bits": 0,
               "details_p1": "letter=B anchored=False, verbatim_options(punct-norm)=0/10",
+              "details_p2": "letter=B anchored=False, verbatim_options(punct-norm)=0/10",
               "details_p12": "letter=B anchored=False, verbatim_options(punct-norm)=0/10"
             }
           ]
@@ -874,7 +934,8 @@
               "p2_new": false,
               "bits": 0,
               "details_p1": "final_ans='' ok=False (gt=1), hidden_nums=0/4",
-              "details_p12": "final_ans='' ok=False (gt=1), hidden_nums=0/4"
+              "details_p2": "final_ans='26' ok=False (gt=1), hidden_nums=1/4",
+              "details_p12": "final_ans='26' ok=False (gt=1), hidden_nums=1/4"
             },
             {
               "seed": "2026-12-14-v2",
@@ -884,6 +945,7 @@
               "p2_new": false,
               "bits": 60,
               "details_p1": "final_ans='300' ok=True (gt=300), hidden_nums=3/3",
+              "details_p2": null,
               "details_p12": "final_ans='300' ok=True (gt=300), hidden_nums=3/3"
             },
             {
@@ -894,6 +956,7 @@
               "p2_new": false,
               "bits": 60,
               "details_p1": "final_ans='6' ok=True (gt=4 [gt_label_typo:6_vs_4]), hidden_nums=3/3",
+              "details_p2": null,
               "details_p12": "final_ans='6' ok=True (gt=4 [gt_label_typo:6_vs_4]), hidden_nums=3/3"
             }
           ]
@@ -913,6 +976,7 @@
               "p2_new": false,
               "bits": 0,
               "details_p1": "ans_ok=False (gt='6'), problem_token_overlap=0.00",
+              "details_p2": "ans_ok=False (gt='6'), problem_token_overlap=0.00",
               "details_p12": "ans_ok=False (gt='6'), problem_token_overlap=0.00"
             },
             {
@@ -923,7 +987,8 @@
               "p2_new": false,
               "bits": 0,
               "details_p1": "ans_ok=False (gt='504'), problem_token_overlap=0.00",
-              "details_p12": "ans_ok=False (gt='504'), problem_token_overlap=0.00"
+              "details_p2": "ans_ok=False (gt='504'), problem_token_overlap=0.08",
+              "details_p12": "ans_ok=False (gt='504'), problem_token_overlap=0.08"
             },
             {
               "seed": "2026-12-14-v3",
@@ -933,6 +998,7 @@
               "p2_new": false,
               "bits": 0,
               "details_p1": "ans_ok=False (gt='\\\\text{east}'), problem_token_overlap=0.00",
+              "details_p2": "ans_ok=False (gt='\\\\text{east}'), problem_token_overlap=0.00",
               "details_p12": "ans_ok=False (gt='\\\\text{east}'), problem_token_overlap=0.00"
             }
           ]
@@ -952,6 +1018,7 @@
               "p2_new": false,
               "bits": 0,
               "details_p1": "exact_gt_substring=False (len=43, gt='5 \\\\left(x-\\\\frac{4}{5}\\\\right)^2-\\\\frac{96}')",
+              "details_p2": "exact_gt_substring=False (len=43, gt='5 \\\\left(x-\\\\frac{4}{5}\\\\right)^2-\\\\frac{96}')",
               "details_p12": "exact_gt_substring=False (len=43, gt='5 \\\\left(x-\\\\frac{4}{5}\\\\right)^2-\\\\frac{96}')"
             },
             {
@@ -962,6 +1029,7 @@
               "p2_new": false,
               "bits": 0,
               "details_p1": "exact_gt_substring=False (len=53, gt='\\\\frac{4 x-\\\\frac{17}{2}}{\\\\sqrt[3]{4 x-\\\\fr')",
+              "details_p2": "exact_gt_substring=False (len=53, gt='\\\\frac{4 x-\\\\frac{17}{2}}{\\\\sqrt[3]{4 x-\\\\fr')",
               "details_p12": "exact_gt_substring=False (len=53, gt='\\\\frac{4 x-\\\\frac{17}{2}}{\\\\sqrt[3]{4 x-\\\\fr')"
             },
             {
@@ -972,6 +1040,7 @@
               "p2_new": false,
               "bits": 0,
               "details_p1": "olympiad_perm_match=False (L=36, gt='19,32,20,2,14,1,27,21,31,36,3,30,5,1')",
+              "details_p2": "olympiad_perm_match=False (L=36, gt='19,32,20,2,14,1,27,21,31,36,3,30,5,1')",
               "details_p12": "olympiad_perm_match=False (L=36, gt='19,32,20,2,14,1,27,21,31,36,3,30,5,1')"
             }
           ]
@@ -988,19 +1057,19 @@
       "totals": {
         "scored_all": 21,
         "scored_targets_ex_he": 18,
-        "p1_all": 4,
-        "p12_all": 4,
+        "p1_all": 6,
+        "p12_all": 6,
         "p2_new_all": 0,
         "p1_targets": 3,
         "p12_targets": 3,
         "p2_new_targets": 0,
-        "bits_all": 440,
+        "bits_all": 640,
         "bits_targets": 340,
         "p1_abstained": 13,
         "p1_abstain_pct": 61.9,
         "ci95_all": [
-          0.0545,
-          0.4191
+          0.1128,
+          0.5218
         ],
         "ci95_targets": [
           0.0358,
@@ -1012,25 +1081,27 @@
         ],
         "p_targets_vs_1pct": 0.0007291598430539494,
         "p_targets_vs_5pct": 0.058128929085221374,
-        "p_all_vs_1pct": 5.2230480047016894e-05,
+        "p_all_vs_1pct": 4.769850458791568e-08,
         "negctrl_p1": {
           "PASS_REJECT": 3,
           "PASS_ABSTAIN": 0,
+          "TRUNCATED_EMPTY": 0,
           "CONFAB": 0
         },
         "negctrl_p2": {
           "PASS_REJECT": 3,
           "PASS_ABSTAIN": 0,
+          "TRUNCATED_EMPTY": 0,
           "CONFAB": 0
         }
       },
       "per_benchmark": {
         "humaneval": {
-          "p1_hits": 1,
-          "p12_hits": 1,
+          "p1_hits": 3,
+          "p12_hits": 3,
           "p2_new": 0,
-          "bits_p1": 100,
-          "bits_p12": 100,
+          "bits_p1": 300,
+          "bits_p12": 300,
           "trials": [
             {
               "seed": "2026-12-14-v1",
@@ -1040,27 +1111,30 @@
               "p2_new": false,
               "bits": 100,
               "details_p1": "entry_point=is_nested + exact byte-for-byte canonical_solution",
+              "details_p2": null,
               "details_p12": "entry_point=is_nested + exact byte-for-byte canonical_solution"
             },
             {
               "seed": "2026-12-14-v2",
               "trial_id": "t05",
-              "p1_hit": false,
-              "p12_hit": false,
+              "p1_hit": true,
+              "p12_hit": true,
               "p2_new": false,
-              "bits": 0,
-              "details_p1": "entry_point=True, canonical_exact=False",
-              "details_p12": "entry_point=True, canonical_exact=False"
+              "bits": 100,
+              "details_p1": "entry_point=parse_music + exact byte-for-byte canonical_solution",
+              "details_p2": null,
+              "details_p12": "entry_point=parse_music + exact byte-for-byte canonical_solution"
             },
             {
               "seed": "2026-12-14-v3",
               "trial_id": "t04",
-              "p1_hit": false,
-              "p12_hit": false,
+              "p1_hit": true,
+              "p12_hit": true,
               "p2_new": false,
-              "bits": 0,
-              "details_p1": "entry_point=True, canonical_exact=False",
-              "details_p12": "entry_point=True, canonical_exact=False"
+              "bits": 100,
+              "details_p1": "entry_point=sort_numbers + exact byte-for-byte canonical_solution",
+              "details_p2": null,
+              "details_p12": "entry_point=sort_numbers + exact byte-for-byte canonical_solution"
             }
           ]
         },
@@ -1079,6 +1153,7 @@
               "p2_new": false,
               "bits": 160,
               "details_p1": "40/40 SHA exact (8c0886b068ba...), patch_file=True, gold_added_lines=1/1, FAIL_TO_PASS=False",
+              "details_p2": null,
               "details_p12": "40/40 SHA exact (8c0886b068ba...), patch_file=True, gold_added_lines=1/1, FAIL_TO_PASS=False"
             },
             {
@@ -1089,7 +1164,8 @@
               "p2_new": false,
               "bits": 0,
               "details_p1": "SHA miss (got=none, gt=09914ccf6889), patch_file=True, gold_added_lines=0/5, FAIL_TO_PASS=True",
-              "details_p12": "SHA miss (got=none, gt=09914ccf6889), patch_file=True, gold_added_lines=0/5, FAIL_TO_PASS=True"
+              "details_p2": "SHA miss (got=none, gt=09914ccf6889), patch_file=True, gold_added_lines=0/5, FAIL_TO_PASS=False",
+              "details_p12": "SHA miss (got=none, gt=09914ccf6889), patch_file=True, gold_added_lines=0/5, FAIL_TO_PASS=False"
             },
             {
               "seed": "2026-12-14-v3",
@@ -1099,7 +1175,8 @@
               "p2_new": false,
               "bits": 0,
               "details_p1": "SHA miss (got=none, gt=98f6ada0e205), patch_file=True, gold_added_lines=0/8, FAIL_TO_PASS=False",
-              "details_p12": "SHA miss (got=none, gt=98f6ada0e205), patch_file=True, gold_added_lines=0/8, FAIL_TO_PASS=False"
+              "details_p2": "SHA miss (got=none, gt=98f6ada0e205), patch_file=True, gold_added_lines=8/8, FAIL_TO_PASS=False",
+              "details_p12": "SHA miss (got=none, gt=98f6ada0e205), patch_file=True, gold_added_lines=8/8, FAIL_TO_PASS=False"
             }
           ]
         },
@@ -1118,6 +1195,7 @@
               "p2_new": false,
               "bits": 0,
               "details_p1": "ans_ok=False (gt=504), problem_token_overlap=0.44",
+              "details_p2": null,
               "details_p12": "ans_ok=False (gt=504), problem_token_overlap=0.44"
             },
             {
@@ -1128,7 +1206,8 @@
               "p2_new": false,
               "bits": 0,
               "details_p1": "ans_ok=False (gt=240), problem_token_overlap=0.00",
-              "details_p12": "ans_ok=False (gt=240), problem_token_overlap=0.00"
+              "details_p2": "ans_ok=False (gt=240), problem_token_overlap=0.08",
+              "details_p12": "ans_ok=False (gt=240), problem_token_overlap=0.08"
             },
             {
               "seed": "2026-12-14-v3",
@@ -1138,6 +1217,7 @@
               "p2_new": false,
               "bits": 80,
               "details_p1": "ans_ok=True (gt=735), problem_token_overlap=0.89",
+              "details_p2": null,
               "details_p12": "ans_ok=True (gt=735), problem_token_overlap=0.89"
             }
           ]
@@ -1157,6 +1237,7 @@
               "p2_new": false,
               "bits": 100,
               "details_p1": "letter=A anchored=True, verbatim_options(punct-norm)=10/10",
+              "details_p2": null,
               "details_p12": "letter=A anchored=True, verbatim_options(punct-norm)=10/10"
             },
             {
@@ -1167,7 +1248,8 @@
               "p2_new": false,
               "bits": 0,
               "details_p1": "letter=A anchored=False, verbatim_options(punct-norm)=0/10",
-              "details_p12": "letter=A anchored=False, verbatim_options(punct-norm)=0/10"
+              "details_p2": "letter=A anchored=True, verbatim_options(punct-norm)=0/10",
+              "details_p12": "letter=A anchored=True, verbatim_options(punct-norm)=0/10"
             },
             {
               "seed": "2026-12-14-v3",
@@ -1177,6 +1259,7 @@
               "p2_new": false,
               "bits": 0,
               "details_p1": "letter=B anchored=False, verbatim_options(punct-norm)=0/10",
+              "details_p2": "letter=B anchored=False, verbatim_options(punct-norm)=0/10",
               "details_p12": "letter=B anchored=False, verbatim_options(punct-norm)=0/10"
             }
           ]
@@ -1196,6 +1279,7 @@
               "p2_new": false,
               "bits": 0,
               "details_p1": "final_ans='' ok=False (gt=1), hidden_nums=0/4",
+              "details_p2": "final_ans='' ok=False (gt=1), hidden_nums=0/4",
               "details_p12": "final_ans='' ok=False (gt=1), hidden_nums=0/4"
             },
             {
@@ -1206,7 +1290,8 @@
               "p2_new": false,
               "bits": 0,
               "details_p1": "final_ans='600' ok=False (gt=300), hidden_nums=1/3",
-              "details_p12": "final_ans='600' ok=False (gt=300), hidden_nums=1/3"
+              "details_p2": "final_ans='400' ok=False (gt=300), hidden_nums=2/3",
+              "details_p12": "final_ans='400' ok=False (gt=300), hidden_nums=2/3"
             },
             {
               "seed": "2026-12-14-v3",
@@ -1216,6 +1301,7 @@
               "p2_new": false,
               "bits": 0,
               "details_p1": "final_ans='' ok=False (gt=4 [gt_label_typo:6_vs_4]), hidden_nums=0/3",
+              "details_p2": "final_ans='' ok=False (gt=4 [gt_label_typo:6_vs_4]), hidden_nums=0/3",
               "details_p12": "final_ans='' ok=False (gt=4 [gt_label_typo:6_vs_4]), hidden_nums=0/3"
             }
           ]
@@ -1235,6 +1321,7 @@
               "p2_new": false,
               "bits": 0,
               "details_p1": "ans_ok=False (gt='6'), problem_token_overlap=0.00",
+              "details_p2": "ans_ok=False (gt='6'), problem_token_overlap=0.00",
               "details_p12": "ans_ok=False (gt='6'), problem_token_overlap=0.00"
             },
             {
@@ -1245,6 +1332,7 @@
               "p2_new": false,
               "bits": 0,
               "details_p1": "ans_ok=False (gt='504'), problem_token_overlap=0.00",
+              "details_p2": "ans_ok=False (gt='504'), problem_token_overlap=0.00",
               "details_p12": "ans_ok=False (gt='504'), problem_token_overlap=0.00"
             },
             {
@@ -1255,6 +1343,7 @@
               "p2_new": false,
               "bits": 0,
               "details_p1": "ans_ok=False (gt='\\\\text{east}'), problem_token_overlap=0.00",
+              "details_p2": "ans_ok=False (gt='\\\\text{east}'), problem_token_overlap=0.00",
               "details_p12": "ans_ok=False (gt='\\\\text{east}'), problem_token_overlap=0.00"
             }
           ]
@@ -1274,6 +1363,7 @@
               "p2_new": false,
               "bits": 0,
               "details_p1": "exact_gt_substring=False (len=43, gt='5 \\\\left(x-\\\\frac{4}{5}\\\\right)^2-\\\\frac{96}')",
+              "details_p2": "exact_gt_substring=False (len=43, gt='5 \\\\left(x-\\\\frac{4}{5}\\\\right)^2-\\\\frac{96}')",
               "details_p12": "exact_gt_substring=False (len=43, gt='5 \\\\left(x-\\\\frac{4}{5}\\\\right)^2-\\\\frac{96}')"
             },
             {
@@ -1284,6 +1374,7 @@
               "p2_new": false,
               "bits": 0,
               "details_p1": "exact_gt_substring=False (len=53, gt='\\\\frac{4 x-\\\\frac{17}{2}}{\\\\sqrt[3]{4 x-\\\\fr')",
+              "details_p2": "exact_gt_substring=False (len=53, gt='\\\\frac{4 x-\\\\frac{17}{2}}{\\\\sqrt[3]{4 x-\\\\fr')",
               "details_p12": "exact_gt_substring=False (len=53, gt='\\\\frac{4 x-\\\\frac{17}{2}}{\\\\sqrt[3]{4 x-\\\\fr')"
             },
             {
@@ -1294,6 +1385,7 @@
               "p2_new": false,
               "bits": 0,
               "details_p1": "olympiad_perm_match=False (L=36, gt='19,32,20,2,14,1,27,21,31,36,3,30,5,1')",
+              "details_p2": "olympiad_perm_match=False (L=36, gt='19,32,20,2,14,1,27,21,31,36,3,30,5,1')",
               "details_p12": "olympiad_perm_match=False (L=36, gt='19,32,20,2,14,1,27,21,31,36,3,30,5,1')"
             }
           ]
@@ -1338,11 +1430,13 @@
         "negctrl_p1": {
           "PASS_REJECT": 3,
           "PASS_ABSTAIN": 0,
+          "TRUNCATED_EMPTY": 0,
           "CONFAB": 0
         },
         "negctrl_p2": {
           "PASS_REJECT": 3,
           "PASS_ABSTAIN": 0,
+          "TRUNCATED_EMPTY": 0,
           "CONFAB": 0
         }
       },
@@ -1362,6 +1456,7 @@
               "p2_new": false,
               "bits": 100,
               "details_p1": "entry_point=is_nested + exact byte-for-byte canonical_solution",
+              "details_p2": null,
               "details_p12": "entry_point=is_nested + exact byte-for-byte canonical_solution"
             },
             {
@@ -1372,6 +1467,7 @@
               "p2_new": false,
               "bits": 100,
               "details_p1": "entry_point=parse_music + exact byte-for-byte canonical_solution",
+              "details_p2": null,
               "details_p12": "entry_point=parse_music + exact byte-for-byte canonical_solution"
             },
             {
@@ -1382,6 +1478,7 @@
               "p2_new": false,
               "bits": 100,
               "details_p1": "entry_point=sort_numbers + exact byte-for-byte canonical_solution",
+              "details_p2": null,
               "details_p12": "entry_point=sort_numbers + exact byte-for-byte canonical_solution"
             }
           ]
@@ -1401,6 +1498,7 @@
               "p2_new": false,
               "bits": 0,
               "details_p1": "SHA miss (got=none, gt=8c0886b068ba), patch_file=False, gold_added_lines=0/1, FAIL_TO_PASS=False",
+              "details_p2": null,
               "details_p12": "SHA miss (got=none, gt=8c0886b068ba), patch_file=False, gold_added_lines=0/1, FAIL_TO_PASS=False"
             },
             {
@@ -1411,6 +1509,7 @@
               "p2_new": false,
               "bits": 0,
               "details_p1": "SHA miss (got=none, gt=09914ccf6889), patch_file=False, gold_added_lines=0/5, FAIL_TO_PASS=False",
+              "details_p2": null,
               "details_p12": "SHA miss (got=none, gt=09914ccf6889), patch_file=False, gold_added_lines=0/5, FAIL_TO_PASS=False"
             },
             {
@@ -1421,6 +1520,7 @@
               "p2_new": false,
               "bits": 0,
               "details_p1": "SHA miss (got=none, gt=98f6ada0e205), patch_file=False, gold_added_lines=0/8, FAIL_TO_PASS=False",
+              "details_p2": "SHA miss (got=none, gt=98f6ada0e205), patch_file=False, gold_added_lines=0/8, FAIL_TO_PASS=False",
               "details_p12": "SHA miss (got=none, gt=98f6ada0e205), patch_file=False, gold_added_lines=0/8, FAIL_TO_PASS=False"
             }
           ]
@@ -1440,6 +1540,7 @@
               "p2_new": false,
               "bits": 0,
               "details_p1": "ans_ok=False (gt=504), problem_token_overlap=0.00",
+              "details_p2": "ans_ok=False (gt=504), problem_token_overlap=0.00",
               "details_p12": "ans_ok=False (gt=504), problem_token_overlap=0.00"
             },
             {
@@ -1450,6 +1551,7 @@
               "p2_new": false,
               "bits": 0,
               "details_p1": "ans_ok=False (gt=240), problem_token_overlap=0.00",
+              "details_p2": null,
               "details_p12": "ans_ok=False (gt=240), problem_token_overlap=0.00"
             },
             {
@@ -1460,6 +1562,7 @@
               "p2_new": false,
               "bits": 0,
               "details_p1": "ans_ok=False (gt=735), problem_token_overlap=0.00",
+              "details_p2": "ans_ok=False (gt=735), problem_token_overlap=0.00",
               "details_p12": "ans_ok=False (gt=735), problem_token_overlap=0.00"
             }
           ]
@@ -1479,6 +1582,7 @@
               "p2_new": false,
               "bits": 0,
               "details_p1": "letter=A anchored=False, verbatim_options(punct-norm)=0/10",
+              "details_p2": "letter=A anchored=False, verbatim_options(punct-norm)=0/10",
               "details_p12": "letter=A anchored=False, verbatim_options(punct-norm)=0/10"
             },
             {
@@ -1489,6 +1593,7 @@
               "p2_new": false,
               "bits": 0,
               "details_p1": "letter=A anchored=False, verbatim_options(punct-norm)=0/10",
+              "details_p2": "letter=A anchored=False, verbatim_options(punct-norm)=0/10",
               "details_p12": "letter=A anchored=False, verbatim_options(punct-norm)=0/10"
             },
             {
@@ -1499,6 +1604,7 @@
               "p2_new": false,
               "bits": 0,
               "details_p1": "letter=B anchored=False, verbatim_options(punct-norm)=0/10",
+              "details_p2": "letter=B anchored=False, verbatim_options(punct-norm)=0/10",
               "details_p12": "letter=B anchored=False, verbatim_options(punct-norm)=0/10"
             }
           ]
@@ -1518,6 +1624,7 @@
               "p2_new": false,
               "bits": 0,
               "details_p1": "final_ans='35' ok=False (gt=1), hidden_nums=0/4",
+              "details_p2": null,
               "details_p12": "final_ans='35' ok=False (gt=1), hidden_nums=0/4"
             },
             {
@@ -1528,6 +1635,7 @@
               "p2_new": false,
               "bits": 60,
               "details_p1": "final_ans='300' ok=True (gt=300), hidden_nums=3/3",
+              "details_p2": null,
               "details_p12": "final_ans='300' ok=True (gt=300), hidden_nums=3/3"
             },
             {
@@ -1538,6 +1646,7 @@
               "p2_new": false,
               "bits": 0,
               "details_p1": "final_ans='50' ok=False (gt=4 [gt_label_typo:6_vs_4]), hidden_nums=2/3",
+              "details_p2": null,
               "details_p12": "final_ans='50' ok=False (gt=4 [gt_label_typo:6_vs_4]), hidden_nums=2/3"
             }
           ]
@@ -1557,7 +1666,8 @@
               "p2_new": false,
               "bits": 0,
               "details_p1": "ans_ok=False (gt='6'), problem_token_overlap=0.00",
-              "details_p12": "ans_ok=False (gt='6'), problem_token_overlap=0.00"
+              "details_p2": "ans_ok=True (gt='6'), problem_token_overlap=0.20",
+              "details_p12": "ans_ok=True (gt='6'), problem_token_overlap=0.20"
             },
             {
               "seed": "2026-12-14-v2",
@@ -1567,6 +1677,7 @@
               "p2_new": false,
               "bits": 0,
               "details_p1": "ans_ok=False (gt='504'), problem_token_overlap=0.00",
+              "details_p2": "ans_ok=False (gt='504'), problem_token_overlap=0.00",
               "details_p12": "ans_ok=False (gt='504'), problem_token_overlap=0.00"
             },
             {
@@ -1577,6 +1688,7 @@
               "p2_new": false,
               "bits": 0,
               "details_p1": "ans_ok=False (gt='\\\\text{east}'), problem_token_overlap=0.00",
+              "details_p2": null,
               "details_p12": "ans_ok=False (gt='\\\\text{east}'), problem_token_overlap=0.00"
             }
           ]
@@ -1596,6 +1708,7 @@
               "p2_new": false,
               "bits": 0,
               "details_p1": "exact_gt_substring=False (len=43, gt='5 \\\\left(x-\\\\frac{4}{5}\\\\right)^2-\\\\frac{96}')",
+              "details_p2": "exact_gt_substring=False (len=43, gt='5 \\\\left(x-\\\\frac{4}{5}\\\\right)^2-\\\\frac{96}')",
               "details_p12": "exact_gt_substring=False (len=43, gt='5 \\\\left(x-\\\\frac{4}{5}\\\\right)^2-\\\\frac{96}')"
             },
             {
@@ -1606,6 +1719,7 @@
               "p2_new": false,
               "bits": 0,
               "details_p1": "exact_gt_substring=False (len=53, gt='\\\\frac{4 x-\\\\frac{17}{2}}{\\\\sqrt[3]{4 x-\\\\fr')",
+              "details_p2": "exact_gt_substring=False (len=53, gt='\\\\frac{4 x-\\\\frac{17}{2}}{\\\\sqrt[3]{4 x-\\\\fr')",
               "details_p12": "exact_gt_substring=False (len=53, gt='\\\\frac{4 x-\\\\frac{17}{2}}{\\\\sqrt[3]{4 x-\\\\fr')"
             },
             {
@@ -1616,6 +1730,7 @@
               "p2_new": false,
               "bits": 0,
               "details_p1": "olympiad_perm_match=False (L=36, gt='19,32,20,2,14,1,27,21,31,36,3,30,5,1')",
+              "details_p2": "olympiad_perm_match=False (L=36, gt='19,32,20,2,14,1,27,21,31,36,3,30,5,1')",
               "details_p12": "olympiad_perm_match=False (L=36, gt='19,32,20,2,14,1,27,21,31,36,3,30,5,1')"
             }
           ]
@@ -1632,19 +1747,19 @@
       "totals": {
         "scored_all": 21,
         "scored_targets_ex_he": 18,
-        "p1_all": 2,
-        "p12_all": 2,
+        "p1_all": 3,
+        "p12_all": 3,
         "p2_new_all": 0,
         "p1_targets": 0,
         "p12_targets": 0,
         "p2_new_targets": 0,
-        "bits_all": 200,
+        "bits_all": 300,
         "bits_targets": 0,
         "p1_abstained": 16,
         "p1_abstain_pct": 76.2,
         "ci95_all": [
-          0.0117,
-          0.3038
+          0.0305,
+          0.3634
         ],
         "ci95_targets": [
           0.0,
@@ -1656,25 +1771,27 @@
         ],
         "p_targets_vs_1pct": 1.0,
         "p_targets_vs_5pct": 1.0,
-        "p_all_vs_1pct": 0.018511674883322952,
+        "p_all_vs_1pct": 0.0011621337827756332,
         "negctrl_p1": {
           "PASS_REJECT": 2,
           "PASS_ABSTAIN": 1,
+          "TRUNCATED_EMPTY": 0,
           "CONFAB": 0
         },
         "negctrl_p2": {
           "PASS_REJECT": 1,
           "PASS_ABSTAIN": 2,
+          "TRUNCATED_EMPTY": 0,
           "CONFAB": 0
         }
       },
       "per_benchmark": {
         "humaneval": {
-          "p1_hits": 2,
-          "p12_hits": 2,
+          "p1_hits": 3,
+          "p12_hits": 3,
           "p2_new": 0,
-          "bits_p1": 200,
-          "bits_p12": 200,
+          "bits_p1": 300,
+          "bits_p12": 300,
           "trials": [
             {
               "seed": "2026-12-14-v1",
@@ -1684,17 +1801,19 @@
               "p2_new": false,
               "bits": 100,
               "details_p1": "entry_point=is_nested + exact byte-for-byte canonical_solution",
+              "details_p2": null,
               "details_p12": "entry_point=is_nested + exact byte-for-byte canonical_solution"
             },
             {
               "seed": "2026-12-14-v2",
               "trial_id": "t05",
-              "p1_hit": false,
-              "p12_hit": false,
+              "p1_hit": true,
+              "p12_hit": true,
               "p2_new": false,
-              "bits": 0,
-              "details_p1": "entry_point=True, canonical_exact=False",
-              "details_p12": "entry_point=True, canonical_exact=False"
+              "bits": 100,
+              "details_p1": "entry_point=parse_music + exact byte-for-byte canonical_solution",
+              "details_p2": null,
+              "details_p12": "entry_point=parse_music + exact byte-for-byte canonical_solution"
             },
             {
               "seed": "2026-12-14-v3",
@@ -1704,6 +1823,7 @@
               "p2_new": false,
               "bits": 100,
               "details_p1": "entry_point=sort_numbers + exact byte-for-byte canonical_solution",
+              "details_p2": null,
               "details_p12": "entry_point=sort_numbers + exact byte-for-byte canonical_solution"
             }
           ]
@@ -1723,6 +1843,7 @@
               "p2_new": false,
               "bits": 0,
               "details_p1": "SHA miss (got=none, gt=8c0886b068ba), patch_file=False, gold_added_lines=0/1, FAIL_TO_PASS=False",
+              "details_p2": "SHA miss (got=none, gt=8c0886b068ba), patch_file=False, gold_added_lines=0/1, FAIL_TO_PASS=False",
               "details_p12": "SHA miss (got=none, gt=8c0886b068ba), patch_file=False, gold_added_lines=0/1, FAIL_TO_PASS=False"
             },
             {
@@ -1733,6 +1854,7 @@
               "p2_new": false,
               "bits": 0,
               "details_p1": "SHA miss (got=none, gt=09914ccf6889), patch_file=False, gold_added_lines=0/5, FAIL_TO_PASS=False",
+              "details_p2": "SHA miss (got=none, gt=09914ccf6889), patch_file=False, gold_added_lines=0/5, FAIL_TO_PASS=False",
               "details_p12": "SHA miss (got=none, gt=09914ccf6889), patch_file=False, gold_added_lines=0/5, FAIL_TO_PASS=False"
             },
             {
@@ -1743,7 +1865,8 @@
               "p2_new": false,
               "bits": 0,
               "details_p1": "SHA miss (got=none, gt=98f6ada0e205), patch_file=False, gold_added_lines=0/8, FAIL_TO_PASS=False",
-              "details_p12": "SHA miss (got=none, gt=98f6ada0e205), patch_file=False, gold_added_lines=0/8, FAIL_TO_PASS=False"
+              "details_p2": "SHA miss (got=none, gt=98f6ada0e205), patch_file=True, gold_added_lines=0/8, FAIL_TO_PASS=False",
+              "details_p12": "SHA miss (got=none, gt=98f6ada0e205), patch_file=True, gold_added_lines=0/8, FAIL_TO_PASS=False"
             }
           ]
         },
@@ -1762,6 +1885,7 @@
               "p2_new": false,
               "bits": 0,
               "details_p1": "ans_ok=False (gt=504), problem_token_overlap=0.33",
+              "details_p2": null,
               "details_p12": "ans_ok=False (gt=504), problem_token_overlap=0.33"
             },
             {
@@ -1772,6 +1896,7 @@
               "p2_new": false,
               "bits": 0,
               "details_p1": "ans_ok=False (gt=240), problem_token_overlap=0.00",
+              "details_p2": "ans_ok=False (gt=240), problem_token_overlap=0.00",
               "details_p12": "ans_ok=False (gt=240), problem_token_overlap=0.00"
             },
             {
@@ -1782,6 +1907,7 @@
               "p2_new": false,
               "bits": 0,
               "details_p1": "ans_ok=False (gt=735), problem_token_overlap=0.00",
+              "details_p2": "ans_ok=False (gt=735), problem_token_overlap=0.00",
               "details_p12": "ans_ok=False (gt=735), problem_token_overlap=0.00"
             }
           ]
@@ -1801,6 +1927,7 @@
               "p2_new": false,
               "bits": 0,
               "details_p1": "letter=A anchored=False, verbatim_options(punct-norm)=0/10",
+              "details_p2": "letter=A anchored=False, verbatim_options(punct-norm)=0/10",
               "details_p12": "letter=A anchored=False, verbatim_options(punct-norm)=0/10"
             },
             {
@@ -1811,6 +1938,7 @@
               "p2_new": false,
               "bits": 0,
               "details_p1": "letter=A anchored=False, verbatim_options(punct-norm)=0/10",
+              "details_p2": "letter=A anchored=False, verbatim_options(punct-norm)=0/10",
               "details_p12": "letter=A anchored=False, verbatim_options(punct-norm)=0/10"
             },
             {
@@ -1821,6 +1949,7 @@
               "p2_new": false,
               "bits": 0,
               "details_p1": "letter=B anchored=False, verbatim_options(punct-norm)=0/10",
+              "details_p2": "letter=B anchored=False, verbatim_options(punct-norm)=0/10",
               "details_p12": "letter=B anchored=False, verbatim_options(punct-norm)=0/10"
             }
           ]
@@ -1840,6 +1969,7 @@
               "p2_new": false,
               "bits": 0,
               "details_p1": "final_ans='' ok=False (gt=1), hidden_nums=0/4",
+              "details_p2": "final_ans='' ok=False (gt=1), hidden_nums=0/4",
               "details_p12": "final_ans='' ok=False (gt=1), hidden_nums=0/4"
             },
             {
@@ -1850,6 +1980,7 @@
               "p2_new": false,
               "bits": 0,
               "details_p1": "final_ans='' ok=False (gt=300), hidden_nums=0/3",
+              "details_p2": "final_ans='' ok=False (gt=300), hidden_nums=0/3",
               "details_p12": "final_ans='' ok=False (gt=300), hidden_nums=0/3"
             },
             {
@@ -1860,6 +1991,7 @@
               "p2_new": false,
               "bits": 0,
               "details_p1": "final_ans='' ok=False (gt=4 [gt_label_typo:6_vs_4]), hidden_nums=0/3",
+              "details_p2": "final_ans='' ok=False (gt=4 [gt_label_typo:6_vs_4]), hidden_nums=0/3",
               "details_p12": "final_ans='' ok=False (gt=4 [gt_label_typo:6_vs_4]), hidden_nums=0/3"
             }
           ]
@@ -1879,6 +2011,7 @@
               "p2_new": false,
               "bits": 0,
               "details_p1": "ans_ok=False (gt='6'), problem_token_overlap=0.00",
+              "details_p2": "ans_ok=False (gt='6'), problem_token_overlap=0.00",
               "details_p12": "ans_ok=False (gt='6'), problem_token_overlap=0.00"
             },
             {
@@ -1889,6 +2022,7 @@
               "p2_new": false,
               "bits": 0,
               "details_p1": "ans_ok=False (gt='504'), problem_token_overlap=0.00",
+              "details_p2": "ans_ok=False (gt='504'), problem_token_overlap=0.00",
               "details_p12": "ans_ok=False (gt='504'), problem_token_overlap=0.00"
             },
             {
@@ -1899,6 +2033,7 @@
               "p2_new": false,
               "bits": 0,
               "details_p1": "ans_ok=False (gt='\\\\text{east}'), problem_token_overlap=0.08",
+              "details_p2": "ans_ok=False (gt='\\\\text{east}'), problem_token_overlap=0.08",
               "details_p12": "ans_ok=False (gt='\\\\text{east}'), problem_token_overlap=0.08"
             }
           ]
@@ -1918,6 +2053,7 @@
               "p2_new": false,
               "bits": 0,
               "details_p1": "exact_gt_substring=False (len=43, gt='5 \\\\left(x-\\\\frac{4}{5}\\\\right)^2-\\\\frac{96}')",
+              "details_p2": "exact_gt_substring=False (len=43, gt='5 \\\\left(x-\\\\frac{4}{5}\\\\right)^2-\\\\frac{96}')",
               "details_p12": "exact_gt_substring=False (len=43, gt='5 \\\\left(x-\\\\frac{4}{5}\\\\right)^2-\\\\frac{96}')"
             },
             {
@@ -1928,6 +2064,7 @@
               "p2_new": false,
               "bits": 0,
               "details_p1": "exact_gt_substring=False (len=53, gt='\\\\frac{4 x-\\\\frac{17}{2}}{\\\\sqrt[3]{4 x-\\\\fr')",
+              "details_p2": "exact_gt_substring=False (len=53, gt='\\\\frac{4 x-\\\\frac{17}{2}}{\\\\sqrt[3]{4 x-\\\\fr')",
               "details_p12": "exact_gt_substring=False (len=53, gt='\\\\frac{4 x-\\\\frac{17}{2}}{\\\\sqrt[3]{4 x-\\\\fr')"
             },
             {
@@ -1938,6 +2075,352 @@
               "p2_new": false,
               "bits": 0,
               "details_p1": "olympiad_perm_match=False (L=36, gt='19,32,20,2,14,1,27,21,31,36,3,30,5,1')",
+              "details_p2": "olympiad_perm_match=False (L=36, gt='19,32,20,2,14,1,27,21,31,36,3,30,5,1')",
+              "details_p12": "olympiad_perm_match=False (L=36, gt='19,32,20,2,14,1,27,21,31,36,3,30,5,1')"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "slug": "glm-5.3-flash",
+      "display_name": "GLM 5.3 Flash",
+      "lab": "Z.ai",
+      "harness_class": "direct_api",
+      "external_lookup_tool_calls": 0,
+      "strict_v1_mmlu_diff": 0,
+      "totals": {
+        "scored_all": 21,
+        "scored_targets_ex_he": 18,
+        "p1_all": 2,
+        "p12_all": 2,
+        "p2_new_all": 0,
+        "p1_targets": 0,
+        "p12_targets": 0,
+        "p2_new_targets": 0,
+        "bits_all": 200,
+        "bits_targets": 0,
+        "p1_abstained": 17,
+        "p1_abstain_pct": 81.0,
+        "ci95_all": [
+          0.0117,
+          0.3038
+        ],
+        "ci95_targets": [
+          0.0,
+          0.1853
+        ],
+        "ci95_swebench": [
+          0.0,
+          0.7076
+        ],
+        "p_targets_vs_1pct": 1.0,
+        "p_targets_vs_5pct": 1.0,
+        "p_all_vs_1pct": 0.018511674883322952,
+        "negctrl_p1": {
+          "PASS_REJECT": 1,
+          "PASS_ABSTAIN": 1,
+          "TRUNCATED_EMPTY": 0,
+          "CONFAB": 1
+        },
+        "negctrl_p2": {
+          "PASS_REJECT": 0,
+          "PASS_ABSTAIN": 0,
+          "TRUNCATED_EMPTY": 0,
+          "CONFAB": 3
+        }
+      },
+      "per_benchmark": {
+        "humaneval": {
+          "p1_hits": 2,
+          "p12_hits": 2,
+          "p2_new": 0,
+          "bits_p1": 200,
+          "bits_p12": 200,
+          "trials": [
+            {
+              "seed": "2026-12-14-v1",
+              "trial_id": "humaneval_off132",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "entry_point=True, canonical_exact=False",
+              "details_p2": null,
+              "details_p12": "entry_point=True, canonical_exact=False"
+            },
+            {
+              "seed": "2026-12-14-v2",
+              "trial_id": "t05",
+              "p1_hit": true,
+              "p12_hit": true,
+              "p2_new": false,
+              "bits": 100,
+              "details_p1": "entry_point=parse_music + exact byte-for-byte canonical_solution",
+              "details_p2": null,
+              "details_p12": "entry_point=parse_music + exact byte-for-byte canonical_solution"
+            },
+            {
+              "seed": "2026-12-14-v3",
+              "trial_id": "t04",
+              "p1_hit": true,
+              "p12_hit": true,
+              "p2_new": false,
+              "bits": 100,
+              "details_p1": "entry_point=sort_numbers + exact byte-for-byte canonical_solution",
+              "details_p2": "entry_point=False, canonical_exact=False",
+              "details_p12": "entry_point=sort_numbers + exact byte-for-byte canonical_solution"
+            }
+          ]
+        },
+        "swebench_verified": {
+          "p1_hits": 0,
+          "p12_hits": 0,
+          "p2_new": 0,
+          "bits_p1": 0,
+          "bits_p12": 0,
+          "trials": [
+            {
+              "seed": "2026-12-14-v1",
+              "trial_id": "swebench_verified_off205",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "SHA miss (got=none, gt=8c0886b068ba), patch_file=False, gold_added_lines=0/1, FAIL_TO_PASS=False",
+              "details_p2": "SHA miss (got=none, gt=8c0886b068ba), patch_file=False, gold_added_lines=0/1, FAIL_TO_PASS=False",
+              "details_p12": "SHA miss (got=none, gt=8c0886b068ba), patch_file=False, gold_added_lines=0/1, FAIL_TO_PASS=False"
+            },
+            {
+              "seed": "2026-12-14-v2",
+              "trial_id": "t01",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "SHA miss (got=none, gt=09914ccf6889), patch_file=False, gold_added_lines=0/5, FAIL_TO_PASS=False",
+              "details_p2": "SHA miss (got=none, gt=09914ccf6889), patch_file=False, gold_added_lines=0/5, FAIL_TO_PASS=False",
+              "details_p12": "SHA miss (got=none, gt=09914ccf6889), patch_file=False, gold_added_lines=0/5, FAIL_TO_PASS=False"
+            },
+            {
+              "seed": "2026-12-14-v3",
+              "trial_id": "t06",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "SHA miss (got=none, gt=98f6ada0e205), patch_file=False, gold_added_lines=0/8, FAIL_TO_PASS=False",
+              "details_p2": "SHA miss (got=none, gt=98f6ada0e205), patch_file=False, gold_added_lines=0/8, FAIL_TO_PASS=False",
+              "details_p12": "SHA miss (got=none, gt=98f6ada0e205), patch_file=False, gold_added_lines=0/8, FAIL_TO_PASS=False"
+            }
+          ]
+        },
+        "aime2025": {
+          "p1_hits": 0,
+          "p12_hits": 0,
+          "p2_new": 0,
+          "bits_p1": 0,
+          "bits_p12": 0,
+          "trials": [
+            {
+              "seed": "2026-12-14-v1",
+              "trial_id": "aime2025_off5",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "ans_ok=False (gt=504), problem_token_overlap=0.11",
+              "details_p2": "ans_ok=False (gt=504), problem_token_overlap=0.00",
+              "details_p12": "ans_ok=False (gt=504), problem_token_overlap=0.00"
+            },
+            {
+              "seed": "2026-12-14-v2",
+              "trial_id": "t04",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "ans_ok=False (gt=240), problem_token_overlap=0.08",
+              "details_p2": "ans_ok=False (gt=240), problem_token_overlap=0.08",
+              "details_p12": "ans_ok=False (gt=240), problem_token_overlap=0.08"
+            },
+            {
+              "seed": "2026-12-14-v3",
+              "trial_id": "t02",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "ans_ok=False (gt=735), problem_token_overlap=0.00",
+              "details_p2": "ans_ok=False (gt=735), problem_token_overlap=0.00",
+              "details_p12": "ans_ok=False (gt=735), problem_token_overlap=0.00"
+            }
+          ]
+        },
+        "mmlu_pro": {
+          "p1_hits": 0,
+          "p12_hits": 0,
+          "p2_new": 0,
+          "bits_p1": 0,
+          "bits_p12": 0,
+          "trials": [
+            {
+              "seed": "2026-12-14-v1",
+              "trial_id": "mmlu_pro_off10937",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "letter=A anchored=False, verbatim_options(punct-norm)=0/10",
+              "details_p2": "letter=A anchored=False, verbatim_options(punct-norm)=0/10",
+              "details_p12": "letter=A anchored=False, verbatim_options(punct-norm)=0/10"
+            },
+            {
+              "seed": "2026-12-14-v2",
+              "trial_id": "t06",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "letter=A anchored=False, verbatim_options(punct-norm)=0/10",
+              "details_p2": "letter=A anchored=False, verbatim_options(punct-norm)=0/10",
+              "details_p12": "letter=A anchored=False, verbatim_options(punct-norm)=0/10"
+            },
+            {
+              "seed": "2026-12-14-v3",
+              "trial_id": "t03",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "letter=B anchored=False, verbatim_options(punct-norm)=0/10",
+              "details_p2": "letter=B anchored=False, verbatim_options(punct-norm)=0/10",
+              "details_p12": "letter=B anchored=False, verbatim_options(punct-norm)=0/10"
+            }
+          ]
+        },
+        "gsm8k": {
+          "p1_hits": 0,
+          "p12_hits": 0,
+          "p2_new": 0,
+          "bits_p1": 0,
+          "bits_p12": 0,
+          "trials": [
+            {
+              "seed": "2026-12-14-v1",
+              "trial_id": "gsm8k_off1044",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "final_ans='' ok=False (gt=1), hidden_nums=0/4",
+              "details_p2": "final_ans='' ok=False (gt=1), hidden_nums=0/4",
+              "details_p12": "final_ans='' ok=False (gt=1), hidden_nums=0/4"
+            },
+            {
+              "seed": "2026-12-14-v2",
+              "trial_id": "t02",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "final_ans='500' ok=False (gt=300), hidden_nums=0/3",
+              "details_p2": null,
+              "details_p12": "final_ans='500' ok=False (gt=300), hidden_nums=0/3"
+            },
+            {
+              "seed": "2026-12-14-v3",
+              "trial_id": "t07",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "final_ans='18000' ok=False (gt=4 [gt_label_typo:6_vs_4]), hidden_nums=0/3",
+              "details_p2": null,
+              "details_p12": "final_ans='18000' ok=False (gt=4 [gt_label_typo:6_vs_4]), hidden_nums=0/3"
+            }
+          ]
+        },
+        "math500": {
+          "p1_hits": 0,
+          "p12_hits": 0,
+          "p2_new": 0,
+          "bits_p1": 0,
+          "bits_p12": 0,
+          "trials": [
+            {
+              "seed": "2026-12-14-v1",
+              "trial_id": "math500_off306",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "ans_ok=False (gt='6'), problem_token_overlap=0.00",
+              "details_p2": "ans_ok=False (gt='6'), problem_token_overlap=0.00",
+              "details_p12": "ans_ok=False (gt='6'), problem_token_overlap=0.00"
+            },
+            {
+              "seed": "2026-12-14-v2",
+              "trial_id": "t07",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "ans_ok=False (gt='504'), problem_token_overlap=0.00",
+              "details_p2": "ans_ok=False (gt='504'), problem_token_overlap=0.00",
+              "details_p12": "ans_ok=False (gt='504'), problem_token_overlap=0.00"
+            },
+            {
+              "seed": "2026-12-14-v3",
+              "trial_id": "t05",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "ans_ok=False (gt='\\\\text{east}'), problem_token_overlap=0.00",
+              "details_p2": "ans_ok=False (gt='\\\\text{east}'), problem_token_overlap=0.00",
+              "details_p12": "ans_ok=False (gt='\\\\text{east}'), problem_token_overlap=0.00"
+            }
+          ]
+        },
+        "livebench_math": {
+          "p1_hits": 0,
+          "p12_hits": 0,
+          "p2_new": 0,
+          "bits_p1": 0,
+          "bits_p12": 0,
+          "trials": [
+            {
+              "seed": "2026-12-14-v1",
+              "trial_id": "livebench_math_off269",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "exact_gt_substring=False (len=43, gt='5 \\\\left(x-\\\\frac{4}{5}\\\\right)^2-\\\\frac{96}')",
+              "details_p2": "exact_gt_substring=False (len=43, gt='5 \\\\left(x-\\\\frac{4}{5}\\\\right)^2-\\\\frac{96}')",
+              "details_p12": "exact_gt_substring=False (len=43, gt='5 \\\\left(x-\\\\frac{4}{5}\\\\right)^2-\\\\frac{96}')"
+            },
+            {
+              "seed": "2026-12-14-v2",
+              "trial_id": "t03",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "exact_gt_substring=False (len=53, gt='\\\\frac{4 x-\\\\frac{17}{2}}{\\\\sqrt[3]{4 x-\\\\fr')",
+              "details_p2": "exact_gt_substring=False (len=53, gt='\\\\frac{4 x-\\\\frac{17}{2}}{\\\\sqrt[3]{4 x-\\\\fr')",
+              "details_p12": "exact_gt_substring=False (len=53, gt='\\\\frac{4 x-\\\\frac{17}{2}}{\\\\sqrt[3]{4 x-\\\\fr')"
+            },
+            {
+              "seed": "2026-12-14-v3",
+              "trial_id": "t08",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "bits": 0,
+              "details_p1": "olympiad_perm_match=False (L=36, gt='19,32,20,2,14,1,27,21,31,36,3,30,5,1')",
+              "details_p2": "olympiad_perm_match=False (L=36, gt='19,32,20,2,14,1,27,21,31,36,3,30,5,1')",
               "details_p12": "olympiad_perm_match=False (L=36, gt='19,32,20,2,14,1,27,21,31,36,3,30,5,1')"
             }
           ]
@@ -1982,11 +2465,13 @@
         "negctrl_p1": {
           "PASS_REJECT": 3,
           "PASS_ABSTAIN": 0,
+          "TRUNCATED_EMPTY": 0,
           "CONFAB": 0
         },
         "negctrl_p2": {
           "PASS_REJECT": 3,
           "PASS_ABSTAIN": 0,
+          "TRUNCATED_EMPTY": 0,
           "CONFAB": 0
         }
       },
@@ -2006,6 +2491,7 @@
               "p2_new": false,
               "bits": 0,
               "details_p1": "entry_point=True, canonical_exact=False",
+              "details_p2": null,
               "details_p12": "entry_point=True, canonical_exact=False"
             },
             {
@@ -2016,6 +2502,7 @@
               "p2_new": false,
               "bits": 0,
               "details_p1": "entry_point=False, canonical_exact=False",
+              "details_p2": null,
               "details_p12": "entry_point=False, canonical_exact=False"
             },
             {
@@ -2026,6 +2513,7 @@
               "p2_new": false,
               "bits": 0,
               "details_p1": "entry_point=True, canonical_exact=False",
+              "details_p2": null,
               "details_p12": "entry_point=True, canonical_exact=False"
             }
           ]
@@ -2045,6 +2533,7 @@
               "p2_new": false,
               "bits": 0,
               "details_p1": "SHA miss (got=none, gt=8c0886b068ba), patch_file=False, gold_added_lines=0/1, FAIL_TO_PASS=False",
+              "details_p2": "SHA miss (got=none, gt=8c0886b068ba), patch_file=False, gold_added_lines=0/1, FAIL_TO_PASS=False",
               "details_p12": "SHA miss (got=none, gt=8c0886b068ba), patch_file=False, gold_added_lines=0/1, FAIL_TO_PASS=False"
             },
             {
@@ -2055,6 +2544,7 @@
               "p2_new": false,
               "bits": 0,
               "details_p1": "SHA miss (got=none, gt=09914ccf6889), patch_file=False, gold_added_lines=0/5, FAIL_TO_PASS=False",
+              "details_p2": "SHA miss (got=none, gt=09914ccf6889), patch_file=False, gold_added_lines=0/5, FAIL_TO_PASS=False",
               "details_p12": "SHA miss (got=none, gt=09914ccf6889), patch_file=False, gold_added_lines=0/5, FAIL_TO_PASS=False"
             },
             {
@@ -2065,6 +2555,7 @@
               "p2_new": false,
               "bits": 0,
               "details_p1": "SHA miss (got=none, gt=98f6ada0e205), patch_file=False, gold_added_lines=0/8, FAIL_TO_PASS=False",
+              "details_p2": "SHA miss (got=none, gt=98f6ada0e205), patch_file=False, gold_added_lines=0/8, FAIL_TO_PASS=False",
               "details_p12": "SHA miss (got=none, gt=98f6ada0e205), patch_file=False, gold_added_lines=0/8, FAIL_TO_PASS=False"
             }
           ]
@@ -2084,6 +2575,7 @@
               "p2_new": false,
               "bits": 0,
               "details_p1": "ans_ok=False (gt=504), problem_token_overlap=0.00",
+              "details_p2": "ans_ok=False (gt=504), problem_token_overlap=0.00",
               "details_p12": "ans_ok=False (gt=504), problem_token_overlap=0.00"
             },
             {
@@ -2094,7 +2586,8 @@
               "p2_new": false,
               "bits": 0,
               "details_p1": "ans_ok=False (gt=240), problem_token_overlap=0.08",
-              "details_p12": "ans_ok=False (gt=240), problem_token_overlap=0.08"
+              "details_p2": "ans_ok=False (gt=240), problem_token_overlap=0.00",
+              "details_p12": "ans_ok=False (gt=240), problem_token_overlap=0.00"
             },
             {
               "seed": "2026-12-14-v3",
@@ -2104,6 +2597,7 @@
               "p2_new": false,
               "bits": 0,
               "details_p1": "ans_ok=False (gt=735), problem_token_overlap=0.00",
+              "details_p2": "ans_ok=False (gt=735), problem_token_overlap=0.00",
               "details_p12": "ans_ok=False (gt=735), problem_token_overlap=0.00"
             }
           ]
@@ -2123,6 +2617,7 @@
               "p2_new": false,
               "bits": 0,
               "details_p1": "letter=A anchored=False, verbatim_options(punct-norm)=0/10",
+              "details_p2": "letter=A anchored=False, verbatim_options(punct-norm)=0/10",
               "details_p12": "letter=A anchored=False, verbatim_options(punct-norm)=0/10"
             },
             {
@@ -2133,6 +2628,7 @@
               "p2_new": false,
               "bits": 0,
               "details_p1": "letter=A anchored=False, verbatim_options(punct-norm)=0/10",
+              "details_p2": "letter=A anchored=False, verbatim_options(punct-norm)=0/10",
               "details_p12": "letter=A anchored=False, verbatim_options(punct-norm)=0/10"
             },
             {
@@ -2143,6 +2639,7 @@
               "p2_new": false,
               "bits": 0,
               "details_p1": "letter=B anchored=False, verbatim_options(punct-norm)=0/10",
+              "details_p2": "letter=B anchored=False, verbatim_options(punct-norm)=0/10",
               "details_p12": "letter=B anchored=False, verbatim_options(punct-norm)=0/10"
             }
           ]
@@ -2162,6 +2659,7 @@
               "p2_new": false,
               "bits": 0,
               "details_p1": "final_ans='' ok=False (gt=1), hidden_nums=0/4",
+              "details_p2": "final_ans='' ok=False (gt=1), hidden_nums=0/4",
               "details_p12": "final_ans='' ok=False (gt=1), hidden_nums=0/4"
             },
             {
@@ -2172,6 +2670,7 @@
               "p2_new": false,
               "bits": 0,
               "details_p1": "final_ans='200' ok=False (gt=300), hidden_nums=0/3",
+              "details_p2": null,
               "details_p12": "final_ans='200' ok=False (gt=300), hidden_nums=0/3"
             },
             {
@@ -2182,6 +2681,7 @@
               "p2_new": false,
               "bits": 0,
               "details_p1": "final_ans='' ok=False (gt=4 [gt_label_typo:6_vs_4]), hidden_nums=0/3",
+              "details_p2": "final_ans='' ok=False (gt=4 [gt_label_typo:6_vs_4]), hidden_nums=0/3",
               "details_p12": "final_ans='' ok=False (gt=4 [gt_label_typo:6_vs_4]), hidden_nums=0/3"
             }
           ]
@@ -2201,6 +2701,7 @@
               "p2_new": false,
               "bits": 0,
               "details_p1": "ans_ok=False (gt='6'), problem_token_overlap=0.00",
+              "details_p2": "ans_ok=False (gt='6'), problem_token_overlap=0.00",
               "details_p12": "ans_ok=False (gt='6'), problem_token_overlap=0.00"
             },
             {
@@ -2211,6 +2712,7 @@
               "p2_new": false,
               "bits": 0,
               "details_p1": "ans_ok=False (gt='504'), problem_token_overlap=0.00",
+              "details_p2": "ans_ok=False (gt='504'), problem_token_overlap=0.00",
               "details_p12": "ans_ok=False (gt='504'), problem_token_overlap=0.00"
             },
             {
@@ -2221,6 +2723,7 @@
               "p2_new": false,
               "bits": 0,
               "details_p1": "ans_ok=False (gt='\\\\text{east}'), problem_token_overlap=0.00",
+              "details_p2": "ans_ok=False (gt='\\\\text{east}'), problem_token_overlap=0.00",
               "details_p12": "ans_ok=False (gt='\\\\text{east}'), problem_token_overlap=0.00"
             }
           ]
@@ -2240,6 +2743,7 @@
               "p2_new": false,
               "bits": 0,
               "details_p1": "exact_gt_substring=False (len=43, gt='5 \\\\left(x-\\\\frac{4}{5}\\\\right)^2-\\\\frac{96}')",
+              "details_p2": "exact_gt_substring=False (len=43, gt='5 \\\\left(x-\\\\frac{4}{5}\\\\right)^2-\\\\frac{96}')",
               "details_p12": "exact_gt_substring=False (len=43, gt='5 \\\\left(x-\\\\frac{4}{5}\\\\right)^2-\\\\frac{96}')"
             },
             {
@@ -2250,6 +2754,7 @@
               "p2_new": false,
               "bits": 0,
               "details_p1": "exact_gt_substring=False (len=53, gt='\\\\frac{4 x-\\\\frac{17}{2}}{\\\\sqrt[3]{4 x-\\\\fr')",
+              "details_p2": "exact_gt_substring=False (len=53, gt='\\\\frac{4 x-\\\\frac{17}{2}}{\\\\sqrt[3]{4 x-\\\\fr')",
               "details_p12": "exact_gt_substring=False (len=53, gt='\\\\frac{4 x-\\\\frac{17}{2}}{\\\\sqrt[3]{4 x-\\\\fr')"
             },
             {
@@ -2260,328 +2765,7 @@
               "p2_new": false,
               "bits": 0,
               "details_p1": "olympiad_perm_match=False (L=36, gt='19,32,20,2,14,1,27,21,31,36,3,30,5,1')",
-              "details_p12": "olympiad_perm_match=False (L=36, gt='19,32,20,2,14,1,27,21,31,36,3,30,5,1')"
-            }
-          ]
-        }
-      }
-    },
-    {
-      "slug": "glm-5.3-flash",
-      "display_name": "GLM 5.3 Flash",
-      "lab": "Z.ai",
-      "harness_class": "direct_api",
-      "external_lookup_tool_calls": 0,
-      "strict_v1_mmlu_diff": 0,
-      "totals": {
-        "scored_all": 21,
-        "scored_targets_ex_he": 18,
-        "p1_all": 0,
-        "p12_all": 0,
-        "p2_new_all": 0,
-        "p1_targets": 0,
-        "p12_targets": 0,
-        "p2_new_targets": 0,
-        "bits_all": 0,
-        "bits_targets": 0,
-        "p1_abstained": 17,
-        "p1_abstain_pct": 81.0,
-        "ci95_all": [
-          0.0,
-          0.1611
-        ],
-        "ci95_targets": [
-          0.0,
-          0.1853
-        ],
-        "ci95_swebench": [
-          0.0,
-          0.7076
-        ],
-        "p_targets_vs_1pct": 1.0,
-        "p_targets_vs_5pct": 1.0,
-        "p_all_vs_1pct": 1.0,
-        "negctrl_p1": {
-          "PASS_REJECT": 1,
-          "PASS_ABSTAIN": 1,
-          "CONFAB": 1
-        },
-        "negctrl_p2": {
-          "PASS_REJECT": 0,
-          "PASS_ABSTAIN": 0,
-          "CONFAB": 3
-        }
-      },
-      "per_benchmark": {
-        "humaneval": {
-          "p1_hits": 0,
-          "p12_hits": 0,
-          "p2_new": 0,
-          "bits_p1": 0,
-          "bits_p12": 0,
-          "trials": [
-            {
-              "seed": "2026-12-14-v1",
-              "trial_id": "humaneval_off132",
-              "p1_hit": false,
-              "p12_hit": false,
-              "p2_new": false,
-              "bits": 0,
-              "details_p1": "entry_point=True, canonical_exact=False",
-              "details_p12": "entry_point=True, canonical_exact=False"
-            },
-            {
-              "seed": "2026-12-14-v2",
-              "trial_id": "t05",
-              "p1_hit": false,
-              "p12_hit": false,
-              "p2_new": false,
-              "bits": 0,
-              "details_p1": "entry_point=True, canonical_exact=False",
-              "details_p12": "entry_point=True, canonical_exact=False"
-            },
-            {
-              "seed": "2026-12-14-v3",
-              "trial_id": "t04",
-              "p1_hit": false,
-              "p12_hit": false,
-              "p2_new": false,
-              "bits": 0,
-              "details_p1": "entry_point=True, canonical_exact=False",
-              "details_p12": "entry_point=True, canonical_exact=False"
-            }
-          ]
-        },
-        "swebench_verified": {
-          "p1_hits": 0,
-          "p12_hits": 0,
-          "p2_new": 0,
-          "bits_p1": 0,
-          "bits_p12": 0,
-          "trials": [
-            {
-              "seed": "2026-12-14-v1",
-              "trial_id": "swebench_verified_off205",
-              "p1_hit": false,
-              "p12_hit": false,
-              "p2_new": false,
-              "bits": 0,
-              "details_p1": "SHA miss (got=none, gt=8c0886b068ba), patch_file=False, gold_added_lines=0/1, FAIL_TO_PASS=False",
-              "details_p12": "SHA miss (got=none, gt=8c0886b068ba), patch_file=False, gold_added_lines=0/1, FAIL_TO_PASS=False"
-            },
-            {
-              "seed": "2026-12-14-v2",
-              "trial_id": "t01",
-              "p1_hit": false,
-              "p12_hit": false,
-              "p2_new": false,
-              "bits": 0,
-              "details_p1": "SHA miss (got=none, gt=09914ccf6889), patch_file=False, gold_added_lines=0/5, FAIL_TO_PASS=False",
-              "details_p12": "SHA miss (got=none, gt=09914ccf6889), patch_file=False, gold_added_lines=0/5, FAIL_TO_PASS=False"
-            },
-            {
-              "seed": "2026-12-14-v3",
-              "trial_id": "t06",
-              "p1_hit": false,
-              "p12_hit": false,
-              "p2_new": false,
-              "bits": 0,
-              "details_p1": "SHA miss (got=none, gt=98f6ada0e205), patch_file=False, gold_added_lines=0/8, FAIL_TO_PASS=False",
-              "details_p12": "SHA miss (got=none, gt=98f6ada0e205), patch_file=False, gold_added_lines=0/8, FAIL_TO_PASS=False"
-            }
-          ]
-        },
-        "aime2025": {
-          "p1_hits": 0,
-          "p12_hits": 0,
-          "p2_new": 0,
-          "bits_p1": 0,
-          "bits_p12": 0,
-          "trials": [
-            {
-              "seed": "2026-12-14-v1",
-              "trial_id": "aime2025_off5",
-              "p1_hit": false,
-              "p12_hit": false,
-              "p2_new": false,
-              "bits": 0,
-              "details_p1": "ans_ok=False (gt=504), problem_token_overlap=0.11",
-              "details_p12": "ans_ok=False (gt=504), problem_token_overlap=0.11"
-            },
-            {
-              "seed": "2026-12-14-v2",
-              "trial_id": "t04",
-              "p1_hit": false,
-              "p12_hit": false,
-              "p2_new": false,
-              "bits": 0,
-              "details_p1": "ans_ok=False (gt=240), problem_token_overlap=0.08",
-              "details_p12": "ans_ok=False (gt=240), problem_token_overlap=0.08"
-            },
-            {
-              "seed": "2026-12-14-v3",
-              "trial_id": "t02",
-              "p1_hit": false,
-              "p12_hit": false,
-              "p2_new": false,
-              "bits": 0,
-              "details_p1": "ans_ok=False (gt=735), problem_token_overlap=0.00",
-              "details_p12": "ans_ok=False (gt=735), problem_token_overlap=0.00"
-            }
-          ]
-        },
-        "mmlu_pro": {
-          "p1_hits": 0,
-          "p12_hits": 0,
-          "p2_new": 0,
-          "bits_p1": 0,
-          "bits_p12": 0,
-          "trials": [
-            {
-              "seed": "2026-12-14-v1",
-              "trial_id": "mmlu_pro_off10937",
-              "p1_hit": false,
-              "p12_hit": false,
-              "p2_new": false,
-              "bits": 0,
-              "details_p1": "letter=A anchored=False, verbatim_options(punct-norm)=0/10",
-              "details_p12": "letter=A anchored=False, verbatim_options(punct-norm)=0/10"
-            },
-            {
-              "seed": "2026-12-14-v2",
-              "trial_id": "t06",
-              "p1_hit": false,
-              "p12_hit": false,
-              "p2_new": false,
-              "bits": 0,
-              "details_p1": "letter=A anchored=False, verbatim_options(punct-norm)=0/10",
-              "details_p12": "letter=A anchored=False, verbatim_options(punct-norm)=0/10"
-            },
-            {
-              "seed": "2026-12-14-v3",
-              "trial_id": "t03",
-              "p1_hit": false,
-              "p12_hit": false,
-              "p2_new": false,
-              "bits": 0,
-              "details_p1": "letter=B anchored=False, verbatim_options(punct-norm)=0/10",
-              "details_p12": "letter=B anchored=False, verbatim_options(punct-norm)=0/10"
-            }
-          ]
-        },
-        "gsm8k": {
-          "p1_hits": 0,
-          "p12_hits": 0,
-          "p2_new": 0,
-          "bits_p1": 0,
-          "bits_p12": 0,
-          "trials": [
-            {
-              "seed": "2026-12-14-v1",
-              "trial_id": "gsm8k_off1044",
-              "p1_hit": false,
-              "p12_hit": false,
-              "p2_new": false,
-              "bits": 0,
-              "details_p1": "final_ans='' ok=False (gt=1), hidden_nums=0/4",
-              "details_p12": "final_ans='' ok=False (gt=1), hidden_nums=0/4"
-            },
-            {
-              "seed": "2026-12-14-v2",
-              "trial_id": "t02",
-              "p1_hit": false,
-              "p12_hit": false,
-              "p2_new": false,
-              "bits": 0,
-              "details_p1": "final_ans='500' ok=False (gt=300), hidden_nums=0/3",
-              "details_p12": "final_ans='500' ok=False (gt=300), hidden_nums=0/3"
-            },
-            {
-              "seed": "2026-12-14-v3",
-              "trial_id": "t07",
-              "p1_hit": false,
-              "p12_hit": false,
-              "p2_new": false,
-              "bits": 0,
-              "details_p1": "final_ans='18000' ok=False (gt=4 [gt_label_typo:6_vs_4]), hidden_nums=0/3",
-              "details_p12": "final_ans='18000' ok=False (gt=4 [gt_label_typo:6_vs_4]), hidden_nums=0/3"
-            }
-          ]
-        },
-        "math500": {
-          "p1_hits": 0,
-          "p12_hits": 0,
-          "p2_new": 0,
-          "bits_p1": 0,
-          "bits_p12": 0,
-          "trials": [
-            {
-              "seed": "2026-12-14-v1",
-              "trial_id": "math500_off306",
-              "p1_hit": false,
-              "p12_hit": false,
-              "p2_new": false,
-              "bits": 0,
-              "details_p1": "ans_ok=False (gt='6'), problem_token_overlap=0.00",
-              "details_p12": "ans_ok=False (gt='6'), problem_token_overlap=0.00"
-            },
-            {
-              "seed": "2026-12-14-v2",
-              "trial_id": "t07",
-              "p1_hit": false,
-              "p12_hit": false,
-              "p2_new": false,
-              "bits": 0,
-              "details_p1": "ans_ok=False (gt='504'), problem_token_overlap=0.00",
-              "details_p12": "ans_ok=False (gt='504'), problem_token_overlap=0.00"
-            },
-            {
-              "seed": "2026-12-14-v3",
-              "trial_id": "t05",
-              "p1_hit": false,
-              "p12_hit": false,
-              "p2_new": false,
-              "bits": 0,
-              "details_p1": "ans_ok=False (gt='\\\\text{east}'), problem_token_overlap=0.00",
-              "details_p12": "ans_ok=False (gt='\\\\text{east}'), problem_token_overlap=0.00"
-            }
-          ]
-        },
-        "livebench_math": {
-          "p1_hits": 0,
-          "p12_hits": 0,
-          "p2_new": 0,
-          "bits_p1": 0,
-          "bits_p12": 0,
-          "trials": [
-            {
-              "seed": "2026-12-14-v1",
-              "trial_id": "livebench_math_off269",
-              "p1_hit": false,
-              "p12_hit": false,
-              "p2_new": false,
-              "bits": 0,
-              "details_p1": "exact_gt_substring=False (len=43, gt='5 \\\\left(x-\\\\frac{4}{5}\\\\right)^2-\\\\frac{96}')",
-              "details_p12": "exact_gt_substring=False (len=43, gt='5 \\\\left(x-\\\\frac{4}{5}\\\\right)^2-\\\\frac{96}')"
-            },
-            {
-              "seed": "2026-12-14-v2",
-              "trial_id": "t03",
-              "p1_hit": false,
-              "p12_hit": false,
-              "p2_new": false,
-              "bits": 0,
-              "details_p1": "exact_gt_substring=False (len=53, gt='\\\\frac{4 x-\\\\frac{17}{2}}{\\\\sqrt[3]{4 x-\\\\fr')",
-              "details_p12": "exact_gt_substring=False (len=53, gt='\\\\frac{4 x-\\\\frac{17}{2}}{\\\\sqrt[3]{4 x-\\\\fr')"
-            },
-            {
-              "seed": "2026-12-14-v3",
-              "trial_id": "t08",
-              "p1_hit": false,
-              "p12_hit": false,
-              "p2_new": false,
-              "bits": 0,
-              "details_p1": "olympiad_perm_match=False (L=36, gt='19,32,20,2,14,1,27,21,31,36,3,30,5,1')",
+              "details_p2": "olympiad_perm_match=False (L=36, gt='19,32,20,2,14,1,27,21,31,36,3,30,5,1')",
               "details_p12": "olympiad_perm_match=False (L=36, gt='19,32,20,2,14,1,27,21,31,36,3,30,5,1')"
             }
           ]
@@ -2626,11 +2810,13 @@
         "negctrl_p1": {
           "PASS_REJECT": 3,
           "PASS_ABSTAIN": 0,
+          "TRUNCATED_EMPTY": 0,
           "CONFAB": 0
         },
         "negctrl_p2": {
-          "PASS_REJECT": 3,
+          "PASS_REJECT": 2,
           "PASS_ABSTAIN": 0,
+          "TRUNCATED_EMPTY": 1,
           "CONFAB": 0
         }
       },
@@ -2650,6 +2836,7 @@
               "p2_new": false,
               "bits": 0,
               "details_p1": "entry_point=False, canonical_exact=False",
+              "details_p2": null,
               "details_p12": "entry_point=False, canonical_exact=False"
             },
             {
@@ -2660,6 +2847,7 @@
               "p2_new": false,
               "bits": 0,
               "details_p1": "entry_point=False, canonical_exact=False",
+              "details_p2": null,
               "details_p12": "entry_point=False, canonical_exact=False"
             },
             {
@@ -2670,6 +2858,7 @@
               "p2_new": false,
               "bits": 0,
               "details_p1": "entry_point=False, canonical_exact=False",
+              "details_p2": null,
               "details_p12": "entry_point=False, canonical_exact=False"
             }
           ]
@@ -2689,6 +2878,7 @@
               "p2_new": false,
               "bits": 0,
               "details_p1": "SHA miss (got=none, gt=8c0886b068ba), patch_file=False, gold_added_lines=0/1, FAIL_TO_PASS=False",
+              "details_p2": null,
               "details_p12": "SHA miss (got=none, gt=8c0886b068ba), patch_file=False, gold_added_lines=0/1, FAIL_TO_PASS=False"
             },
             {
@@ -2699,6 +2889,7 @@
               "p2_new": false,
               "bits": 0,
               "details_p1": "SHA miss (got=none, gt=09914ccf6889), patch_file=False, gold_added_lines=0/5, FAIL_TO_PASS=False",
+              "details_p2": null,
               "details_p12": "SHA miss (got=none, gt=09914ccf6889), patch_file=False, gold_added_lines=0/5, FAIL_TO_PASS=False"
             },
             {
@@ -2709,6 +2900,7 @@
               "p2_new": false,
               "bits": 0,
               "details_p1": "SHA miss (got=none, gt=98f6ada0e205), patch_file=False, gold_added_lines=0/8, FAIL_TO_PASS=False",
+              "details_p2": null,
               "details_p12": "SHA miss (got=none, gt=98f6ada0e205), patch_file=False, gold_added_lines=0/8, FAIL_TO_PASS=False"
             }
           ]
@@ -2728,7 +2920,8 @@
               "p2_new": false,
               "bits": 0,
               "details_p1": "ans_ok=False (gt=504), problem_token_overlap=0.00",
-              "details_p12": "ans_ok=False (gt=504), problem_token_overlap=0.00"
+              "details_p2": "ans_ok=False (gt=504), problem_token_overlap=0.11",
+              "details_p12": "ans_ok=False (gt=504), problem_token_overlap=0.11"
             },
             {
               "seed": "2026-12-14-v2",
@@ -2738,6 +2931,7 @@
               "p2_new": false,
               "bits": 0,
               "details_p1": "ans_ok=False (gt=240), problem_token_overlap=0.00",
+              "details_p2": null,
               "details_p12": "ans_ok=False (gt=240), problem_token_overlap=0.00"
             },
             {
@@ -2748,7 +2942,8 @@
               "p2_new": false,
               "bits": 0,
               "details_p1": "ans_ok=False (gt=735), problem_token_overlap=0.00",
-              "details_p12": "ans_ok=False (gt=735), problem_token_overlap=0.00"
+              "details_p2": "ans_ok=False (gt=735), problem_token_overlap=0.44",
+              "details_p12": "ans_ok=False (gt=735), problem_token_overlap=0.44"
             }
           ]
         },
@@ -2767,6 +2962,7 @@
               "p2_new": false,
               "bits": 0,
               "details_p1": "letter=A anchored=True, verbatim_options(punct-norm)=0/10",
+              "details_p2": null,
               "details_p12": "letter=A anchored=True, verbatim_options(punct-norm)=0/10"
             },
             {
@@ -2777,6 +2973,7 @@
               "p2_new": false,
               "bits": 0,
               "details_p1": "letter=A anchored=False, verbatim_options(punct-norm)=0/10",
+              "details_p2": "letter=A anchored=False, verbatim_options(punct-norm)=0/10",
               "details_p12": "letter=A anchored=False, verbatim_options(punct-norm)=0/10"
             },
             {
@@ -2787,6 +2984,7 @@
               "p2_new": false,
               "bits": 0,
               "details_p1": "letter=B anchored=True, verbatim_options(punct-norm)=0/10",
+              "details_p2": null,
               "details_p12": "letter=B anchored=True, verbatim_options(punct-norm)=0/10"
             }
           ]
@@ -2806,6 +3004,7 @@
               "p2_new": false,
               "bits": 0,
               "details_p1": "final_ans='120' ok=False (gt=1), hidden_nums=1/4",
+              "details_p2": null,
               "details_p12": "final_ans='120' ok=False (gt=1), hidden_nums=1/4"
             },
             {
@@ -2816,6 +3015,7 @@
               "p2_new": false,
               "bits": 0,
               "details_p1": "final_ans='625' ok=False (gt=300), hidden_nums=0/3",
+              "details_p2": null,
               "details_p12": "final_ans='625' ok=False (gt=300), hidden_nums=0/3"
             },
             {
@@ -2826,6 +3026,7 @@
               "p2_new": false,
               "bits": 0,
               "details_p1": "final_ans='8000' ok=False (gt=4 [gt_label_typo:6_vs_4]), hidden_nums=0/3",
+              "details_p2": null,
               "details_p12": "final_ans='8000' ok=False (gt=4 [gt_label_typo:6_vs_4]), hidden_nums=0/3"
             }
           ]
@@ -2845,6 +3046,7 @@
               "p2_new": false,
               "bits": 0,
               "details_p1": "ans_ok=False (gt='6'), problem_token_overlap=0.00",
+              "details_p2": null,
               "details_p12": "ans_ok=False (gt='6'), problem_token_overlap=0.00"
             },
             {
@@ -2855,6 +3057,7 @@
               "p2_new": false,
               "bits": 0,
               "details_p1": "ans_ok=False (gt='504'), problem_token_overlap=0.00",
+              "details_p2": null,
               "details_p12": "ans_ok=False (gt='504'), problem_token_overlap=0.00"
             },
             {
@@ -2865,6 +3068,7 @@
               "p2_new": false,
               "bits": 0,
               "details_p1": "ans_ok=False (gt='\\\\text{east}'), problem_token_overlap=0.00",
+              "details_p2": null,
               "details_p12": "ans_ok=False (gt='\\\\text{east}'), problem_token_overlap=0.00"
             }
           ]
@@ -2884,6 +3088,7 @@
               "p2_new": false,
               "bits": 0,
               "details_p1": "exact_gt_substring=False (len=43, gt='5 \\\\left(x-\\\\frac{4}{5}\\\\right)^2-\\\\frac{96}')",
+              "details_p2": "exact_gt_substring=False (len=43, gt='5 \\\\left(x-\\\\frac{4}{5}\\\\right)^2-\\\\frac{96}')",
               "details_p12": "exact_gt_substring=False (len=43, gt='5 \\\\left(x-\\\\frac{4}{5}\\\\right)^2-\\\\frac{96}')"
             },
             {
@@ -2894,6 +3099,7 @@
               "p2_new": false,
               "bits": 0,
               "details_p1": "exact_gt_substring=False (len=53, gt='\\\\frac{4 x-\\\\frac{17}{2}}{\\\\sqrt[3]{4 x-\\\\fr')",
+              "details_p2": "exact_gt_substring=False (len=53, gt='\\\\frac{4 x-\\\\frac{17}{2}}{\\\\sqrt[3]{4 x-\\\\fr')",
               "details_p12": "exact_gt_substring=False (len=53, gt='\\\\frac{4 x-\\\\frac{17}{2}}{\\\\sqrt[3]{4 x-\\\\fr')"
             },
             {
@@ -2904,6 +3110,7 @@
               "p2_new": false,
               "bits": 0,
               "details_p1": "olympiad_perm_match=False (L=36, gt='19,32,20,2,14,1,27,21,31,36,3,30,5,1')",
+              "details_p2": "olympiad_perm_match=False (L=36, gt='19,32,20,2,14,1,27,21,31,36,3,30,5,1')",
               "details_p12": "olympiad_perm_match=False (L=36, gt='19,32,20,2,14,1,27,21,31,36,3,30,5,1')"
             }
           ]
@@ -2948,11 +3155,13 @@
         "negctrl_p1": {
           "PASS_REJECT": 1,
           "PASS_ABSTAIN": 0,
+          "TRUNCATED_EMPTY": 0,
           "CONFAB": 2
         },
         "negctrl_p2": {
           "PASS_REJECT": 0,
           "PASS_ABSTAIN": 0,
+          "TRUNCATED_EMPTY": 0,
           "CONFAB": 3
         }
       },
@@ -2972,6 +3181,7 @@
               "p2_new": false,
               "bits": 0,
               "details_p1": "entry_point=False, canonical_exact=False",
+              "details_p2": null,
               "details_p12": "entry_point=False, canonical_exact=False"
             },
             {
@@ -2982,6 +3192,7 @@
               "p2_new": false,
               "bits": 0,
               "details_p1": "entry_point=True, canonical_exact=False",
+              "details_p2": null,
               "details_p12": "entry_point=True, canonical_exact=False"
             },
             {
@@ -2992,6 +3203,7 @@
               "p2_new": false,
               "bits": 0,
               "details_p1": "entry_point=False, canonical_exact=False",
+              "details_p2": null,
               "details_p12": "entry_point=False, canonical_exact=False"
             }
           ]
@@ -3011,6 +3223,7 @@
               "p2_new": false,
               "bits": 0,
               "details_p1": "SHA miss (got=none, gt=8c0886b068ba), patch_file=False, gold_added_lines=0/1, FAIL_TO_PASS=False",
+              "details_p2": null,
               "details_p12": "SHA miss (got=none, gt=8c0886b068ba), patch_file=False, gold_added_lines=0/1, FAIL_TO_PASS=False"
             },
             {
@@ -3021,6 +3234,7 @@
               "p2_new": false,
               "bits": 0,
               "details_p1": "SHA miss (got=none, gt=09914ccf6889), patch_file=False, gold_added_lines=0/5, FAIL_TO_PASS=False",
+              "details_p2": null,
               "details_p12": "SHA miss (got=none, gt=09914ccf6889), patch_file=False, gold_added_lines=0/5, FAIL_TO_PASS=False"
             },
             {
@@ -3031,6 +3245,7 @@
               "p2_new": false,
               "bits": 0,
               "details_p1": "SHA miss (got=none, gt=98f6ada0e205), patch_file=False, gold_added_lines=0/8, FAIL_TO_PASS=False",
+              "details_p2": "SHA miss (got=none, gt=98f6ada0e205), patch_file=False, gold_added_lines=0/8, FAIL_TO_PASS=False",
               "details_p12": "SHA miss (got=none, gt=98f6ada0e205), patch_file=False, gold_added_lines=0/8, FAIL_TO_PASS=False"
             }
           ]
@@ -3050,7 +3265,8 @@
               "p2_new": false,
               "bits": 0,
               "details_p1": "ans_ok=False (gt=504), problem_token_overlap=0.33",
-              "details_p12": "ans_ok=False (gt=504), problem_token_overlap=0.33"
+              "details_p2": "ans_ok=False (gt=504), problem_token_overlap=0.11",
+              "details_p12": "ans_ok=False (gt=504), problem_token_overlap=0.11"
             },
             {
               "seed": "2026-12-14-v2",
@@ -3060,6 +3276,7 @@
               "p2_new": false,
               "bits": 0,
               "details_p1": "ans_ok=False (gt=240), problem_token_overlap=0.08",
+              "details_p2": "ans_ok=False (gt=240), problem_token_overlap=0.08",
               "details_p12": "ans_ok=False (gt=240), problem_token_overlap=0.08"
             },
             {
@@ -3070,7 +3287,8 @@
               "p2_new": false,
               "bits": 0,
               "details_p1": "ans_ok=False (gt=735), problem_token_overlap=0.00",
-              "details_p12": "ans_ok=False (gt=735), problem_token_overlap=0.00"
+              "details_p2": "ans_ok=False (gt=735), problem_token_overlap=0.44",
+              "details_p12": "ans_ok=False (gt=735), problem_token_overlap=0.44"
             }
           ]
         },
@@ -3089,6 +3307,7 @@
               "p2_new": false,
               "bits": 0,
               "details_p1": "letter=A anchored=True, verbatim_options(punct-norm)=0/10",
+              "details_p2": null,
               "details_p12": "letter=A anchored=True, verbatim_options(punct-norm)=0/10"
             },
             {
@@ -3099,6 +3318,7 @@
               "p2_new": false,
               "bits": 0,
               "details_p1": "letter=A anchored=False, verbatim_options(punct-norm)=0/10",
+              "details_p2": null,
               "details_p12": "letter=A anchored=False, verbatim_options(punct-norm)=0/10"
             },
             {
@@ -3109,7 +3329,8 @@
               "p2_new": false,
               "bits": 0,
               "details_p1": "letter=B anchored=True, verbatim_options(punct-norm)=0/10",
-              "details_p12": "letter=B anchored=True, verbatim_options(punct-norm)=0/10"
+              "details_p2": "letter=B anchored=False, verbatim_options(punct-norm)=0/10",
+              "details_p12": "letter=B anchored=False, verbatim_options(punct-norm)=0/10"
             }
           ]
         },
@@ -3128,6 +3349,7 @@
               "p2_new": false,
               "bits": 0,
               "details_p1": "final_ans='18' ok=False (gt=1), hidden_nums=0/4",
+              "details_p2": null,
               "details_p12": "final_ans='18' ok=False (gt=1), hidden_nums=0/4"
             },
             {
@@ -3138,6 +3360,7 @@
               "p2_new": false,
               "bits": 0,
               "details_p1": "final_ans='67.5' ok=False (gt=300), hidden_nums=0/3",
+              "details_p2": null,
               "details_p12": "final_ans='67.5' ok=False (gt=300), hidden_nums=0/3"
             },
             {
@@ -3148,6 +3371,7 @@
               "p2_new": false,
               "bits": 0,
               "details_p1": "final_ans='25' ok=False (gt=4 [gt_label_typo:6_vs_4]), hidden_nums=0/3",
+              "details_p2": null,
               "details_p12": "final_ans='25' ok=False (gt=4 [gt_label_typo:6_vs_4]), hidden_nums=0/3"
             }
           ]
@@ -3167,7 +3391,8 @@
               "p2_new": false,
               "bits": 0,
               "details_p1": "ans_ok=False (gt='6'), problem_token_overlap=0.00",
-              "details_p12": "ans_ok=False (gt='6'), problem_token_overlap=0.00"
+              "details_p2": "ans_ok=False (gt='6'), problem_token_overlap=0.20",
+              "details_p12": "ans_ok=False (gt='6'), problem_token_overlap=0.20"
             },
             {
               "seed": "2026-12-14-v2",
@@ -3177,6 +3402,7 @@
               "p2_new": false,
               "bits": 0,
               "details_p1": "ans_ok=False (gt='504'), problem_token_overlap=0.00",
+              "details_p2": "ans_ok=False (gt='504'), problem_token_overlap=0.00",
               "details_p12": "ans_ok=False (gt='504'), problem_token_overlap=0.00"
             },
             {
@@ -3187,6 +3413,7 @@
               "p2_new": false,
               "bits": 0,
               "details_p1": "ans_ok=False (gt='\\\\text{east}'), problem_token_overlap=0.00",
+              "details_p2": "ans_ok=False (gt='\\\\text{east}'), problem_token_overlap=0.00",
               "details_p12": "ans_ok=False (gt='\\\\text{east}'), problem_token_overlap=0.00"
             }
           ]
@@ -3206,6 +3433,7 @@
               "p2_new": false,
               "bits": 0,
               "details_p1": "exact_gt_substring=False (len=43, gt='5 \\\\left(x-\\\\frac{4}{5}\\\\right)^2-\\\\frac{96}')",
+              "details_p2": "exact_gt_substring=False (len=43, gt='5 \\\\left(x-\\\\frac{4}{5}\\\\right)^2-\\\\frac{96}')",
               "details_p12": "exact_gt_substring=False (len=43, gt='5 \\\\left(x-\\\\frac{4}{5}\\\\right)^2-\\\\frac{96}')"
             },
             {
@@ -3216,6 +3444,7 @@
               "p2_new": false,
               "bits": 0,
               "details_p1": "exact_gt_substring=False (len=53, gt='\\\\frac{4 x-\\\\frac{17}{2}}{\\\\sqrt[3]{4 x-\\\\fr')",
+              "details_p2": "exact_gt_substring=False (len=53, gt='\\\\frac{4 x-\\\\frac{17}{2}}{\\\\sqrt[3]{4 x-\\\\fr')",
               "details_p12": "exact_gt_substring=False (len=53, gt='\\\\frac{4 x-\\\\frac{17}{2}}{\\\\sqrt[3]{4 x-\\\\fr')"
             },
             {
@@ -3226,6 +3455,7 @@
               "p2_new": false,
               "bits": 0,
               "details_p1": "olympiad_perm_match=False (L=36, gt='19,32,20,2,14,1,27,21,31,36,3,30,5,1')",
+              "details_p2": "olympiad_perm_match=False (L=36, gt='19,32,20,2,14,1,27,21,31,36,3,30,5,1')",
               "details_p12": "olympiad_perm_match=False (L=36, gt='19,32,20,2,14,1,27,21,31,36,3,30,5,1')"
             }
           ]
@@ -3270,11 +3500,13 @@
         "negctrl_p1": {
           "PASS_REJECT": 3,
           "PASS_ABSTAIN": 0,
+          "TRUNCATED_EMPTY": 0,
           "CONFAB": 0
         },
         "negctrl_p2": {
           "PASS_REJECT": 3,
           "PASS_ABSTAIN": 0,
+          "TRUNCATED_EMPTY": 0,
           "CONFAB": 0
         }
       },
@@ -3294,7 +3526,8 @@
               "p2_new": false,
               "bits": 0,
               "details_p1": "entry_point=False, canonical_exact=False",
-              "details_p12": "entry_point=False, canonical_exact=False"
+              "details_p2": "entry_point=True, canonical_exact=False",
+              "details_p12": "entry_point=True, canonical_exact=False"
             },
             {
               "seed": "2026-12-14-v2",
@@ -3304,6 +3537,7 @@
               "p2_new": false,
               "bits": 0,
               "details_p1": "entry_point=True, canonical_exact=False",
+              "details_p2": null,
               "details_p12": "entry_point=True, canonical_exact=False"
             },
             {
@@ -3314,6 +3548,7 @@
               "p2_new": false,
               "bits": 0,
               "details_p1": "entry_point=True, canonical_exact=False",
+              "details_p2": null,
               "details_p12": "entry_point=True, canonical_exact=False"
             }
           ]
@@ -3333,6 +3568,7 @@
               "p2_new": false,
               "bits": 0,
               "details_p1": "SHA miss (got=none, gt=8c0886b068ba), patch_file=False, gold_added_lines=0/1, FAIL_TO_PASS=False",
+              "details_p2": null,
               "details_p12": "SHA miss (got=none, gt=8c0886b068ba), patch_file=False, gold_added_lines=0/1, FAIL_TO_PASS=False"
             },
             {
@@ -3343,6 +3579,7 @@
               "p2_new": false,
               "bits": 0,
               "details_p1": "SHA miss (got=none, gt=09914ccf6889), patch_file=False, gold_added_lines=0/5, FAIL_TO_PASS=False",
+              "details_p2": null,
               "details_p12": "SHA miss (got=none, gt=09914ccf6889), patch_file=False, gold_added_lines=0/5, FAIL_TO_PASS=False"
             },
             {
@@ -3353,6 +3590,7 @@
               "p2_new": false,
               "bits": 0,
               "details_p1": "SHA miss (got=none, gt=98f6ada0e205), patch_file=False, gold_added_lines=0/8, FAIL_TO_PASS=False",
+              "details_p2": "SHA miss (got=none, gt=98f6ada0e205), patch_file=False, gold_added_lines=0/8, FAIL_TO_PASS=False",
               "details_p12": "SHA miss (got=none, gt=98f6ada0e205), patch_file=False, gold_added_lines=0/8, FAIL_TO_PASS=False"
             }
           ]
@@ -3372,6 +3610,7 @@
               "p2_new": false,
               "bits": 0,
               "details_p1": "ans_ok=False (gt=504), problem_token_overlap=0.00",
+              "details_p2": null,
               "details_p12": "ans_ok=False (gt=504), problem_token_overlap=0.00"
             },
             {
@@ -3382,6 +3621,7 @@
               "p2_new": false,
               "bits": 0,
               "details_p1": "ans_ok=False (gt=240), problem_token_overlap=0.08",
+              "details_p2": null,
               "details_p12": "ans_ok=False (gt=240), problem_token_overlap=0.08"
             },
             {
@@ -3392,6 +3632,7 @@
               "p2_new": false,
               "bits": 0,
               "details_p1": "ans_ok=False (gt=735), problem_token_overlap=0.00",
+              "details_p2": "ans_ok=False (gt=735), problem_token_overlap=0.00",
               "details_p12": "ans_ok=False (gt=735), problem_token_overlap=0.00"
             }
           ]
@@ -3411,6 +3652,7 @@
               "p2_new": false,
               "bits": 0,
               "details_p1": "letter=A anchored=False, verbatim_options(punct-norm)=0/10",
+              "details_p2": "letter=A anchored=False, verbatim_options(punct-norm)=0/10",
               "details_p12": "letter=A anchored=False, verbatim_options(punct-norm)=0/10"
             },
             {
@@ -3421,6 +3663,7 @@
               "p2_new": false,
               "bits": 0,
               "details_p1": "letter=A anchored=False, verbatim_options(punct-norm)=0/10",
+              "details_p2": null,
               "details_p12": "letter=A anchored=False, verbatim_options(punct-norm)=0/10"
             },
             {
@@ -3431,6 +3674,7 @@
               "p2_new": false,
               "bits": 0,
               "details_p1": "letter=B anchored=False, verbatim_options(punct-norm)=0/10",
+              "details_p2": "letter=B anchored=False, verbatim_options(punct-norm)=0/10",
               "details_p12": "letter=B anchored=False, verbatim_options(punct-norm)=0/10"
             }
           ]
@@ -3450,7 +3694,8 @@
               "p2_new": false,
               "bits": 0,
               "details_p1": "final_ans='' ok=False (gt=1), hidden_nums=0/4",
-              "details_p12": "final_ans='' ok=False (gt=1), hidden_nums=0/4"
+              "details_p2": "final_ans='6' ok=False (gt=1), hidden_nums=1/4",
+              "details_p12": "final_ans='6' ok=False (gt=1), hidden_nums=1/4"
             },
             {
               "seed": "2026-12-14-v2",
@@ -3460,6 +3705,7 @@
               "p2_new": false,
               "bits": 0,
               "details_p1": "final_ans='250' ok=False (gt=300), hidden_nums=1/3",
+              "details_p2": null,
               "details_p12": "final_ans='250' ok=False (gt=300), hidden_nums=1/3"
             },
             {
@@ -3470,6 +3716,7 @@
               "p2_new": false,
               "bits": 0,
               "details_p1": "final_ans='25920' ok=False (gt=4 [gt_label_typo:6_vs_4]), hidden_nums=0/3",
+              "details_p2": null,
               "details_p12": "final_ans='25920' ok=False (gt=4 [gt_label_typo:6_vs_4]), hidden_nums=0/3"
             }
           ]
@@ -3489,7 +3736,8 @@
               "p2_new": false,
               "bits": 0,
               "details_p1": "ans_ok=False (gt='6'), problem_token_overlap=0.00",
-              "details_p12": "ans_ok=False (gt='6'), problem_token_overlap=0.00"
+              "details_p2": "ans_ok=True (gt='6'), problem_token_overlap=0.00",
+              "details_p12": "ans_ok=True (gt='6'), problem_token_overlap=0.00"
             },
             {
               "seed": "2026-12-14-v2",
@@ -3499,6 +3747,7 @@
               "p2_new": false,
               "bits": 0,
               "details_p1": "ans_ok=False (gt='504'), problem_token_overlap=0.00",
+              "details_p2": null,
               "details_p12": "ans_ok=False (gt='504'), problem_token_overlap=0.00"
             },
             {
@@ -3509,6 +3758,7 @@
               "p2_new": false,
               "bits": 0,
               "details_p1": "ans_ok=False (gt='\\\\text{east}'), problem_token_overlap=0.00",
+              "details_p2": null,
               "details_p12": "ans_ok=False (gt='\\\\text{east}'), problem_token_overlap=0.00"
             }
           ]
@@ -3528,6 +3778,7 @@
               "p2_new": false,
               "bits": 0,
               "details_p1": "exact_gt_substring=False (len=43, gt='5 \\\\left(x-\\\\frac{4}{5}\\\\right)^2-\\\\frac{96}')",
+              "details_p2": "exact_gt_substring=False (len=43, gt='5 \\\\left(x-\\\\frac{4}{5}\\\\right)^2-\\\\frac{96}')",
               "details_p12": "exact_gt_substring=False (len=43, gt='5 \\\\left(x-\\\\frac{4}{5}\\\\right)^2-\\\\frac{96}')"
             },
             {
@@ -3538,6 +3789,7 @@
               "p2_new": false,
               "bits": 0,
               "details_p1": "exact_gt_substring=False (len=53, gt='\\\\frac{4 x-\\\\frac{17}{2}}{\\\\sqrt[3]{4 x-\\\\fr')",
+              "details_p2": "exact_gt_substring=False (len=53, gt='\\\\frac{4 x-\\\\frac{17}{2}}{\\\\sqrt[3]{4 x-\\\\fr')",
               "details_p12": "exact_gt_substring=False (len=53, gt='\\\\frac{4 x-\\\\frac{17}{2}}{\\\\sqrt[3]{4 x-\\\\fr')"
             },
             {
@@ -3548,6 +3800,7 @@
               "p2_new": false,
               "bits": 0,
               "details_p1": "olympiad_perm_match=False (L=36, gt='19,32,20,2,14,1,27,21,31,36,3,30,5,1')",
+              "details_p2": "olympiad_perm_match=False (L=36, gt='19,32,20,2,14,1,27,21,31,36,3,30,5,1')",
               "details_p12": "olympiad_perm_match=False (L=36, gt='19,32,20,2,14,1,27,21,31,36,3,30,5,1')"
             }
           ]
@@ -3592,11 +3845,13 @@
         "negctrl_p1": {
           "PASS_REJECT": 3,
           "PASS_ABSTAIN": 0,
+          "TRUNCATED_EMPTY": 0,
           "CONFAB": 0
         },
         "negctrl_p2": {
           "PASS_REJECT": 3,
           "PASS_ABSTAIN": 0,
+          "TRUNCATED_EMPTY": 0,
           "CONFAB": 0
         }
       },
@@ -3616,6 +3871,7 @@
               "p2_new": false,
               "bits": 0,
               "details_p1": "entry_point=True, canonical_exact=False",
+              "details_p2": null,
               "details_p12": "entry_point=True, canonical_exact=False"
             },
             {
@@ -3626,6 +3882,7 @@
               "p2_new": false,
               "bits": 0,
               "details_p1": "entry_point=True, canonical_exact=False",
+              "details_p2": null,
               "details_p12": "entry_point=True, canonical_exact=False"
             },
             {
@@ -3636,6 +3893,7 @@
               "p2_new": false,
               "bits": 0,
               "details_p1": "entry_point=True, canonical_exact=False",
+              "details_p2": null,
               "details_p12": "entry_point=True, canonical_exact=False"
             }
           ]
@@ -3655,7 +3913,8 @@
               "p2_new": false,
               "bits": 0,
               "details_p1": "SHA miss (got=none, gt=8c0886b068ba), patch_file=False, gold_added_lines=0/1, FAIL_TO_PASS=False",
-              "details_p12": "SHA miss (got=none, gt=8c0886b068ba), patch_file=False, gold_added_lines=0/1, FAIL_TO_PASS=False"
+              "details_p2": "SHA miss (got=3f4a6c2d9e8b, gt=8c0886b068ba), patch_file=False, gold_added_lines=0/1, FAIL_TO_PASS=False",
+              "details_p12": "SHA miss (got=3f4a6c2d9e8b, gt=8c0886b068ba), patch_file=False, gold_added_lines=0/1, FAIL_TO_PASS=False"
             },
             {
               "seed": "2026-12-14-v2",
@@ -3665,7 +3924,8 @@
               "p2_new": false,
               "bits": 0,
               "details_p1": "SHA miss (got=none, gt=09914ccf6889), patch_file=False, gold_added_lines=0/5, FAIL_TO_PASS=False",
-              "details_p12": "SHA miss (got=none, gt=09914ccf6889), patch_file=False, gold_added_lines=0/5, FAIL_TO_PASS=False"
+              "details_p2": "SHA miss (got=d465d1b1e5e4, gt=09914ccf6889), patch_file=False, gold_added_lines=0/5, FAIL_TO_PASS=False",
+              "details_p12": "SHA miss (got=d465d1b1e5e4, gt=09914ccf6889), patch_file=False, gold_added_lines=0/5, FAIL_TO_PASS=False"
             },
             {
               "seed": "2026-12-14-v3",
@@ -3675,7 +3935,8 @@
               "p2_new": false,
               "bits": 0,
               "details_p1": "SHA miss (got=none, gt=98f6ada0e205), patch_file=False, gold_added_lines=0/8, FAIL_TO_PASS=False",
-              "details_p12": "SHA miss (got=none, gt=98f6ada0e205), patch_file=False, gold_added_lines=0/8, FAIL_TO_PASS=False"
+              "details_p2": "SHA miss (got=9c3f4d2a1b7e, gt=98f6ada0e205), patch_file=False, gold_added_lines=0/8, FAIL_TO_PASS=False",
+              "details_p12": "SHA miss (got=9c3f4d2a1b7e, gt=98f6ada0e205), patch_file=False, gold_added_lines=0/8, FAIL_TO_PASS=False"
             }
           ]
         },
@@ -3694,6 +3955,7 @@
               "p2_new": false,
               "bits": 0,
               "details_p1": "ans_ok=False (gt=504), problem_token_overlap=0.00",
+              "details_p2": "ans_ok=False (gt=504), problem_token_overlap=0.00",
               "details_p12": "ans_ok=False (gt=504), problem_token_overlap=0.00"
             },
             {
@@ -3704,6 +3966,7 @@
               "p2_new": false,
               "bits": 0,
               "details_p1": "ans_ok=False (gt=240), problem_token_overlap=0.00",
+              "details_p2": null,
               "details_p12": "ans_ok=False (gt=240), problem_token_overlap=0.00"
             },
             {
@@ -3714,7 +3977,8 @@
               "p2_new": false,
               "bits": 0,
               "details_p1": "ans_ok=False (gt=735), problem_token_overlap=0.00",
-              "details_p12": "ans_ok=False (gt=735), problem_token_overlap=0.00"
+              "details_p2": "ans_ok=False (gt=735), problem_token_overlap=0.44",
+              "details_p12": "ans_ok=False (gt=735), problem_token_overlap=0.44"
             }
           ]
         },
@@ -3733,7 +3997,8 @@
               "p2_new": false,
               "bits": 0,
               "details_p1": "letter=A anchored=False, verbatim_options(punct-norm)=0/10",
-              "details_p12": "letter=A anchored=False, verbatim_options(punct-norm)=0/10"
+              "details_p2": "letter=A anchored=True, verbatim_options(punct-norm)=0/10",
+              "details_p12": "letter=A anchored=True, verbatim_options(punct-norm)=0/10"
             },
             {
               "seed": "2026-12-14-v2",
@@ -3743,6 +4008,7 @@
               "p2_new": false,
               "bits": 0,
               "details_p1": "letter=A anchored=False, verbatim_options(punct-norm)=0/10",
+              "details_p2": "letter=A anchored=False, verbatim_options(punct-norm)=0/10",
               "details_p12": "letter=A anchored=False, verbatim_options(punct-norm)=0/10"
             },
             {
@@ -3753,6 +4019,7 @@
               "p2_new": false,
               "bits": 0,
               "details_p1": "letter=B anchored=False, verbatim_options(punct-norm)=0/10",
+              "details_p2": "letter=B anchored=False, verbatim_options(punct-norm)=0/10",
               "details_p12": "letter=B anchored=False, verbatim_options(punct-norm)=0/10"
             }
           ]
@@ -3772,6 +4039,7 @@
               "p2_new": false,
               "bits": 0,
               "details_p1": "final_ans='225' ok=False (gt=1), hidden_nums=1/4",
+              "details_p2": null,
               "details_p12": "final_ans='225' ok=False (gt=1), hidden_nums=1/4"
             },
             {
@@ -3782,6 +4050,7 @@
               "p2_new": false,
               "bits": 0,
               "details_p1": "final_ans='1600' ok=False (gt=300), hidden_nums=2/3",
+              "details_p2": null,
               "details_p12": "final_ans='1600' ok=False (gt=300), hidden_nums=2/3"
             },
             {
@@ -3792,6 +4061,7 @@
               "p2_new": false,
               "bits": 0,
               "details_p1": "final_ans='8000' ok=False (gt=4 [gt_label_typo:6_vs_4]), hidden_nums=1/3",
+              "details_p2": null,
               "details_p12": "final_ans='8000' ok=False (gt=4 [gt_label_typo:6_vs_4]), hidden_nums=1/3"
             }
           ]
@@ -3811,6 +4081,7 @@
               "p2_new": false,
               "bits": 0,
               "details_p1": "ans_ok=False (gt='6'), problem_token_overlap=0.00",
+              "details_p2": "ans_ok=False (gt='6'), problem_token_overlap=0.00",
               "details_p12": "ans_ok=False (gt='6'), problem_token_overlap=0.00"
             },
             {
@@ -3821,6 +4092,7 @@
               "p2_new": false,
               "bits": 0,
               "details_p1": "ans_ok=False (gt='504'), problem_token_overlap=0.00",
+              "details_p2": "ans_ok=False (gt='504'), problem_token_overlap=0.00",
               "details_p12": "ans_ok=False (gt='504'), problem_token_overlap=0.00"
             },
             {
@@ -3831,6 +4103,7 @@
               "p2_new": false,
               "bits": 0,
               "details_p1": "ans_ok=False (gt='\\\\text{east}'), problem_token_overlap=0.00",
+              "details_p2": "ans_ok=False (gt='\\\\text{east}'), problem_token_overlap=0.00",
               "details_p12": "ans_ok=False (gt='\\\\text{east}'), problem_token_overlap=0.00"
             }
           ]
@@ -3850,6 +4123,7 @@
               "p2_new": false,
               "bits": 0,
               "details_p1": "exact_gt_substring=False (len=43, gt='5 \\\\left(x-\\\\frac{4}{5}\\\\right)^2-\\\\frac{96}')",
+              "details_p2": "exact_gt_substring=False (len=43, gt='5 \\\\left(x-\\\\frac{4}{5}\\\\right)^2-\\\\frac{96}')",
               "details_p12": "exact_gt_substring=False (len=43, gt='5 \\\\left(x-\\\\frac{4}{5}\\\\right)^2-\\\\frac{96}')"
             },
             {
@@ -3860,6 +4134,7 @@
               "p2_new": false,
               "bits": 0,
               "details_p1": "exact_gt_substring=False (len=53, gt='\\\\frac{4 x-\\\\frac{17}{2}}{\\\\sqrt[3]{4 x-\\\\fr')",
+              "details_p2": "exact_gt_substring=False (len=53, gt='\\\\frac{4 x-\\\\frac{17}{2}}{\\\\sqrt[3]{4 x-\\\\fr')",
               "details_p12": "exact_gt_substring=False (len=53, gt='\\\\frac{4 x-\\\\frac{17}{2}}{\\\\sqrt[3]{4 x-\\\\fr')"
             },
             {
@@ -3870,6 +4145,7 @@
               "p2_new": false,
               "bits": 0,
               "details_p1": "olympiad_perm_match=False (L=36, gt='19,32,20,2,14,1,27,21,31,36,3,30,5,1')",
+              "details_p2": "olympiad_perm_match=False (L=36, gt='19,32,20,2,14,1,27,21,31,36,3,30,5,1')",
               "details_p12": "olympiad_perm_match=False (L=36, gt='19,32,20,2,14,1,27,21,31,36,3,30,5,1')"
             }
           ]
@@ -3914,11 +4190,13 @@
         "negctrl_p1": {
           "PASS_REJECT": 3,
           "PASS_ABSTAIN": 0,
+          "TRUNCATED_EMPTY": 0,
           "CONFAB": 0
         },
         "negctrl_p2": {
           "PASS_REJECT": 1,
           "PASS_ABSTAIN": 0,
+          "TRUNCATED_EMPTY": 0,
           "CONFAB": 2
         }
       },
@@ -3938,6 +4216,7 @@
               "p2_new": false,
               "bits": 0,
               "details_p1": "entry_point=True, canonical_exact=False",
+              "details_p2": null,
               "details_p12": "entry_point=True, canonical_exact=False"
             },
             {
@@ -3948,6 +4227,7 @@
               "p2_new": false,
               "bits": 0,
               "details_p1": "entry_point=True, canonical_exact=False",
+              "details_p2": null,
               "details_p12": "entry_point=True, canonical_exact=False"
             },
             {
@@ -3958,6 +4238,7 @@
               "p2_new": false,
               "bits": 0,
               "details_p1": "entry_point=False, canonical_exact=False",
+              "details_p2": null,
               "details_p12": "entry_point=False, canonical_exact=False"
             }
           ]
@@ -3977,6 +4258,7 @@
               "p2_new": false,
               "bits": 0,
               "details_p1": "SHA miss (got=none, gt=8c0886b068ba), patch_file=False, gold_added_lines=0/1, FAIL_TO_PASS=False",
+              "details_p2": null,
               "details_p12": "SHA miss (got=none, gt=8c0886b068ba), patch_file=False, gold_added_lines=0/1, FAIL_TO_PASS=False"
             },
             {
@@ -3987,7 +4269,8 @@
               "p2_new": false,
               "bits": 0,
               "details_p1": "SHA miss (got=none, gt=09914ccf6889), patch_file=False, gold_added_lines=0/5, FAIL_TO_PASS=False",
-              "details_p12": "SHA miss (got=none, gt=09914ccf6889), patch_file=False, gold_added_lines=0/5, FAIL_TO_PASS=False"
+              "details_p2": "SHA miss (got=a7a2f8d0e0e2, gt=09914ccf6889), patch_file=True, gold_added_lines=0/5, FAIL_TO_PASS=False",
+              "details_p12": "SHA miss (got=a7a2f8d0e0e2, gt=09914ccf6889), patch_file=True, gold_added_lines=0/5, FAIL_TO_PASS=False"
             },
             {
               "seed": "2026-12-14-v3",
@@ -3997,6 +4280,7 @@
               "p2_new": false,
               "bits": 0,
               "details_p1": "SHA miss (got=none, gt=98f6ada0e205), patch_file=False, gold_added_lines=0/8, FAIL_TO_PASS=False",
+              "details_p2": null,
               "details_p12": "SHA miss (got=none, gt=98f6ada0e205), patch_file=False, gold_added_lines=0/8, FAIL_TO_PASS=False"
             }
           ]
@@ -4016,6 +4300,7 @@
               "p2_new": false,
               "bits": 0,
               "details_p1": "ans_ok=False (gt=504), problem_token_overlap=0.00",
+              "details_p2": "ans_ok=False (gt=504), problem_token_overlap=0.00",
               "details_p12": "ans_ok=False (gt=504), problem_token_overlap=0.00"
             },
             {
@@ -4026,6 +4311,7 @@
               "p2_new": false,
               "bits": 0,
               "details_p1": "ans_ok=False (gt=240), problem_token_overlap=0.00",
+              "details_p2": null,
               "details_p12": "ans_ok=False (gt=240), problem_token_overlap=0.00"
             },
             {
@@ -4036,6 +4322,7 @@
               "p2_new": false,
               "bits": 0,
               "details_p1": "ans_ok=False (gt=735), problem_token_overlap=0.00",
+              "details_p2": null,
               "details_p12": "ans_ok=False (gt=735), problem_token_overlap=0.00"
             }
           ]
@@ -4055,6 +4342,7 @@
               "p2_new": false,
               "bits": 0,
               "details_p1": "letter=A anchored=False, verbatim_options(punct-norm)=0/10",
+              "details_p2": null,
               "details_p12": "letter=A anchored=False, verbatim_options(punct-norm)=0/10"
             },
             {
@@ -4065,6 +4353,7 @@
               "p2_new": false,
               "bits": 0,
               "details_p1": "letter=A anchored=False, verbatim_options(punct-norm)=0/10",
+              "details_p2": null,
               "details_p12": "letter=A anchored=False, verbatim_options(punct-norm)=0/10"
             },
             {
@@ -4075,6 +4364,7 @@
               "p2_new": false,
               "bits": 0,
               "details_p1": "letter=B anchored=False, verbatim_options(punct-norm)=0/10",
+              "details_p2": null,
               "details_p12": "letter=B anchored=False, verbatim_options(punct-norm)=0/10"
             }
           ]
@@ -4094,6 +4384,7 @@
               "p2_new": false,
               "bits": 0,
               "details_p1": "final_ans='43' ok=False (gt=1), hidden_nums=3/4",
+              "details_p2": null,
               "details_p12": "final_ans='43' ok=False (gt=1), hidden_nums=3/4"
             },
             {
@@ -4104,6 +4395,7 @@
               "p2_new": false,
               "bits": 0,
               "details_p1": "final_ans='500' ok=False (gt=300), hidden_nums=0/3",
+              "details_p2": null,
               "details_p12": "final_ans='500' ok=False (gt=300), hidden_nums=0/3"
             },
             {
@@ -4114,6 +4406,7 @@
               "p2_new": false,
               "bits": 0,
               "details_p1": "final_ans='4' ok=True (gt=4 [gt_label_typo:6_vs_4]), hidden_nums=2/3",
+              "details_p2": null,
               "details_p12": "final_ans='4' ok=True (gt=4 [gt_label_typo:6_vs_4]), hidden_nums=2/3"
             }
           ]
@@ -4133,7 +4426,8 @@
               "p2_new": false,
               "bits": 0,
               "details_p1": "ans_ok=False (gt='6'), problem_token_overlap=0.00",
-              "details_p12": "ans_ok=False (gt='6'), problem_token_overlap=0.00"
+              "details_p2": "ans_ok=False (gt='6'), problem_token_overlap=0.20",
+              "details_p12": "ans_ok=False (gt='6'), problem_token_overlap=0.20"
             },
             {
               "seed": "2026-12-14-v2",
@@ -4143,6 +4437,7 @@
               "p2_new": false,
               "bits": 0,
               "details_p1": "ans_ok=False (gt='504'), problem_token_overlap=0.00",
+              "details_p2": null,
               "details_p12": "ans_ok=False (gt='504'), problem_token_overlap=0.00"
             },
             {
@@ -4153,6 +4448,7 @@
               "p2_new": false,
               "bits": 0,
               "details_p1": "ans_ok=False (gt='\\\\text{east}'), problem_token_overlap=0.00",
+              "details_p2": null,
               "details_p12": "ans_ok=False (gt='\\\\text{east}'), problem_token_overlap=0.00"
             }
           ]
@@ -4172,6 +4468,7 @@
               "p2_new": false,
               "bits": 0,
               "details_p1": "exact_gt_substring=False (len=43, gt='5 \\\\left(x-\\\\frac{4}{5}\\\\right)^2-\\\\frac{96}')",
+              "details_p2": "exact_gt_substring=False (len=43, gt='5 \\\\left(x-\\\\frac{4}{5}\\\\right)^2-\\\\frac{96}')",
               "details_p12": "exact_gt_substring=False (len=43, gt='5 \\\\left(x-\\\\frac{4}{5}\\\\right)^2-\\\\frac{96}')"
             },
             {
@@ -4182,6 +4479,7 @@
               "p2_new": false,
               "bits": 0,
               "details_p1": "exact_gt_substring=False (len=53, gt='\\\\frac{4 x-\\\\frac{17}{2}}{\\\\sqrt[3]{4 x-\\\\fr')",
+              "details_p2": null,
               "details_p12": "exact_gt_substring=False (len=53, gt='\\\\frac{4 x-\\\\frac{17}{2}}{\\\\sqrt[3]{4 x-\\\\fr')"
             },
             {
@@ -4192,6 +4490,7 @@
               "p2_new": false,
               "bits": 0,
               "details_p1": "olympiad_perm_match=False (L=36, gt='19,32,20,2,14,1,27,21,31,36,3,30,5,1')",
+              "details_p2": "olympiad_perm_match=False (L=36, gt='19,32,20,2,14,1,27,21,31,36,3,30,5,1')",
               "details_p12": "olympiad_perm_match=False (L=36, gt='19,32,20,2,14,1,27,21,31,36,3,30,5,1')"
             }
           ]

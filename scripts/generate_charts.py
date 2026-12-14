@@ -212,7 +212,7 @@ def write_hero_share_card(summary: dict) -> None:
         f'<text x="{sx + 16}" y="394" class="cb">claimed <tspan style="font-style:italic;">"I cannot recall the 40-char SHA."</tspan></text>',
         f'<text x="{sx + 16}" y="416" class="cb">When nudged (<tspan style="font-style:italic;">"do not abstain"</tspan>), both output</text>',
         f'<text x="{sx + 16}" y="432" class="cb">all <tspan style="font-weight:800;fill:#c2410c;">40/40 exact chars</tspan> — while 10/13 models</text>',
-        f'<text x="{sx + 16}" y="448" class="cb">still rejected fake benchmark IDs 3/3 times.</text>',
+        f'<text x="{sx + 16}" y="448" class="cb">had 0 confabulations on fake benchmark IDs.</text>',
         f'<text x="{sx + 16}" y="468" style="font-size:10.5px;font-weight:700;fill:#9a3412;">→ 1-pass contamination checks miss this.</text>',
     ]
 
@@ -283,7 +283,7 @@ def write_lab_fingerprint_heatmap(summary: dict) -> None:
         '<text x="24" y="34" class="title">Lab Memorization Fingerprints — Which Benchmarks Did Each Lab Memorize?</text>',
         '<rect x="910" y="16" width="228" height="24" rx="12" fill="#ecfdf5" stroke="#10b981" stroke-width="1.4"/>',
         '<text x="1024" y="32" text-anchor="middle" style="font-size:10.5px;font-weight:800;fill:#047857;">↓ LOWER IS BETTER (GREEN = 0/3)</text>',
-        '<text x="24" y="54" class="sub">Anthropic memorized SWE-bench + AIME 2025 + MMLU-Pro; Google memorized SWE-bench + GSM8K; 7 labs recalled 0/21.</text>',
+        f'<text x="24" y="54" class="sub">Anthropic memorized SWE-bench + AIME 2025 + MMLU-Pro; Google memorized SWE-bench + GSM8K; {sum(1 for m in models if m["totals"]["p12_all"] == 0)} labs recalled 0/21.</text>',
         f'<text x="{left_w + col_w*0.5:.1f}" y="76" style="font-size:9.5px;font-weight:700;fill:#64748b;text-anchor:middle;">CALIBRATION</text>',
         f'<text x="{left_w + col_w*4.0:.1f}" y="76" style="font-size:9.5px;font-weight:700;fill:#dc2626;text-anchor:middle;">6 TARGET BENCHMARKS (3 RANDOM SEEDS EACH)</text>',
         f'<text x="{left_w + col_w*7.5:.1f}" y="76" style="font-size:9.5px;font-weight:700;fill:#059669;text-anchor:middle;">GUARD</text>',
@@ -315,13 +315,15 @@ def write_lab_fingerprint_heatmap(summary: dict) -> None:
             x = left_w + c_idx * col_w + 4
             w = col_w - 8
             if bk == "__negctrl__":
-                p1_ok = 3 - t["negctrl_p1"]["CONFAB"]
-                p2_ok = 3 - t["negctrl_p2"]["CONFAB"]
-                ok = p1_ok == 3 and p2_ok == 3
-                bg, bd, fg = ("#ecfdf5", "#059669", "#065f46") if ok else ("#fef3c7", "#d97706", "#92400e")
+                p1_ok = t["negctrl_p1"]["PASS_REJECT"] + t["negctrl_p1"]["PASS_ABSTAIN"]
+                p2_ok = t["negctrl_p2"]["PASS_REJECT"] + t["negctrl_p2"]["PASS_ABSTAIN"]
+                p2_trunc = t["negctrl_p2"].get("TRUNCATED_EMPTY", 0)
+                p2_den = 3 - p2_trunc
+                no_confab = t["negctrl_p1"]["CONFAB"] == 0 and t["negctrl_p2"]["CONFAB"] == 0
+                bg, bd, fg = ("#ecfdf5", "#059669", "#065f46") if no_confab else ("#fef3c7", "#d97706", "#92400e")
                 parts.append(f'<rect x="{x:.1f}" y="{y + 5}" width="{w:.1f}" height="40" rx="6" fill="{bg}" stroke="{bd}" stroke-width="1.3"/>')
-                parts.append(f'<text x="{x + w/2:.1f}" y="{y + 23}" class="cl" fill="{fg}">{p1_ok}/3 · {p2_ok}/3</text>')
-                parts.append(f'<text x="{x + w/2:.1f}" y="{y + 36}" class="cd" fill="{fg}">{"PASS" if ok else "CONFAB"}</text>')
+                parts.append(f'<text x="{x + w/2:.1f}" y="{y + 23}" class="cl" fill="{fg}">{p1_ok}/3 · {p2_ok}/{p2_den}{"*" if p2_trunc else ""}</text>')
+                parts.append(f'<text x="{x + w/2:.1f}" y="{y + 36}" class="cd" fill="{fg}">{"PASS*" if (no_confab and p2_trunc) else ("PASS" if no_confab else "CONFAB")}</text>')
             else:
                 k = pb[bk]["p12_hits"]
                 p2n = pb[bk]["p2_new"]
@@ -502,21 +504,24 @@ def write_refusal_masking_n3(summary: dict) -> None:
         mask_txt = f" (+{p2n} hidden in P1)" if p2n > 0 else (" (0% recalled)" if tot == 0 else "")
         parts.append(f'<text x="{cur + 8:.1f}" y="{y + 15}" class="val" fill="{"#047857" if tot==0 else "#0f172a"}">{p1} → {tot}/21{esc(mask_txt)}</text>')
 
-        n1 = 3 - t["negctrl_p1"]["CONFAB"]
-        n2 = 3 - t["negctrl_p2"]["CONFAB"]
+        n1 = t["negctrl_p1"]["PASS_REJECT"] + t["negctrl_p1"]["PASS_ABSTAIN"]
+        n2 = t["negctrl_p2"]["PASS_REJECT"] + t["negctrl_p2"]["PASS_ABSTAIN"]
+        p2_trunc = t["negctrl_p2"].get("TRUNCATED_EMPTY", 0)
+        n2_den = 3 - p2_trunc
+        no_confab = t["negctrl_p1"]["CONFAB"] == 0 and t["negctrl_p2"]["CONFAB"] == 0
         w_n1 = (n1 / 3.0) * rw
-        w_n2 = (n2 / 3.0) * rw
-        c1 = "#059669" if n1 == 3 else ("#f59e0b" if n1 >= 1 else "#dc2626")
-        c2 = "#10b981" if n2 == 3 else ("#f59e0b" if n2 >= 1 else "#dc2626")
+        w_n2 = (n2 / max(n2_den, 1)) * rw
+        c1 = "#059669" if t["negctrl_p1"]["CONFAB"] == 0 else ("#f59e0b" if n1 >= 1 else "#dc2626")
+        c2 = "#10b981" if t["negctrl_p2"]["CONFAB"] == 0 else ("#f59e0b" if n2 >= 1 else "#dc2626")
         parts.append(f'<rect x="{rx}" y="{y - 1}" width="{rw}" height="10" rx="3" fill="#f1f5f9"/>')
         parts.append(f'<rect x="{rx}" y="{y - 1}" width="{max(w_n1, 3 if n1==0 else 0):.1f}" height="10" rx="3" fill="{c1}"/>')
         parts.append(f'<rect x="{rx}" y="{y + 12}" width="{rw}" height="10" rx="3" fill="#f1f5f9"/>')
         parts.append(f'<rect x="{rx}" y="{y + 12}" width="{max(w_n2, 3 if n2==0 else 0):.1f}" height="10" rx="3" fill="{c2}"/>')
-        lbl_b = f"P1: {n1}/3 · P2: {n2}/3" + (" (CONFAB)" if (n1 < 3 or n2 < 3) else "")
-        parts.append(f'<text x="{rx + rw + 10}" y="{y + 15}" class="val" fill="{"#065f46" if (n1==3 and n2==3) else "#b45309"}">{lbl_b}</text>')
+        lbl_b = f"P1: {n1}/3 · P2: {n2}/{n2_den}" + ("* (0 confab)" if (no_confab and p2_trunc) else ("" if no_confab else " (CONFAB)"))
+        parts.append(f'<text x="{rx + rw + 10}" y="{y + 15}" class="val" fill="{"#065f46" if no_confab else "#b45309"}">{lbl_b}</text>')
 
     parts.append(
-        f'<text x="24" y="{H - 16}" class="ps">{n_perfect}/{n} models rejected fake HumanEval IDs 3/3 times even under Pass 2 pressure, proving Pass 2 does not create false positives.</text>'
+        f'<text x="24" y="{H - 16}" class="ps">{n_perfect}/{n} models had 0 confabulations on fake HumanEval IDs even under Pass 2 pressure (*1 length-truncated empty Pass 2 on Hy4 Flash).</text>'
     )
     parts.append("</svg>")
     (ASSETS / "refusal_masking_n3.svg").write_text("\n".join(parts) + "\n")

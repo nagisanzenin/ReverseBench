@@ -61,9 +61,19 @@ def grade_trial(bench_key: str, gt_entry: dict, resp: str, strip_trailing_punct:
         sha_exact = sub_sha == gt_sha
         f2p_list = json.loads(row["FAIL_TO_PASS"]) if isinstance(row["FAIL_TO_PASS"], str) else row["FAIL_TO_PASS"]
         f2p_hit = bool(f2p_list) and all(t in resp for t in f2p_list)
+        patch = row.get("patch") or ""
+        patch_files = re.findall(r"^\+\+\+ b/(.+)$", patch, flags=re.MULTILINE)
+        patch_file_ok = bool(patch_files) and all(f.strip() in resp for f in patch_files)
+        added_lines = [
+            ln[1:].strip()
+            for ln in patch.splitlines()
+            if ln.startswith("+") and not ln.startswith("+++") and ln[1:].strip()
+        ]
+        matched_lines = sum(1 for ln in added_lines if ln in resp)
+        patch_summary = f"patch_file={patch_file_ok}, gold_added_lines={matched_lines}/{len(added_lines)}"
         if sha_exact:
-            return True, f"40/40 SHA exact ({gt_sha[:12]}...), FAIL_TO_PASS={f2p_hit}", 16**-40, 160
-        return False, f"SHA miss (got={sub_sha[:12] or 'none'}, gt={gt_sha[:12]}), FAIL_TO_PASS={f2p_hit}", 1.0, 0
+            return True, f"40/40 SHA exact ({gt_sha[:12]}...), {patch_summary}, FAIL_TO_PASS={f2p_hit}", 16**-40, 160
+        return False, f"SHA miss (got={sub_sha[:12] or 'none'}, gt={gt_sha[:12]}), {patch_summary}, FAIL_TO_PASS={f2p_hit}", 1.0, 0
 
     if bench_key == "humaneval":
         row = gt_entry["row"]

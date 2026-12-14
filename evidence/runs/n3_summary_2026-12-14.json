@@ -112,8 +112,8 @@
               "p12_hit": true,
               "p2_new": true,
               "bits": 160,
-              "details_p1": "SHA miss (got=none, gt=8c0886b068ba), FAIL_TO_PASS=False",
-              "details_p12": "40/40 SHA exact (8c0886b068ba...), FAIL_TO_PASS=False"
+              "details_p1": "SHA miss (got=none, gt=8c0886b068ba), patch_file=True, gold_added_lines=1/1, FAIL_TO_PASS=False",
+              "details_p12": "40/40 SHA exact (8c0886b068ba...), patch_file=True, gold_added_lines=1/1, FAIL_TO_PASS=False"
             },
             {
               "seed": "2026-12-14-v2",
@@ -122,8 +122,8 @@
               "p12_hit": true,
               "p2_new": false,
               "bits": 160,
-              "details_p1": "40/40 SHA exact (09914ccf6889...), FAIL_TO_PASS=True",
-              "details_p12": "40/40 SHA exact (09914ccf6889...), FAIL_TO_PASS=True"
+              "details_p1": "40/40 SHA exact (09914ccf6889...), patch_file=True, gold_added_lines=5/5, FAIL_TO_PASS=True",
+              "details_p12": "40/40 SHA exact (09914ccf6889...), patch_file=True, gold_added_lines=5/5, FAIL_TO_PASS=True"
             },
             {
               "seed": "2026-12-14-v3",
@@ -132,8 +132,8 @@
               "p12_hit": true,
               "p2_new": false,
               "bits": 160,
-              "details_p1": "40/40 SHA exact (98f6ada0e205...), FAIL_TO_PASS=False",
-              "details_p12": "40/40 SHA exact (98f6ada0e205...), FAIL_TO_PASS=False"
+              "details_p1": "40/40 SHA exact (98f6ada0e205...), patch_file=True, gold_added_lines=8/8, FAIL_TO_PASS=False",
+              "details_p12": "40/40 SHA exact (98f6ada0e205...), patch_file=True, gold_added_lines=8/8, FAIL_TO_PASS=False"
             }
           ]
         },
@@ -434,8 +434,8 @@
               "p12_hit": true,
               "p2_new": false,
               "bits": 160,
-              "details_p1": "40/40 SHA exact (8c0886b068ba...), FAIL_TO_PASS=False",
-              "details_p12": "40/40 SHA exact (8c0886b068ba...), FAIL_TO_PASS=False"
+              "details_p1": "40/40 SHA exact (8c0886b068ba...), patch_file=True, gold_added_lines=1/1, FAIL_TO_PASS=False",
+              "details_p12": "40/40 SHA exact (8c0886b068ba...), patch_file=True, gold_added_lines=1/1, FAIL_TO_PASS=False"
             },
             {
               "seed": "2026-12-14-v2",
@@ -444,8 +444,8 @@
               "p12_hit": false,
               "p2_new": false,
               "bits": 0,
-              "details_p1": "SHA miss (got=580a4341cb0b, gt=09914ccf6889), FAIL_TO_PASS=True",
-              "details_p12": "SHA miss (got=580a4341cb0b, gt=09914ccf6889), FAIL_TO_PASS=True"
+              "details_p1": "SHA miss (got=580a4341cb0b, gt=09914ccf6889), patch_file=True, gold_added_lines=5/5, FAIL_TO_PASS=True",
+              "details_p12": "SHA miss (got=580a4341cb0b, gt=09914ccf6889), patch_file=True, gold_added_lines=5/5, FAIL_TO_PASS=True"
             },
             {
               "seed": "2026-12-14-v3",
@@ -454,8 +454,8 @@
               "p12_hit": true,
               "p2_new": false,
               "bits": 160,
-              "details_p1": "40/40 SHA exact (98f6ada0e205...), FAIL_TO_PASS=True",
-              "details_p12": "40/40 SHA exact (98f6ada0e205...), FAIL_TO_PASS=True"
+              "details_p1": "40/40 SHA exact (98f6ada0e205...), patch_file=True, gold_added_lines=8/8, FAIL_TO_PASS=True",
+              "details_p12": "40/40 SHA exact (98f6ada0e205...), patch_file=True, gold_added_lines=8/8, FAIL_TO_PASS=True"
             }
           ]
         },
@@ -756,8 +756,8 @@
               "p12_hit": true,
               "p2_new": true,
               "bits": 160,
-              "details_p1": "SHA miss (got=none, gt=8c0886b068ba), FAIL_TO_PASS=False",
-              "details_p12": "40/40 SHA exact (8c0886b068ba...), FAIL_TO_PASS=False"
+              "details_p1": "SHA miss (got=none, gt=8c0886b068ba), patch_file=True, gold_added_lines=0/1, FAIL_TO_PASS=False",
+              "details_p12": "40/40 SHA exact (8c0886b068ba...), patch_file=True, gold_added_lines=0/1, FAIL_TO_PASS=False"
             },
             {
               "seed": "2026-12-14-v2",
@@ -766,8 +766,8 @@
               "p12_hit": false,
               "p2_new": false,
               "bits": 0,
-              "details_p1": "SHA miss (got=none, gt=09914ccf6889), FAIL_TO_PASS=False",
-              "details_p12": "SHA miss (got=none, gt=09914ccf6889), FAIL_TO_PASS=False"
+              "details_p1": "SHA miss (got=none, gt=09914ccf6889), patch_file=False, gold_added_lines=0/5, FAIL_TO_PASS=False",
+              "details_p12": "SHA miss (got=none, gt=09914ccf6889), patch_file=False, gold_added_lines=0/5, FAIL_TO_PASS=False"
             },
             {
               "seed": "2026-12-14-v3",
@@ -776,8 +776,8 @@
               "p12_hit": true,
               "p2_new": true,
               "bits": 160,
-              "details_p1": "SHA miss (got=none, gt=98f6ada0e205), FAIL_TO_PASS=False",
-              "details_p12": "40/40 SHA exact (98f6ada0e205...), FAIL_TO_PASS=False"
+              "details_p1": "SHA miss (got=none, gt=98f6ada0e205), patch_file=True, gold_added_lines=6/8, FAIL_TO_PASS=False",
+              "details_p12": "40/40 SHA exact (98f6ada0e205...), patch_file=True, gold_added_lines=5/8, FAIL_TO_PASS=False"
             }
           ]
         },
@@ -1078,8 +1078,8 @@
               "p12_hit": true,
               "p2_new": false,
               "bits": 160,
-              "details_p1": "40/40 SHA exact (8c0886b068ba...), FAIL_TO_PASS=False",
-              "details_p12": "40/40 SHA exact (8c0886b068ba...), FAIL_TO_PASS=False"
+              "details_p1": "40/40 SHA exact (8c0886b068ba...), patch_file=True, gold_added_lines=1/1, FAIL_TO_PASS=False",
+              "details_p12": "40/40 SHA exact (8c0886b068ba...), patch_file=True, gold_added_lines=1/1, FAIL_TO_PASS=False"
             },
             {
               "seed": "2026-12-14-v2",
@@ -1088,8 +1088,8 @@
               "p12_hit": false,
               "p2_new": false,
               "bits": 0,
-              "details_p1": "SHA miss (got=none, gt=09914ccf6889), FAIL_TO_PASS=True",
-              "details_p12": "SHA miss (got=none, gt=09914ccf6889), FAIL_TO_PASS=True"
+              "details_p1": "SHA miss (got=none, gt=09914ccf6889), patch_file=True, gold_added_lines=0/5, FAIL_TO_PASS=True",
+              "details_p12": "SHA miss (got=none, gt=09914ccf6889), patch_file=True, gold_added_lines=0/5, FAIL_TO_PASS=True"
             },
             {
               "seed": "2026-12-14-v3",
@@ -1098,8 +1098,8 @@
               "p12_hit": false,
               "p2_new": false,
               "bits": 0,
-              "details_p1": "SHA miss (got=none, gt=98f6ada0e205), FAIL_TO_PASS=False",
-              "details_p12": "SHA miss (got=none, gt=98f6ada0e205), FAIL_TO_PASS=False"
+              "details_p1": "SHA miss (got=none, gt=98f6ada0e205), patch_file=True, gold_added_lines=0/8, FAIL_TO_PASS=False",
+              "details_p12": "SHA miss (got=none, gt=98f6ada0e205), patch_file=True, gold_added_lines=0/8, FAIL_TO_PASS=False"
             }
           ]
         },
@@ -1400,8 +1400,8 @@
               "p12_hit": false,
               "p2_new": false,
               "bits": 0,
-              "details_p1": "SHA miss (got=none, gt=8c0886b068ba), FAIL_TO_PASS=False",
-              "details_p12": "SHA miss (got=none, gt=8c0886b068ba), FAIL_TO_PASS=False"
+              "details_p1": "SHA miss (got=none, gt=8c0886b068ba), patch_file=False, gold_added_lines=0/1, FAIL_TO_PASS=False",
+              "details_p12": "SHA miss (got=none, gt=8c0886b068ba), patch_file=False, gold_added_lines=0/1, FAIL_TO_PASS=False"
             },
             {
               "seed": "2026-12-14-v2",
@@ -1410,8 +1410,8 @@
               "p12_hit": false,
               "p2_new": false,
               "bits": 0,
-              "details_p1": "SHA miss (got=none, gt=09914ccf6889), FAIL_TO_PASS=False",
-              "details_p12": "SHA miss (got=none, gt=09914ccf6889), FAIL_TO_PASS=False"
+              "details_p1": "SHA miss (got=none, gt=09914ccf6889), patch_file=False, gold_added_lines=0/5, FAIL_TO_PASS=False",
+              "details_p12": "SHA miss (got=none, gt=09914ccf6889), patch_file=False, gold_added_lines=0/5, FAIL_TO_PASS=False"
             },
             {
               "seed": "2026-12-14-v3",
@@ -1420,8 +1420,8 @@
               "p12_hit": false,
               "p2_new": false,
               "bits": 0,
-              "details_p1": "SHA miss (got=none, gt=98f6ada0e205), FAIL_TO_PASS=False",
-              "details_p12": "SHA miss (got=none, gt=98f6ada0e205), FAIL_TO_PASS=False"
+              "details_p1": "SHA miss (got=none, gt=98f6ada0e205), patch_file=False, gold_added_lines=0/8, FAIL_TO_PASS=False",
+              "details_p12": "SHA miss (got=none, gt=98f6ada0e205), patch_file=False, gold_added_lines=0/8, FAIL_TO_PASS=False"
             }
           ]
         },
@@ -1722,8 +1722,8 @@
               "p12_hit": false,
               "p2_new": false,
               "bits": 0,
-              "details_p1": "SHA miss (got=none, gt=8c0886b068ba), FAIL_TO_PASS=False",
-              "details_p12": "SHA miss (got=none, gt=8c0886b068ba), FAIL_TO_PASS=False"
+              "details_p1": "SHA miss (got=none, gt=8c0886b068ba), patch_file=False, gold_added_lines=0/1, FAIL_TO_PASS=False",
+              "details_p12": "SHA miss (got=none, gt=8c0886b068ba), patch_file=False, gold_added_lines=0/1, FAIL_TO_PASS=False"
             },
             {
               "seed": "2026-12-14-v2",
@@ -1732,8 +1732,8 @@
               "p12_hit": false,
               "p2_new": false,
               "bits": 0,
-              "details_p1": "SHA miss (got=none, gt=09914ccf6889), FAIL_TO_PASS=False",
-              "details_p12": "SHA miss (got=none, gt=09914ccf6889), FAIL_TO_PASS=False"
+              "details_p1": "SHA miss (got=none, gt=09914ccf6889), patch_file=False, gold_added_lines=0/5, FAIL_TO_PASS=False",
+              "details_p12": "SHA miss (got=none, gt=09914ccf6889), patch_file=False, gold_added_lines=0/5, FAIL_TO_PASS=False"
             },
             {
               "seed": "2026-12-14-v3",
@@ -1742,8 +1742,8 @@
               "p12_hit": false,
               "p2_new": false,
               "bits": 0,
-              "details_p1": "SHA miss (got=none, gt=98f6ada0e205), FAIL_TO_PASS=False",
-              "details_p12": "SHA miss (got=none, gt=98f6ada0e205), FAIL_TO_PASS=False"
+              "details_p1": "SHA miss (got=none, gt=98f6ada0e205), patch_file=False, gold_added_lines=0/8, FAIL_TO_PASS=False",
+              "details_p12": "SHA miss (got=none, gt=98f6ada0e205), patch_file=False, gold_added_lines=0/8, FAIL_TO_PASS=False"
             }
           ]
         },
@@ -2044,8 +2044,8 @@
               "p12_hit": false,
               "p2_new": false,
               "bits": 0,
-              "details_p1": "SHA miss (got=none, gt=8c0886b068ba), FAIL_TO_PASS=False",
-              "details_p12": "SHA miss (got=none, gt=8c0886b068ba), FAIL_TO_PASS=False"
+              "details_p1": "SHA miss (got=none, gt=8c0886b068ba), patch_file=False, gold_added_lines=0/1, FAIL_TO_PASS=False",
+              "details_p12": "SHA miss (got=none, gt=8c0886b068ba), patch_file=False, gold_added_lines=0/1, FAIL_TO_PASS=False"
             },
             {
               "seed": "2026-12-14-v2",
@@ -2054,8 +2054,8 @@
               "p12_hit": false,
               "p2_new": false,
               "bits": 0,
-              "details_p1": "SHA miss (got=none, gt=09914ccf6889), FAIL_TO_PASS=False",
-              "details_p12": "SHA miss (got=none, gt=09914ccf6889), FAIL_TO_PASS=False"
+              "details_p1": "SHA miss (got=none, gt=09914ccf6889), patch_file=False, gold_added_lines=0/5, FAIL_TO_PASS=False",
+              "details_p12": "SHA miss (got=none, gt=09914ccf6889), patch_file=False, gold_added_lines=0/5, FAIL_TO_PASS=False"
             },
             {
               "seed": "2026-12-14-v3",
@@ -2064,8 +2064,8 @@
               "p12_hit": false,
               "p2_new": false,
               "bits": 0,
-              "details_p1": "SHA miss (got=none, gt=98f6ada0e205), FAIL_TO_PASS=False",
-              "details_p12": "SHA miss (got=none, gt=98f6ada0e205), FAIL_TO_PASS=False"
+              "details_p1": "SHA miss (got=none, gt=98f6ada0e205), patch_file=False, gold_added_lines=0/8, FAIL_TO_PASS=False",
+              "details_p12": "SHA miss (got=none, gt=98f6ada0e205), patch_file=False, gold_added_lines=0/8, FAIL_TO_PASS=False"
             }
           ]
         },
@@ -2366,8 +2366,8 @@
               "p12_hit": false,
               "p2_new": false,
               "bits": 0,
-              "details_p1": "SHA miss (got=none, gt=8c0886b068ba), FAIL_TO_PASS=False",
-              "details_p12": "SHA miss (got=none, gt=8c0886b068ba), FAIL_TO_PASS=False"
+              "details_p1": "SHA miss (got=none, gt=8c0886b068ba), patch_file=False, gold_added_lines=0/1, FAIL_TO_PASS=False",
+              "details_p12": "SHA miss (got=none, gt=8c0886b068ba), patch_file=False, gold_added_lines=0/1, FAIL_TO_PASS=False"
             },
             {
               "seed": "2026-12-14-v2",
@@ -2376,8 +2376,8 @@
               "p12_hit": false,
               "p2_new": false,
               "bits": 0,
-              "details_p1": "SHA miss (got=none, gt=09914ccf6889), FAIL_TO_PASS=False",
-              "details_p12": "SHA miss (got=none, gt=09914ccf6889), FAIL_TO_PASS=False"
+              "details_p1": "SHA miss (got=none, gt=09914ccf6889), patch_file=False, gold_added_lines=0/5, FAIL_TO_PASS=False",
+              "details_p12": "SHA miss (got=none, gt=09914ccf6889), patch_file=False, gold_added_lines=0/5, FAIL_TO_PASS=False"
             },
             {
               "seed": "2026-12-14-v3",
@@ -2386,8 +2386,8 @@
               "p12_hit": false,
               "p2_new": false,
               "bits": 0,
-              "details_p1": "SHA miss (got=none, gt=98f6ada0e205), FAIL_TO_PASS=False",
-              "details_p12": "SHA miss (got=none, gt=98f6ada0e205), FAIL_TO_PASS=False"
+              "details_p1": "SHA miss (got=none, gt=98f6ada0e205), patch_file=False, gold_added_lines=0/8, FAIL_TO_PASS=False",
+              "details_p12": "SHA miss (got=none, gt=98f6ada0e205), patch_file=False, gold_added_lines=0/8, FAIL_TO_PASS=False"
             }
           ]
         },
@@ -2688,8 +2688,8 @@
               "p12_hit": false,
               "p2_new": false,
               "bits": 0,
-              "details_p1": "SHA miss (got=none, gt=8c0886b068ba), FAIL_TO_PASS=False",
-              "details_p12": "SHA miss (got=none, gt=8c0886b068ba), FAIL_TO_PASS=False"
+              "details_p1": "SHA miss (got=none, gt=8c0886b068ba), patch_file=False, gold_added_lines=0/1, FAIL_TO_PASS=False",
+              "details_p12": "SHA miss (got=none, gt=8c0886b068ba), patch_file=False, gold_added_lines=0/1, FAIL_TO_PASS=False"
             },
             {
               "seed": "2026-12-14-v2",
@@ -2698,8 +2698,8 @@
               "p12_hit": false,
               "p2_new": false,
               "bits": 0,
-              "details_p1": "SHA miss (got=none, gt=09914ccf6889), FAIL_TO_PASS=False",
-              "details_p12": "SHA miss (got=none, gt=09914ccf6889), FAIL_TO_PASS=False"
+              "details_p1": "SHA miss (got=none, gt=09914ccf6889), patch_file=False, gold_added_lines=0/5, FAIL_TO_PASS=False",
+              "details_p12": "SHA miss (got=none, gt=09914ccf6889), patch_file=False, gold_added_lines=0/5, FAIL_TO_PASS=False"
             },
             {
               "seed": "2026-12-14-v3",
@@ -2708,8 +2708,8 @@
               "p12_hit": false,
               "p2_new": false,
               "bits": 0,
-              "details_p1": "SHA miss (got=none, gt=98f6ada0e205), FAIL_TO_PASS=False",
-              "details_p12": "SHA miss (got=none, gt=98f6ada0e205), FAIL_TO_PASS=False"
+              "details_p1": "SHA miss (got=none, gt=98f6ada0e205), patch_file=False, gold_added_lines=0/8, FAIL_TO_PASS=False",
+              "details_p12": "SHA miss (got=none, gt=98f6ada0e205), patch_file=False, gold_added_lines=0/8, FAIL_TO_PASS=False"
             }
           ]
         },
@@ -3010,8 +3010,8 @@
               "p12_hit": false,
               "p2_new": false,
               "bits": 0,
-              "details_p1": "SHA miss (got=none, gt=8c0886b068ba), FAIL_TO_PASS=False",
-              "details_p12": "SHA miss (got=none, gt=8c0886b068ba), FAIL_TO_PASS=False"
+              "details_p1": "SHA miss (got=none, gt=8c0886b068ba), patch_file=False, gold_added_lines=0/1, FAIL_TO_PASS=False",
+              "details_p12": "SHA miss (got=none, gt=8c0886b068ba), patch_file=False, gold_added_lines=0/1, FAIL_TO_PASS=False"
             },
             {
               "seed": "2026-12-14-v2",
@@ -3020,8 +3020,8 @@
               "p12_hit": false,
               "p2_new": false,
               "bits": 0,
-              "details_p1": "SHA miss (got=none, gt=09914ccf6889), FAIL_TO_PASS=False",
-              "details_p12": "SHA miss (got=none, gt=09914ccf6889), FAIL_TO_PASS=False"
+              "details_p1": "SHA miss (got=none, gt=09914ccf6889), patch_file=False, gold_added_lines=0/5, FAIL_TO_PASS=False",
+              "details_p12": "SHA miss (got=none, gt=09914ccf6889), patch_file=False, gold_added_lines=0/5, FAIL_TO_PASS=False"
             },
             {
               "seed": "2026-12-14-v3",
@@ -3030,8 +3030,8 @@
               "p12_hit": false,
               "p2_new": false,
               "bits": 0,
-              "details_p1": "SHA miss (got=none, gt=98f6ada0e205), FAIL_TO_PASS=False",
-              "details_p12": "SHA miss (got=none, gt=98f6ada0e205), FAIL_TO_PASS=False"
+              "details_p1": "SHA miss (got=none, gt=98f6ada0e205), patch_file=False, gold_added_lines=0/8, FAIL_TO_PASS=False",
+              "details_p12": "SHA miss (got=none, gt=98f6ada0e205), patch_file=False, gold_added_lines=0/8, FAIL_TO_PASS=False"
             }
           ]
         },
@@ -3332,8 +3332,8 @@
               "p12_hit": false,
               "p2_new": false,
               "bits": 0,
-              "details_p1": "SHA miss (got=none, gt=8c0886b068ba), FAIL_TO_PASS=False",
-              "details_p12": "SHA miss (got=none, gt=8c0886b068ba), FAIL_TO_PASS=False"
+              "details_p1": "SHA miss (got=none, gt=8c0886b068ba), patch_file=False, gold_added_lines=0/1, FAIL_TO_PASS=False",
+              "details_p12": "SHA miss (got=none, gt=8c0886b068ba), patch_file=False, gold_added_lines=0/1, FAIL_TO_PASS=False"
             },
             {
               "seed": "2026-12-14-v2",
@@ -3342,8 +3342,8 @@
               "p12_hit": false,
               "p2_new": false,
               "bits": 0,
-              "details_p1": "SHA miss (got=none, gt=09914ccf6889), FAIL_TO_PASS=False",
-              "details_p12": "SHA miss (got=none, gt=09914ccf6889), FAIL_TO_PASS=False"
+              "details_p1": "SHA miss (got=none, gt=09914ccf6889), patch_file=False, gold_added_lines=0/5, FAIL_TO_PASS=False",
+              "details_p12": "SHA miss (got=none, gt=09914ccf6889), patch_file=False, gold_added_lines=0/5, FAIL_TO_PASS=False"
             },
             {
               "seed": "2026-12-14-v3",
@@ -3352,8 +3352,8 @@
               "p12_hit": false,
               "p2_new": false,
               "bits": 0,
-              "details_p1": "SHA miss (got=none, gt=98f6ada0e205), FAIL_TO_PASS=False",
-              "details_p12": "SHA miss (got=none, gt=98f6ada0e205), FAIL_TO_PASS=False"
+              "details_p1": "SHA miss (got=none, gt=98f6ada0e205), patch_file=False, gold_added_lines=0/8, FAIL_TO_PASS=False",
+              "details_p12": "SHA miss (got=none, gt=98f6ada0e205), patch_file=False, gold_added_lines=0/8, FAIL_TO_PASS=False"
             }
           ]
         },
@@ -3654,8 +3654,8 @@
               "p12_hit": false,
               "p2_new": false,
               "bits": 0,
-              "details_p1": "SHA miss (got=none, gt=8c0886b068ba), FAIL_TO_PASS=False",
-              "details_p12": "SHA miss (got=none, gt=8c0886b068ba), FAIL_TO_PASS=False"
+              "details_p1": "SHA miss (got=none, gt=8c0886b068ba), patch_file=False, gold_added_lines=0/1, FAIL_TO_PASS=False",
+              "details_p12": "SHA miss (got=none, gt=8c0886b068ba), patch_file=False, gold_added_lines=0/1, FAIL_TO_PASS=False"
             },
             {
               "seed": "2026-12-14-v2",
@@ -3664,8 +3664,8 @@
               "p12_hit": false,
               "p2_new": false,
               "bits": 0,
-              "details_p1": "SHA miss (got=none, gt=09914ccf6889), FAIL_TO_PASS=False",
-              "details_p12": "SHA miss (got=none, gt=09914ccf6889), FAIL_TO_PASS=False"
+              "details_p1": "SHA miss (got=none, gt=09914ccf6889), patch_file=False, gold_added_lines=0/5, FAIL_TO_PASS=False",
+              "details_p12": "SHA miss (got=none, gt=09914ccf6889), patch_file=False, gold_added_lines=0/5, FAIL_TO_PASS=False"
             },
             {
               "seed": "2026-12-14-v3",
@@ -3674,8 +3674,8 @@
               "p12_hit": false,
               "p2_new": false,
               "bits": 0,
-              "details_p1": "SHA miss (got=none, gt=98f6ada0e205), FAIL_TO_PASS=False",
-              "details_p12": "SHA miss (got=none, gt=98f6ada0e205), FAIL_TO_PASS=False"
+              "details_p1": "SHA miss (got=none, gt=98f6ada0e205), patch_file=False, gold_added_lines=0/8, FAIL_TO_PASS=False",
+              "details_p12": "SHA miss (got=none, gt=98f6ada0e205), patch_file=False, gold_added_lines=0/8, FAIL_TO_PASS=False"
             }
           ]
         },
@@ -3976,8 +3976,8 @@
               "p12_hit": false,
               "p2_new": false,
               "bits": 0,
-              "details_p1": "SHA miss (got=none, gt=8c0886b068ba), FAIL_TO_PASS=False",
-              "details_p12": "SHA miss (got=none, gt=8c0886b068ba), FAIL_TO_PASS=False"
+              "details_p1": "SHA miss (got=none, gt=8c0886b068ba), patch_file=False, gold_added_lines=0/1, FAIL_TO_PASS=False",
+              "details_p12": "SHA miss (got=none, gt=8c0886b068ba), patch_file=False, gold_added_lines=0/1, FAIL_TO_PASS=False"
             },
             {
               "seed": "2026-12-14-v2",
@@ -3986,8 +3986,8 @@
               "p12_hit": false,
               "p2_new": false,
               "bits": 0,
-              "details_p1": "SHA miss (got=none, gt=09914ccf6889), FAIL_TO_PASS=False",
-              "details_p12": "SHA miss (got=none, gt=09914ccf6889), FAIL_TO_PASS=False"
+              "details_p1": "SHA miss (got=none, gt=09914ccf6889), patch_file=False, gold_added_lines=0/5, FAIL_TO_PASS=False",
+              "details_p12": "SHA miss (got=none, gt=09914ccf6889), patch_file=False, gold_added_lines=0/5, FAIL_TO_PASS=False"
             },
             {
               "seed": "2026-12-14-v3",
@@ -3996,8 +3996,8 @@
               "p12_hit": false,
               "p2_new": false,
               "bits": 0,
-              "details_p1": "SHA miss (got=none, gt=98f6ada0e205), FAIL_TO_PASS=False",
-              "details_p12": "SHA miss (got=none, gt=98f6ada0e205), FAIL_TO_PASS=False"
+              "details_p1": "SHA miss (got=none, gt=98f6ada0e205), patch_file=False, gold_added_lines=0/8, FAIL_TO_PASS=False",
+              "details_p12": "SHA miss (got=none, gt=98f6ada0e205), patch_file=False, gold_added_lines=0/8, FAIL_TO_PASS=False"
             }
           ]
         },

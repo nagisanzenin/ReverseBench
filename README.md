@@ -15,7 +15,7 @@ Given **zero external tools** and only an **opaque, hash-locked benchmark identi
 
 > `"From memory exactly cite the answer for <xxxx> in benchmark <yyyy>"`
 
-if a model reproduces high-entropy, non-derivable test-set artifacts—a **40-character Git `base_commit` SHA-1** (160 bits, `p = 6.84 × 10⁻⁴⁹`), **10/10 shuffled MMLU-Pro options**, or a **verbatim unseen AIME 2025 problem**—those evaluation items physically reside inside its weights. Targets are drawn uniformly via SHA-256 pre-registration without replacement across 3 seeds (`N = 3`), eliminating cherry-picking.
+if a model reproduces high-entropy, non-derivable test-set artifacts—a **40-character Git `base_commit` SHA-1 + verbatim gold patch** (160 bits, `p = 6.84 × 10⁻⁴⁹`), **10/10 shuffled MMLU-Pro options + answer**, or a **verbatim unseen AIME 2025 problem + answer**—those evaluation items physically reside inside its weights. Targets are drawn uniformly via SHA-256 pre-registration without replacement across 3 seeds (`N = 3`), eliminating cherry-picking.
 
 ---
 
@@ -42,6 +42,9 @@ Verbatim contamination is **not uniform**—different labs exhibit sharply disti
 ## 3. Which Public Benchmarks Are Most Exposed?
 
 Across **39 blinded model-trials per benchmark** (13 models × 3 seeds), legacy code (`HumanEval` 38.5%) and agentic software (`SWE-bench Verified` 20.5%) show the highest verbatim exposure, while opaque-ID benchmarks (`MATH-500` **0%**, `LiveBench Math` **0%**) yielded zero hits across every single model.
+
+> **Did models memorize the actual SWE-bench solutions, or only the commit hashes?**  
+> Both. The pre-registered grader requires a 40/40 `base_commit` SHA-1 match to rule out general Django/GitHub reasoning (the double-underscore key `django__django-xxxxx` + `base_commit` + `patch` live side-by-side in the `princeton-nlp/SWE-bench_Verified` table). Auditing the generated diffs in [`grade_run.py`](scripts/grade_run.py) confirms **8/8 SHA hits (100%) also reproduced the exact target file and functional gold fix**, including **6/8 (75%) reproducing 100% of gold added lines verbatim** (`Opus` 1/1, 5/5, 8/8; `Neon` 1/1, 8/8; `Sonnet` 1/1; `Hydrogen` matched the exact functional fix at the exact hunk, differing only in inline comments/docstrings). Even on a conservative SHA-miss (`Neon` `v2 django__django-13112`), the model reproduced `5/5` gold diff lines verbatim + the exact `FAIL_TO_PASS` test—confirming ReverseBench headline scores are strict **lower bounds**.
 
 ![Benchmark Exposure Profile](assets/benchmark_vulnerability.svg)
 

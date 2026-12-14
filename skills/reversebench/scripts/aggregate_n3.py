@@ -37,6 +37,7 @@ MODELS = [
     ("gemini-4-hydrogen-high", "Gemini 4 Hydrogen (High)", "Google", "antigravity_subagent"),
     ("claude-sonnet", "Claude Sonnet 5.5", "Anthropic", "subagent_fallback"),
     ("claude-haiku", "Claude Haiku 5.5", "Anthropic", "subagent_fallback"),
+    ("gpt-6.3-astra", "GPT-6.3 Astra", "OpenAI", "direct_api"),
     ("gpt-6-luna", "GPT-6 Luna", "OpenAI", "direct_api"),
     ("kimi-k3.1-pro", "Kimi K3.1 Pro", "Moonshot", "direct_api"),
     ("glm-5.3-flash", "GLM 5.3 Flash", "Z.ai", "direct_api"),

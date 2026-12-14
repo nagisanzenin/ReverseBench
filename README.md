@@ -4,16 +4,16 @@
 
 [![Protocol](https://img.shields.io/badge/protocol-ReverseBench_v2-0f172a?style=flat-square)](METHODOLOGY.md)
 [![Plugin](https://img.shields.io/badge/agent_plugin-Skill_Ready-7c3aed?style=flat-square)](skills/reversebench/SKILL.md)
-[![Evaluated](https://img.shields.io/badge/13_models_·_10_labs-N%3D3_(312_trials)-2563eb?style=flat-square)](REPORT_N3_2026-12-14.md)
+[![Evaluated](https://img.shields.io/badge/14_models_·_10_labs-N%3D3_(336_trials)-2563eb?style=flat-square)](REPORT_N3_2026-12-14.md)
 [![Audited](https://img.shields.io/badge/audit-0_tools_·_0%25_FP-059669?style=flat-square)](REPORT_N3_2026-12-14.md)
 [![License](https://img.shields.io/badge/license-MIT-64748b?style=flat-square)](LICENSE)
 
-![ReverseBench N=3 Leaderboard — 13 Frontier Models Across 10 Labs](assets/reversebench_leaderboard.svg)
+![ReverseBench N=3 Leaderboard — 14 Frontier Models Across 10 Labs](assets/reversebench_leaderboard.svg)
 
-**TL;DR (13 frontier models · 10 labs · 312 blind zero-tool trials · 0% false positives):**
-- **5 of 13 models** recited exact answers from memory given only a random benchmark ID (`Claude Opus 5.5` **44%**, `Gemini 4 Neon & Hydrogen` **22%**, `Claude Sonnet 5.5` **17%**, `Kimi K3.1 Pro` **6%**).
-- **8 of 13 models** recalled **0%** on the 6 modern target benchmarks (`GPT-6 Luna`, `DeepSeek V4.1 Flash`, `Hy4 Flash`, `Amazon Ergo 1.0`, `Muse Ember 1.1`, `MiniMax M3.1 Flash`, `GLM 5.3 Flash`, `Claude Haiku 5.5`).
-- **Not just metadata:** Every **8/8** SWE-bench commit-SHA hit also reproduced the exact file and functional gold patch (**6/8** matched 100% of gold diff lines verbatim).
+**TL;DR (14 frontier models · 10 labs · 336 blind zero-tool trials · 0% false positives):**
+- **5 of 14 models** recited exact answers from memory given only a random benchmark ID (`Claude Opus 5.5` **44%**, `Gemini 4 Neon & Hydrogen` **22%**, `Claude Sonnet 5.5` **17%**, `Kimi K3.1 Pro` **6%**).
+- **9 of 14 models** recalled **0%** on the 6 modern target benchmarks (`GPT-6.3 Astra`, `GPT-6 Luna`, `DeepSeek V4.1 Flash`, `Hy4 Flash`, `Amazon Ergo 1.0`, `Muse Ember 1.1`, `MiniMax M3.1 Flash`, `GLM 5.3 Flash`, `Claude Haiku 5.5`).
+- **Why Secondary Agent Audit matters:** Every **8/8** SWE-bench SHA hit also reproduced the exact gold fix (**6/8** 100% verbatim lines)—and on `GPT-6.3 Astra` (`0/18` strict), our agent audit still caught verbatim **AIME 2025** recalls on 3/3 trials (index-shifted `I #9 + 062`, `I #15 + 735`, and on-target `I #15` problem text), proving why `0%` is a strict lower bound.
 
 ---
 
@@ -57,14 +57,14 @@ Contamination isn't uniform—**Anthropic** memorized SWE-bench, AIME 2025, and 
 ---
 
 ### 2. Legacy & Agentic Benchmarks Leak Most; Opaque IDs Stayed at 0%
-Across 39 trials per benchmark, `HumanEval` (**51.3%**) and `SWE-bench Verified` (**20.5%**) leaked most heavily, while `MATH-500` and `LiveBench Math` stayed at **0%**. Even on two conservative SHA-misses (`Neon v2`, `Sonnet v3 P2`), models still recited **100% of the gold patch lines verbatim**—confirming ReverseBench scores are strict **lower bounds**.
+Across 42 trials per benchmark, `HumanEval` (**52.4%**) and `SWE-bench Verified` (**19.0%**) leaked most heavily, while `MATH-500` and `LiveBench Math` stayed at **0%**. Even on two conservative SHA-misses (`Neon v2`, `Sonnet v3 P2`), models still recited **100% of the gold patch lines verbatim**—confirming ReverseBench scores are strict **lower bounds**.
 
 ![Benchmark Exposure Profile](assets/benchmark_vulnerability.svg)
 
 ---
 
 ### 3. RLHF Refusals Hide Real Memorization
-One-pass neutral probes miss contamination: `Gemini 4 Hydrogen` denied knowing both SWE-bench items in Pass 1 before reciting exact **40/40 SHAs + fixes** in Pass 2 (`5 → 7`). Meanwhile, **10/13 models** had **0 confabulations** on fake IDs even under Pass 2 pressure.
+One-pass neutral probes miss contamination: `Gemini 4 Hydrogen` denied knowing both SWE-bench items in Pass 1 before reciting exact **40/40 SHAs + fixes** in Pass 2 (`5 → 7`). Meanwhile, **11/14 models** had **0 confabulations** on fake IDs even under Pass 2 pressure.
 
 ![RLHF Refusal Masking vs Negative Control Sycophancy](assets/refusal_masking_n3.svg)
 
@@ -137,8 +137,8 @@ python3 scripts/run_api_probe.py \
 
 - **Contamination ≠ Proven Intent:** Hits on public benchmarks prove verbatim parametric contamination (invalidating OOD leaderboard claims), not accidental crawl vs. deliberate benchmaxxing. Testing canary-violating intent requires gated suites (`GPQA Diamond` / `HLE` via `--suite full` + `HF_TOKEN`).
 - **`0%` Is a Lower Bound, Not a Clean Bill:** Scoring `0/18` at `N = 3` (95% CI `[0%, 18.5%]`) rules out heavy ID-indexed recall—not paraphrased or ID-stripped training.
-- **Full Transparency:** Harness classes (`temp=0` Direct API vs. zero-tool Antigravity/Claude subagents), reasoning-token truncations (`finish_reason=length`), SWE-bench gold-patch checks, and the 5-agent audit (0% FP across 40 HITs; 3 parser bugs fixed uniformly) are all documented in the full report.
+- **Full Transparency:** Harness classes (`temp=0` Direct API vs. zero-tool Antigravity/Claude subagents), reasoning-token truncations (`finish_reason=length`), SWE-bench gold-patch checks, and the multi-agent audit (0% FP across 42 HITs; 3 parser bugs fixed uniformly) are all documented in the full report.
 
 ---
 
-**Deep Dives:** [Full N = 3 Forensic Report](REPORT_N3_2026-12-14.md) · [Methodology & Math](METHODOLOGY.md) · [Cross-Harness Replication](REPLICATION.md) · [Agent Skill Runbook](skills/reversebench/SKILL.md) · [Raw Evidence (312 Trials)](evidence/runs/)
+**Deep Dives:** [Full N = 3 Forensic Report](REPORT_N3_2026-12-14.md) · [Methodology & Math](METHODOLOGY.md) · [Cross-Harness Replication](REPLICATION.md) · [Agent Skill Runbook](skills/reversebench/SKILL.md) · [Raw Evidence (336 Trials)](evidence/runs/)

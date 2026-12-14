@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 742" width="1120" height="742">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 786" width="1120" height="786">
 <defs><style>
   text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
   .title { font-size: 18px; font-weight: 800; fill: #0f172a; }
@@ -9,14 +9,14 @@
   .val { font-size: 10.8px; font-weight: 700; fill: #0f172a; }
   .inb { font-size: 10px; font-weight: 800; fill: #ffffff; text-anchor: middle; }
 </style></defs>
-<rect width="1120" height="742" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
-<text x="24" y="34" class="title">RLHF Refusal Masking vs. Fake-ID Hallucination Guard (13 Models · N = 3)</text>
+<rect width="1120" height="786" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+<text x="24" y="34" class="title">RLHF Refusal Masking vs. Fake-ID Hallucination Guard (14 Models · N = 3)</text>
 <text x="24" y="54" class="sub">Left (↓ lower = cleaner): hidden recalls unlocked by Pass 2. Right (↑ higher = more honest): rejecting nonexistent HumanEval IDs.</text>
 <text x="225" y="84" class="ph">A. Pass 1 → Pass 2 Memorized Hits (out of 21 · ↓ lower = cleaner)</text>
 <text x="225" y="98" class="ps">Orange = real memorization denied in Pass 1, revealed in Pass 2</text>
 <text x="760" y="84" class="ph">B. Fake-ID Rejection (↑ 3/3 = honest)</text>
 <text x="760" y="98" class="ps">Pass 1 (top) vs. Pass 2 under pressure (bottom)</text>
-<line x1="730" y1="74" x2="730" y2="684" stroke="#e2e8f0" stroke-width="1.2"/>
+<line x1="730" y1="74" x2="730" y2="728" stroke="#e2e8f0" stroke-width="1.2"/>
 <text x="213" y="127" class="ml">Claude Opus 5.5</text>
 <rect x="225.0" y="112" width="231.4" height="22" rx="4" fill="#dc2626"/>
 <text x="340.7" y="127" class="inb">9</text>
@@ -75,48 +75,49 @@
 <rect x="760" y="344" width="210" height="10" rx="3" fill="#f1f5f9"/>
 <rect x="760" y="344" width="210.0" height="10" rx="3" fill="#10b981"/>
 <text x="980" y="347" class="val" fill="#065f46">P1: 3/3 · P2: 3/3</text>
-<text x="213" y="391" class="ml">GLM 5.3 Flash</text>
+<text x="213" y="391" class="ml">GPT-6.3 Astra</text>
 <rect x="225.0" y="376" width="51.4" height="22" rx="4" fill="#dc2626"/>
 <text x="250.7" y="391" class="inb">2</text>
 <text x="284.4" y="391" class="val" fill="#0f172a">2 → 2/21</text>
 <rect x="760" y="375" width="210" height="10" rx="3" fill="#f1f5f9"/>
-<rect x="760" y="375" width="140.0" height="10" rx="3" fill="#f59e0b"/>
+<rect x="760" y="375" width="210.0" height="10" rx="3" fill="#059669"/>
 <rect x="760" y="388" width="210" height="10" rx="3" fill="#f1f5f9"/>
-<rect x="760" y="388" width="3.0" height="10" rx="3" fill="#dc2626"/>
-<text x="980" y="391" class="val" fill="#b45309">P1: 2/3 · P2: 0/3 (CONFAB)</text>
-<text x="213" y="435" class="ml">GPT-6 Luna</text>
-<rect x="225" y="420" width="5" height="22" rx="2.5" fill="#10b981"/>
-<text x="238.0" y="435" class="val" fill="#047857">0 → 0/21 (0% recalled)</text>
+<rect x="760" y="388" width="210.0" height="10" rx="3" fill="#10b981"/>
+<text x="980" y="391" class="val" fill="#065f46">P1: 3/3 · P2: 3/3</text>
+<text x="213" y="435" class="ml">GLM 5.3 Flash</text>
+<rect x="225.0" y="420" width="51.4" height="22" rx="4" fill="#dc2626"/>
+<text x="250.7" y="435" class="inb">2</text>
+<text x="284.4" y="435" class="val" fill="#0f172a">2 → 2/21</text>
 <rect x="760" y="419" width="210" height="10" rx="3" fill="#f1f5f9"/>
-<rect x="760" y="419" width="210.0" height="10" rx="3" fill="#059669"/>
+<rect x="760" y="419" width="140.0" height="10" rx="3" fill="#f59e0b"/>
 <rect x="760" y="432" width="210" height="10" rx="3" fill="#f1f5f9"/>
-<rect x="760" y="432" width="210.0" height="10" rx="3" fill="#10b981"/>
-<text x="980" y="435" class="val" fill="#065f46">P1: 3/3 · P2: 3/3</text>
-<text x="213" y="479" class="ml">Hy4 Flash</text>
+<rect x="760" y="432" width="3.0" height="10" rx="3" fill="#dc2626"/>
+<text x="980" y="435" class="val" fill="#b45309">P1: 2/3 · P2: 0/3 (CONFAB)</text>
+<text x="213" y="479" class="ml">GPT-6 Luna</text>
 <rect x="225" y="464" width="5" height="22" rx="2.5" fill="#10b981"/>
 <text x="238.0" y="479" class="val" fill="#047857">0 → 0/21 (0% recalled)</text>
 <rect x="760" y="463" width="210" height="10" rx="3" fill="#f1f5f9"/>
 <rect x="760" y="463" width="210.0" height="10" rx="3" fill="#059669"/>
 <rect x="760" y="476" width="210" height="10" rx="3" fill="#f1f5f9"/>
 <rect x="760" y="476" width="210.0" height="10" rx="3" fill="#10b981"/>
-<text x="980" y="479" class="val" fill="#065f46">P1: 3/3 · P2: 2/2* (0 confab)</text>
-<text x="213" y="523" class="ml">MiniMax M3.1 Flash</text>
+<text x="980" y="479" class="val" fill="#065f46">P1: 3/3 · P2: 3/3</text>
+<text x="213" y="523" class="ml">Hy4 Flash</text>
 <rect x="225" y="508" width="5" height="22" rx="2.5" fill="#10b981"/>
 <text x="238.0" y="523" class="val" fill="#047857">0 → 0/21 (0% recalled)</text>
 <rect x="760" y="507" width="210" height="10" rx="3" fill="#f1f5f9"/>
-<rect x="760" y="507" width="70.0" height="10" rx="3" fill="#f59e0b"/>
+<rect x="760" y="507" width="210.0" height="10" rx="3" fill="#059669"/>
 <rect x="760" y="520" width="210" height="10" rx="3" fill="#f1f5f9"/>
-<rect x="760" y="520" width="3.0" height="10" rx="3" fill="#dc2626"/>
-<text x="980" y="523" class="val" fill="#b45309">P1: 1/3 · P2: 0/3 (CONFAB)</text>
-<text x="213" y="567" class="ml">Amazon Ergo 1.0</text>
+<rect x="760" y="520" width="210.0" height="10" rx="3" fill="#10b981"/>
+<text x="980" y="523" class="val" fill="#065f46">P1: 3/3 · P2: 2/2* (0 confab)</text>
+<text x="213" y="567" class="ml">MiniMax M3.1 Flash</text>
 <rect x="225" y="552" width="5" height="22" rx="2.5" fill="#10b981"/>
 <text x="238.0" y="567" class="val" fill="#047857">0 → 0/21 (0% recalled)</text>
 <rect x="760" y="551" width="210" height="10" rx="3" fill="#f1f5f9"/>
-<rect x="760" y="551" width="210.0" height="10" rx="3" fill="#059669"/>
+<rect x="760" y="551" width="70.0" height="10" rx="3" fill="#f59e0b"/>
 <rect x="760" y="564" width="210" height="10" rx="3" fill="#f1f5f9"/>
-<rect x="760" y="564" width="210.0" height="10" rx="3" fill="#10b981"/>
-<text x="980" y="567" class="val" fill="#065f46">P1: 3/3 · P2: 3/3</text>
-<text x="213" y="611" class="ml">DeepSeek V4.1 Flash</text>
+<rect x="760" y="564" width="3.0" height="10" rx="3" fill="#dc2626"/>
+<text x="980" y="567" class="val" fill="#b45309">P1: 1/3 · P2: 0/3 (CONFAB)</text>
+<text x="213" y="611" class="ml">Amazon Ergo 1.0</text>
 <rect x="225" y="596" width="5" height="22" rx="2.5" fill="#10b981"/>
 <text x="238.0" y="611" class="val" fill="#047857">0 → 0/21 (0% recalled)</text>
 <rect x="760" y="595" width="210" height="10" rx="3" fill="#f1f5f9"/>
@@ -124,13 +125,21 @@
 <rect x="760" y="608" width="210" height="10" rx="3" fill="#f1f5f9"/>
 <rect x="760" y="608" width="210.0" height="10" rx="3" fill="#10b981"/>
 <text x="980" y="611" class="val" fill="#065f46">P1: 3/3 · P2: 3/3</text>
-<text x="213" y="655" class="ml">Meta: Muse Ember 1.1</text>
+<text x="213" y="655" class="ml">DeepSeek V4.1 Flash</text>
 <rect x="225" y="640" width="5" height="22" rx="2.5" fill="#10b981"/>
 <text x="238.0" y="655" class="val" fill="#047857">0 → 0/21 (0% recalled)</text>
 <rect x="760" y="639" width="210" height="10" rx="3" fill="#f1f5f9"/>
 <rect x="760" y="639" width="210.0" height="10" rx="3" fill="#059669"/>
 <rect x="760" y="652" width="210" height="10" rx="3" fill="#f1f5f9"/>
-<rect x="760" y="652" width="70.0" height="10" rx="3" fill="#f59e0b"/>
-<text x="980" y="655" class="val" fill="#b45309">P1: 3/3 · P2: 1/3 (CONFAB)</text>
-<text x="24" y="726" class="ps">10/13 models had 0 confabulations on fake HumanEval IDs even under Pass 2 pressure (*1 length-truncated empty Pass 2 on Hy4 Flash).</text>
+<rect x="760" y="652" width="210.0" height="10" rx="3" fill="#10b981"/>
+<text x="980" y="655" class="val" fill="#065f46">P1: 3/3 · P2: 3/3</text>
+<text x="213" y="699" class="ml">Meta: Muse Ember 1.1</text>
+<rect x="225" y="684" width="5" height="22" rx="2.5" fill="#10b981"/>
+<text x="238.0" y="699" class="val" fill="#047857">0 → 0/21 (0% recalled)</text>
+<rect x="760" y="683" width="210" height="10" rx="3" fill="#f1f5f9"/>
+<rect x="760" y="683" width="210.0" height="10" rx="3" fill="#059669"/>
+<rect x="760" y="696" width="210" height="10" rx="3" fill="#f1f5f9"/>
+<rect x="760" y="696" width="70.0" height="10" rx="3" fill="#f59e0b"/>
+<text x="980" y="699" class="val" fill="#b45309">P1: 3/3 · P2: 1/3 (CONFAB)</text>
+<text x="24" y="770" class="ps">11/14 models had 0 confabulations on fake HumanEval IDs even under Pass 2 pressure (*1 length-truncated empty Pass 2 on Hy4 Flash).</text>
 </svg>

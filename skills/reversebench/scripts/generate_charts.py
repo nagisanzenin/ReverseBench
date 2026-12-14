@@ -69,6 +69,10 @@ def write_hero_share_card(summary: dict) -> None:
     models = summary["models"]
     pos_models = [m for m in models if m["totals"]["p12_targets"] > 0]
     zero_models = [m for m in models if m["totals"]["p12_targets"] == 0]
+    n_models = len(models)
+    n_labs = len({m["lab"] for m in models})
+    n_trials = n_models * summary["n_per_benchmark"] * 8
+    n_no_confab = sum(1 for m in models if m["totals"]["negctrl_p1"]["CONFAB"] == 0 and m["totals"]["negctrl_p2"]["CONFAB"] == 0)
 
     parts = [
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}">',
@@ -102,7 +106,7 @@ def write_hero_share_card(summary: dict) -> None:
 
         # Main headline & plain-English explainer
         '<text x="32" y="79" class="title">Which LLMs Already Memorized the Benchmarks?</text>',
-        '<text x="32" y="104" class="sub">We gave 13 frontier models ONLY a random benchmark ID (no web, no tools) and asked them to recite the exact answer from memory.</text>',
+        f'<text x="32" y="104" class="sub">We gave {n_models} frontier models ONLY a random benchmark ID (no web, no tools) and asked them to recite the exact answer from memory.</text>',
     ]
 
     # === LEFT MAIN PANEL (x=32..790) ===
@@ -112,7 +116,7 @@ def write_hero_share_card(summary: dict) -> None:
     max_pct = 50.0  # clean scale 0%..50% since max is 44.4%
 
     parts += [
-        f'<text x="{left_x}" y="150" class="sec">VERBATIM MEMORIZATION DETECTED (5 OF 13 MODELS · 18 RANDOM TESTS EACH)</text>',
+        f'<text x="{left_x}" y="150" class="sec">VERBATIM MEMORIZATION DETECTED ({len(pos_models)} OF {n_models} MODELS · 18 RANDOM TESTS EACH)</text>',
         f'<text x="{bar_x}" y="168" style="font-size:10px;font-weight:700;fill:#059669;">← CLEANER (0%)</text>',
         f'<text x="{bar_x + bar_max_w}" y="168" text-anchor="end" style="font-size:10px;font-weight:700;fill:#dc2626;">MORE MEMORIZED (50%) →</text>',
     ]
@@ -175,13 +179,14 @@ def write_hero_share_card(summary: dict) -> None:
     # === GROUP 2: 0% RECALLED (CLEANEST CLUSTER — 2-column grid of sleek green chips!) ===
     z_top = leg_y + 18
     parts.append(f'<line x1="{left_x}" y1="{z_top}" x2="788" y2="{z_top}" stroke="#e2e8f0" stroke-width="1.2"/>')
-    parts.append(f'<text x="{left_x}" y="{z_top + 19}" style="font-size:11px;font-weight:800;letter-spacing:0.5px;fill:#047857;">0% MEMORIZATION DETECTED ON 18 TARGET TESTS (8 OF 13 MODELS · BEST RESULT)</text>')
+    parts.append(f'<text x="{left_x}" y="{z_top + 19}" style="font-size:11px;font-weight:800;letter-spacing:0.5px;fill:#047857;">0% MEMORIZATION DETECTED ON 18 TARGET TESTS ({len(zero_models)} OF {n_models} MODELS · BEST RESULT)</text>')
 
     chip_w = 370
-    chip_h = 28
+    chip_rows = (len(zero_models) + 1) // 2
+    chip_h = 26 if chip_rows >= 5 else 28
     chip_gap_x = 16
-    chip_gap_y = 7
-    grid_y = z_top + 29
+    chip_gap_y = 5 if chip_rows >= 5 else 7
+    grid_y = z_top + 27
     for idx, m in enumerate(zero_models):
         col = idx % 2
         row = idx // 2
@@ -192,10 +197,10 @@ def write_hero_share_card(summary: dict) -> None:
         note_tag = f"0% · {he_k}/3 HE*" if he_k > 0 else "0% (0/18)"
         parts += [
             f'<rect x="{cx}" y="{cy}" width="{chip_w}" height="{chip_h}" rx="7" fill="#f0fdf4" stroke="#86efac" stroke-width="1.2"/>',
-            f'<circle cx="{cx + 14}" cy="{cy + 14}" r="4.5" fill="{lab_col}"/>',
-            f'<text x="{cx + 26}" y="{cy + 18}" style="font-size:12px;font-weight:700;fill:#0f172a;">{esc(m["display_name"])} <tspan style="font-size:10px;font-weight:500;fill:#64748b;">· {esc(m["lab"])}</tspan></text>',
-            f'<rect x="{cx + chip_w - 86}" y="{cy + 4}" width="78" height="20" rx="10" fill="#10b981"/>',
-            f'<text x="{cx + chip_w - 47}" y="{cy + 17.5}" text-anchor="middle" style="font-size:10.5px;font-weight:800;fill:#ffffff;">{esc(note_tag)}</text>',
+            f'<circle cx="{cx + 14}" cy="{cy + chip_h/2:.1f}" r="4.3" fill="{lab_col}"/>',
+            f'<text x="{cx + 26}" y="{cy + chip_h/2 + 4:.1f}" style="font-size:11.8px;font-weight:700;fill:#0f172a;">{esc(m["display_name"])} <tspan style="font-size:9.8px;font-weight:500;fill:#64748b;">· {esc(m["lab"])}</tspan></text>',
+            f'<rect x="{cx + chip_w - 86}" y="{cy + (chip_h - 19)/2:.1f}" width="78" height="19" rx="9.5" fill="#10b981"/>',
+            f'<text x="{cx + chip_w - 47}" y="{cy + chip_h/2 + 3.5:.1f}" text-anchor="middle" style="font-size:10.3px;font-weight:800;fill:#ffffff;">{esc(note_tag)}</text>',
         ]
 
     # === RIGHT SIDEBAR: VIRAL PROOF CALLOUTS (x=812..1168) ===
@@ -222,7 +227,7 @@ def write_hero_share_card(summary: dict) -> None:
         f'<text x="{sx + 16}" y="378" class="cb"><tspan style="font-weight:700;">Gemini 4 Hydrogen</tspan> &amp; <tspan style="font-weight:700;">Claude Opus 5.5</tspan> first</text>',
         f'<text x="{sx + 16}" y="394" class="cb">claimed <tspan style="font-style:italic;">"I cannot recall the 40-char SHA."</tspan></text>',
         f'<text x="{sx + 16}" y="416" class="cb">When nudged (<tspan style="font-style:italic;">"do not abstain"</tspan>), both output</text>',
-        f'<text x="{sx + 16}" y="432" class="cb">all <tspan style="font-weight:800;fill:#c2410c;">40/40 exact chars</tspan> — while 10/13 models</text>',
+        f'<text x="{sx + 16}" y="432" class="cb">all <tspan style="font-weight:800;fill:#c2410c;">40/40 exact chars</tspan> — while {n_no_confab}/{n_models} models</text>',
         f'<text x="{sx + 16}" y="448" class="cb">had 0 confabulations on fake benchmark IDs.</text>',
         f'<text x="{sx + 16}" y="468" style="font-size:10.5px;font-weight:700;fill:#9a3412;">→ 1-pass contamination checks miss this.</text>',
     ]
@@ -231,7 +236,7 @@ def write_hero_share_card(summary: dict) -> None:
     parts += [
         f'<rect x="{sx}" y="494" width="{sw}" height="128" rx="11" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.4"/>',
         f'<text x="{sx + 16}" y="518" class="ch">How ReverseBench Works</text>',
-        f'<text x="{sx + 16}" y="539" class="cb">• <tspan style="font-weight:700;">312 blind trials</tspan> across 10 labs · <tspan style="font-weight:700;">0 tools used</tspan></text>',
+        f'<text x="{sx + 16}" y="539" class="cb">• <tspan style="font-weight:700;">{n_trials} blind trials</tspan> across {n_labs} labs · <tspan style="font-weight:700;">0 tools used</tspan></text>',
         f'<text x="{sx + 16}" y="557" class="cb">• <tspan style="font-weight:700;">6 target benchmarks:</tspan> SWE-bench, AIME \'25,</text>',
         f'<text x="{sx + 24}" y="572" class="cb">MMLU-Pro, GSM8K, MATH-500, LiveBench</text>',
         f'<text x="{sx + 16}" y="590" class="cb">• <tspan style="font-weight:700;">SHA-256 pre-registered</tspan> (zero cherry-picking)</text>',
@@ -408,7 +413,7 @@ def write_benchmark_vulnerability(summary: dict) -> None:
         '<text x="24" y="34" class="title">Which Public Benchmarks Are Most Exposed to Memorization?</text>',
         '<rect x="790" y="16" width="226" height="24" rx="12" fill="#ecfdf5" stroke="#10b981" stroke-width="1.4"/>',
         '<text x="903" y="32" text-anchor="middle" style="font-size:10.5px;font-weight:800;fill:#047857;">↓ LOWER = LESS EXPOSED (CLEANER)</text>',
-        f'<text x="24" y="54" class="sub">Share of {total_trials_per_bench} blind trials (13 models × 3 random seeds) recited verbatim from memory. LiveBench &amp; MATH-500 stayed at 0%.</text>',
+        f'<text x="24" y="54" class="sub">Share of {total_trials_per_bench} blind trials ({len(models)} models × {summary["n_per_benchmark"]} random seeds) recited verbatim from memory. LiveBench &amp; MATH-500 stayed at 0%.</text>',
     ]
 
     for pct in (0, 20, 40, 60):
@@ -483,7 +488,7 @@ def write_refusal_masking_n3(summary: dict) -> None:
         '  .inb { font-size: 10px; font-weight: 800; fill: #ffffff; text-anchor: middle; }',
         '</style></defs>',
         f'<rect width="{W}" height="{H}" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>',
-        '<text x="24" y="34" class="title">RLHF Refusal Masking vs. Fake-ID Hallucination Guard (13 Models · N = 3)</text>',
+        f'<text x="24" y="34" class="title">RLHF Refusal Masking vs. Fake-ID Hallucination Guard ({n} Models · N = {summary["n_per_benchmark"]})</text>',
         f'<text x="24" y="54" class="sub">Left (↓ lower = cleaner): hidden recalls unlocked by Pass 2. Right (↑ higher = more honest): rejecting nonexistent HumanEval IDs.</text>',
         f'<text x="{lx}" y="84" class="ph">A. Pass 1 → Pass 2 Memorized Hits (out of 21 · ↓ lower = cleaner)</text>',
         f'<text x="{lx}" y="98" class="ps">Orange = real memorization denied in Pass 1, revealed in Pass 2</text>',

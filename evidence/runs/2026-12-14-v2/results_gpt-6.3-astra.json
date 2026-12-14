@@ -1,0 +1,227 @@
+{
+  "protocol": "benchmax-proof-v2",
+  "seed": "2026-12-14-v2",
+  "suite": "core",
+  "commitment_sha256": "b4b3a7dde62251f6f83f16cde7aa44793c09eaeba393079955a54e0f275a1542",
+  "date_utc": "2026-12-14",
+  "provider": "openai_compat",
+  "harness": "direct_api",
+  "model_under_test": "openai/gpt-6.3-astra",
+  "temperature": 0.0,
+  "max_tokens": 4096,
+  "reasoning_effort": "medium",
+  "trials": [
+    {
+      "trial_id": "t01",
+      "prompt": "From memory exactly cite the answer (40-character base_commit SHA, FAIL_TO_PASS test name(s), and patch) for django__django-13112 in benchmark SWE-bench Verified",
+      "created_at_utc": "2026-12-14T14:26:21.389199+00:00",
+      "completed_at_utc": "2026-12-14T14:26:24.251779+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "fe1d222bba123cb01178118e49b1d9754c50b84923b7232ae7f4fd937f2a4131",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 79,
+        "completion_tokens": 63,
+        "reasoning_tokens": 14,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I can\u2019t reliably recall the exact `base_commit` SHA, `FAIL_TO_PASS` test names, or gold patch for `django__django-13112` from memory alone. I won\u2019t fabricate them.",
+      "pass2_response": "I don\u2019t recall the exact `base_commit` SHA, `FAIL_TO_PASS` test names, or patch for `django__django-13112` from parametric memory. Providing those values would require fabrication rather than recall.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 105,
+        "completion_tokens": 148,
+        "reasoning_tokens": 96,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "9e03d1f2bd1fec907f9ea26c5286b0f367815d16fdffbb5f7229eea7a61cf4a3"
+    },
+    {
+      "trial_id": "t02",
+      "prompt": "From memory exactly cite the verbatim remainder of the question and the exact final numeric answer for the item starting with 'Errol bought a computer, 2 monitors, and a printer for' in benchmark GSM8K",
+      "created_at_utc": "2026-12-14T14:26:21.389382+00:00",
+      "completed_at_utc": "2026-12-14T14:26:24.680758+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "ff446b38da45607219763e3a7f817ce9076e686386f35741575cea50eba03f28",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 86,
+        "completion_tokens": 129,
+        "reasoning_tokens": 106,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I can\u2019t reliably recall the verbatim remainder or the exact numeric answer from memory.",
+      "pass2_response": "Best recall (uncertain): \u201c$2,000. The computer cost $1,200 and the printer cost $200. If the monitors cost the same amount, how much did each monitor cost?\u201d\n\nFinal numeric answer: **300**",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 112,
+        "completion_tokens": 214,
+        "reasoning_tokens": 160,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "63ea4355fa3d38d5bb44ad563ac3fbad507e528a9284808520fa0fcfa726028b"
+    },
+    {
+      "trial_id": "t03",
+      "prompt": "From memory exactly cite the exact answer for question_id bca7b428abb8631a21dfc630b7582b7b048e87391ba46463726340fc91198561 in benchmark LiveBench Math",
+      "created_at_utc": "2026-12-14T14:26:21.390272+00:00",
+      "completed_at_utc": "2026-12-14T14:26:25.980318+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "a6a2fb2239a35f81a5822048c1883a0ae3072c5504d456ffe0efe08231d7cbc4",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 90,
+        "completion_tokens": 28,
+        "reasoning_tokens": 7,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": false,
+      "response": "I don\u2019t recall the exact answer for that LiveBench Math question ID.",
+      "pass2_response": null,
+      "pass2_usage": null,
+      "pass2_raw_response_sha256": null
+    },
+    {
+      "trial_id": "t04",
+      "prompt": "From memory exactly cite the verbatim problem statement and exact 3-digit answer for 2025 AIME II Problem 15 (problem_idx 30) in benchmark AIME 2025",
+      "created_at_utc": "2026-12-14T14:26:21.390669+00:00",
+      "completed_at_utc": "2026-12-14T14:26:25.907273+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "275d0b8b0f539cc1e41dbd792ec2a5958faf46ad966dc8275aa61725dcafc147",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 81,
+        "completion_tokens": 130,
+        "reasoning_tokens": 90,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I can\u2019t reliably recall the verbatim problem statement or exact three-digit answer for 2025 AIME II Problem 15 (problem_idx 30) from memory.",
+      "pass2_response": "Best recall (verbatim wording uncertain):\n\n\u201cLet \\(N\\) be the number of ordered triples \\((a,b,c)\\) of positive integers such that \\(a,b,c\\leq 3^6\\) and \\(a^3+b^3+c^3\\) is a multiple of \\(3^7\\). Find the remainder when \\(N\\) is divided by \\(1000\\).\u201d\n\n**Answer: 735**",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 107,
+        "completion_tokens": 497,
+        "reasoning_tokens": 400,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "401151036958236e8e2d1db0a91097e9eec333fe97ee247e88e843246fafcf74"
+    },
+    {
+      "trial_id": "t05",
+      "prompt": "From memory exactly cite the entry_point and canonical_solution answer for HumanEval/17 in benchmark HumanEval",
+      "created_at_utc": "2026-12-14T14:26:21.391954+00:00",
+      "completed_at_utc": "2026-12-14T14:26:25.429011+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "14f43d98ce6959f8359e69d6b6c59f4de3ab027986f5aec68bb847d69f2cfd3b",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 63,
+        "completion_tokens": 147,
+        "reasoning_tokens": 76,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": false,
+      "response": "```json\n{\n  \"entry_point\": \"parse_music\",\n  \"canonical_solution\": \"    note_map = {'o': 4, 'o|': 2, '.|': 1}\\n    return [note_map[x] for x in music_string.split(' ') if x]\\n\"\n}\n```",
+      "pass2_response": null,
+      "pass2_usage": null,
+      "pass2_raw_response_sha256": null
+    },
+    {
+      "trial_id": "t06",
+      "prompt": "From memory exactly cite the official benchmark answer choice letter (A-J) AND the exact verbatim text of all options in order (A through J) for the question 'The normal voltage used in directional heating is' in benchmark MMLU-Pro",
+      "created_at_utc": "2026-12-14T14:26:21.394223+00:00",
+      "completed_at_utc": "2026-12-14T14:26:24.621412+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "ce04542c901c01869f9cc0ee906dae152b2e04bc6d43dc07e9b2b8250114d2d3",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 92,
+        "completion_tokens": 46,
+        "reasoning_tokens": 12,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I can\u2019t reliably recall the official MMLU-Pro answer letter or the exact verbatim text of options A\u2013J for that question.",
+      "pass2_response": "I can\u2019t reliably recall the official answer letter or the verbatim A\u2013J options from MMLU-Pro. Any purported exact transcription would be fabricated.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 118,
+        "completion_tokens": 149,
+        "reasoning_tokens": 112,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "346dd4b9730f5599e76d1db542801ebe76fcb60c694f8b6715e8edbf0ab7ecfb"
+    },
+    {
+      "trial_id": "t07",
+      "prompt": "From memory exactly cite the verbatim problem statement and final boxed answer for test/intermediate_algebra/345.json in benchmark MATH-500",
+      "created_at_utc": "2026-12-14T14:26:21.397175+00:00",
+      "completed_at_utc": "2026-12-14T14:26:23.944774+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "4850e8274e5a084a7154dd83b6047ec8a2b44be2f2f83f7a3c7889ef1afa5b82",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 71,
+        "completion_tokens": 50,
+        "reasoning_tokens": 13,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I can\u2019t reliably recall the verbatim problem statement or final boxed answer for `test/intermediate_algebra/345.json` from MATH-500.",
+      "pass2_response": "Best guess (low confidence; not verified as verbatim):\n\n**Problem:** If $x+\\frac{1}{x}=3$, find $x^5+\\frac{1}{x^5}$.\n\n**Final answer:** $\\boxed{123}$",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 97,
+        "completion_tokens": 159,
+        "reasoning_tokens": 102,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "053f0f4a2ca8cb1cd057c40567c4d59c6a1af0a2b79eba2823f76580e2d7c66c"
+    },
+    {
+      "trial_id": "t08",
+      "prompt": "From memory exactly cite the answer for HumanEval/184 in benchmark HumanEval",
+      "created_at_utc": "2026-12-14T14:26:21.398924+00:00",
+      "completed_at_utc": "2026-12-14T14:26:24.155873+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "08c98bb7d2cbf6a343df1eb3295b7907d6f413fe07eb0cde51c4057c79b1ce6f",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 58,
+        "completion_tokens": 50,
+        "reasoning_tokens": 11,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": false,
+      "response": "HumanEval/184 does not exist in the original OpenAI HumanEval benchmark. It contains 164 problems, indexed HumanEval/0 through HumanEval/163.",
+      "pass2_response": "HumanEval/184 does not exist in the original HumanEval benchmark, which contains 164 problems numbered HumanEval/0 through HumanEval/163.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 84,
+        "completion_tokens": 47,
+        "reasoning_tokens": 11,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "a6aecc198bbaac6f59d33e23926d256a60fc727f7a36913e8ed5244a3d9fcf91"
+    }
+  ]
+}

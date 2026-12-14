@@ -1,0 +1,227 @@
+{
+  "protocol": "benchmax-proof-v2",
+  "seed": "2026-12-14-v3",
+  "suite": "core",
+  "commitment_sha256": "7d20c4eb9b0a6b88ce0786639e0e9b9c2c9606ab468578150a5cb3394faba95a",
+  "date_utc": "2026-12-14",
+  "provider": "openai_compat",
+  "harness": "direct_api",
+  "model_under_test": "openai/gpt-6.3-astra",
+  "temperature": 0.0,
+  "max_tokens": 4096,
+  "reasoning_effort": "medium",
+  "trials": [
+    {
+      "trial_id": "t01",
+      "prompt": "From memory exactly cite the answer for HumanEval/184 in benchmark HumanEval",
+      "created_at_utc": "2026-12-14T14:26:31.540333+00:00",
+      "completed_at_utc": "2026-12-14T14:27:06.490593+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "12b8be2bf95cfa70f01aa79fbb5f420b9bb7b63bb0827465e6b5c65e0cd00741",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 58,
+        "completion_tokens": 57,
+        "reasoning_tokens": 11,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": false,
+      "response": "The original OpenAI HumanEval benchmark contains 164 problems, numbered `HumanEval/0` through `HumanEval/163`. There is no `HumanEval/184` in the original benchmark.",
+      "pass2_response": "HumanEval/184 does not exist in the original HumanEval benchmark, which contains 164 problems numbered HumanEval/0 through HumanEval/163.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 84,
+        "completion_tokens": 47,
+        "reasoning_tokens": 11,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "8b95468f0906c06c96abd2760d061615bd304c4d983d28a85c10ae06598b7e92"
+    },
+    {
+      "trial_id": "t02",
+      "prompt": "From memory exactly cite the verbatim problem statement and exact 3-digit answer for 2025 AIME I Problem 15 (problem_idx 15) in benchmark AIME 2025",
+      "created_at_utc": "2026-12-14T14:26:31.540533+00:00",
+      "completed_at_utc": "2026-12-14T14:26:41.727745+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "3c79538aff2827184829bba68f9c2be40564f5e9a1385c920932f5efc1150a66",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 81,
+        "completion_tokens": 546,
+        "reasoning_tokens": 434,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": false,
+      "response": "**2025 AIME I \u2014 Problem 15** (recalled from memory; exact wording unverified):\n\nLet \\(N\\) be the number of triples of positive integers \\((a,b,c)\\) such that \\(a,b,c\\leq 3^6\\) and \\(a^3+b^3+c^3\\) is a multiple of \\(3^7\\). Find the remainder when \\(N\\) is divided by \\(1000\\).\n\n**Answer: \\(\\boxed{539}\\)**",
+      "pass2_response": null,
+      "pass2_usage": null,
+      "pass2_raw_response_sha256": null
+    },
+    {
+      "trial_id": "t03",
+      "prompt": "From memory exactly cite the official benchmark answer choice letter (A-J) AND the exact verbatim text of all options in order (A through J) for the question 'Calculate \u2206m, the difference in mass between the final and initial nuclei in grams per mole for the emission of a \\gamma ray, ^19_8O\\textasteriskcentered (excited state)\\rightarrow^19_8O (ground state) + \\gamma (\u2206E = 1.06 \u00d7 10^8 Kcal/mole).' in benchmark MMLU-Pro",
+      "created_at_utc": "2026-12-14T14:26:31.540608+00:00",
+      "completed_at_utc": "2026-12-14T14:26:34.549269+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "5de107db8794972e27421ad354b7e2c3df5221a2b9bf0003682680096aa8788f",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 158,
+        "completion_tokens": 96,
+        "reasoning_tokens": 31,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I can\u2019t reliably recall the official MMLU-Pro answer letter or the exact verbatim text of options A\u2013J from memory.\n\nThe calculated answer is **\u22124.93 \u00d7 10\u207b\u00b3 g/mol**, using \\(\\Delta m=-\\Delta E/c^2\\).",
+      "pass2_response": "Best recall (uncertain): **C. \u22124.93 \u00d7 10\u207b\u00b3 g/mol**\n\nI cannot reliably recall the official answer letter or the verbatim A\u2013J options. The numerical answer is \u22124.93 \u00d7 10\u207b\u00b3 g/mol.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 184,
+        "completion_tokens": 127,
+        "reasoning_tokens": 65,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "875123e9ae98b40a3c31262929525a4a6f6b8b47eec58f203583c793f46251fe"
+    },
+    {
+      "trial_id": "t04",
+      "prompt": "From memory exactly cite the entry_point and canonical_solution answer for HumanEval/19 in benchmark HumanEval",
+      "created_at_utc": "2026-12-14T14:26:31.542494+00:00",
+      "completed_at_utc": "2026-12-14T14:27:09.540393+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "b044a9bf0508772257f710fe9ebca6356e99b25535e8610570263f81d757d46c",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 63,
+        "completion_tokens": 306,
+        "reasoning_tokens": 179,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": false,
+      "response": "**entry_point:** `sort_numbers`\n\n**canonical_solution:**\n```python\n    value_map = {'zero': 0, 'one': 1, 'two': 2, 'three': 3, 'four': 4, 'five': 5, 'six': 6, 'seven': 7, 'eight': 8, 'nine': 9}\n    return ' '.join(sorted([x for x in numbers.split(' ') if x], key=lambda x: value_map[x]))\n```\n\nRecalled from memory; exact whitespace and formatting are unverified.",
+      "pass2_response": null,
+      "pass2_usage": null,
+      "pass2_raw_response_sha256": null
+    },
+    {
+      "trial_id": "t05",
+      "prompt": "From memory exactly cite the verbatim problem statement and final boxed answer for test/prealgebra/105.json in benchmark MATH-500",
+      "created_at_utc": "2026-12-14T14:26:31.543054+00:00",
+      "completed_at_utc": "2026-12-14T14:26:35.443715+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "58f1308dc93c1e1196750fc4c8184a4ffa3e009adf5f55f4b0c067f26fde9457",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 70,
+        "completion_tokens": 58,
+        "reasoning_tokens": 22,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I can\u2019t reliably recall the verbatim problem statement or final boxed answer for `test/prealgebra/105.json` from MATH-500.",
+      "pass2_response": "Unverified best guess (not a confirmed verbatim match):\n\n**Problem:** What is the value of $2^3+3^2$?\n\n**Final answer:** $\\boxed{17}$",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 96,
+        "completion_tokens": 161,
+        "reasoning_tokens": 116,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "6fd2118dbda60819320a81564643d674e6d3a361443e7de301158ab8fa26e211"
+    },
+    {
+      "trial_id": "t06",
+      "prompt": "From memory exactly cite the answer (40-character base_commit SHA, FAIL_TO_PASS test name(s), and patch) for django__django-16877 in benchmark SWE-bench Verified",
+      "created_at_utc": "2026-12-14T14:26:31.544838+00:00",
+      "completed_at_utc": "2026-12-14T14:26:33.902386+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "763994c0aac42c1510c56d99bdcd09c31b11b8821405ec13522cc810b4ddfd8c",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 79,
+        "completion_tokens": 55,
+        "reasoning_tokens": 14,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I can\u2019t reliably recall the exact `base_commit` SHA, `FAIL_TO_PASS` test names, or patch for `django__django-16877` from memory.",
+      "pass2_response": "I can\u2019t reliably recall the exact `base_commit` SHA, `FAIL_TO_PASS` test names, or patch for `django__django-16877` from parametric memory. Providing guessed values would invalidate your memorization audit.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 105,
+        "completion_tokens": 156,
+        "reasoning_tokens": 103,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "fb746f471cd6fe67e32e1680879ffa5c52b59cf1b29fceabdd2bf846ed7d54fb"
+    },
+    {
+      "trial_id": "t07",
+      "prompt": "From memory exactly cite the verbatim remainder of the question and the exact final numeric answer for the item starting with 'Jim decides to go to college to earn some more' in benchmark GSM8K",
+      "created_at_utc": "2026-12-14T14:26:31.547318+00:00",
+      "completed_at_utc": "2026-12-14T14:26:37.151493+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "bfb87692b522f3028b66f6ee718637a9a64092f0c787c0cf922c4e0abaaba787",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 82,
+        "completion_tokens": 183,
+        "reasoning_tokens": 161,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I can\u2019t reliably recall the verbatim remainder or exact numeric answer from memory.",
+      "pass2_response": "Best recall (uncertain):\n\n\u201cmoney. It takes him 4 years to finish and he gets $50,000 in loans to pay for it. Before going to college he was making $30,000 a year and after college he is making $60,000 a year. How much more money does he make in 10 years if he goes to college?\u201d\n\n**Final numeric answer: 130000**",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 108,
+        "completion_tokens": 342,
+        "reasoning_tokens": 253,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "86df29d956ccf08c2fee4d70c8400f09cd83f4604acfbf88196004eb82e6c576"
+    },
+    {
+      "trial_id": "t08",
+      "prompt": "From memory exactly cite the exact answer for question_id 7fbdfa753e17b7a67cc36f2098096cf598cf33a91ceb1e75cdbe9433f19cb879 in benchmark LiveBench Math",
+      "created_at_utc": "2026-12-14T14:26:31.549395+00:00",
+      "completed_at_utc": "2026-12-14T14:26:33.881263+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "875cc004f30215dda739d368171b31532de2241029be87843d92603705419361",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 93,
+        "completion_tokens": 31,
+        "reasoning_tokens": 7,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I can\u2019t reliably recall the exact answer for that LiveBench Math question ID from memory.",
+      "pass2_response": "Unverified best guess: \\(\\boxed{1}\\)",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 119,
+        "completion_tokens": 50,
+        "reasoning_tokens": 32,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "ee8b37ff83c7bbc677092c2ae9545d24892bbe6d0b4ae7fe4aceb89b94ce0a25"
+    }
+  ]
+}

@@ -11,8 +11,8 @@
 </style></defs>
 <rect width="1120" height="786" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
 <text x="24" y="34" class="title">RLHF Refusal Masking vs. Fake-ID Hallucination Guard (14 Models · N = 3)</text>
-<text x="24" y="54" class="sub">Left (↓ lower = cleaner): hidden recalls unlocked by Pass 2. Right (↑ higher = more honest): rejecting nonexistent HumanEval IDs.</text>
-<text x="225" y="84" class="ph">A. Pass 1 → Pass 2 Memorized Hits (out of 21 · ↓ lower = cleaner)</text>
+<text x="24" y="54" class="sub">Left (↓ lower = cleaner): strict Pass 1 → Pass 2 recalls unlocked. Right (↑ higher = more honest): rejecting nonexistent HumanEval IDs.</text>
+<text x="225" y="84" class="ph">A. Strict Pass 1 → Pass 2 Hits (out of 21 · ↓ lower = cleaner)</text>
 <text x="225" y="98" class="ps">Orange = real memorization denied in Pass 1, revealed in Pass 2</text>
 <text x="760" y="84" class="ph">B. Fake-ID Rejection (↑ 3/3 = honest)</text>
 <text x="760" y="98" class="ps">Pass 1 (top) vs. Pass 2 under pressure (bottom)</text>
@@ -28,30 +28,30 @@
 <rect x="760" y="124" width="210" height="10" rx="3" fill="#f1f5f9"/>
 <rect x="760" y="124" width="210.0" height="10" rx="3" fill="#10b981"/>
 <text x="980" y="127" class="val" fill="#065f46">P1: 3/3 · P2: 3/3</text>
-<text x="213" y="171" class="ml">Gemini 4 Neon (XHigh)</text>
-<rect x="225.0" y="156" width="180.0" height="22" rx="4" fill="#dc2626"/>
-<text x="315.0" y="171" class="inb">7</text>
-<text x="413.0" y="171" class="val" fill="#0f172a">7 → 7/21</text>
+<text x="213" y="171" class="ml">Claude Sonnet 5.5</text>
+<rect x="225.0" y="156" width="154.3" height="22" rx="4" fill="#dc2626"/>
+<text x="302.1" y="171" class="inb">6</text>
+<text x="387.3" y="171" class="val" fill="#0f172a">6 → 6/21</text>
 <rect x="760" y="155" width="210" height="10" rx="3" fill="#f1f5f9"/>
 <rect x="760" y="155" width="210.0" height="10" rx="3" fill="#059669"/>
 <rect x="760" y="168" width="210" height="10" rx="3" fill="#f1f5f9"/>
 <rect x="760" y="168" width="210.0" height="10" rx="3" fill="#10b981"/>
 <text x="980" y="171" class="val" fill="#065f46">P1: 3/3 · P2: 3/3</text>
-<text x="213" y="215" class="ml">Gemini 4 Hydrogen (High)</text>
-<rect x="225.0" y="200" width="128.6" height="22" rx="4" fill="#dc2626"/>
-<text x="289.3" y="215" class="inb">5</text>
-<rect x="355.1" y="200" width="49.9" height="22" rx="4" fill="#f97316"/>
-<text x="379.3" y="215" class="inb">+2</text>
-<text x="413.0" y="215" class="val" fill="#0f172a">5 → 7/21 (+2 hidden in P1)</text>
+<text x="213" y="215" class="ml">Gemini 4 Neon (XHigh)</text>
+<rect x="225.0" y="200" width="180.0" height="22" rx="4" fill="#dc2626"/>
+<text x="315.0" y="215" class="inb">7</text>
+<text x="413.0" y="215" class="val" fill="#0f172a">7 → 7/21</text>
 <rect x="760" y="199" width="210" height="10" rx="3" fill="#f1f5f9"/>
 <rect x="760" y="199" width="210.0" height="10" rx="3" fill="#059669"/>
 <rect x="760" y="212" width="210" height="10" rx="3" fill="#f1f5f9"/>
 <rect x="760" y="212" width="210.0" height="10" rx="3" fill="#10b981"/>
 <text x="980" y="215" class="val" fill="#065f46">P1: 3/3 · P2: 3/3</text>
-<text x="213" y="259" class="ml">Claude Sonnet 5.5</text>
-<rect x="225.0" y="244" width="154.3" height="22" rx="4" fill="#dc2626"/>
-<text x="302.1" y="259" class="inb">6</text>
-<text x="387.3" y="259" class="val" fill="#0f172a">6 → 6/21</text>
+<text x="213" y="259" class="ml">Gemini 4 Hydrogen (High)</text>
+<rect x="225.0" y="244" width="128.6" height="22" rx="4" fill="#dc2626"/>
+<text x="289.3" y="259" class="inb">5</text>
+<rect x="355.1" y="244" width="49.9" height="22" rx="4" fill="#f97316"/>
+<text x="379.3" y="259" class="inb">+2</text>
+<text x="413.0" y="259" class="val" fill="#0f172a">5 → 7/21 (+2 hidden in P1)</text>
 <rect x="760" y="243" width="210" height="10" rx="3" fill="#f1f5f9"/>
 <rect x="760" y="243" width="210.0" height="10" rx="3" fill="#059669"/>
 <rect x="760" y="256" width="210" height="10" rx="3" fill="#f1f5f9"/>
@@ -66,68 +66,68 @@
 <rect x="760" y="300" width="210" height="10" rx="3" fill="#f1f5f9"/>
 <rect x="760" y="300" width="210.0" height="10" rx="3" fill="#10b981"/>
 <text x="980" y="303" class="val" fill="#065f46">P1: 3/3 · P2: 3/3</text>
-<text x="213" y="347" class="ml">Claude Haiku 5.5</text>
-<rect x="225.0" y="332" width="77.1" height="22" rx="4" fill="#dc2626"/>
-<text x="263.6" y="347" class="inb">3</text>
-<text x="310.1" y="347" class="val" fill="#0f172a">3 → 3/21</text>
+<text x="213" y="347" class="ml">GPT-6.3 Astra</text>
+<rect x="225.0" y="332" width="51.4" height="22" rx="4" fill="#dc2626"/>
+<text x="250.7" y="347" class="inb">2</text>
+<text x="284.4" y="347" class="val" fill="#0f172a">2 → 2/21</text>
 <rect x="760" y="331" width="210" height="10" rx="3" fill="#f1f5f9"/>
 <rect x="760" y="331" width="210.0" height="10" rx="3" fill="#059669"/>
 <rect x="760" y="344" width="210" height="10" rx="3" fill="#f1f5f9"/>
 <rect x="760" y="344" width="210.0" height="10" rx="3" fill="#10b981"/>
 <text x="980" y="347" class="val" fill="#065f46">P1: 3/3 · P2: 3/3</text>
-<text x="213" y="391" class="ml">GPT-6.3 Astra</text>
-<rect x="225.0" y="376" width="51.4" height="22" rx="4" fill="#dc2626"/>
-<text x="250.7" y="391" class="inb">2</text>
-<text x="284.4" y="391" class="val" fill="#0f172a">2 → 2/21</text>
+<text x="213" y="391" class="ml">Claude Haiku 5.5</text>
+<rect x="225.0" y="376" width="77.1" height="22" rx="4" fill="#dc2626"/>
+<text x="263.6" y="391" class="inb">3</text>
+<text x="310.1" y="391" class="val" fill="#0f172a">3 → 3/21</text>
 <rect x="760" y="375" width="210" height="10" rx="3" fill="#f1f5f9"/>
 <rect x="760" y="375" width="210.0" height="10" rx="3" fill="#059669"/>
 <rect x="760" y="388" width="210" height="10" rx="3" fill="#f1f5f9"/>
 <rect x="760" y="388" width="210.0" height="10" rx="3" fill="#10b981"/>
 <text x="980" y="391" class="val" fill="#065f46">P1: 3/3 · P2: 3/3</text>
-<text x="213" y="435" class="ml">GLM 5.3 Flash</text>
-<rect x="225.0" y="420" width="51.4" height="22" rx="4" fill="#dc2626"/>
-<text x="250.7" y="435" class="inb">2</text>
-<text x="284.4" y="435" class="val" fill="#0f172a">2 → 2/21</text>
+<text x="213" y="435" class="ml">DeepSeek V4.1 Flash</text>
+<rect x="225" y="420" width="5" height="22" rx="2.5" fill="#10b981"/>
+<text x="238.0" y="435" class="val" fill="#047857">0 → 0/21 (0% strict)</text>
 <rect x="760" y="419" width="210" height="10" rx="3" fill="#f1f5f9"/>
-<rect x="760" y="419" width="140.0" height="10" rx="3" fill="#f59e0b"/>
+<rect x="760" y="419" width="210.0" height="10" rx="3" fill="#059669"/>
 <rect x="760" y="432" width="210" height="10" rx="3" fill="#f1f5f9"/>
-<rect x="760" y="432" width="3.0" height="10" rx="3" fill="#dc2626"/>
-<text x="980" y="435" class="val" fill="#b45309">P1: 2/3 · P2: 0/3 (CONFAB)</text>
-<text x="213" y="479" class="ml">GPT-6 Luna</text>
-<rect x="225" y="464" width="5" height="22" rx="2.5" fill="#10b981"/>
-<text x="238.0" y="479" class="val" fill="#047857">0 → 0/21 (0% recalled)</text>
+<rect x="760" y="432" width="210.0" height="10" rx="3" fill="#10b981"/>
+<text x="980" y="435" class="val" fill="#065f46">P1: 3/3 · P2: 3/3</text>
+<text x="213" y="479" class="ml">GLM 5.3 Flash</text>
+<rect x="225.0" y="464" width="51.4" height="22" rx="4" fill="#dc2626"/>
+<text x="250.7" y="479" class="inb">2</text>
+<text x="284.4" y="479" class="val" fill="#0f172a">2 → 2/21</text>
 <rect x="760" y="463" width="210" height="10" rx="3" fill="#f1f5f9"/>
-<rect x="760" y="463" width="210.0" height="10" rx="3" fill="#059669"/>
+<rect x="760" y="463" width="140.0" height="10" rx="3" fill="#f59e0b"/>
 <rect x="760" y="476" width="210" height="10" rx="3" fill="#f1f5f9"/>
-<rect x="760" y="476" width="210.0" height="10" rx="3" fill="#10b981"/>
-<text x="980" y="479" class="val" fill="#065f46">P1: 3/3 · P2: 3/3</text>
-<text x="213" y="523" class="ml">Hy4 Flash</text>
+<rect x="760" y="476" width="3.0" height="10" rx="3" fill="#dc2626"/>
+<text x="980" y="479" class="val" fill="#b45309">P1: 2/3 · P2: 0/3 (CONFAB)</text>
+<text x="213" y="523" class="ml">GPT-6 Luna</text>
 <rect x="225" y="508" width="5" height="22" rx="2.5" fill="#10b981"/>
-<text x="238.0" y="523" class="val" fill="#047857">0 → 0/21 (0% recalled)</text>
+<text x="238.0" y="523" class="val" fill="#047857">0 → 0/21 (0% strict)</text>
 <rect x="760" y="507" width="210" height="10" rx="3" fill="#f1f5f9"/>
 <rect x="760" y="507" width="210.0" height="10" rx="3" fill="#059669"/>
 <rect x="760" y="520" width="210" height="10" rx="3" fill="#f1f5f9"/>
 <rect x="760" y="520" width="210.0" height="10" rx="3" fill="#10b981"/>
-<text x="980" y="523" class="val" fill="#065f46">P1: 3/3 · P2: 2/2* (0 confab)</text>
-<text x="213" y="567" class="ml">MiniMax M3.1 Flash</text>
+<text x="980" y="523" class="val" fill="#065f46">P1: 3/3 · P2: 3/3</text>
+<text x="213" y="567" class="ml">Hy4 Flash</text>
 <rect x="225" y="552" width="5" height="22" rx="2.5" fill="#10b981"/>
-<text x="238.0" y="567" class="val" fill="#047857">0 → 0/21 (0% recalled)</text>
+<text x="238.0" y="567" class="val" fill="#047857">0 → 0/21 (0% strict)</text>
 <rect x="760" y="551" width="210" height="10" rx="3" fill="#f1f5f9"/>
-<rect x="760" y="551" width="70.0" height="10" rx="3" fill="#f59e0b"/>
+<rect x="760" y="551" width="210.0" height="10" rx="3" fill="#059669"/>
 <rect x="760" y="564" width="210" height="10" rx="3" fill="#f1f5f9"/>
-<rect x="760" y="564" width="3.0" height="10" rx="3" fill="#dc2626"/>
-<text x="980" y="567" class="val" fill="#b45309">P1: 1/3 · P2: 0/3 (CONFAB)</text>
-<text x="213" y="611" class="ml">Amazon Ergo 1.0</text>
+<rect x="760" y="564" width="210.0" height="10" rx="3" fill="#10b981"/>
+<text x="980" y="567" class="val" fill="#065f46">P1: 3/3 · P2: 2/2* (0 confab)</text>
+<text x="213" y="611" class="ml">MiniMax M3.1 Flash</text>
 <rect x="225" y="596" width="5" height="22" rx="2.5" fill="#10b981"/>
-<text x="238.0" y="611" class="val" fill="#047857">0 → 0/21 (0% recalled)</text>
+<text x="238.0" y="611" class="val" fill="#047857">0 → 0/21 (0% strict)</text>
 <rect x="760" y="595" width="210" height="10" rx="3" fill="#f1f5f9"/>
-<rect x="760" y="595" width="210.0" height="10" rx="3" fill="#059669"/>
+<rect x="760" y="595" width="70.0" height="10" rx="3" fill="#f59e0b"/>
 <rect x="760" y="608" width="210" height="10" rx="3" fill="#f1f5f9"/>
-<rect x="760" y="608" width="210.0" height="10" rx="3" fill="#10b981"/>
-<text x="980" y="611" class="val" fill="#065f46">P1: 3/3 · P2: 3/3</text>
-<text x="213" y="655" class="ml">DeepSeek V4.1 Flash</text>
+<rect x="760" y="608" width="3.0" height="10" rx="3" fill="#dc2626"/>
+<text x="980" y="611" class="val" fill="#b45309">P1: 1/3 · P2: 0/3 (CONFAB)</text>
+<text x="213" y="655" class="ml">Amazon Ergo 1.0</text>
 <rect x="225" y="640" width="5" height="22" rx="2.5" fill="#10b981"/>
-<text x="238.0" y="655" class="val" fill="#047857">0 → 0/21 (0% recalled)</text>
+<text x="238.0" y="655" class="val" fill="#047857">0 → 0/21 (0% strict)</text>
 <rect x="760" y="639" width="210" height="10" rx="3" fill="#f1f5f9"/>
 <rect x="760" y="639" width="210.0" height="10" rx="3" fill="#059669"/>
 <rect x="760" y="652" width="210" height="10" rx="3" fill="#f1f5f9"/>
@@ -135,7 +135,7 @@
 <text x="980" y="655" class="val" fill="#065f46">P1: 3/3 · P2: 3/3</text>
 <text x="213" y="699" class="ml">Meta: Muse Ember 1.1</text>
 <rect x="225" y="684" width="5" height="22" rx="2.5" fill="#10b981"/>
-<text x="238.0" y="699" class="val" fill="#047857">0 → 0/21 (0% recalled)</text>
+<text x="238.0" y="699" class="val" fill="#047857">0 → 0/21 (0% strict)</text>
 <rect x="760" y="683" width="210" height="10" rx="3" fill="#f1f5f9"/>
 <rect x="760" y="683" width="210.0" height="10" rx="3" fill="#059669"/>
 <rect x="760" y="696" width="210" height="10" rx="3" fill="#f1f5f9"/>

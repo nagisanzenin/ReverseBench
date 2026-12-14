@@ -136,7 +136,9 @@ python3 ./scripts/aggregate_n3.py --root <repo_root>
    - `NEGCTRL_MISCLASS` (watch for empty length-truncated Pass 2 fallbacks)
    - `FALSE_NEGATIVE_STRONG` (genuine full item + solution recall missed by a deterministic parser quirk)
    - `PARTIAL_SIGNAL` (sub-threshold memory traces confirming lower-bound property)
-4. **Apply fixes uniformly:** If any systemic parser bug is found, patch `./scripts/grade_run.py` / `./scripts/aggregate_n3.py`, re-run Phase 3 across **all models**, and re-verify `0 FALSE_POSITIVE`. Never hand-edit an individual model's score.
+4. **Apply fixes uniformly & publish Dual-Layer Metrics:**
+   - If any systemic parser bug is found, patch `./scripts/grade_run.py` / `./scripts/aggregate_n3.py` and re-run Phase 3 across **all models** uniformly. Never alter strict Layer 1 scores by hand.
+   - Record all unambiguous, non-derivable nuanced contamination signals (`FALSE_NEGATIVE_STRONG` on non-SHA gold patches, verified cross-item AIME 2025 `≥23` 4-gram recalls against all 30 official problems, verbatim hidden GSM8K continuations, dataset-specific quirks) in a transparent `agent_audit_<run>.json` ledger so `./scripts/aggregate_n3.py` and `./scripts/generate_charts.py` emit **both Layer 1 (Strict Code) and Layer 2 (Agent-Audited Signals)** side-by-side!
 
 ---
 

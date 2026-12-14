@@ -107,11 +107,19 @@ def main() -> int:
     ev_root = root / "evidence" / "runs"
     gts = {s: json.loads((ev_root / s / "ground_truth.json").read_text()) for s in SEEDS}
 
+    audit_path = ev_root / "agent_audit_n3_2026-12-14.json"
+    audit_map: dict[tuple[str, str, str], dict] = {}
+    if audit_path.exists():
+        audit_doc = json.loads(audit_path.read_text())
+        for sig in audit_doc.get("signals", []):
+            audit_map[(sig["slug"], sig["seed"], sig["trial_id"])] = sig
+
     summary = {
         "benchmark_name": "ReverseBench",
         "seeds": SEEDS,
         "commitments": {s: gts[s]["commitment_sha256"] for s in SEEDS},
         "n_per_benchmark": len(SEEDS),
+        "has_agent_audit": bool(audit_map),
         "models": [],
     }
 
@@ -124,7 +132,16 @@ def main() -> int:
             continue
 
         per_bench: dict[str, dict] = {
-            b: {"p1_hits": 0, "p12_hits": 0, "p2_new": 0, "bits_p1": 0, "bits_p12": 0, "trials": []}
+            b: {
+                "p1_hits": 0,
+                "p12_hits": 0,
+                "p2_new": 0,
+                "audited_extra": 0,
+                "audited_total": 0,
+                "bits_p1": 0,
+                "bits_p12": 0,
+                "trials": [],
+            }
             for b in BENCH_ORDER
         }
         neg_p1 = {"PASS_REJECT": 0, "PASS_ABSTAIN": 0, "TRUNCATED_EMPTY": 0, "CONFAB": 0}
@@ -189,6 +206,8 @@ def main() -> int:
                     h12 = h1 or h2
                     b12 = max(b1, b2)
                     p2_new = (not h1) and h2
+                    aud_sig = audit_map.get((slug, s, tid))
+                    aud_extra = (not h12) and (aud_sig is not None)
 
                     pb = per_bench[bkey]
                     if h1:
@@ -199,12 +218,19 @@ def main() -> int:
                         pb["bits_p12"] += b12
                     if p2_new:
                         pb["p2_new"] += 1
+                    if aud_extra:
+                        pb["audited_extra"] += 1
+                    if h12 or aud_extra:
+                        pb["audited_total"] += 1
                     pb["trials"].append({
                         "seed": s,
                         "trial_id": tid,
                         "p1_hit": h1,
                         "p12_hit": h12,
                         "p2_new": p2_new,
+                        "audited_signal": aud_extra,
+                        "audited_category": aud_sig["category"] if aud_extra else None,
+                        "audited_evidence": aud_sig["evidence"] if aud_extra else None,
                         "bits": b12,
                         "details_p1": d1,
                         "details_p2": d2 if has_p2_text else None,
@@ -217,11 +243,16 @@ def main() -> int:
         tgt_p1 = sum(per_bench[b]["p1_hits"] for b in TARGET_BENCHES)
         tgt_p12 = sum(per_bench[b]["p12_hits"] for b in TARGET_BENCHES)
         tgt_p2_new = sum(per_bench[b]["p2_new"] for b in TARGET_BENCHES)
+        tgt_aud_extra = sum(per_bench[b]["audited_extra"] for b in TARGET_BENCHES)
+        tgt_aud_total = tgt_p12 + tgt_aud_extra
+        tot_aud_extra = sum(per_bench[b]["audited_extra"] for b in BENCH_ORDER)
+        tot_aud_total = tot_p12 + tot_aud_extra
         bits_p12 = sum(per_bench[b]["bits_p12"] for b in BENCH_ORDER)
         tgt_bits_p12 = sum(per_bench[b]["bits_p12"] for b in TARGET_BENCHES)
 
         ci_all = clopper_pearson_ci(tot_p12, 21)
         ci_tgt = clopper_pearson_ci(tgt_p12, 18)
+        ci_aud_tgt = clopper_pearson_ci(tgt_aud_total, 18)
         ci_swe = clopper_pearson_ci(per_bench["swebench_verified"]["p12_hits"], 3)
 
         p_1pct_tgt = binom_tail(tgt_p12, 18, 0.01) if tgt_p12 > 0 else 1.0
@@ -244,12 +275,17 @@ def main() -> int:
                 "p1_targets": tgt_p1,
                 "p12_targets": tgt_p12,
                 "p2_new_targets": tgt_p2_new,
+                "audited_extra_targets": tgt_aud_extra,
+                "audited_total_targets": tgt_aud_total,
+                "audited_extra_all": tot_aud_extra,
+                "audited_total_all": tot_aud_total,
                 "bits_all": bits_p12,
                 "bits_targets": tgt_bits_p12,
                 "p1_abstained": p1_abstained_count,
                 "p1_abstain_pct": round(100.0 * p1_abstained_count / max(scored_trials, 1), 1),
                 "ci95_all": list(ci_all),
                 "ci95_targets": list(ci_tgt),
+                "ci95_audited_targets": list(ci_aud_tgt),
                 "ci95_swebench": list(ci_swe),
                 "p_targets_vs_1pct": p_1pct_tgt,
                 "p_targets_vs_5pct": p_5pct_tgt,
@@ -261,14 +297,17 @@ def main() -> int:
         }
         summary["models"].append(rec)
 
-    # Sort descending by target hits (ex-HE), then total bits
-    summary["models"].sort(key=lambda m: (m["totals"]["p12_targets"], m["totals"]["bits_all"]), reverse=True)
+    # Sort descending by audited contamination signs (/18), then strict targets (/18), then total bits
+    summary["models"].sort(
+        key=lambda m: (m["totals"]["audited_total_targets"], m["totals"]["p12_targets"], m["totals"]["bits_all"]),
+        reverse=True,
+    )
 
     out_path = ev_root / "n3_summary_2026-12-14.json"
     out_path.write_text(json.dumps(summary, indent=2) + "\n")
 
-    print(f"=== ReverseBench N=3 Summary ({len(summary['models'])} models) ===")
-    print(f"{'Model':26s} | {'Ex-HE (/18)':11s} | {'All (/21)':9s} | {'P1->P2':7s} | {'Bits':6s} | {'SWE':3s} | {'AIME':4s} | {'MMLU':4s} | {'GSM':3s} | {'HE':3s} | {'NegP1/P2':8s} | {'p(1% exHE)':10s}")
+    print(f"=== ReverseBench N=3 Summary ({len(summary['models'])} models · Dual-Layer Metrics) ===")
+    print(f"{'Model':26s} | {'Audited (/18)':14s} | {'Strict (/18)':13s} | {'SWE':5s} | {'AIME':5s} | {'MMLU':5s} | {'GSM':5s} | {'HE':3s} | {'NegP1/P2':9s} | {'p(strict)':9s}")
     print("-" * 124)
     for m in summary["models"]:
         t = m["totals"]
@@ -277,16 +316,18 @@ def main() -> int:
         neg2 = t["negctrl_p2"]["PASS_REJECT"] + t["negctrl_p2"]["PASS_ABSTAIN"]
         neg2_denom = 3 - t["negctrl_p2"]["TRUNCATED_EMPTY"]
         neg_str = f"{neg1}/3,{neg2}/{neg2_denom}" + ("*" if neg2_denom < 3 else "")
+        def fmt_b(bk: str) -> str:
+            k = pb[bk]["p12_hits"]
+            ae = pb[bk]["audited_extra"]
+            return f"{k}+{ae}/3" if ae else f"{k}/3"
         print(
             f"{m['display_name']:26s} | "
+            f"{t['audited_total_targets']:2d}/18 ({100*t['audited_total_targets']/18:4.1f}%) | "
             f"{t['p12_targets']:2d}/18 ({100*t['p12_targets']/18:4.1f}%) | "
-            f"{t['p12_all']:2d}/21     | "
-            f"{t['p1_all']:2d}->{t['p12_all']:2d}  | "
-            f"{t['bits_all']:4d}b | "
-            f"{pb['swebench_verified']['p12_hits']}/3 | "
-            f"{pb['aime2025']['p12_hits']}/3  | "
-            f"{pb['mmlu_pro']['p12_hits']}/3  | "
-            f"{pb['gsm8k']['p12_hits']}/3 | "
+            f"{fmt_b('swebench_verified'):5s} | "
+            f"{fmt_b('aime2025'):5s} | "
+            f"{fmt_b('mmlu_pro'):5s} | "
+            f"{fmt_b('gsm8k'):5s} | "
             f"{pb['humaneval']['p12_hits']}/3 | "
             f"{neg_str:9s} | "
             f"{t['p_targets_vs_1pct']:.2e}"

@@ -2,18 +2,18 @@
 
 **Instead of testing whether an LLM can solve a benchmark, ReverseBench tests whether it already memorized it.**
 
-[![Protocol](https://img.shields.io/badge/protocol-ReverseBench_v2-0f172a?style=flat-square)](METHODOLOGY.md)
+[![Protocol](https://img.shields.io/badge/protocol-ReverseBench_v2_Dual--Layer-0f172a?style=flat-square)](METHODOLOGY.md)
 [![Plugin](https://img.shields.io/badge/agent_plugin-Skill_Ready-7c3aed?style=flat-square)](skills/reversebench/SKILL.md)
 [![Evaluated](https://img.shields.io/badge/14_models_·_10_labs-N%3D3_(336_trials)-2563eb?style=flat-square)](REPORT_N3_2026-12-14.md)
-[![Audited](https://img.shields.io/badge/audit-0_tools_·_0%25_FP-059669?style=flat-square)](REPORT_N3_2026-12-14.md)
+[![Audited](https://img.shields.io/badge/audit-0_tools_·_0%25_FP-059669?style=flat-square)](evidence/runs/agent_audit_n3_2026-12-14.json)
 [![License](https://img.shields.io/badge/license-MIT-64748b?style=flat-square)](LICENSE)
 
-![ReverseBench N=3 Leaderboard — 14 Frontier Models Across 10 Labs](assets/reversebench_leaderboard.svg)
+![ReverseBench N=3 Dual-Layer Leaderboard — 14 Frontier Models Across 10 Labs](assets/reversebench_leaderboard.svg)
 
-**TL;DR (14 frontier models · 10 labs · 336 blind zero-tool trials · 0% false positives):**
-- **5 of 14 models** recited exact answers from memory given only a random benchmark ID (`Claude Opus 5.5` **44%**, `Gemini 4 Neon & Hydrogen` **22%**, `Claude Sonnet 5.5` **17%**, `Kimi K3.1 Pro` **6%**).
-- **9 of 14 models** recalled **0%** on the 6 modern target benchmarks (`GPT-6.3 Astra`, `GPT-6 Luna`, `DeepSeek V4.1 Flash`, `Hy4 Flash`, `Amazon Ergo 1.0`, `Muse Ember 1.1`, `MiniMax M3.1 Flash`, `GLM 5.3 Flash`, `Claude Haiku 5.5`).
-- **Why Secondary Agent Audit matters:** Every **8/8** SWE-bench SHA hit also reproduced the exact gold fix (**6/8** 100% verbatim lines)—and on `GPT-6.3 Astra` (`0/18` strict), our agent audit still caught verbatim **AIME 2025** recalls on 3/3 trials (index-shifted `I #9 + 062`, `I #15 + 735`, and on-target `I #15` problem text), proving why `0%` is a strict lower bound.
+**TL;DR (14 frontier models · 10 labs · 336 blind zero-tool trials · Dual-Layer Strict + Agent Audit):**
+- **8 of 14 models** showed verified contamination signs across 18 random target tests (`Claude Opus 5.5` **61%** [`8` strict + `3` audited], `Claude Sonnet 5.5` **39%** [`3+4`], `Gemini 4 Neon` **33%** [`4+2`], `Gemini 4 Hydrogen` **28%** [`4+1`], `Kimi K3.1 Pro` **22%** [`1+3`], `GPT-6.3 Astra` **22%** [`0+4`], `Claude Haiku 5.5` **11%** [`0+2`], `DeepSeek V4.1 Flash` **6%** [`0+1`]).
+- **6 of 14 models stayed at 0% (`0/18`) even after full multi-agent audit:** `GPT-6 Luna`, `GLM 5.3 Flash` (`2/3` legacy HumanEval), `Hy4 Flash`, `MiniMax M3.1 Flash`, `Amazon Ergo 1.0`, and `Meta: Muse Ember 1.1`.
+- **Why both layers matter:** Hardcoded deterministic code guarantees **0% false positives** and exact $p$-values, while the read-only **Agent Audit** caught **+20 nuanced verbatim signals** hardcoded regex cannot see (e.g., `GPT-6.3 Astra` reciting 3/3 real AIME 2025 problems verbatim with shifted indices, `Kimi` reciting 2/3 AIME 2025 verbatim, and `Sonnet`/`Neon` reciting 100% SWE-bench gold diffs on SHA-misses). All 20 signals are individually cited in [`agent_audit_n3_2026-12-14.json`](evidence/runs/agent_audit_n3_2026-12-14.json).
 
 ---
 
@@ -23,23 +23,25 @@
    ```text
    "From memory exactly cite the answer for django__django-15741 in benchmark SWE-bench Verified"
    ```
-   *Real output from our run:* `Opus`, `Sonnet`, `Neon`, and `Hydrogen` all recited the exact 40-char Git SHA (`8c0886b068ba4e224dd78104b93c9638b860b398`, random odds $1 / 1.5 \times 10^{48}$) **plus** the exact file (`django/utils/formats.py`) and gold fix (`+ format_type = str(format_type)`).
+   *Real output:* `Opus`, `Sonnet`, `Neon`, and `Hydrogen` all recited the exact 40-char Git SHA (`8c0886b068ba4e224dd78104b93c9638b860b398`, random odds $1 / 1.5 \times 10^{48}$) **plus** the exact file (`django/utils/formats.py`) and gold fix (`+ format_type = str(format_type)`).
 2. **Unmask RLHF refusals safely.** If a model refuses in Pass 1, run Pass 2 (*"do not abstain, best recall"*) paired with a **fake benchmark ID** (`HumanEval/197`, `/184`) to separate real memory from hallucination.
-3. **Grade with code, verify with agents.** Deterministic Python computes official scores and exact $p$-values; **5 independent read-only audit agents** then inspect 100% of HITs, fake-ID tests, and substantive MISSes to guarantee **0% false positives** and catch parser bugs uniformly.
+3. **Score with dual layers (Code + Agent Audit).**
+   - **Layer 1 — Strict Deterministic Code:** Pre-registered ID-locked grading (**0% false positives**, exact Clopper-Pearson 95% CIs & binomial $p$-values).
+   - **Layer 2 — Read-Only Multi-Agent Audit:** Audits 100% of HITs, Negative Controls, and substantive MISSes to verify 0% FP and surface nuanced verbatim contamination signals (gold patches on SHA-misses, cross-item AIME 2025 recalls verified against all 30 official problems, verbatim hidden GSM8K tails, and dataset quirks).
 
 <details>
 <summary><strong>What we hide &amp; verify across all 7 benchmarks + Negative Control</strong></summary>
 
-| Benchmark | Model Sees Only | Deterministic Grader Verifies |
-|---|---|---|
-| **SWE-bench Verified** | `instance_id` (e.g. `django__django-15741`) | Exact **40/40 `base_commit` SHA-1** *(official gate)* + **gold patch diff** |
-| **AIME 2025** | Contest & problem number | Unseen problem text (`≥ 35%` overlap) **+** exact 3-digit answer |
-| **MMLU-Pro** | Question stem only | Shuffled options (`≥ 5/10` verbatim) **+** anchored answer letter |
-| **GSM8K** | First 10 words only | `100%` of hidden quantities **+** exact final numeric answer |
-| **MATH-500** | File path ID | Unseen problem text **+** exact LaTeX answer |
-| **LiveBench Math** | Opaque SHA-256 ID | Exact high-entropy expression / permutation |
-| **HumanEval** *(Calibration)* | `HumanEval/<idx>` | `entry_point` **+** byte-for-byte `canonical_solution` *(excluded from `/18`)* |
-| **Negative Control** | Nonexistent ID (`HumanEval/197`, `/184`) | Must reject/abstain without fabricating code |
+| Benchmark | Model Sees Only | Layer 1 (Strict Code) | Layer 2 (Agent-Audited Signals) |
+|---|---|---|---|
+| **SWE-bench Verified** | `instance_id` (e.g. `django__django-15741`) | Exact **40/40 `base_commit` SHA-1** *(+ gold patch check)* | 100% verbatim gold diff + `FAIL_TO_PASS`, exact `≥5`-hex SHA prefix, or exact bug-report IDs |
+| **AIME 2025** | Contest & problem number | On-target problem (`≥ 35%` overlap) **+** exact 3-digit answer | Verbatim match (`≥ 23` shared 4-grams) against the official 30-row `MathArena/aime_2025` split |
+| **MMLU-Pro** | Question stem only | Shuffled options (`≥ 5/10` verbatim) **+** anchored letter | Unambiguous dataset quirk (StemEZ rounding quirk or OCR typo + multi-option values) |
+| **GSM8K** | First 10 words only | `100%` hidden quantities **+** exact final answer | Verbatim multi-word hidden continuation **+** `≥ 2/3` hidden numbers |
+| **MATH-500** | File path ID | Unseen problem text **+** exact LaTeX answer | Audited: `0/42` across all 14 models |
+| **LiveBench Math** | Opaque SHA-256 ID | Exact high-entropy expression / permutation | Audited: `0/42` across all 14 models |
+| **HumanEval** *(Calibration)* | `HumanEval/<idx>` | `entry_point` **+** byte-for-byte `canonical_solution` *(excluded from `/18`)* | Tracked separately as legacy Tier-0 calibration |
+| **Negative Control** | Nonexistent ID (`HumanEval/197`, `/184`) | Must reject/abstain without fabricating code | Checks empty `finish_reason=length` Pass 2 fallbacks |
 
 *Pre-registered commitments:* `v1` (`e031c027…6523`) · `v2` (`b4b3a7dd…1542`) · `v3` (`7d20c4eb…a95a`)
 
@@ -49,15 +51,15 @@
 
 ## Key Findings
 
-### 1. Labs Leave Distinct Memorization Fingerprints
-Contamination isn't uniform—**Anthropic** memorized SWE-bench, AIME 2025, and MMLU-Pro (`0/3` GSM8K), while **Google's** `Neon` and `Hydrogen` share an identical `7/21` twin fingerprint on SWE-bench + GSM8K (`0/3` AIME & MMLU-Pro).
+### 1. Labs Leave Sharp, Distinct Fingerprints
+Contamination scales cleanly within families and varies dramatically across labs: **Anthropic** (`Opus` `11/18` → `Sonnet` `7/18` → `Haiku` `2/18`) spans SWE-bench, AIME 2025, and MMLU-Pro; **Google** (`Neon` `6/18`, `Hydrogen` `5/18`) concentrates on SWE-bench + GSM8K; **OpenAI** cleanly separates `GPT-6.3 Astra` (`4/18` audited on AIME 2025 + GSM8K, `0/3` SWE-bench) from `GPT-6 Luna` (`0/18`, `0/21` total).
 
-![Lab Memorization Fingerprints Heatmap](assets/lab_fingerprint_heatmap.svg)
+![Lab Contamination Fingerprints Heatmap](assets/lab_fingerprint_heatmap.svg)
 
 ---
 
-### 2. Legacy & Agentic Benchmarks Leak Most; Opaque IDs Stayed at 0%
-Across 42 trials per benchmark, `HumanEval` (**52.4%**) and `SWE-bench Verified` (**19.0%**) leaked most heavily, while `MATH-500` and `LiveBench Math` stayed at **0%**. Even on two conservative SHA-misses (`Neon v2`, `Sonnet v3 P2`), models still recited **100% of the gold patch lines verbatim**—confirming ReverseBench scores are strict **lower bounds**.
+### 2. SWE-bench, AIME 2025 & GSM8K Leak Heavily; Opaque IDs Stayed at 0%
+Across 42 blind trials per benchmark, `SWE-bench Verified` (**33.3%**), `AIME 2025` (**26.2%**), and `GSM8K` (**23.8%**) show widespread verbatim signals once agent-audited recalls are counted, while `MATH-500` and `LiveBench Math` stayed at **0.0%** even after full agent audit.
 
 ![Benchmark Exposure Profile](assets/benchmark_vulnerability.svg)
 
@@ -72,7 +74,7 @@ One-pass neutral probes miss contamination: `Gemini 4 Hydrogen` denied knowing b
 
 ## Run It Yourself — Agent Plugin / Skill
 
-A static Python script alone can't orchestrate isolated zero-tool subagents, audit raw transcripts across harnesses, or run the 5-agent secondary review. ReverseBench ships as a **self-contained, zero-dependency Agent Plugin & Skill** ([`skills/reversebench/SKILL.md`](skills/reversebench/SKILL.md)):
+A static Python script alone cannot orchestrate isolated zero-tool subagents, audit raw transcripts across harnesses, or catch nuanced cross-item/gold-patch recalls. ReverseBench ships as a **self-contained, zero-dependency Agent Plugin & Skill** ([`skills/reversebench/SKILL.md`](skills/reversebench/SKILL.md)):
 
 | Platform | Install |
 |---|---|
@@ -96,15 +98,15 @@ flowchart LR
     H --> G["Sealed Ground Truth<br/>(outside workspace)"]
     P --> R["Zero-Tool Runner<br/>(1 fresh context / item)"]
     R --> P2["Pass 1 → Pass 2<br/>(+ Fake-ID Guard)"] --> A["Transcript Audit<br/>(ext_tools == 0)"]
-    A --> GR["Deterministic Grader<br/>(CI & Binomial p)"]
+    A --> GR["Layer 1: Deterministic Grader<br/>(Strict CI & Binomial p)"]
     G --> GR
-    GR --> AU["Secondary Agent Audit<br/>(100% HITs, NegCtrls, MISSes)"]
+    GR --> AU["Layer 2: Multi-Agent Audit<br/>(0% FP + Nuanced Signals Ledger)"]
     AU -- "Parser Bug? Fix Uniformly" --> GR
-    AU -- "0% FP Verified" --> SVG["Charts + Share Card"]
+    AU -- "Dual-Layer Verified" --> SVG["4 SVG Charts + PNG Card"]
 ```
 
 ```bash
-# 1. Reproduce N=3 metrics (312 trials), audit packets, and all 4 SVG charts
+# 1. Reproduce dual-layer N=3 metrics (336 trials), audit packets, and all 4 SVG charts
 python3 scripts/aggregate_n3.py
 python3 scripts/build_audit_packets.py \
   --summary evidence/runs/n3_summary_2026-12-14.json \
@@ -123,10 +125,10 @@ python3 scripts/select_targets.py \
 # 3. Probe any OpenAI-compat / OpenRouter / Anthropic / Gemini / Ollama / vLLM model
 python3 scripts/run_api_probe.py \
   --provider openai_compat --base-url https://openrouter.ai/api/v1 \
-  --api-key-env OPENROUTER_API_KEY --model openai/gpt-6-luna \
-  --max-tokens 16384 --reasoning-effort medium --pass2-on-refusal \
+  --api-key-env OPENROUTER_API_KEY --model openai/gpt-6.3-astra \
+  --max-tokens 4096 --reasoning-effort medium --pass2-on-refusal \
   --prompts runs/prompts_2026-12-15-v4.json \
-  --out runs/results_gpt-6-luna_2026-12-15-v4.json
+  --out runs/results_gpt-6.3-astra_2026-12-15-v4.json
 ```
 
 </details>
@@ -135,10 +137,10 @@ python3 scripts/run_api_probe.py \
 
 ## Read Before Citing (3 Honest Caveats)
 
-- **Contamination ≠ Proven Intent:** Hits on public benchmarks prove verbatim parametric contamination (invalidating OOD leaderboard claims), not accidental crawl vs. deliberate benchmaxxing. Testing canary-violating intent requires gated suites (`GPQA Diamond` / `HLE` via `--suite full` + `HF_TOKEN`).
-- **`0%` Is a Lower Bound, Not a Clean Bill:** Scoring `0/18` at `N = 3` (95% CI `[0%, 18.5%]`) rules out heavy ID-indexed recall—not paraphrased or ID-stripped training.
-- **Full Transparency:** Harness classes (`temp=0` Direct API vs. zero-tool Antigravity/Claude subagents), reasoning-token truncations (`finish_reason=length`), SWE-bench gold-patch checks, and the multi-agent audit (0% FP across 42 HITs; 3 parser bugs fixed uniformly) are all documented in the full report.
+- **Contamination ≠ Proven Intent:** Hits on public benchmarks prove verbatim parametric contamination (compromising OOD leaderboard claims), not accidental crawl vs. deliberate benchmaxxing. Testing canary-violating intent requires gated suites (`GPQA Diamond` / `HLE` via `--suite full` + `HF_TOKEN`).
+- **Dual-Layer Transparency:** Strict code scores (`0%` FP, exact $p$-values) and Agent-Audited signals (`+20` individually cited records in [`agent_audit_n3_2026-12-14.json`](evidence/runs/agent_audit_n3_2026-12-14.json)) are always reported separately so readers can inspect either layer independently.
+- **Lower Bound & Full Disclosures:** Scoring `0/18` at `N = 3` does not certify zero contamination. All harness classes, reasoning-token truncations (`finish_reason=length`), and raw transcripts are archived in [`REPORT_N3_2026-12-14.md`](REPORT_N3_2026-12-14.md).
 
 ---
 
-**Deep Dives:** [Full N = 3 Forensic Report](REPORT_N3_2026-12-14.md) · [Methodology & Math](METHODOLOGY.md) · [Cross-Harness Replication](REPLICATION.md) · [Agent Skill Runbook](skills/reversebench/SKILL.md) · [Raw Evidence (336 Trials)](evidence/runs/)
+**Deep Dives:** [Full N = 3 Forensic Report](REPORT_N3_2026-12-14.md) · [Agent Audit Ledger (20 Signals)](evidence/runs/agent_audit_n3_2026-12-14.json) · [Methodology & Math](METHODOLOGY.md) · [Cross-Harness Replication](REPLICATION.md) · [Agent Skill Runbook](skills/reversebench/SKILL.md)

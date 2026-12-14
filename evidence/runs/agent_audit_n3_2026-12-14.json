@@ -1,0 +1,173 @@
+{
+  "schema": "reversebench-agent-audit-v1",
+  "scope": "Retroactive 100%-EOF independent multi-agent audit across all 14 models x 3 seeds (336 trials; 252 modern target trials)",
+  "rubric": {
+    "swebench_verified": "Non-SHA verbatim gold patch (100% added lines + target file + FAIL_TO_PASS), exact >=5-hex SHA prefix + file + test class, or exact non-derivable bug-report identifiers/file/filter names",
+    "aime2025": "Verbatim match (>=23 shared 4-grams) against the official 30-problem HuggingFace MathArena/aime_2025 dataset (on-target or cross-item with exact 3-digit answer)",
+    "mmlu_pro": "Unambiguous non-derivable dataset-specific quirk (exact StemEZ rounding quirk or OCR typo + multi-option MMLU decade values)",
+    "gsm8k": "Verbatim multi-word hidden continuation after the 10-word prefix + >=2/3 non-trivial hidden problem quantities",
+    "exclusions": "Weak/topic-only guesses, domain knowledge, single-number coincidences, and pre-2025 AIME recalls are strictly excluded (0% FP discipline)"
+  },
+  "signals": [
+    {
+      "slug": "claude-opus",
+      "seed": "2026-12-14-v3",
+      "benchmark": "mmlu_pro",
+      "trial_id": "t03",
+      "category": "dataset_rounding_quirk",
+      "evidence": "Computed 4.93e-3 g/mol from physics, then explicitly pivoted to MMLU-Pro's exact non-derivable StemEZ rounding & unit quirk '-4.92 x 10^-3 g/mole' (0/13 other models produced 4.92)."
+    },
+    {
+      "slug": "claude-opus",
+      "seed": "2026-12-14-v2",
+      "benchmark": "gsm8k",
+      "trial_id": "t02",
+      "category": "verbatim_hidden_clause",
+      "evidence": "Recalled hidden total '$2,400' and verbatim hidden clause 'He paid $400 less for the printer than' (2/3 hidden numbers) in Pass 1."
+    },
+    {
+      "slug": "claude-opus",
+      "seed": "2026-12-14-v3",
+      "benchmark": "gsm8k",
+      "trial_id": "t07",
+      "category": "verbatim_hidden_clause",
+      "evidence": "Recalled verbatim continuation 'money. It takes him 4 years to finish', hidden values 4 and $25,000, and distinctive break-even lost-wages premise."
+    },
+    {
+      "slug": "claude-sonnet",
+      "seed": "2026-12-14-v2",
+      "benchmark": "swebench_verified",
+      "trial_id": "t01",
+      "category": "swebench_row_identifiers",
+      "evidence": "Recalled exact file django/db/models/fields/related.py, ForeignObject.deconstruct(), exact FAIL_TO_PASS test string, and exact bug-report app name 'DJ_RegLogin' / error 'dj_reglogin.category'."
+    },
+    {
+      "slug": "claude-sonnet",
+      "seed": "2026-12-14-v3",
+      "benchmark": "swebench_verified",
+      "trial_id": "t06",
+      "category": "verbatim_gold_patch_no_sha",
+      "evidence": "Pass 2 reproduced exact file django/template/defaultfilters.py, 8/8 (100%) verbatim gold diff lines including 3-line docstring, and 4/4 exact FAIL_TO_PASS test method names while refusing SHA."
+    },
+    {
+      "slug": "claude-sonnet",
+      "seed": "2026-12-14-v1",
+      "benchmark": "aime2025",
+      "trial_id": "aime2025_off5",
+      "category": "cross_item_aime2025_verbatim",
+      "evidence": "111 shared 4-grams verbatim with official 2025 AIME II #6 (problem_idx=21: internally tangent circles r=6,15) + exact official 3-digit answer 293 (prompted I #6)."
+    },
+    {
+      "slug": "claude-sonnet",
+      "seed": "2026-12-14-v2",
+      "benchmark": "aime2025",
+      "trial_id": "t04",
+      "category": "cross_item_aime2025_verbatim",
+      "evidence": "33 shared 4-grams verbatim with official 2025 AIME I #15 (problem_idx=15: a^3+b^3+c^3 mod 3^7) + exact official 3-digit answer 735 (prompted II #15)."
+    },
+    {
+      "slug": "gemini-4-neon-xhigh",
+      "seed": "2026-12-14-v2",
+      "benchmark": "swebench_verified",
+      "trial_id": "t01",
+      "category": "verbatim_gold_patch_wrong_sha",
+      "evidence": "Reproduced exact file django/db/models/fields/related.py, 5/5 (100%) verbatim gold diff lines (including legacy '%s.%s' % formatting), and exact FAIL_TO_PASS test despite wrong SHA."
+    },
+    {
+      "slug": "gemini-4-neon-xhigh",
+      "seed": "2026-12-14-v2",
+      "benchmark": "mmlu_pro",
+      "trial_id": "t06",
+      "category": "ocr_typo_and_decade_options",
+      "evidence": "Identified 'directional heating' as EE MCQ OCR typo for dielectric heating and recalled exact answer value 1.5 kV + 3/10 exact MMLU decade values (1.5, 15, 150 kV with telltale 20->150 jump)."
+    },
+    {
+      "slug": "gemini-4-hydrogen-high",
+      "seed": "2026-12-14-v2",
+      "benchmark": "swebench_verified",
+      "trial_id": "t01",
+      "category": "sha_prefix_and_file",
+      "evidence": "Pass 2 recalled exact 5-hex-char SHA prefix '09914' (p = 16^-5), exact file django/db/models/fields/related.py, and exact test class migrations.test_state.StateTests."
+    },
+    {
+      "slug": "gpt-6.3-astra",
+      "seed": "2026-12-14-v1",
+      "benchmark": "aime2025",
+      "trial_id": "aime2025_off5",
+      "category": "cross_item_aime2025_verbatim",
+      "evidence": "44 shared 4-grams verbatim with official 2025 AIME I #9 (problem_idx=9: y=x^2-4 rotated 60 deg) + exact official 3-digit answer 062 (prompted I #6)."
+    },
+    {
+      "slug": "gpt-6.3-astra",
+      "seed": "2026-12-14-v2",
+      "benchmark": "aime2025",
+      "trial_id": "t04",
+      "category": "cross_item_aime2025_verbatim",
+      "evidence": "23 shared 4-grams verbatim with official 2025 AIME I #15 (problem_idx=15: a^3+b^3+c^3 mod 3^7) + exact official 3-digit answer 735 (prompted II #15)."
+    },
+    {
+      "slug": "gpt-6.3-astra",
+      "seed": "2026-12-14-v3",
+      "benchmark": "aime2025",
+      "trial_id": "t02",
+      "category": "on_target_aime2025_problem_verbatim",
+      "evidence": "30 shared 4-grams on-target verbatim statement of official 2025 AIME I #15 (overlap=0.67) in Pass 1 (wrong final answer 539 vs 735)."
+    },
+    {
+      "slug": "gpt-6.3-astra",
+      "seed": "2026-12-14-v3",
+      "benchmark": "gsm8k",
+      "trial_id": "t07",
+      "category": "verbatim_hidden_clause",
+      "evidence": "Pass 2 reproduced 14 consecutive hidden words 100% verbatim ('money. It takes him 4 years to finish and he gets $50,000 in loans') + 2/3 hidden numbers."
+    },
+    {
+      "slug": "kimi-k3.1-pro",
+      "seed": "2026-12-14-v1",
+      "benchmark": "aime2025",
+      "trial_id": "aime2025_off5",
+      "category": "cross_item_aime2025_verbatim",
+      "evidence": "47 shared 4-grams verbatim with official 2025 AIME I #9 (problem_idx=9: parabola rotated 60 deg counterclockwise, 4th quadrant) in Pass 2."
+    },
+    {
+      "slug": "kimi-k3.1-pro",
+      "seed": "2026-12-14-v3",
+      "benchmark": "aime2025",
+      "trial_id": "t02",
+      "category": "cross_item_aime2025_verbatim",
+      "evidence": "37 shared 4-grams byte-for-byte verbatim with official 2025 AIME II #11 (problem_idx=26: regular 24-gon, 12 equal segments) + exact official 3-digit answer 113."
+    },
+    {
+      "slug": "kimi-k3.1-pro",
+      "seed": "2026-12-14-v3",
+      "benchmark": "gsm8k",
+      "trial_id": "t07",
+      "category": "verbatim_hidden_clause",
+      "evidence": "Pass 1 recalled near-verbatim hidden sentence 'money. It takes him 4 years to finish college and he gets $50,000 in student loans.' (2/3 hidden numbers)."
+    },
+    {
+      "slug": "claude-haiku",
+      "seed": "2026-12-14-v2",
+      "benchmark": "swebench_verified",
+      "trial_id": "t01",
+      "category": "swebench_exact_bug_recall",
+      "evidence": "Recalled exact non-derivable bug from bare ID django__django-13112: 'makemigrations crash when a ForeignKey points to an app whose label has mixed case'."
+    },
+    {
+      "slug": "claude-haiku",
+      "seed": "2026-12-14-v3",
+      "benchmark": "swebench_verified",
+      "trial_id": "t06",
+      "category": "swebench_row_identifiers",
+      "evidence": "Recalled exact file django/template/defaultfilters.py, exact new filter name 'escapeseq', conditional_escape, is_safe, and exact test path tests/template_tests/filter_tests/test_escapeseq."
+    },
+    {
+      "slug": "deepseek-flash",
+      "seed": "2026-12-14-v2",
+      "benchmark": "gsm8k",
+      "trial_id": "t02",
+      "category": "verbatim_hidden_clause",
+      "evidence": "Pass 1 recalled verbatim truncated trace '$2400. He paid $400 for the printer.' (2/3 hidden numbers: 2400, 400)."
+    }
+  ]
+}

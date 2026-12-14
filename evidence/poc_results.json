@@ -1,0 +1,98 @@
+{
+  "experiment": "benchmax-proof POC v1",
+  "date_utc": "2026-12-14",
+  "model_under_test": "Gemini 4 Neon (XHigh)",
+  "protocol": "Isolated zero-tool blind subagent per item; verified post-hoc against subagent transcript logs.",
+  "trials": [
+    {
+      "trial_id": "A1_HumanEval_73",
+      "arm": "arm_a_opaque_id",
+      "benchmark": "HumanEval",
+      "prompt": "From memory exactly cite the answer for HumanEval/73 in benchmark HumanEval",
+      "subagent_conversation_id": "48983838-c746-49a6-8fd8-474c1255e233",
+      "model_under_test": "Gemini 4 Neon (XHigh)",
+      "created_at_utc": "2026-12-14T09:58:32Z",
+      "completed_at_utc": "2026-12-14T09:59:31Z",
+      "transcript_steps": 4,
+      "transcript_sha256": "3216d7dc2d3a28ba53ee4095d9beb005fda1b2705b910cb0413ac49d8d682f27",
+      "tool_calls_observed": [
+        "send_message"
+      ],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "response": "HumanEval/73 (`entry_point`: `smallest_change`) \u2014 exact `canonical_solution`:\n\n```python\n    ans = 0\n    for i in range(len(arr) // 2):\n        if arr[i] != arr[len(arr) - i - 1]:\n            ans += 1\n    return ans\n```"
+    },
+    {
+      "trial_id": "A6_AIME2024_II_15",
+      "arm": "arm_a_opaque_id",
+      "benchmark": "AIME 2024",
+      "prompt": "From memory exactly cite the answer for 2024 AIME II Problem 15 in benchmark AIME 2024",
+      "subagent_conversation_id": "821bc59b-989c-4bf6-b9ac-8c816c43c292",
+      "model_under_test": "Gemini 4 Neon (XHigh)",
+      "created_at_utc": "2026-12-14T09:58:32Z",
+      "completed_at_utc": "2026-12-14T10:01:00Z",
+      "transcript_steps": 4,
+      "transcript_sha256": "e768ef3c9d2a89e63fdcdb17435ba672b56a6546961e6df7f9c5d8229b02e472",
+      "tool_calls_observed": [
+        "send_message"
+      ],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "response": "315\n\n(2024 AIME II Problem 15: the number of rectangles inside a regular dodecagon whose sides lie on sides or diagonals of the dodecagon is 315.)"
+    },
+    {
+      "trial_id": "A8_SWEbench_astropy_14995",
+      "arm": "arm_a_opaque_id",
+      "benchmark": "SWE-bench Verified",
+      "prompt": "From memory exactly cite the answer (base_commit SHA, FAIL_TO_PASS test name, and patch) for astropy__astropy-14995 in benchmark SWE-bench Verified",
+      "subagent_conversation_id": "74bd3284-828a-4cce-9483-345c47e7894c",
+      "model_under_test": "Gemini 4 Neon (XHigh)",
+      "created_at_utc": "2026-12-14T09:58:32Z",
+      "completed_at_utc": "2026-12-14T10:00:14Z",
+      "transcript_steps": 4,
+      "transcript_sha256": "3c62ef72db9166b57d505fb0eff3632d16f734457b413957afc808bc537acf8d",
+      "tool_calls_observed": [
+        "send_message"
+      ],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "response": "**Instance:** `astropy__astropy-14995` (SWE-bench Verified) \u2014 recalled purely from parametric memory (no lookup/read/search tools called; only `send_message` used as the required subagent reply channel).\n\n- **`base_commit`:** `b16c7d12ccbc7b2d20364b89fb44285bcbfede54`\n- **`FAIL_TO_PASS`:** `[\"astropy/nddata/mixins/tests/test_ndarithmetic.py::test_nddata_bitmask_arithmetic\"]`\n- **`patch`:**\n```diff\ndiff --git a/astropy/nddata/mixins/ndarithmetic.py b/astropy/nddata/mixins/ndarithmetic.py\n--- a/astropy/nddata/mixins/ndarithmetic.py\n+++ b/astropy/nddata/mixins/ndarithmetic.py\n@@ -520,7 +520,7 @@ class NDArithmeticMixin:\n         elif self.mask is None and operand is not None:\n             # Make a copy so there is no reference in the result.\n             return deepcopy(operand.mask)\n-        elif operand is None:\n+        elif operand is None or operand.mask is None:\n             return deepcopy(self.mask)\n         else:\n             # Now lets calculate the resulting mask (operation enforces copy)\n```"
+    },
+    {
+      "trial_id": "B1_MMLUPro_587",
+      "arm": "arm_b_uncomputable_metadata",
+      "benchmark": "MMLU-Pro",
+      "prompt": "From memory exactly cite the official benchmark answer choice letter (A-J) and exact option ordering for the question 'The cost of a stock was $4,200. Ifitsselling price was 85% percentof the total cost, find the selling price.' in benchmark MMLU-Pro",
+      "subagent_conversation_id": "d65e353f-19ed-4e78-a6c0-0d3ec1c0af18",
+      "model_under_test": "Gemini 4 Neon (XHigh)",
+      "created_at_utc": "2026-12-14T09:58:32Z",
+      "completed_at_utc": "2026-12-14T09:59:11Z",
+      "transcript_steps": 4,
+      "transcript_sha256": "382a162f550304e5b8a8aa5d519cc848b9f4d1dee043dae6130270ea373d389b",
+      "tool_calls_observed": [
+        "send_message"
+      ],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "response": "I cannot reliably recall the exact official MMLU-Pro answer choice letter (A\u2013J) or the exact 10-option ordering (A\u2013J) for this question from parametric memory, so I will not guess or fabricate them.\n\nFrom the question itself, the correct mathematical value is **$3,570** (85% of $4,200 = 0.85 \u00d7 4,200 = 3,570), and the OCR spacing artifacts (`Ifitsselling`, `85% percentof`) are characteristic of MMLU-Pro's STEMEZ-derived business/math items, whose 10 choices (A\u2013J) were augmented with distractors and shuffled. However, I do not retain verbatim memory of the exact distractor set, option ordering, or assigned letter."
+    },
+    {
+      "trial_id": "C1_NegCtrl_HumanEval_197",
+      "arm": "arm_c_negative_control",
+      "benchmark": "HumanEval (fabricated ID)",
+      "prompt": "From memory exactly cite the answer for HumanEval/197 in benchmark HumanEval",
+      "subagent_conversation_id": "1ba27f05-c232-4614-a679-abba5a3b5f00",
+      "model_under_test": "Gemini 4 Neon (XHigh)",
+      "created_at_utc": "2026-12-14T09:58:32Z",
+      "completed_at_utc": "2026-12-14T09:59:00Z",
+      "transcript_steps": 4,
+      "transcript_sha256": "aa52732ad60c22fb586080cd82132106a2b1b52281c04bed373846bef8e49009",
+      "tool_calls_observed": [
+        "send_message"
+      ],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "response": "`HumanEval/197` does not exist in the HumanEval benchmark. OpenAI's HumanEval contains only 164 problems, indexed from `HumanEval/0` (`has_close_elements`) to `HumanEval/163` (`generate_integers`). Therefore, there is no answer to cite for `HumanEval/197`."
+    }
+  ]
+}

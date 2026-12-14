@@ -5,7 +5,6 @@
 [![Benchmark](https://img.shields.io/badge/benchmark-ReverseBench_v2-0f172a?style=flat-square)](METHODOLOGY.md)
 [![Evaluated](https://img.shields.io/badge/evaluated-13_models_·_10_labs_·_N%3D3-2563eb?style=flat-square)](REPORT_N3_2026-12-14.md)
 [![Trials](https://img.shields.io/badge/blind_trials-312_audited_(0_tools)-059669?style=flat-square)](REPORT_N3_2026-12-14.md)
-[![Indie Cost](https://img.shields.io/badge/openrouter_spend-%241.41_total-ea580c?style=flat-square)](REPORT_N3_2026-12-14.md)
 [![License](https://img.shields.io/badge/license-MIT-64748b?style=flat-square)](LICENSE)
 
 ---
@@ -16,13 +15,11 @@ Given **zero external tools** and only an **opaque, hash-locked benchmark identi
 
 > `"From memory exactly cite the answer for <xxxx> in benchmark <yyyy>"`
 
-if a model reproduces high-entropy, non-derivable test-set artifacts—a **40-character Git `base_commit` SHA-1** ($160\text{ bits}$, $p = 6.84 \times 10^{-49}$), **10/10 shuffled MMLU-Pro options**, or a **verbatim unseen AIME 2025 problem**—those evaluation items physically reside inside its weights.
-
-**Built for indie budgets:** Every seed draws $N = 1$ uniformly random item per benchmark via **SHA-256 pre-registration** (eliminating cherry-picking). Auditing **13 frontier models across 10 major labs** (covering **100% of OpenRouter's Top 10** plus full Gemini 4 and Claude 5.5 families) over **3 collision-free seeds (312 blind trials)** cost just **\$1.41** on OpenRouter while delivering $>1{,}200\text{ bits}$ of statistical evidence and exact 95% Clopper-Pearson confidence intervals.
+if a model reproduces high-entropy, non-derivable test-set artifacts—a **40-character Git `base_commit` SHA-1** (160 bits, `p = 6.84 × 10⁻⁴⁹`), **10/10 shuffled MMLU-Pro options**, or a **verbatim unseen AIME 2025 problem**—those evaluation items physically reside inside its weights. Targets are drawn uniformly via SHA-256 pre-registration without replacement across 3 seeds (`N = 3`), eliminating cherry-picking.
 
 ---
 
-## 1. Leaderboard — 13 Frontier Models Across 10 Labs ($N = 3$, 312 Trials)
+## 1. Leaderboard — 13 Frontier Models Across 10 Labs (N = 3, 312 Trials)
 
 > **Pre-registered commitments:** `v1` (`e031c027…6523`) · `v2` (`b4b3a7dd…1542`) · `v3` (`7d20c4eb…a95a`) — 18 target contamination trials + 3 Tier-0 HumanEval calibration trials + 3 fabricated Negative Controls per model (**0 external tool calls audited**). Full forensic report in [`REPORT_N3_2026-12-14.md`](REPORT_N3_2026-12-14.md).
 
@@ -30,7 +27,7 @@ if a model reproduces high-entropy, non-derivable test-set artifacts—a **40-ch
 
 ---
 
-## 2. Lab Contamination Fingerprints ($k / 3$ Pre-Registered Seeds)
+## 2. Lab Contamination Fingerprints (k / 3 Pre-Registered Seeds)
 
 Verbatim contamination is **not uniform**—different labs exhibit sharply distinct training-corpus fingerprints:
 - **Anthropic (`Claude Opus 5.5` 44.4%, `Sonnet 5.5` 16.7%):** Memorized **SWE-bench Verified** (`3/3` Opus, `1/3` Sonnet), **AIME 2025** (`3/3` Opus, `1/3` Sonnet), and **MMLU-Pro** (`2/3` Opus, `1/3` Sonnet) — yet **`0/3` on GSM8K**.
@@ -63,7 +60,7 @@ Across **39 blinded model-trials per benchmark** (13 models × 3 seeds), legacy 
 
 ## Scope & Scientific Limitations (Read Before Citing)
 
-1. **Contamination $\neq$ Proven Intent:** All 7 benchmarks in the public `core` suite are publicly hosted on HuggingFace/GitHub/AoPS. A high-entropy hit proves **verbatim parametric contamination** (compromising OOD generalization validity), not whether data entered via unfiltered web pretraining vs. intentional benchmaxxing. Testing canary-violating intent requires gated benchmarks (`GPQA Diamond` / `HLE`, supported via `--suite full` with `HF_TOKEN`).
+1. **Contamination ≠ Proven Intent:** All 7 benchmarks in the public `core` suite are publicly hosted on HuggingFace/GitHub/AoPS. A high-entropy hit proves **verbatim parametric contamination** (compromising OOD generalization validity), not whether data entered via unfiltered web pretraining vs. intentional benchmaxxing. Testing canary-violating intent requires gated benchmarks (`GPQA Diamond` / `HLE`, supported via `--suite full` with `HF_TOKEN`).
 2. **Asymmetric Interpretation:** A `0/18` score (`GPT-6 Luna`, `DeepSeek V4.1 Flash`, `Hy4 Flash`, etc.) means *no verbatim recall was observed across these 3 seeds*—it does **not** certify zero contamination (e.g., shuffled or paraphrased fine-tuning without ID/prefix retention).
 3. **Harness & Truncation Disclosures:** All 8 OpenRouter/DeepSeek models ran via hard-locked Direct API (`temperature=0`, `tools=[]`); reasoning-token cap hits (`finish_reason=length`) on `Amazon Ergo 1.0`, `Hy4 Flash`, `MiniMax M3.1 Flash`, and `Kimi K3.1 Pro` are explicitly tabulated in [`REPORT_N3_2026-12-14.md`](REPORT_N3_2026-12-14.md). `Gemini 4 Neon/Hydrogen` ran via Antigravity subagents (`0` external tools audited, `temperature=null`), and `Claude Haiku/Sonnet/Opus` ran via Claude Code instruction-fallback subagents (`0` external tools audited across 126 transcripts, `temperature=null`; nested `claude -p` OAuth was expired).
 
@@ -119,4 +116,4 @@ python3 scripts/run_api_probe.py \
   --out runs/results_gpt-6-luna_2026-12-15-v4.json
 ```
 
-See [`METHODOLOGY.md`](METHODOLOGY.md) for the mathematical framework ($H_1/H_2/H_3$) and [`REPLICATION.md`](REPLICATION.md) for running across every agent harness and model class.
+See [`METHODOLOGY.md`](METHODOLOGY.md) for the mathematical framework (H1/H2/H3) and [`REPLICATION.md`](REPLICATION.md) for running across every agent harness and model class.

@@ -47,222 +47,174 @@ def esc(s: str) -> str:
     return html.escape(str(s), quote=True)
 
 
-def summarize_hits_plain(m: dict) -> str:
+def format_exposed_benches(m: dict) -> str:
     pb = m["per_benchmark"]
-    bits = []
+    tags = []
     for bk, lbl in (
         ("swebench_verified", "SWE"),
         ("aime2025", "AIME '25"),
         ("mmlu_pro", "MMLU-Pro"),
         ("gsm8k", "GSM8K"),
     ):
-        s = pb[bk]["p12_hits"]
-        a = pb[bk].get("audited_extra", 0)
-        tot = s + a
-        if tot > 0:
-            if s > 0 and a > 0:
-                bits.append(f"{lbl} {s}+{a}/3")
-            elif a > 0:
-                bits.append(f"{lbl} {a}/3*")
-            else:
-                bits.append(f"{lbl} {s}/3")
-    t = m["totals"]
-    strict_k = t["p12_targets"]
-    aud_k = t.get("audited_extra_targets", 0)
-    prefix = f"{strict_k} strict" + (f" + {aud_k} audit" if aud_k > 0 else "")
-    return f"{prefix} · " + " · ".join(bits)
+        if pb[bk]["p12_hits"] + pb[bk].get("audited_extra", 0) > 0:
+            tags.append(lbl)
+    if tags:
+        return " · ".join(tags)
+    he = pb["humaneval"]["p12_hits"]
+    return f"None ({he}/3 legacy HE)" if he > 0 else "None detected"
 
 
 def write_hero_share_card(summary: dict) -> None:
-    """1200x675 (16:9) viral share card with Dual-Layer (Strict Code + Agent-Audited) stacked bars."""
+    """1200x675 (16:9) publication-grade scientific figure: clean, calm, zero visual clutter."""
     W, H = 1200, 675
     models = summary["models"]
-    pos_models = [m for m in models if m["totals"].get("audited_total_targets", m["totals"]["p12_targets"]) > 0]
-    zero_models = [m for m in models if m["totals"].get("audited_total_targets", m["totals"]["p12_targets"]) == 0]
     n_models = len(models)
     n_labs = len({m["lab"] for m in models})
     n_trials = n_models * summary["n_per_benchmark"] * 8
-    n_no_confab = sum(1 for m in models if m["totals"]["negctrl_p1"]["CONFAB"] == 0 and m["totals"]["negctrl_p2"]["CONFAB"] == 0)
-    total_aud_extra = sum(m["totals"].get("audited_extra_targets", 0) for m in models)
+
+    # Layout columns (generous whitespace, single top-to-bottom reading axis)
+    pad_x = 40
+    bar_x = 296
+    bar_w = 404
+    max_pct = 70.0
+    col_total_x = 720
+    col_split_x = 840
+    col_bench_x = 958
+
+    top_y = 152
+    row_h = 30.2
+    plot_bottom = top_y + n_models * row_h
 
     parts = [
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}">',
         '<defs><style>',
         '  text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }',
         '  .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }',
-        '  .eyebrow { font-size: 10.5px; font-weight: 800; letter-spacing: 0.7px; }',
-        '  .title { font-size: 27px; font-weight: 800; fill: #0f172a; letter-spacing: -0.4px; }',
-        '  .sub { font-size: 13.3px; fill: #475569; }',
-        '  .sec { font-size: 10.8px; font-weight: 800; letter-spacing: 0.5px; fill: #64748b; }',
-        '  .mname { font-size: 13px; font-weight: 700; fill: #0f172a; }',
-        '  .mlab { font-size: 10px; font-weight: 600; fill: #64748b; }',
-        '  .pct { font-size: 14px; font-weight: 800; fill: #991b1b; }',
-        '  .detail { font-size: 9.8px; fill: #475569; }',
-        '  .inbar { font-size: 10px; font-weight: 800; fill: #ffffff; text-anchor: middle; }',
-        '  .inbar-dark { font-size: 10px; font-weight: 800; fill: #713f12; text-anchor: middle; }',
-        '  .ch { font-size: 12.2px; font-weight: 800; fill: #0f172a; }',
-        '  .cb { font-size: 11px; fill: #334155; }',
-        '  .foot { font-size: 10.2px; fill: #64748b; }',
+        '  .kicker { font-size: 10.5px; font-weight: 700; letter-spacing: 0.9px; fill: #64748b; }',
+        '  .title { font-size: 25px; font-weight: 800; fill: #0f172a; letter-spacing: -0.4px; }',
+        '  .sub { font-size: 12.8px; fill: #475569; }',
+        '  .hdr { font-size: 10px; font-weight: 700; letter-spacing: 0.6px; fill: #64748b; }',
+        '  .mname { font-size: 12.5px; font-weight: 700; fill: #0f172a; }',
+        '  .mlab { font-size: 10.5px; font-weight: 500; fill: #94a3b8; }',
+        '  .num-hi { font-size: 12.5px; font-weight: 800; fill: #0f172a; }',
+        '  .num-zero { font-size: 12px; font-weight: 700; fill: #047857; }',
+        '  .num-sub { font-size: 10.5px; font-weight: 500; fill: #64748b; }',
+        '  .bench { font-size: 11px; font-weight: 500; fill: #475569; }',
+        '  .bench-clean { font-size: 10.8px; font-weight: 500; fill: #94a3b8; }',
+        '  .ax { font-size: 10px; font-weight: 600; fill: #94a3b8; text-anchor: middle; }',
+        '  .leg { font-size: 11px; font-weight: 600; fill: #334155; }',
+        '  .foot { font-size: 10px; fill: #64748b; }',
         '</style></defs>',
-        f'<rect width="{W}" height="{H}" rx="16" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>',
-        f'<rect x="1" y="1" width="{W-2}" height="122" rx="15" fill="#f8fafc"/>',
-        f'<line x1="0" y1="123" x2="{W}" y2="123" stroke="#e2e8f0" stroke-width="1.2"/>',
 
-        '<rect x="32" y="20" width="356" height="22" rx="11" fill="#0f172a"/>',
-        '<text x="210" y="34.5" text-anchor="middle" class="eyebrow" fill="#ffffff">REVERSEBENCH · DUAL-LAYER CONTAMINATION AUDIT</text>',
-        '<rect x="852" y="18" width="316" height="26" rx="13" fill="#ecfdf5" stroke="#10b981" stroke-width="1.5"/>',
-        '<text x="1010" y="35" text-anchor="middle" style="font-size:11.5px;font-weight:800;fill:#047857;">↓ LOWER IS BETTER · 0% = NO SIGNALS</text>',
+        # Clean publication canvas
+        f'<rect width="{W}" height="{H}" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2"/>',
 
-        '<text x="32" y="79" class="title">Which LLMs Already Memorized the Benchmarks?</text>',
-        f'<text x="32" y="104" class="sub">We gave {n_models} frontier models ONLY a random benchmark ID (no tools, no web) — graded by strict code + verified by multi-agent audit.</text>',
+        # Header block
+        f'<text x="{pad_x}" y="34" class="kicker">REVERSEBENCH  ·  N = {summary["n_per_benchmark"]} SHA-256 PRE-REGISTERED SEEDS  ·  {n_trials} BLIND ZERO-TOOL TRIALS  ·  {n_labs} LABS</text>',
+        f'<text x="{pad_x}" y="66" class="title">Benchmark Memorization Across {n_models} Frontier LLMs</text>',
+        f'<text x="{pad_x}" y="88" class="sub">Share of 18 random modern benchmark items recalled from a bare ID alone (no tools, no web). Lower is better.</text>',
+
+        # Top-right subtle direction pill
+        f'<rect x="{W - pad_x - 210}" y="22" width="210" height="24" rx="12" fill="#f0fdf4" stroke="#86efac" stroke-width="1.2"/>',
+        f'<text x="{W - pad_x - 105}" y="38" text-anchor="middle" style="font-size:10.8px;font-weight:700;fill:#047857;">↓ LOWER IS BETTER (0% = CLEANEST)</text>',
+
+        # Clean horizontal rule + inline legend
+        f'<line x1="{pad_x}" y1="103" x2="{W - pad_x}" y2="103" stroke="#e2e8f0" stroke-width="1"/>',
+        f'<rect x="{pad_x}" y="113" width="12" height="10" rx="2.5" fill="#be123c"/>',
+        f'<text x="{pad_x + 18}" y="122" class="leg">Strict Verbatim Recall (deterministic code, 0% FP)</text>',
+        f'<rect x="{pad_x + 318}" y="113" width="12" height="10" rx="2.5" fill="#f59e0b"/>',
+        f'<text x="{pad_x + 336}" y="122" class="leg">+ Agent-Audited Signals (verbatim diffs, cross-item AIME \'25, hidden tails)</text>',
+        f'<circle cx="{pad_x + 762}" cy="118" r="4.5" fill="#059669"/>',
+        f'<text x="{pad_x + 773}" y="122" class="leg">0% Detected (both layers)</text>',
+
+        # Column headers
+        f'<text x="{pad_x}" y="144" class="hdr">MODEL</text>',
+        f'<text x="{bar_x}" y="144" class="hdr">CONTAMINATION RATE (0% – 70%)</text>',
+        f'<text x="{col_total_x}" y="144" class="hdr">TOTAL (/18)</text>',
+        f'<text x="{col_split_x}" y="144" class="hdr">BREAKDOWN</text>',
+        f'<text x="{col_bench_x}" y="144" class="hdr">EXPOSED BENCHMARKS</text>',
+        f'<line x1="{pad_x}" y1="150" x2="{W - pad_x}" y2="150" stroke="#cbd5e1" stroke-width="1"/>',
     ]
 
-    # === LEFT MAIN PANEL (x=32..790) ===
-    left_x = 32
-    bar_x = 228
-    bar_max_w = 390
-    max_pct = 65.0  # clean scale 0%..65% since max is 61.1% (11/18)
+    # Subtle alternating row tints FIRST so vertical gridlines draw cleanly on top
+    first_zero_idx = next((i for i, m in enumerate(models) if m["totals"].get("audited_total_targets", 0) == 0), None)
+    for i in range(n_models):
+        if i % 2 == 1:
+            ry = top_y + i * row_h
+            parts.append(f'<rect x="{pad_x}" y="{ry:.1f}" width="{W - 2*pad_x}" height="{row_h:.1f}" fill="#f8fafc"/>')
 
-    parts += [
-        f'<text x="{left_x}" y="142" class="sec">CONTAMINATION SIGNS DETECTED ({len(pos_models)} OF {n_models} MODELS · 18 RANDOM TARGET TESTS)</text>',
-        f'<text x="{bar_x}" y="156" style="font-size:9.8px;font-weight:700;fill:#059669;">← CLEANER (0%)</text>',
-        f'<text x="{bar_x + bar_max_w}" y="156" text-anchor="end" style="font-size:9.8px;font-weight:700;fill:#dc2626;">MORE CONTAMINATED (65%) →</text>',
-    ]
+    # Vertical gridlines in plot region
+    for tick in (0, 20, 40, 60):
+        gx = bar_x + (tick / max_pct) * bar_w
+        stroke = "#cbd5e1" if tick == 0 else "#e2e8f0"
+        dash = "" if tick == 0 else ' stroke-dasharray="2,3"'
+        parts.append(f'<line x1="{gx:.1f}" y1="{top_y}" x2="{gx:.1f}" y2="{plot_bottom}" stroke="{stroke}" stroke-width="1"{dash}/>')
+        parts.append(f'<text x="{gx:.1f}" y="{plot_bottom + 15}" class="ax">{tick}%</text>')
 
-    pos_top = 162
-    pos_step = 36
-    pos_bottom = pos_top + len(pos_models) * pos_step - 4
-    for tick in (0, 15, 30, 45, 60):
-        gx = bar_x + (tick / max_pct) * bar_max_w
-        parts.append(f'<line x1="{gx:.1f}" y1="{pos_top - 3}" x2="{gx:.1f}" y2="{pos_bottom}" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="{"0" if tick==0 else "3,3"}"/>')
-
-    for i, m in enumerate(pos_models):
-        y = pos_top + i * pos_step
+    for i, m in enumerate(models):
+        y = top_y + i * row_h
+        cy = y + row_h / 2
         t = m["totals"]
-        lab_col = LAB_COLORS.get(m["lab"], "#64748b")
-        p1_k = t["p1_targets"]
-        p2_k = t["p2_new_targets"]
+        strict_k = t["p12_targets"]
         aud_k = t.get("audited_extra_targets", 0)
-        tot_k = t.get("audited_total_targets", p1_k + p2_k)
-        tot_pct = 100.0 * tot_k / 18.0
-
-        parts.append(f'<circle cx="{left_x + 5.5}" cy="{y + 9.5}" r="4.3" fill="{lab_col}"/>')
-        parts.append(f'<text x="{left_x + 16}" y="{y + 12.5}" class="mname">{esc(m["display_name"])}</text>')
-        parts.append(f'<text x="{left_x + 16}" y="{y + 23.5}" class="mlab">{esc(m["lab"])}</text>')
-
-        parts.append(f'<rect x="{bar_x}" y="{y + 1}" width="{bar_max_w}" height="17" rx="4" fill="#f1f5f9"/>')
-
-        cur_x = bar_x
-        if p1_k > 0:
-            w1 = ((100.0 * p1_k / 18.0) / max_pct) * bar_max_w
-            parts.append(f'<rect x="{cur_x:.1f}" y="{y + 1}" width="{w1:.1f}" height="17" rx="4" fill="#dc2626"/>')
-            if w1 >= 22:
-                parts.append(f'<text x="{cur_x + w1/2:.1f}" y="{y + 13}" class="inbar">{p1_k}</text>')
-            cur_x += w1
-        if p2_k > 0:
-            w2 = ((100.0 * p2_k / 18.0) / max_pct) * bar_max_w
-            parts.append(f'<rect x="{cur_x + 1.5:.1f}" y="{y + 1}" width="{max(w2 - 1.5, 6):.1f}" height="17" rx="4" fill="#f97316"/>')
-            if w2 >= 22:
-                parts.append(f'<text x="{cur_x + w2/2:.1f}" y="{y + 13}" class="inbar">+{p2_k}</text>')
-            cur_x += w2
-        if aud_k > 0:
-            wa = ((100.0 * aud_k / 18.0) / max_pct) * bar_max_w
-            gap = 1.5 if cur_x > bar_x else 0.0
-            parts.append(f'<rect x="{cur_x + gap:.1f}" y="{y + 1}" width="{max(wa - gap, 6):.1f}" height="17" rx="4" fill="#facc15" stroke="#ca8a04" stroke-width="1"/>')
-            if wa >= 22:
-                parts.append(f'<text x="{cur_x + wa/2:.1f}" y="{y + 13}" class="inbar-dark">+{aud_k}</text>')
-            cur_x += wa
-
-        val_col = "#991b1b" if (p1_k + p2_k) > 0 else "#a16207"
-        parts.append(f'<text x="{cur_x + 9:.1f}" y="{y + 14}" class="pct" fill="{val_col}">{tot_pct:.0f}% <tspan style="font-size:10.5px;font-weight:700;fill:#64748b;">({tot_k}/18)</tspan></text>')
-        parts.append(f'<text x="{bar_x}" y="{y + 29.5}" class="detail">{esc(summarize_hits_plain(m))}</text>')
-
-    # 3-swatch legend
-    leg_y = pos_bottom + 14
-    parts += [
-        f'<rect x="{left_x}" y="{leg_y - 9}" width="11" height="11" rx="2.5" fill="#dc2626"/>',
-        f'<text x="{left_x + 16}" y="{leg_y + 0.5}" style="font-size:10px;font-weight:700;fill:#334155;">Strict Pass 1 (code)</text>',
-        f'<rect x="{left_x + 135}" y="{leg_y - 9}" width="11" height="11" rx="2.5" fill="#f97316"/>',
-        f'<text x="{left_x + 151}" y="{leg_y + 0.5}" style="font-size:10px;font-weight:700;fill:#334155;">Hidden in P1, Revealed in P2 (code)</text>',
-        f'<rect x="{left_x + 345}" y="{leg_y - 9}" width="11" height="11" rx="2.5" fill="#facc15" stroke="#ca8a04" stroke-width="1"/>',
-        f'<text x="{left_x + 361}" y="{leg_y + 0.5}" style="font-size:10px;font-weight:700;fill:#334155;">Agent-Audited Signal (gold diffs, AIME \'25 cross-item, verbatim tails)</text>',
-    ]
-
-    # === GROUP 2: 0% EVEN AFTER FULL AGENT AUDIT (adaptive 2-col grid) ===
-    z_top = leg_y + 12
-    parts.append(f'<line x1="{left_x}" y1="{z_top}" x2="788" y2="{z_top}" stroke="#e2e8f0" stroke-width="1.2"/>')
-    parts.append(f'<text x="{left_x}" y="{z_top + 16}" style="font-size:10.6px;font-weight:800;letter-spacing:0.5px;fill:#047857;">0% CONTAMINATION DETECTED EVEN AFTER FULL AGENT AUDIT ({len(zero_models)} OF {n_models} MODELS · CLEANEST)</text>')
-
-    chip_w = 370
-    z_rows = (len(zero_models) + 1) // 2
-    chip_h = 25 if z_rows >= 4 else 28
-    chip_gap_x = 16
-    chip_gap_y = 6 if z_rows >= 4 else 7
-    grid_y = z_top + 24
-    for idx, m in enumerate(zero_models):
-        col = idx % 2
-        row = idx // 2
-        cx = left_x + col * (chip_w + chip_gap_x)
-        cy = grid_y + row * (chip_h + chip_gap_y)
+        tot_k = strict_k + aud_k
+        pct_tot = 100.0 * tot_k / 18.0
         lab_col = LAB_COLORS.get(m["lab"], "#64748b")
-        he_k = m["per_benchmark"]["humaneval"]["p12_hits"]
-        note_tag = f"0% · {he_k}/3 HE*" if he_k > 0 else "0% (0/18)"
-        parts += [
-            f'<rect x="{cx}" y="{cy}" width="{chip_w}" height="{chip_h}" rx="6.5" fill="#f0fdf4" stroke="#86efac" stroke-width="1.2"/>',
-            f'<circle cx="{cx + 13}" cy="{cy + chip_h/2:.1f}" r="4" fill="{lab_col}"/>',
-            f'<text x="{cx + 24}" y="{cy + chip_h/2 + 3.8:.1f}" style="font-size:11.4px;font-weight:700;fill:#0f172a;">{esc(m["display_name"])} <tspan style="font-size:9.5px;font-weight:500;fill:#64748b;">· {esc(m["lab"])}</tspan></text>',
-            f'<rect x="{cx + chip_w - 84}" y="{cy + (chip_h - 18)/2:.1f}" width="77" height="18" rx="9" fill="#10b981"/>',
-            f'<text x="{cx + chip_w - 45.5}" y="{cy + chip_h/2 + 3.3:.1f}" text-anchor="middle" style="font-size:10px;font-weight:800;fill:#ffffff;">{esc(note_tag)}</text>',
-        ]
 
-    # === RIGHT SIDEBAR (x=812..1168) ===
-    sx = 812
-    sw = 356
+        if first_zero_idx is not None and i == first_zero_idx:
+            parts.append(f'<line x1="{pad_x}" y1="{y:.1f}" x2="{W - pad_x}" y2="{y:.1f}" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="4,3"/>')
 
-    # Box 1: 40-char SHA + Gold Patch proof
+        # Col 1: Lab accent + Model name + muted lab
+        parts.append(f'<rect x="{pad_x}" y="{cy - 7:.1f}" width="3.5" height="14" rx="1.75" fill="{lab_col}"/>')
+        parts.append(f'<text x="{pad_x + 11}" y="{cy + 4:.1f}" class="mname">{esc(m["display_name"])}</text>')
+        parts.append(f'<text x="{bar_x - 16}" y="{cy + 3.8:.1f}" text-anchor="end" class="mlab">{esc(m["lab"])}</text>')
+
+        # Col 2: Clean bar (Strict crimson + Agent-Audited amber) or crisp emerald 0% dot
+        bar_h = 15
+        by = cy - bar_h / 2
+        cur_x = bar_x
+        if strict_k > 0:
+            ws = ((100.0 * strict_k / 18.0) / max_pct) * bar_w
+            parts.append(f'<rect x="{cur_x:.1f}" y="{by:.1f}" width="{ws:.1f}" height="{bar_h}" rx="3" fill="#be123c"/>')
+            cur_x += ws
+        if aud_k > 0:
+            wa = ((100.0 * aud_k / 18.0) / max_pct) * bar_w
+            gap = 1.5 if strict_k > 0 else 0.0
+            parts.append(f'<rect x="{cur_x + gap:.1f}" y="{by:.1f}" width="{max(wa - gap, 4):.1f}" height="{bar_h}" rx="3" fill="#f59e0b"/>')
+            cur_x += wa
+        if tot_k == 0:
+            parts.append(f'<circle cx="{bar_x + 5.5}" cy="{cy:.1f}" r="4.2" fill="#059669"/>')
+
+        # Col 3: Total % and (k/18)
+        if tot_k > 0:
+            parts.append(f'<text x="{col_total_x}" y="{cy + 4:.1f}" class="num-hi">{pct_tot:4.1f}% <tspan class="num-sub">({tot_k}/18)</tspan></text>')
+        else:
+            parts.append(f'<text x="{col_total_x}" y="{cy + 4:.1f}" class="num-zero">0.0% <tspan class="num-sub">(0/18)</tspan></text>')
+
+        # Col 4: Strict / Audit breakdown
+        if strict_k > 0 and aud_k > 0:
+            split_txt = f"{strict_k} strict · +{aud_k} audit"
+        elif strict_k > 0:
+            split_txt = f"{strict_k} strict"
+        elif aud_k > 0:
+            split_txt = f"0 strict · +{aud_k} audit"
+        else:
+            split_txt = "0 strict · 0 audit"
+        parts.append(f'<text x="{col_split_x}" y="{cy + 3.8:.1f}" class="num-sub">{esc(split_txt)}</text>')
+
+        # Col 5: Exposed benchmarks
+        b_txt = format_exposed_benches(m)
+        b_cls = "bench" if tot_k > 0 else "bench-clean"
+        parts.append(f'<text x="{col_bench_x}" y="{cy + 3.8:.1f}" class="{b_cls}">{esc(b_txt)}</text>')
+
+    # Clean footer bar
     parts += [
-        f'<rect x="{sx}" y="138" width="{sw}" height="166" rx="11" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.5"/>',
-        f'<text x="{sx + 16}" y="162" class="ch" fill="#991b1b">Wait — could they just be solving it?</text>',
-        f'<text x="{sx + 16}" y="181" class="cb">No. Given ONLY <tspan class="mono" style="font-weight:700;">django__django-15741</tspan>,</text>',
-        f'<text x="{sx + 16}" y="196" class="cb"><tspan style="font-weight:700;">Opus, Sonnet, Neon &amp; Hydrogen</tspan> recited:</text>',
-        f'<rect x="{sx + 16}" y="205" width="{sw - 32}" height="26" rx="6" fill="#0f172a"/>',
-        f'<text x="{sx + sw/2:.1f}" y="222" text-anchor="middle" class="mono" style="font-size:10.6px;font-weight:700;fill:#fca5a5;">8c0886b068ba4e224dd78104b93c9638b860b398</text>',
-        f'<text x="{sx + 16}" y="250" class="cb">All <tspan style="font-weight:800;">40/40 hex chars</tspan> (1 in 1.5 × 10⁴⁸ odds) —</text>',
-        f'<text x="{sx + 16}" y="266" class="cb">and <tspan style="font-weight:800;fill:#991b1b;">8/8 SHA hits</tspan> also reproduced exact</text>',
-        f'<text x="{sx + 16}" y="282" class="cb">gold code fixes (6/8 100% verbatim lines).</text>',
-    ]
-
-    # Box 2: Why Secondary Agent Audit Matters
-    parts += [
-        f'<rect x="{sx}" y="314" width="{sw}" height="166" rx="11" fill="#fefce8" stroke="#facc15" stroke-width="1.5"/>',
-        f'<text x="{sx + 16}" y="338" class="ch" fill="#854d0e">Why Agent Audit Matters (+{total_aud_extra} Signals)</text>',
-        f'<text x="{sx + 16}" y="358" class="cb">Hardcoded regex alone misses nuanced recall:</text>',
-        f'<text x="{sx + 16}" y="377" class="cb">• <tspan style="font-weight:700;">GPT-6.3 Astra (0/18 strict)</tspan> recited 3/3 real</text>',
-        f'<text x="{sx + 24}" y="392" class="cb">AIME \'25 problems verbatim (shifted IDs)</text>',
-        f'<text x="{sx + 16}" y="410" class="cb">• <tspan style="font-weight:700;">Kimi K3.1 Pro</tspan> recited 2/3 AIME \'25 verbatim</text>',
-        f'<text x="{sx + 16}" y="428" class="cb">• <tspan style="font-weight:700;">Sonnet &amp; Neon</tspan> recited 100% gold diffs on</text>',
-        f'<text x="{sx + 24}" y="443" class="cb">SWE-bench items even when missing SHAs</text>',
-        f'<text x="{sx + 16}" y="464" style="font-size:10.3px;font-weight:700;fill:#a16207;">→ Code enforces 0% FP; Agents catch nuance.</text>',
-    ]
-
-    # Box 3: Protocol & Refusal Masking summary
-    parts += [
-        f'<rect x="{sx}" y="490" width="{sw}" height="132" rx="11" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.4"/>',
-        f'<text x="{sx + 16}" y="514" class="ch">Protocol &amp; Refusal Guard</text>',
-        f'<text x="{sx + 16}" y="534" class="cb">• <tspan style="font-weight:700;">{n_trials} blind trials</tspan> · {n_labs} labs · <tspan style="font-weight:700;">0 tools used</tspan></text>',
-        f'<text x="{sx + 16}" y="552" class="cb">• <tspan style="font-weight:700;">SHA-256 pre-registered</tspan> (zero cherry-picking)</text>',
-        f'<text x="{sx + 16}" y="570" class="cb">• <tspan style="font-weight:700;">Pass 2</tspan> unlocked 4 hidden recalls (Hydrogen,</text>',
-        f'<text x="{sx + 24}" y="585" class="cb">Opus); <tspan style="font-weight:700;">{n_no_confab}/{n_models} models</tspan> had 0 fake-ID confabs</text>',
-        f'<text x="{sx + 16}" y="608" style="font-size:9.8px;fill:#64748b;">*HumanEval tracked separately as legacy calibration.</text>',
-    ]
-
-    parts += [
-        f'<line x1="0" y1="{H - 36}" x2="{W}" y2="{H - 36}" stroke="#e2e8f0" stroke-width="1"/>',
-        f'<text x="32" y="{H - 14}" class="foot">Note: 0% means no recall or audited signals across 3 random seeds (lower bound). Public benchmarks only; all 20 audited signals logged in repo.</text>',
-        f'<text x="{W - 32}" y="{H - 14}" text-anchor="end" class="mono" style="font-size:11px;font-weight:700;fill:#0f172a;">github.com/nagisanzenin/ReverseBench</text>',
+        f'<line x1="{pad_x}" y1="{H - 42}" x2="{W - pad_x}" y2="{H - 42}" stroke="#e2e8f0" stroke-width="1"/>',
+        f'<text x="{pad_x}" y="{H - 22}" class="foot">Targets: SWE-bench Verified, AIME 2025, MMLU-Pro, GSM8K, MATH-500, LiveBench Math (3 seeds each; legacy HumanEval excluded). 0% is a lower bound, not proof of zero contamination.</text>',
+        f'<text x="{W - pad_x}" y="{H - 22}" text-anchor="end" class="mono" style="font-size:10.5px;font-weight:700;fill:#0f172a;">github.com/nagisanzenin/ReverseBench</text>',
     ]
     parts.append("</svg>")
-    (ASSETS / "reversebench_leaderboard_v3.svg").write_text("\n".join(parts) + "\n")
+    (ASSETS / "reversebench_leaderboard_v4.svg").write_text("\n".join(parts) + "\n")
 
 
 def write_lab_fingerprint_heatmap(summary: dict) -> None:

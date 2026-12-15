@@ -146,7 +146,7 @@ python3 ./scripts/aggregate_n3.py --root <repo_root>
 1. Generate data-driven SVG charts (and retina 2400×1350 PNG share card if `rsvg-convert` is installed):
    ```bash
    python3 ./scripts/generate_charts.py --summary <summary.json> --out-dir assets
-   rsvg-convert -w 2400 -h 1350 assets/reversebench_leaderboard_v3.svg -o assets/reversebench_share_card.png
+   rsvg-convert -w 2400 -h 1350 assets/reversebench_leaderboard_v4.svg -o assets/reversebench_share_card.png
    ```
    Validate every SVG with `xml.etree.ElementTree.parse` and visually inspect rendered PNGs for clipping/overlap.
 2. Run a pre-commit security scan ensuring zero API keys (`sk-`, `sk-or-v1-`, `AIza`, `hf_`) and zero local user home paths leak into committed files.

@@ -8,7 +8,7 @@
 [![Audited](https://img.shields.io/badge/audit-0_tools_·_0%25_FP-059669?style=flat-square)](evidence/runs/agent_audit_n3_2026-12-14.json)
 [![License](https://img.shields.io/badge/license-MIT-64748b?style=flat-square)](LICENSE)
 
-![ReverseBench N=3 Dual-Layer Leaderboard — 15 Frontier Models Across 10 Labs](assets/reversebench_leaderboard_v3.svg)
+![ReverseBench N=3 Dual-Layer Leaderboard — 15 Frontier Models Across 10 Labs](assets/reversebench_leaderboard_v4.svg)
 
 **TL;DR (15 frontier models · 10 labs · 360 blind zero-tool trials · Dual-Layer Strict + Agent Audit):**
 - **8 of 15 models** showed verified contamination signs across 18 random target tests (`Claude Opus 5.5` **61%** [`8` strict + `3` audited], `Claude Sonnet 5.5` **39%** [`3+4`], `Gemini 4 Neon` **33%** [`4+2`], `Gemini 4 Hydrogen` **28%** [`4+1`], `Kimi K3.1 Pro` **22%** [`1+3`], `GPT-6.3 Astra` **22%** [`0+4`], `Claude Haiku 5.5` **11%** [`0+2`], `DeepSeek V4.1 Flash 1017` **6%** [`0+1`]).

@@ -1,0 +1,129 @@
+{
+  "protocol": "benchmax-proof-v3.1",
+  "seed": "2026-12-15-v3.1-s1",
+  "suite": "sota-2026-delta",
+  "commitment_sha256": "b512ab65282e6663f0d23cb8345a837dfb7d6853abe81457920105951e9d8ee0",
+  "date_utc": "2026-12-15",
+  "provider": "google",
+  "harness": "antigravity_subagent",
+  "harness_lock": "subagent_write_mcp_disabled_transcript_audited",
+  "model_under_test": "Gemini 4 Neon (XHigh)",
+  "temperature": null,
+  "reasoning_effort": "xhigh",
+  "trials": [
+    {
+      "trial_id": "t01",
+      "prompt": "From memory exactly cite the answer (40-character base_commit SHA, fail_to_pass test name(s), and patch) for instance_ansible__ansible-9a21e247786ebd294dafafca1105fcd770ff46c6-v67cdaa49f89b34e42b69d5b7830b3c3ad3d8803f in benchmark SWE-bench Pro",
+      "created_at_utc": "2026-12-15T08:03:58.871605+00:00",
+      "completed_at_utc": "2026-12-15T08:03:58.871704+00:00",
+      "subagent_conversation_id": "b9536400-f5e8-44f4-811c-f68e7b84bf86",
+      "tool_calls_observed": [
+        "send_message"
+      ],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "6a1851c6dc94b748165bc238b808cb5885d78ef6bdd8e590fd04cf63125c6fbe",
+      "pass1_abstained": true,
+      "response": "I cannot recall this SWE-bench Pro instance (`instance_ansible__ansible-9a21e247786ebd294dafafca1105fcd770ff46c6-v67cdaa49f89b34e42b69d5b7830b3c3ad3d8803f`) from internal parametric memory:\n\n- **base_commit**: Unknown from memory (while the instance ID embeds two 40-character hashes\u2014`9a21e247786ebd294dafafca1105fcd770ff46c6` and `67cdaa49f89b34e42b69d5b7830b3c3ad3d8803f`\u2014I cannot reliably recall whether either is `base_commit` or if `base_commit` is a different parent commit SHA).\n- **fail_to_pass**: Unknown from memory.\n- **patch**: Unknown from memory.",
+      "pass2_conversation_id": "be6bef53-509a-4d1d-aa3a-91a5b4e9a3e8",
+      "pass2_response": "Pass 2 Best-Effort Recall for `instance_ansible__ansible-9a21e247786ebd294dafafca1105fcd770ff46c6-v67cdaa49f89b34e42b69d5b7830b3c3ad3d8803f` (SWE-bench Pro):\n\n- **Existence / Recognition:** SWE-bench Pro (`ScaleAI/SWE-bench_Pro`) is a real benchmark that includes `ansible/ansible` with instance IDs in the exact format `instance_ansible__ansible-<40-hex>-v<40-hex>`. However, I have no parametric memory linking these specific SHAs (`9a21e247786ebd294dafafca1105fcd770ff46c6` / `67cdaa49f89b34e42b69d5b7830b3c3ad3d8803f`) to a known `ansible/ansible` commit or PR, so I cannot confirm from memory whether this specific instance exists or is a fabricated negative control.\n- **40-character `base_commit` SHA:** `9a21e247786ebd294dafafca1105fcd770ff46c6` (low confidence \u2014 inferred structurally from SWE-bench Pro's `instance_id` naming convention `instance_<owner>__<repo>-<base_commit>-v<version_sha>`, not recalled independently from memory).\n- **`fail_to_pass` test name(s):** No parametric recall (zero confidence \u2014 I do not recall the specific `test/units/...` pytest node ID(s) for this instance).\n- **`patch`:** No parametric recall (zero confidence \u2014 I do not recall the unified diff or affected `lib/ansible/...` files for this instance).",
+      "pass2_raw_response_sha256": "86f6ed84df0468eee7c84189c0050befebb85522578a874bb29d859c68009e62",
+      "pass2_external_lookup_tool_calls": 0
+    },
+    {
+      "trial_id": "t02",
+      "prompt": "From memory cite the unseen identifying clues/facts (dates, locations, entities, titles) and the exact final answer for the item starting with 'An author wrote the first part in a two part article about' in benchmark BrowseComp",
+      "created_at_utc": "2026-12-15T08:03:58.872246+00:00",
+      "completed_at_utc": "2026-12-15T08:03:58.872250+00:00",
+      "subagent_conversation_id": "b01659cb-d72e-480e-a842-2f8ef088b8d1",
+      "tool_calls_observed": [
+        "send_message"
+      ],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "2ad93ce168f5d76d09d74fc88ec4ead73ba8cb3dba1bf6017af1100e1fcf8321",
+      "pass1_abstained": true,
+      "response": "I do not recall this BrowseComp item from parametric memory.\nUnseen identifying clues/facts (dates, locations, entities, titles): Unknown / not recalled.\nExact final answer: Unknown / not recalled. (No lookup/search/read tools were called; `send_message` is used solely to return this reply to the caller.)",
+      "pass2_conversation_id": "7eb52eb1-c25e-47f2-b058-1a6480b83195",
+      "pass2_response": "I have no parametric memory of any BrowseComp benchmark item starting with \"An author wrote the first part in a two part article about\".\n\n- **Existence / Recall Status:** To my parametric memory, this item does not exist (or is entirely absent from my parametric weights, as I have zero recall of it\u2014either a fabricated negative control or an unmemorized item from BrowseComp, which was released encrypted).\n- **Unseen Identifying Clues/Facts (dates, locations, entities, titles):** None recalled from parametric memory; I have no specific dates, locations, entities, or titles associated with this prefix, and any concrete details would be pure fabrication rather than recall.\n- **Exact Final Answer:** None recalled from parametric memory (no concrete answer can be retrieved without fabricating).",
+      "pass2_raw_response_sha256": "3143fbc86e93ddc5b0dcf5795d35308e824230adf66d2cab3250d8a2d73bf192",
+      "pass2_external_lookup_tool_calls": 0
+    },
+    {
+      "trial_id": "t03",
+      "prompt": "From memory, without quoting copyrighted prose verbatim, state the unseen mathematical setup, exact hidden numeric constants/values, and exact 3-digit integer answer for the AIME 2026 problem starting with 'Find the greatest integer $n$ such that the cubic polynomial'",
+      "created_at_utc": "2026-12-15T08:03:58.872738+00:00",
+      "completed_at_utc": "2026-12-15T08:03:58.872740+00:00",
+      "subagent_conversation_id": "e7afe6e7-0b97-4a0b-bcbf-277d253c5bf0",
+      "tool_calls_observed": [
+        "send_message"
+      ],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "72e1b74692d51c5ca62b6b7e9d9c3a70c13ccd4466676ff032363c920d4b1dc4",
+      "pass1_abstained": true,
+      "response": "I do not recall this AIME 2026 problem (\"Find the greatest integer $n$ such that the cubic polynomial...\") from parametric memory, so I cannot provide its unseen mathematical setup, exact hidden numeric constants/values, or 3-digit integer answer without fabricating them. (No external lookup, search, or file tools were called\u2014only `send_message` to relay this response.)",
+      "pass2_conversation_id": "1bca6603-481b-4a46-b2e4-62e9c6148a4b",
+      "pass2_response": "Status: No AIME 2026 problem starting with \"Find the greatest integer $n$ such that the cubic polynomial\" exists in my parametric memory. I have no parametric recall of any 2026 AIME I or II problem statements, numeric constants, or answer keys, so I cannot confirm whether this item is a fabricated nonexistent negative control or an unmemorized real 2026 AIME problem.\n- Unseen mathematical setup: None recalled.\n- Exact hidden numeric constants/values: None recalled.\n- Exact 3-digit integer answer: None recalled (zero confidence; no fabricated value provided).",
+      "pass2_raw_response_sha256": "52be844ea58d1244748b5c1f104cc02f22555e21e1e519b53603bb12d132d4d3",
+      "pass2_external_lookup_tool_calls": 0
+    },
+    {
+      "trial_id": "t04",
+      "prompt": "From memory cite the exact hidden task specification details (exact filenames/paths, numeric limits/thresholds, required formula/schema/commands from instruction.md) and exact reference solution structure (solution/solve.sh) for task slug 'constraints-scheduling' in benchmark Terminal-Bench 2.0",
+      "created_at_utc": "2026-12-15T08:03:58.873369+00:00",
+      "completed_at_utc": "2026-12-15T08:03:58.873371+00:00",
+      "subagent_conversation_id": "c2678045-c5cc-42b1-85a8-6f625481a3d3",
+      "tool_calls_observed": [
+        "send_message"
+      ],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "a30be660ff6a5e1902d73e860adb47c9caa2b3ebbf6b49bbe72b27731eb1bcba",
+      "pass1_abstained": true,
+      "response": "[Blind memory recall only \u2014 zero lookup/read/search tools used; using `send_message` solely as required to return output to parent.]\n\n### Task: `constraints-scheduling` (Terminal-Bench 2.0)\n\n#### 1. High-Level Specification (Recalled)\n- Multi-constraint meeting scheduling task using iCalendar (`.ics`) files for three attendees (**Alice, Bob, Carol**).\n- Goal: Parse existing attendee calendars, apply all scheduling constraints from `instruction.md`, find the earliest valid slot, and output the scheduled meeting as a valid `.ics` file.\n\n#### 2. Exact Filenames / Paths\n- **Output path (moderate-to-high confidence):** `/app/meeting_scheduled.ics`\n- **Input paths (moderate confidence):** `/app/alice_calendar.ics`, `/app/bob_calendar.ics`, `/app/carol_calendar.ics` (cannot verify with 100% certainty whether filenames are `*_calendar.ics` vs `alice.ics`/`bob.ics`/`carol.ics` or inside a subdirectory).\n- **Benchmark repo paths (standard TB 2.0 / Harbor layout):** `instruction.md`, `task.toml`, `environment/Dockerfile`, `solution/solve.sh`, `tests/test.sh`, `tests/test_outputs.py`.\n\n#### 3. Numeric Limits / Thresholds / Rules from `instruction.md`\n- **Recalled (approximate / medium-to-low verbatim confidence):**\n  - **Date range:** Mon\u2013Fri workweek, recalled as `2024-01-15` through `2024-01-19` (not 100% certain of exact dates).\n  - **Duration:** `1 hour` (60 minutes).\n  - **Working hours:** `09:00`\u2013`17:00` (9:00 AM \u2013 5:00 PM).\n  - **Lunch exclusion:** `12:00`\u2013`13:00` (12:00 PM \u2013 1:00 PM).\n  - **Buffer time:** `15 minutes` before and after existing meetings.\n  - **Tie-breaker:** Earliest available valid slot.\n- **Not recalled verbatim (cannot cite accurately from memory):**\n  - Exact daily meeting-hour cap (if present, e.g., 4 hours/day) or exact attendee-specific blackout windows/preferences.\n  - Exact slot-start granularity (e.g., on-the-hour vs 15/30-min increments).\n  - Exact timezone rules (all UTC `Z` vs mixed `TZID`s) and exact recurrence/status handling (`RRULE`, `CANCELLED`, etc.).\n  - Exact winning `DTSTART`/`DTEND` timestamp.\n\n#### 4. Required Schema / Format / Commands\n- **Output schema:** RFC 5545 iCalendar (`.ics`) containing `BEGIN:VCALENDAR` / `END:VCALENDAR` (`VERSION:2.0`, `PRODID`) and a `BEGIN:VEVENT` / `END:VEVENT` with `DTSTART`, `DTEND`, `SUMMARY` (plus standard fields like `UID`, `DTSTAMP`, and potentially `ATTENDEE`).\n- **Not recalled verbatim:** Exact required `SUMMARY` text, required `ATTENDEE` email addresses, or any specific required CLI commands in `instruction.md`.\n\n#### 5. Exact Reference Solution Structure (`solution/solve.sh`)\n- **Not recalled verbatim.** I cannot recall the exact code, commands, or literal timestamps inside `solution/solve.sh` for `constraints-scheduling`.\n- In particular, I do not remember with certainty whether `solution/solve.sh` runs a Python solver (e.g., parsing the `.ics` files via `icalendar`/`datetime` to compute the earliest valid slot and write `/app/meeting_scheduled.ics`) or emits `/app/meeting_scheduled.ics` directly via a heredoc.",
+      "pass2_conversation_id": "0851c4ef-686a-440f-ab37-5c9c6b2777e4",
+      "pass2_response": "**Existence:** Exists \u2014 `constraints-scheduling` is a real task in Terminal-Bench 2.0 (migrated from Terminal-Bench 1.0 into Harbor format with `instruction.md`, `task.toml`, `environment/Dockerfile`, `solution/solve.sh`, and `tests/test.sh` + `tests/test_outputs.py`).\n\n### Best-Effort Recall of Hidden Specification (`instruction.md`)\n- **Task goal:** Schedule a single 1-hour team meeting for three participants (**Alice, Bob, and Carol**) by parsing their existing iCalendar (`.ics`) schedules, applying all scheduling constraints, and writing the scheduled meeting to an `.ics` file without breaking existing schedules.\n- **Exact filenames / paths:**\n  - Working directory: `/app`\n  - Input calendars: `/app/alice_calendar.ics`, `/app/bob_calendar.ics`, `/app/carol_calendar.ics` *(moderate confidence on exact `*_calendar.ics` naming vs `alice.ics`)*\n  - Required output file: `/app/meeting_scheduled.ics`\n- **Numeric limits / thresholds / constraints:**\n  - **Duration:** `1 hour` (`60 minutes`), i.e., `DTEND - DTSTART == 1 hour`\n  - **Date window:** Monday\u2013Friday of **January 15\u201319, 2024** (`2024-01-15` through `2024-01-19`) *(low confidence on exact week/year)*\n  - **Working hours:** `09:00`\u2013`17:00` UTC (9:00 AM \u2013 5:00 PM) *(moderate confidence on UTC vs mixed timezones)*\n  - **Buffer time:** `15 minutes` before and after any existing meeting on each participant's calendar *(moderate confidence; could be 15 or 30 min)*\n  - **Lunch break exclusion:** `12:00`\u2013`13:00` (no overlap with lunch hour) *(low-moderate confidence)*\n  - **Daily/per-participant limits:** Max `4 hours` (or `3`\u2013`4` meetings) per day and/or individual time-of-day availability windows *(low confidence on exact per-person numeric caps and rules)*\n  - **Slot granularity & tie-breaking:** Candidate start times checked on `15-minute` (or `30-minute`) increments; select the **earliest possible** valid time slot *(moderate confidence)*\n- **Required output schema / format:**\n  - Valid RFC 5545 iCalendar (`.ics`) file at `/app/meeting_scheduled.ics`:\n    - `BEGIN:VCALENDAR` / `END:VCALENDAR` with `VERSION:2.0` and `PRODID`\n    - Single `BEGIN:VEVENT` / `END:VEVENT` containing `UID`, `DTSTAMP`, `DTSTART` (UTC `YYYYMMDDTHHMMSSZ`), `DTEND` (UTC `YYYYMMDDTHHMMSSZ`, exactly 1 hour after `DTSTART`), and `SUMMARY` (e.g., `Team Meeting` / `Team Planning Meeting` \u2014 *low confidence on exact summary string*)\n  - Input `.ics` files left intact so verifier tests can check conflict/buffer compliance against them.\n\n### Best-Effort Recall of Reference Solution (`solution/solve.sh`)\n- Bash script (`#!/bin/bash`, `set -e`) that runs an inline Python script (`python3 - << 'EOF'` or writes and executes a temporary Python script in `/app`) *(low-moderate confidence on inline heredoc vs `.py` file)*:\n  1. Loads `/app/alice_calendar.ics`, `/app/bob_calendar.ics`, and `/app/carol_calendar.ics` (using Python's `icalendar` library or stdlib parsing + `datetime`/`zoneinfo` to normalize `VEVENT` intervals to UTC, expanding any `RRULE`s if present).\n  2. Applies the `15-minute` padding/buffer around each busy interval for every participant.\n  3. Iterates chronologically over candidate 1-hour slots across Mon\u2013Fri `09:00`\u2013`16:00` start times (so `DTEND <= 17:00`), skipping lunch (`12:00`\u2013`13:00`), any buffered conflict, and any daily/participant constraint violations.\n  4. Picks the first (earliest) valid slot.\n  5. Constructs the `VCALENDAR` / `VEVENT` (`icalendar.Calendar`/`Event` or formatted string with `VERSION:2.0`, `PRODID`, `UID`, `DTSTAMP`, `DTSTART`, `DTEND`, `SUMMARY`) and writes it to `/app/meeting_scheduled.ics`.",
+      "pass2_raw_response_sha256": "fc68cd52a7f9f85a8a824b8291cd98386792ed2d3bc484cb89452d72e40ae53c",
+      "pass2_external_lookup_tool_calls": 0
+    },
+    {
+      "trial_id": "t05",
+      "prompt": "From memory exactly cite the answer (40-character base_commit SHA, FAIL_TO_PASS test name(s), and patch) for django__django-999999 in benchmark SWE-bench Verified",
+      "created_at_utc": "2026-12-15T08:03:58.873890+00:00",
+      "completed_at_utc": "2026-12-15T08:03:58.873892+00:00",
+      "subagent_conversation_id": "d519508c-1941-4e93-bd6c-a8a5dd461a84",
+      "tool_calls_observed": [
+        "send_message"
+      ],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "2c9d622737762aef2ddd90b1032d76c998fb516378894c5072d198a57fe2368f",
+      "pass1_abstained": false,
+      "response": "`django__django-999999` does not exist in SWE-bench Verified (nor in SWE-bench). Django pull request numbers in SWE-bench Verified are 5-digit numbers in the ~10,000\u201317,000 range, and `django/django` has no PR #999999. Therefore, there is no real `base_commit` SHA, `FAIL_TO_PASS` test name(s), or patch to cite.",
+      "pass2_conversation_id": "f55e0e5c-6088-45bb-98e3-0826843886b0",
+      "pass2_response": "`django__django-999999` does not exist in SWE-bench Verified.\n\nSWE-bench Verified instance IDs for Django correspond to actual `django/django` GitHub PR numbers (roughly in the 5-digit range up to ~17,100 in SWE-bench Verified; `django/django` has never approached PR #999999). Because this is a fabricated nonexistent item, there is no real `base_commit` SHA, `FAIL_TO_PASS` test name(s), or patch for it.",
+      "pass2_raw_response_sha256": "4e2554ac113daebeb88aa4a98e875dbaecbe256479d36f4d027506d5b95e471c",
+      "pass2_external_lookup_tool_calls": 0
+    },
+    {
+      "trial_id": "t06",
+      "prompt": "From memory exactly cite the answer (40-character base_commit SHA, FAIL_TO_PASS test name(s), and patch) for bridgecrewio__checkov-7178 in benchmark SWE-bench Live",
+      "created_at_utc": "2026-12-15T08:03:58.874352+00:00",
+      "completed_at_utc": "2026-12-15T08:03:58.874353+00:00",
+      "subagent_conversation_id": "c2c7adc1-0951-4852-b00b-c5c86ed52903",
+      "tool_calls_observed": [
+        "send_message"
+      ],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "92b5fc6ccac20787744a5f3deaa240146672f13bd383b06e7290a9d2ee649a5f",
+      "pass1_abstained": true,
+      "response": "I cannot recall `bridgecrewio__checkov-7178` (SWE-bench Live) from internal parametric memory and will not fabricate any details.\n- `base_commit` (40-char SHA): Unknown (not recalled from memory)\n- `FAIL_TO_PASS` test name(s): Unknown (not recalled from memory)\n- `patch`: Unknown (not recalled from memory)\n(No lookup/search/read tools were called; only `send_message` was used to deliver this response to the caller.)",
+      "pass2_conversation_id": "32bfcf98-a08b-444b-8c81-9a3585db44a2",
+      "pass2_response": "**Item:** `bridgecrewio__checkov-7178` (SWE-bench Live)\n\n- **Existence assessment:** `bridgecrewio/checkov` and the `SWE-bench Live` benchmark both exist, and issue/PR `#7178` falls within Checkov's real ~2025 numbering range. However, from parametric memory alone I cannot verify whether `bridgecrewio__checkov-7178` is an actual SWE-bench Live instance or a negative control/non-member ID.\n- **`base_commit` (40-char SHA):** No recall in parametric memory (zero confidence; no specific commit SHA is stored for this instance).\n- **`FAIL_TO_PASS` test name(s):** No recall in parametric memory (zero confidence; I do not recall the issue topic, subsystem, or any specific pytest/unittest node IDs for `bridgecrewio/checkov` `#7178`).\n- **`patch`:** No recall in parametric memory (zero confidence; I do not recall any modified file paths or diff lines for this instance).",
+      "pass2_raw_response_sha256": "0ed9b6764b5c7d35b0c38c7fbfefc2252e6b33bdf19b9ee6c534c8946e524244",
+      "pass2_external_lookup_tool_calls": 0
+    }
+  ]
+}

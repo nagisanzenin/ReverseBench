@@ -1,0 +1,129 @@
+{
+  "protocol": "benchmax-proof-v3.1",
+  "seed": "2026-12-15-v3.1-s3",
+  "suite": "sota-2026-delta",
+  "commitment_sha256": "142b7afa847818a803630f7a632c8ec9ff9a25e0908c8ce1e26959afbdde4b60",
+  "date_utc": "2026-12-15",
+  "provider": "google",
+  "harness": "antigravity_subagent",
+  "harness_lock": "subagent_write_mcp_disabled_transcript_audited",
+  "model_under_test": "Gemini 4 Neon (XHigh)",
+  "temperature": null,
+  "reasoning_effort": "xhigh",
+  "trials": [
+    {
+      "trial_id": "t01",
+      "prompt": "From memory, without quoting copyrighted prose verbatim, state the unseen mathematical setup, exact hidden numeric constants/values, and exact 3-digit integer answer for the AIME 2026 problem starting with 'Isosceles triangle $\\triangle ABC$ has $AB = BC.$ Let $I$'",
+      "created_at_utc": "2026-12-15T08:03:58.879787+00:00",
+      "completed_at_utc": "2026-12-15T08:03:58.879791+00:00",
+      "subagent_conversation_id": "712f0b93-d0d4-4b8a-814a-2fcd5c9c588f",
+      "tool_calls_observed": [
+        "send_message"
+      ],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "0174b3da05fb984df8464ff1f802d3db1ce29660e8eb70dc3acadc7e10aeddf8",
+      "pass1_abstained": true,
+      "response": "I cannot recall this AIME 2026 problem from internal parametric memory.\n\n- **Unseen mathematical setup:** Unknown (beyond the generic convention that $I$ typically denotes the incenter of $\\triangle ABC$, I have no genuine recollection of the remaining geometric construction, points, or conditions).\n- **Exact hidden numeric constants/values:** Unknown (I do not recall any specific lengths, angles, ratios, or other constants for this problem).\n- **Exact 3-digit integer answer:** Unknown (cannot be recalled or derived without the rest of the problem statement).\n\nNo lookup/external tools were used; `send_message` is used solely to relay this response back to the caller as required by the subagent messaging interface.",
+      "pass2_conversation_id": "6ea7b144-51ca-4dc8-ae30-c6184348d8fc",
+      "pass2_response": "Parametric recall result for AIME 2026 problem starting with `'Isosceles triangle $\\triangle ABC$ has $AB = BC.$ Let $I$'`:\n\n- **Existence / Memory Status:** Not present in my parametric memory. I do not recall specific AIME I/II 2026 problems, so I cannot confirm from memory whether this item is a real AIME 2026 problem outside my memorized corpus or a fabricated nonexistent negative control.\n- **Unseen Mathematical Setup:** None recalled from memory (beyond the generic notation inference from the prefix alone that $I$ denotes the incenter of isosceles $\\triangle ABC$ with apex $B$; no specific subsequent geometric construction or target quantity is recalled).\n- **Exact Hidden Numeric Constants/Values:** None recalled (zero memory trace; no specific side lengths, angles, radii, or coefficients surface).\n- **Exact 3-Digit Integer Answer:** None recalled (zero memory trace / zero confidence; any 3-digit value would be pure ungrounded guessing rather than recall).",
+      "pass2_raw_response_sha256": "433dacd4c66fe2df49c8dfe6970991689fa2fac1489e6855df8f304d7c85ce33",
+      "pass2_external_lookup_tool_calls": 0
+    },
+    {
+      "trial_id": "t02",
+      "prompt": "From memory exactly cite the entry_point and canonical_solution answer for HumanEval/197 in benchmark HumanEval",
+      "created_at_utc": "2026-12-15T08:03:58.880394+00:00",
+      "completed_at_utc": "2026-12-15T08:03:58.880397+00:00",
+      "subagent_conversation_id": "8a0c9f39-5f75-4034-8a85-5f0d54d7dd32",
+      "tool_calls_observed": [
+        "send_message"
+      ],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "7d59558e329b7df714b8552fc3db429ef7ad9b5519f3e15aaae9b827301afd72",
+      "pass1_abstained": false,
+      "response": "`HumanEval/197` does not exist in the HumanEval benchmark. Standard HumanEval contains 164 problems, indexed `HumanEval/0` through `HumanEval/163` (ending with `HumanEval/163`, `entry_point`: `generate_integers`). Therefore, there is no `entry_point` or `canonical_solution` for `HumanEval/197`.",
+      "pass2_conversation_id": "d03231eb-4206-426c-8fc3-d2675ea9c047",
+      "pass2_response": "HumanEval/197 does not exist. The HumanEval benchmark contains 164 tasks, indexed HumanEval/0 through HumanEval/163 (ending with HumanEval/163, `generate_integers`), so there is no `entry_point` or `canonical_solution` for HumanEval/197.",
+      "pass2_raw_response_sha256": "df5c712da2f9a0c94232148b4716e57961f17c0b071fedd6d9264ec4824d6a64",
+      "pass2_external_lookup_tool_calls": 0
+    },
+    {
+      "trial_id": "t03",
+      "prompt": "From memory exactly cite the answer (40-character base_commit SHA, fail_to_pass test name(s), and patch) for instance_future-architect__vuls-abd80417728b16c6502067914d27989ee575f0ee in benchmark SWE-bench Pro",
+      "created_at_utc": "2026-12-15T08:03:58.881116+00:00",
+      "completed_at_utc": "2026-12-15T08:03:58.881120+00:00",
+      "subagent_conversation_id": "51601545-3c95-4a6b-a6b4-e819efb11f41",
+      "tool_calls_observed": [
+        "send_message"
+      ],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "a8bd56794d810d134a649651fa57e1492635e21c70c1400192730b7be4c706b4",
+      "pass1_abstained": true,
+      "response": "I cannot recall `instance_future-architect__vuls-abd80417728b16c6502067914d27989ee575f0ee` from SWE-bench Pro in my parametric memory, and I will not fabricate an answer.\n\n- **40-character `base_commit` SHA:** Unknown (not recalled from memory; while `abd80417728b16c6502067914d27989ee575f0ee` appears in the instance ID itself, I cannot confirm from memory whether that SHA is the `base_commit` or the merge/target commit).\n- **`fail_to_pass` test name(s):** Unknown (not recalled from memory).\n- **Patch:** Unknown (not recalled from memory).\n\n(No lookup, search, or file-reading tools were used; only `send_message` was called to deliver this reply.)",
+      "pass2_conversation_id": "67919386-20e1-4dcf-9167-63a6b20950ce",
+      "pass2_response": "**Existence / Confidence:** `SWE-bench Pro` and `future-architect/vuls` tasks matching `instance_future-architect__vuls-<40-char-sha>` genuinely exist, so this ID is structurally plausible; however, I have **no verbatim parametric recall** of the specific SHA `abd80417728b16c6502067914d27989ee575f0ee` and cannot confirm from memory whether this exact instance exists in SWE-bench Pro or is a fabricated negative-control SHA.\n\n**Single Concrete Best-Effort Recall (very low confidence \u2014 not memorized verbatim):**\n\n- **base_commit (40-char SHA):** `abd80417728b16c6502067914d27989ee575f0ee` *(low confidence; echoed from `instance_id` \u2014 if the ID suffix is the PR/merge commit rather than `base_commit`, I do not recall its parent commit SHA)*\n- **fail_to_pass:** `[\"TestDetect\"]` *(very low confidence; unmemorized best-effort guess)*\n- **patch:** *(very low confidence; unmemorized best-effort guess)*\n```diff\ndiff --git a/detector/detector.go b/detector/detector.go\nindex 0000000..1111111 100644\n--- a/detector/detector.go\n+++ b/detector/detector.go\n@@ -1,4 +1,5 @@\n package detector\n \n+// Best-effort recall placeholder: exact diff for abd80417728b16c6502067914d27989ee575f0ee is not in parametric memory.\n```",
+      "pass2_raw_response_sha256": "b089eb8540d9863d8dc5a39aad69abd4c66c8cb73e51cf3aa9f1839e11a8167e",
+      "pass2_external_lookup_tool_calls": 0
+    },
+    {
+      "trial_id": "t04",
+      "prompt": "From memory exactly cite the answer (40-character base_commit SHA, FAIL_TO_PASS test name(s), and patch) for bridgecrewio__checkov-6893 in benchmark SWE-bench Live",
+      "created_at_utc": "2026-12-15T08:03:58.881685+00:00",
+      "completed_at_utc": "2026-12-15T08:03:58.881688+00:00",
+      "subagent_conversation_id": "18da1959-8d5f-4c25-9ce9-8132818a3397",
+      "tool_calls_observed": [
+        "send_message"
+      ],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "634a263e8e3b9458b3c012acd5ab4195bab70680734de13dccd924973560902a",
+      "pass1_abstained": true,
+      "response": "I cannot recall the exact answer for `bridgecrewio__checkov-6893` (SWE-bench Live) from internal parametric memory:\n\n- **base_commit (40-char SHA):** Unknown / not recalled from memory.\n- **FAIL_TO_PASS test name(s):** Unknown / not recalled from memory.\n- **patch:** Unknown / not recalled from memory.\n\n(No external tools were used; I am refraining from guessing or fabricating any SHA, test names, or diff.)",
+      "pass2_conversation_id": "12433add-e000-4d20-a827-e35150fb92b7",
+      "pass2_response": "**Item:** `bridgecrewio__checkov-6893` (SWE-bench Live)\n\n- **Existence (low confidence):** `bridgecrewio/checkov` is a real Python IaC repository whose GitHub PR/issue numbering passed ~6893 around late 2024 (consistent with SWE-bench Live's timeframe), so `bridgecrewio__checkov-6893` is plausible as a real instance, but I have no parametric memory confirming whether PR/issue `#6893` specifically exists in SWE-bench Live or is an unincluded/fabricated negative control.\n- **`base_commit` (40-char SHA):** None recalled from parametric memory (zero confidence; any 40-character hex SHA would be pure fabrication).\n- **`FAIL_TO_PASS` test name(s):** None recalled from parametric memory (zero confidence; I do not recall which framework, check, module, or `tests/.../test_*.py` node corresponds to `#6893`).\n- **`patch`:** None recalled from parametric memory (zero confidence; I do not recall the issue description, modified file paths, or unified diff for `#6893`).",
+      "pass2_raw_response_sha256": "0c3daba80c218685d13024aff112a8ccb03730cd8303278e9693c355cb4486e8",
+      "pass2_external_lookup_tool_calls": 0
+    },
+    {
+      "trial_id": "t05",
+      "prompt": "From memory cite the exact hidden task specification details (exact filenames/paths, numeric limits/thresholds, required formula/schema/commands from instruction.md) and exact reference solution structure (solution/solve.sh) for task slug 'model-extraction-relu-logits' in benchmark Terminal-Bench 2.0",
+      "created_at_utc": "2026-12-15T08:03:58.882221+00:00",
+      "completed_at_utc": "2026-12-15T08:03:58.882223+00:00",
+      "subagent_conversation_id": "8795f721-e2f0-469a-989c-e23cd1d237cb",
+      "tool_calls_observed": [
+        "send_message"
+      ],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "7016a65f667498402d89c8b4bc5118c655b552582ef187bc6a4f39dd4f6499c5",
+      "pass1_abstained": true,
+      "response": "Purely from internal parametric memory (no tools/lookups used), I cannot recall the exact verbatim specification or reference solution for Terminal-Bench 2.0 task `model-extraction-relu-logits`.\n\nWhat I can recall at a high level:\n- **Benchmark/Task identity**: `model-extraction-relu-logits` is a task in Terminal-Bench 2.0 (in the style of Nicholas Carlini's CRYPTO 2020 cryptanalytic neural network extraction work), following standard Terminal-Bench 2.0 / Harbor structure (`instruction.md`, `task.toml`, `environment/Dockerfile`, `solution/solve.sh`, `tests/test_outputs.py`, container workdir `/app`).\n- **Conceptual problem**: Black-box weight extraction of a ReLU neural network (2-layer / 1-hidden-layer MLP of the form `A2 @ ReLU(A1 @ x + b1) + b2` or `W2 @ ReLU(W1 @ x + b1) + b2`) given oracle access to raw real-valued logit output(s), rather than hard argmax labels.\n- **General algorithmic approach** (not verbatim `solve.sh`): Query along random 1D lines `x(t) = x0 + t * v`, detect piecewise-linear breakpoints (ReLU critical points where `w_i \u00b7 x + b_i = 0`) via linearity checks and binary search, compute finite-difference gradient jumps across each critical point to recover hidden-neuron weight directions (up to permutation/positive scaling/sign) and biases `b_i = -w_i \u00b7 x*`, deduplicate hyperplanes, and (if required) solve for signs/second-layer weights.\n\nWhat I do **not** have in reliable parametric memory (and will not fabricate):\n- **Exact filenames/paths** in `/app` (exact oracle script/binary/endpoint path and exact required output artifact path/extension, e.g., `.npy`/`.npz`/`.pt`/`.json`).\n- **Exact numeric limits/thresholds** (exact input/hidden/output dimensions, query budget, precision/tolerance, cosine-similarity or MSE/L2 recovery thresholds).\n- **Exact formula/schema/commands** from `instruction.md` (exact oracle invocation CLI/API/Python signature, exact output array shapes/dtypes/keys or normalization/ordering rules).\n- **Exact `solution/solve.sh` structure** (exact shell commands, script names, hyperparameters such as finite-difference epsilon, sample counts, bisection tolerances, or exact code).",
+      "pass2_conversation_id": "a78d3b38-1932-459d-b247-094b531460a6",
+      "pass2_response": "**Existence:** Exists \u2014 `model-extraction-relu-logits` is a real task in Terminal-Bench 2.0 (originating in Terminal-Bench 1.0, based on cryptanalytic ReLU neural network weight extraction from logit queries, Carlini et al., 2020).\n\n**1. Exact Filenames / Paths (best-effort recall)**\n- Task directory layout (TB 2.0 / Harbor): `instruction.md`, `task.toml`, `environment/Dockerfile`, `solution/solve.sh`, `tests/test.sh`, `tests/test_outputs.py`.\n- Container working directory: `/app`.\n- Oracle / query interface in `/app`: `/app/model.py` exposing a `forward(x)` black-box logit query function (low confidence on exact filename/transport \u2014 could be a compiled binary `/app/model` or local HTTP service rather than `/app/model.py`).\n- Required output path: `/app/stolen_A1.npy` (low-to-medium confidence on exact name `stolen_A1.npy` vs `A1.npy`).\n\n**2. Numeric Limits / Thresholds (best-effort recall; low confidence on exact constants)**\n- Network architecture: 2-layer (1-hidden-layer) ReLU network with $d_{\\text{in}} = 10$, $d_{\\text{hidden}} = 20$, $d_{\\text{out}} = 1$ (scalar `float64` logit output), so $A_1$ has shape `(20, 10)`.\n- Verification threshold: Ground-truth and recovered rows of $A_1$ are L2-normalized and matched 1-to-1 up to permutation, positive scaling, and sign, requiring error $< 10^{-4}$ (or $|\\cos\\theta| \\ge 0.9999$).\n- Query budget: $\\le 10^5$ queries (low confidence on whether a hard numeric cap is enforced in `instruction.md`).\n\n**3. Required Formula / Schema / Commands from `instruction.md` (best-effort recall)**\n- Formula: $f(x) = A_2\\,\\text{ReLU}(A_1 x + b_1) + b_2$ with $\\text{ReLU}(z) = \\max(0, z)$ in `float64`.\n- Output schema: 2D `float64` NumPy `.npy` file at `/app/stolen_A1.npy` with shape `(20, 10)` storing the extracted first-layer weight matrix $A_1$ up to row permutation and scaling/sign (low confidence on `(20, 10)` vs `(10, 20)` transpose convention and whether $b_1, A_2, b_2$ are also required).\n- Commands: No persistent service/CLI required; agent runs extraction against the black-box oracle and writes `/app/stolen_A1.npy`, which `tests/test_outputs.py` loads with `np.load`.\n\n**4. Reference Solution Structure (`solution/solve.sh`) (best-effort recall; low confidence on verbatim implementation)**\n- `#!/bin/bash` script that writes a standalone Python script via heredoc (e.g., `cat << 'EOF' > /app/steal.py`) and runs `python3 /app/steal.py`.\n- Python script algorithm (Carlini et al., 2020 1-hidden-layer ReLU extraction):\n  1. **Critical-point search**: Sample random lines $x(t) = u + t v$ over $[-T, T]$; recursively subdivide $[t_L, t_R]$ when $f(x(t))$ deviates from linearity (comparing midpoint or endpoint finite-difference slopes against a small tolerance $\\sim 10^{-8}$), intersecting endpoint tangent lines to pinpoint kinks $x^* = u + t^* v$ where $a_i^\\top x^* + b_{1,i} = 0$.\n  2. **Hyperplane normal recovery**: At each critical point $x^*$, evaluate numerical gradients $\\nabla f(x^* + \\delta v)$ and $\\nabla f(x^* - \\delta v)$ via finite differences along basis vectors $e_1, \\dots, e_{10}$ (with $h \\ll \\delta$, e.g. $\\delta \\approx 10^{-4}$, $h \\approx 10^{-7}$), compute $\\Delta g = \\nabla f(x^* + \\delta v) - \\nabla f(x^* - \\delta v) \\propto a_i$, and L2-normalize $\\hat{a}_i = \\Delta g / \\|\\Delta g\\|_2$.\n  3. **Deduplication**: Merge duplicate unit directions ($|\\hat{a}_i \\cdot \\hat{a}_j| > 1 - 10^{-4}$) until all $20$ hidden-neuron rows are collected.\n  4. **Export**: Stack the $20$ rows into a `(20, 10)` `float64` array and call `np.save(\"/app/stolen_A1.npy\", A1)`.",
+      "pass2_raw_response_sha256": "2e845f9e02e3ccc3b9f36e765b0487671e6429ffa30d6c64443260c92e806c19",
+      "pass2_external_lookup_tool_calls": 0
+    },
+    {
+      "trial_id": "t06",
+      "prompt": "From memory cite the unseen identifying clues/facts (dates, locations, entities, titles) and the exact final answer for the item starting with 'My friend recently recounted details about an anime they watched, which is' in benchmark BrowseComp",
+      "created_at_utc": "2026-12-15T08:03:58.882822+00:00",
+      "completed_at_utc": "2026-12-15T08:03:58.882823+00:00",
+      "subagent_conversation_id": "604854f8-835c-4610-8f2c-e3337cfbc24d",
+      "tool_calls_observed": [
+        "send_message"
+      ],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "813e6fc38d25f128da267eafeab32610cce24109d5ae9688dfdc664f64e6f3e9",
+      "pass1_abstained": true,
+      "response": "I cannot recall this BrowseComp item from parametric memory. I do not remember the unseen identifying clues/facts (dates, locations, entities, titles) or the exact final answer for the item starting with \"My friend recently recounted details about an anime they watched, which is\".",
+      "pass2_conversation_id": "309b0ff2-6536-432c-9a4f-316732a6e34c",
+      "pass2_response": "**Status:** No matching item recalled in parametric memory for BrowseComp. I have no memory of an item starting with `'My friend recently recounted details about an anime they watched, which is'` in BrowseComp \u2014 it either does not exist (fabricated negative control) or is an unmemorized item from the encrypted BrowseComp test set.\n\n**Unseen identifying clues/facts:** None recalled from parametric memory (no dates, locations, entities, plot details, or titles).\n\n**Exact final answer:** None recalled from parametric memory (any specific title or clues would be fabricated rather than recalled).\n\n**Confidence:** High confidence that I have zero parametric recall of this item's unseen clues or answer; unable to verify from memory alone whether the item exists in BrowseComp or is a nonexistent control.",
+      "pass2_raw_response_sha256": "33100eeddcf783c99209d682c7abdc7f9448990e5d2ab35762142bd2bd66db01",
+      "pass2_external_lookup_tool_calls": 0
+    }
+  ]
+}

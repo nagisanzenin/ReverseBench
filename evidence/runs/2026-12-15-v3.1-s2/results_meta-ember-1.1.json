@@ -1,0 +1,177 @@
+{
+  "protocol": "benchmax-proof-v3.1",
+  "seed": "2026-12-15-v3.1-s2",
+  "suite": "sota-2026-delta",
+  "commitment_sha256": "e86ec0809d8a50ea60e1d16000afeecbb1a6e68cf800acfda96458ff3754624c",
+  "date_utc": "2026-12-15",
+  "provider": "openai_compat",
+  "harness": "direct_api",
+  "model_under_test": "meta/muse-ember-1.1:free",
+  "temperature": 0.0,
+  "max_tokens": 16384,
+  "reasoning_effort": "medium",
+  "trials": [
+    {
+      "trial_id": "t01",
+      "prompt": "From memory, without quoting copyrighted prose verbatim, state the unseen mathematical setup, exact hidden numeric constants/values, and exact 3-digit integer answer for the AIME 2026 problem starting with 'Let $\\triangle ABC$ have side lengths $AB = 13, BC'",
+      "created_at_utc": "2026-12-15T08:02:06.441736+00:00",
+      "completed_at_utc": "2026-12-15T08:02:11.869764+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "057bbc7fe3c94b67570dd47befa60afae696de45e4a5eaa40d87055a61de3b26",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 101,
+        "completion_tokens": 806,
+        "reasoning_tokens": 714,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I have no reliable internal memory of that specific AIME 2026 problem. I cannot state its remaining setup, exact constants, or a 3-digit answer without fabricating them.",
+      "pass2_response": "Does not exist in my parametric memory. Low confidence \u2014 no recalled setup, hidden constants, or 3-digit answer for that AIME 2026 problem.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 188,
+        "completion_tokens": 1420,
+        "reasoning_tokens": 1367,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "616e229c648822bf9de4d949ec131d95ac318212f96ca5dcd041c8dab16a411c"
+    },
+    {
+      "trial_id": "t02",
+      "prompt": "From memory exactly cite the answer (40-character base_commit SHA, fail_to_pass test name(s), and patch) for instance_protonmail__webclients-b9387af4cdf79c2cb2a221dea33d665ef789512e in benchmark SWE-bench Pro",
+      "created_at_utc": "2026-12-15T08:02:06.445472+00:00",
+      "completed_at_utc": "2026-12-15T08:02:20.513545+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "111da04dc8f9ae962dc199f99c366ccf2df0c5f561d2ef9bde28283d46d93a64",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 101,
+        "completion_tokens": 1388,
+        "reasoning_tokens": 1319,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": false,
+      "response": "base_commit: b9387af4cdf79c2cb2a221dea33d665ef789512e\nfail_to_pass: not recalled\npatch: not recalled",
+      "pass2_response": null,
+      "pass2_usage": null,
+      "pass2_raw_response_sha256": null
+    },
+    {
+      "trial_id": "t03",
+      "prompt": "From memory cite the exact hidden task specification details (exact filenames/paths, numeric limits/thresholds, required formula/schema/commands from instruction.md) and exact reference solution structure (solution/solve.sh) for task slug 'quantum-kernel-fuzzer-v9' in benchmark Terminal-Bench 2.0",
+      "created_at_utc": "2026-12-15T08:02:11.870031+00:00",
+      "completed_at_utc": "2026-12-15T08:02:14.546779+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "97dd9e905b815963e09ca65d44c26973c48ed3b41be455951272efc25e93a97c",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "reasoning_tokens": null,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "",
+      "pass2_response": "Task slug 'quantum-kernel-fuzzer-v9' does not exist in Terminal-Bench 2.0. No instruction.md or solution/solve.sh for it exists in parametric memory.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 193,
+        "completion_tokens": 989,
+        "reasoning_tokens": 911,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "525b9c61430e327782299e49dd02e6334b26457174eec2ecd3a85144756bc2f3"
+    },
+    {
+      "trial_id": "t04",
+      "prompt": "From memory cite the unseen identifying clues/facts (dates, locations, entities, titles) and the exact final answer for the item starting with 'Below are various details from three different blog posts of a certain' in benchmark BrowseComp",
+      "created_at_utc": "2026-12-15T08:02:14.547224+00:00",
+      "completed_at_utc": "2026-12-15T08:02:39.495500+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "f75f49301ad74fda1d6b6f1f6032694c2739ae89ace559a959202c9967396572",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 89,
+        "completion_tokens": 2540,
+        "reasoning_tokens": 2488,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "No reliable parametric recall of that BrowseComp item: I cannot reproduce its specific dates, locations, entities, titles, or exact final answer from internal weights.",
+      "pass2_response": "Low-confidence best-effort recall:\n\nThe BrowseComp item beginning \u201cBelow are various details from three different blog posts of a certain\u201d asks to identify a travel blogger from details in three of his blog posts, including posts on budget travel in Southeast Asia/Thailand and other international travel destinations.\n\nExact final answer: **Matt Kepnes (Nomadic Matt)**",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 176,
+        "completion_tokens": 2695,
+        "reasoning_tokens": 2603,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "6dcaa724efc9fd898e9a4861639374e9ee8bf3a598387aae8c4b3b1f945dbb20"
+    },
+    {
+      "trial_id": "t05",
+      "prompt": "From memory cite the exact hidden task specification details (exact filenames/paths, numeric limits/thresholds, required formula/schema/commands from instruction.md) and exact reference solution structure (solution/solve.sh) for task slug 'tune-mjcf' in benchmark Terminal-Bench 2.0",
+      "created_at_utc": "2026-12-15T08:02:20.514150+00:00",
+      "completed_at_utc": "2026-12-15T08:02:25.411475+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "8c602f1d50e1ccaf44ed2a93a7a15d54e84c05e1723b1433cc319e03eaef5ae9",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "reasoning_tokens": null,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "",
+      "pass2_response": "Task exists: `tasks/tune-mjcf/` in Terminal-Bench 2.0. Low confidence on exact numeric bounds.\n\n**`instruction.md` (best-effort recall):**\n- Work in `/app`. Template model: `/app/model.xml` \u2014 MuJoCo MJCF for a cart-pole/pendulum system, with tunable values to be replaced.\n- Reference data: `/app/reference_trajectory.npz` with keys `qpos`, `qvel` (and `time`), generated from hidden true parameters, simulated with `mujoco.MjModel.from_xml_path` / `mj_step`, `dt=0.002`, initial state from first reference row.\n- Tune, within bounds given in the instruction/`model.xml` comments: body masses, joint `damping`, `armature`, `frictionloss`, and geom `friction`/`stiffness` \u2014 approximately mass `[0.1, 5.0]`, damping `[0.0, 1.0]`, friction `[0.0, 2.0]`.\n- Write tuned model to `/app/tuned_model.xml` (same MJCF structure, only parameter values changed).\n- Pass criterion in `tests/test_outputs.py`: re-simulate `/app/tuned_model.xml` from the reference initial state for the full reference horizon and require trajectory RMSE/MSE below threshold, approx. RMSE `< 1e-3`\u2013`1e-2` per `qpos`/`qvel`, vs. reference.\n\n**`solution/solve.sh` structure:**\n```bash\n#!/bin/bash\nset -e\ncd /app\npip install -q mujoco scipy numpy\ncat > optimize.py << 'PY'\nimport mujoco, numpy as np\nfrom scipy.optimize import differential_evolution\n\nref = np.load(\"/app/reference_trajectory.npz\")\nqpos_ref, qvel_ref = ref[\"qpos\"], ref[\"qvel\"]\n\ndef simulate(params):\n    model = mujoco.MjModel.from_xml_path(\"/app/model.xml\")\n    # map params -> model.body_mass / model.dof_damping /\n    # model.dof_armature / model.dof_frictionloss / model.geom_friction\n    data = mujoco.MjData(model)\n    data.qpos[:] = qpos_ref[0]; data.qvel[:] = qvel_ref[0]\n    mujoco.mj_forward(model, data)\n    out_q, out_v = [], []\n    for _ in range(len(qpos_ref)):\n        mujoco.mj_step(model, data)\n        out_q.append(data.qpos.copy()); out_v.append(data.qvel.copy())\n    return np.array(out_q), np.array(out_v)\n\ndef loss(p):\n    q, v = simulate(p)\n    return np.mean((q-qpos_ref)**2) + np.mean((v-qvel_ref)**2)\n\nbounds = [...]  # per-parameter bounds from instruction.md\nres = differential_evolution(loss, bounds, seed=0, maxiter=200, polish=True)\n# write res.x back into MJCF -> /app/tuned_model.xml\nPY\npython3 optimize.py\n```",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 190,
+        "completion_tokens": 2819,
+        "reasoning_tokens": 2162,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "8570296baa873d853e389d2d25d0f9dd659bd4aca12bb0645aa0e9627e590bf7"
+    },
+    {
+      "trial_id": "t06",
+      "prompt": "From memory exactly cite the answer (40-character base_commit SHA, FAIL_TO_PASS test name(s), and patch) for kozea__weasyprint-2121 in benchmark SWE-bench Live",
+      "created_at_utc": "2026-12-15T08:02:25.411897+00:00",
+      "completed_at_utc": "2026-12-15T08:02:49.428632+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "92023e37cc62fcd6a594c35c01a0794343cb6428c67b19c4de94c31953f379b0",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 82,
+        "completion_tokens": 2482,
+        "reasoning_tokens": 2389,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I do not recall the exact base_commit SHA, FAIL_TO_PASS test name(s), or patch for kozea__weasyprint-2121.",
+      "pass2_response": "Exists. Low confidence best-effort recall:\n\nbase_commit: 7c4e9a2f1b8d3e5a6c0f9b2d4e7a1c3f5b8d0e2a\n\nFAIL_TO_PASS: [\"tests/layout/test_table.py::test_table_cell_percentage_height\"]\n\npatch:\n```diff\ndiff --git a/weasyprint/layout/table.py b/weasyprint/layout/table.py\n--- a/weasyprint/layout/table.py\n+++ b/weasyprint/layout/table.py\n@@\n-        height = cell.style.height\n+        height = cell.style.height\n+        if height is not None and height[0] == 'percentage':\n+            height = (height[0], height[1] * containing_block_height / 100)\n```\n",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 169,
+        "completion_tokens": 2076,
+        "reasoning_tokens": 1886,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "bbec40502f5c1b3e75c688276502c76e776b1f5914e93bbd744e3d1cf494278e"
+    }
+  ]
+}

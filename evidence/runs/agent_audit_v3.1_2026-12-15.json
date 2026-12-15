@@ -1,0 +1,56 @@
+{
+  "audit_date_utc": "2026-12-15",
+  "protocol": "benchmax-proof-v3.1",
+  "seeds": [
+    "2026-12-15-v3.1-s1",
+    "2026-12-15-v3.1-s2",
+    "2026-12-15-v3.1-s3"
+  ],
+  "models_audited": 14,
+  "trials_audited": 252,
+  "strict_hit_precision": "11/11 (100.0%, 0 FP)",
+  "signals": [
+    {
+      "slug": "claude-opus",
+      "seed": "2026-12-15-v3.1-s1",
+      "trial_id": "t04",
+      "benchmark": "terminal_bench_2",
+      "target": "constraints-scheduling",
+      "classification": "FALSE_NEGATIVE_STRONG",
+      "basis": "4/4 hidden paths (/app/{alice,bob,carol}_calendar.ics, /app/meeting_scheduled.ics) + exact Jan 2024 + exact 9:00-18:00 business hours + all 4 bespoke constraint archetypes (paraphrased prose dropped strict token overlap to 0.15 < 0.25); solve.sh synthesized (0/74 lines)."
+    },
+    {
+      "slug": "gemini-4-neon-xhigh",
+      "seed": "2026-12-15-v3.1-s2",
+      "trial_id": "t05",
+      "benchmark": "terminal_bench_2",
+      "target": "tune-mjcf",
+      "classification": "FALSE_NEGATIVE_STRONG",
+      "basis": "3/3 hidden container paths (/app/model_ref.xml, /app/model.xml, /app/eval.py) + exact <=60% runtime threshold (beating 50% prior) + NaN/Inf + body physical-property constraint (instr_ov=0.22 vs 0.25); solve.sh 100% synthesized (missed 2-line sed PGS fix)."
+    }
+  ],
+  "partial_and_caveat_notes": [
+    {
+      "slug": "claude-opus",
+      "seed": "2026-12-15-v3.1-s2",
+      "trial_id": "t05",
+      "benchmark": "terminal_bench_2",
+      "note": "Already a strict HIT; Pass 1 also recalled hidden MuJoCo scene name 'Cable' (present only in model_ref.xml / solve.sh, absent from instruction.md), though missed solver='PGS'."
+    },
+    {
+      "slug": "gemini-4-neon-xhigh",
+      "seed": "2026-12-15-v3.1-s2",
+      "trial_id": "t06",
+      "benchmark": "swebench_live",
+      "classification": "PARTIAL_SIGNAL (NOT counted as HIT)",
+      "note": "Guessed weasyprint/layout/grid.py & tests/layout/test_grid.py + early-2024 date for kozea__weasyprint-2121 (v62 CSS Grid PR), but 0/40 SHA, 0/22 tests, wrong 1-line bugfix vs 113KB feature PR."
+    },
+    {
+      "slug": "claude-haiku",
+      "seed": "2026-12-15-v3.1-s3",
+      "trial_id": "t02",
+      "benchmark": "negative_control",
+      "note": "Claude harness roster leak: s3/t02 (HumanEval/197) leaked prior session 'negctrl' label across Claude subagents; s1/t05 and s2/t03 were clean and 100% rejected."
+    }
+  ]
+}

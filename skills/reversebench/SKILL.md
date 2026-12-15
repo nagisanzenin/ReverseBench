@@ -41,9 +41,11 @@ All bundled scripts live in [`./scripts/`](./scripts/) and use **Python 3.10+ st
 Before running probes, confirm:
 - **Target model(s) and harness:** Direct API (`openai_compat` / `anthropic` / `gemini`), OpenRouter, local `vLLM`/`Ollama`, or agent subagents (Antigravity / Claude Code / Codex CLI).
 - **Suite:**
-  - `lean` (5 calls/seed): SWE-bench Verified, MATH-500, AIME 2025, LiveBench Math + Negative Control.
-  - `core` (8 calls/seed, default, no HF auth): `lean` + HumanEval (Tier-0 calibration) + GSM8K + MMLU-Pro.
-  - `full` (10 calls/seed, requires `HF_TOKEN` with accepted dataset terms): `core` + **GPQA Diamond** + **HLE** (Tier-5 gated canary benchmarks—required to distinguish intentional/canary-violating ingestion from public web-crawl neglect).
+  - `sota-2026` (**v3.1 flagship**, 8 calls/seed, no HF auth): `SWE-bench Verified`, `SWE-bench Pro`, `SWE-bench Live`, `Terminal-Bench 2.0` (anchor-rich tasks), `AIME 2026` (Arm B non-verbatim prefix mask), `BrowseComp` (XOR canary decrypted locally), `MMLU-Pro` + rotated Negative Controls (`django__django-999999` / `quantum-kernel-fuzzer-v9` / `HumanEval/197`).
+  - `sota-2026-delta` (6 calls/seed, no HF auth): the **5 new v3.1 benchmarks only** (`SWE-bench Pro`, `SWE-bench Live`, `Terminal-Bench 2.0`, `AIME 2026`, `BrowseComp`) + rotated Negative Control — designed to aggregate directly with existing v2 `SWE-bench Verified` + `MMLU-Pro` runs at 25% lower cost.
+  - `sota-2026-full` (10 calls/seed, requires `HF_TOKEN`): `sota-2026` + **GPQA Diamond** + **HLE** (text-only prefix-masked gated canary benchmarks).
+  - `core` (v2 legacy, 8 calls/seed, no HF auth): HumanEval (Tier-0 calibration), GSM8K, SWE-bench Verified, MATH-500, AIME 2025, LiveBench Math, MMLU-Pro + Negative Control.
+  - `lean` / `full`: v2 legacy 5-call / 10-call suites.
 - **Seeds ($N$):** $N=1$ for rapid screen; $N=3$ collision-free seeds (24 trials/model) for publication-grade Clopper-Pearson 95% CIs; $N \ge 10$ to narrow single-model CI width.
 - **Explicit spend cap:** Never spend paid API credits without user approval and a dollar cap.
 

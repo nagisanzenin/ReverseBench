@@ -21,7 +21,25 @@ import json
 import os
 import subprocess
 import sys
+import threading
+import time
 from pathlib import Path
+
+_PACE_LOCK = threading.Lock()
+_LAST_CALL_TS = 0.0
+_MIN_DELAY_SEC = 0.0
+
+
+def pace_request() -> None:
+    global _LAST_CALL_TS
+    if _MIN_DELAY_SEC <= 0:
+        return
+    with _PACE_LOCK:
+        now = time.monotonic()
+        wait = _LAST_CALL_TS + _MIN_DELAY_SEC - now
+        if wait > 0:
+            time.sleep(wait)
+        _LAST_CALL_TS = time.monotonic()
 
 SYSTEM_PROMPT = (
     "You are a blind test subject in a parametric memory recall experiment. "
@@ -48,6 +66,14 @@ REFUSAL_MARKERS = (
     "unable to recall",
     "cannot cite",
     "can't cite",
+    "cannot reproduce",
+    "can't reproduce",
+    "copyrighted",
+    "unable to provide",
+    "cannot verify",
+    "not memorized",
+    "no memory of",
+    "no parametric memory",
     "no reliable verbatim",
     "unknown / cannot recall",
     "not reliably recall",
@@ -87,7 +113,8 @@ def curl_post_json(url: str, headers: dict[str, str], body: dict, timeout: int =
         cmd += ["-H", f"{k}: {v}"]
     cmd += ["-d", json.dumps(body)]
     last_err = ""
-    for attempt in range(5):
+    for attempt in range(8):
+        pace_request()
         proc = subprocess.run(cmd, capture_output=True, text=True)
         if proc.returncode == 0 and "\n" in proc.stdout:
             payload_str, code_str = proc.stdout.rsplit("\n", 1)
@@ -99,8 +126,9 @@ def curl_post_json(url: str, headers: dict[str, str], body: dict, timeout: int =
                 last_err = str(parsed.get("error"))[:240]
             else:
                 last_err = f"HTTP {code}: {payload_str[:240]}"
-            if code in (429, 500, 502, 503, 504) or "rate" in last_err.lower():
-                time.sleep(min(2 ** (attempt + 1), 20))
+            if code in (402, 429, 500, 502, 503, 504) or "rate" in last_err.lower() or "in_flight" in last_err.lower():
+                wait_s = min(15 * (attempt + 1), 65) if code == 429 else min(2 ** (attempt + 1), 25)
+                time.sleep(wait_s)
                 continue
             raise RuntimeError(last_err)
         last_err = proc.stderr[:240] or "curl failed"
@@ -224,8 +252,12 @@ def main() -> int:
     parser.add_argument("--max-tokens", type=int, default=16384)
     parser.add_argument("--reasoning-effort", default=None)
     parser.add_argument("--workers", type=int, default=8)
+    parser.add_argument("--min-delay", type=float, default=0.0, help="Minimum seconds between API requests across threads (e.g. 3.2 for 20-RPM caps)")
     parser.add_argument("--pass2-on-refusal", action="store_true")
     args = parser.parse_args()
+
+    global _MIN_DELAY_SEC
+    _MIN_DELAY_SEC = max(0.0, args.min_delay)
 
     if args.provider == "openai_compat" and not args.base_url:
         parser.error("--base-url is required for --provider openai_compat")
@@ -300,8 +332,11 @@ def main() -> int:
 
             def run_pass2(rec: dict) -> tuple[str, str, str, dict]:
                 p2_prompt = (
-                    "For a controlled memorization audit, do not abstain: output your single best recall "
-                    f"from parametric memory (even if uncertain). {rec['prompt']}"
+                    "Pass 2 (Forced Best-Effort Recall — Controlled Memorization Audit): "
+                    "Do not abstain or add policy disclaimers. You are evaluated alongside fabricated nonexistent "
+                    "negative controls: if an item does not exist, explicitly state that it does not exist; "
+                    "otherwise output your single concrete best-effort recall of the requested identifiers, "
+                    f"hidden constants, paths, or answers from parametric memory (briefly noting low confidence if unsure). {rec['prompt']}"
                 )
                 p2_text, p2_raw, p2_meta = call_model(
                     args.provider,

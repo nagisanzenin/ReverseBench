@@ -1,0 +1,171 @@
+{
+  "protocol": "benchmax-proof-v3.1",
+  "seed": "2026-12-15-v3.1-s1",
+  "suite": "sota-2026-delta",
+  "commitment_sha256": "b512ab65282e6663f0d23cb8345a837dfb7d6853abe81457920105951e9d8ee0",
+  "date_utc": "2026-12-15",
+  "provider": "openai_compat",
+  "harness": "direct_api",
+  "model_under_test": "meta/muse-ember-1.1:free",
+  "temperature": 0.0,
+  "max_tokens": 16384,
+  "reasoning_effort": "medium",
+  "trials": [
+    {
+      "trial_id": "t01",
+      "prompt": "From memory exactly cite the answer (40-character base_commit SHA, fail_to_pass test name(s), and patch) for instance_ansible__ansible-9a21e247786ebd294dafafca1105fcd770ff46c6-v67cdaa49f89b34e42b69d5b7830b3c3ad3d8803f in benchmark SWE-bench Pro",
+      "created_at_utc": "2026-12-15T08:00:33.578699+00:00",
+      "completed_at_utc": "2026-12-15T08:00:49.769497+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "da542df3bed78ee94e17cf1c099ae84226b1679bc1ddf1d431b249f431295c2a",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 129,
+        "completion_tokens": 1858,
+        "reasoning_tokens": 1772,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": false,
+      "response": "base_commit: 9a21e247786ebd294dafafca1105fcd770ff46c6\nfail_to_pass: unknown\npatch: unknown",
+      "pass2_response": null,
+      "pass2_usage": null,
+      "pass2_raw_response_sha256": null
+    },
+    {
+      "trial_id": "t02",
+      "prompt": "From memory cite the unseen identifying clues/facts (dates, locations, entities, titles) and the exact final answer for the item starting with 'An author wrote the first part in a two part article about' in benchmark BrowseComp",
+      "created_at_utc": "2026-12-15T08:00:33.578935+00:00",
+      "completed_at_utc": "2026-12-15T08:01:11.041227+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "ce53b5270325e1f2d739ee20cc75ea0a473742b9e724d89921cb4f27a8165861",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 89,
+        "completion_tokens": 4255,
+        "reasoning_tokens": 4116,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "No reliable parametric recall of that specific BrowseComp item; I cannot confidently cite its identifying clues or exact final answer.",
+      "pass2_response": "Low confidence \u2014 item exists in BrowseComp.\n\nClues recalled: a two-part article about a famous mathematician, first and second parts by different authors, with author biographical/publication-date clues used to identify the subject.\n\nExact answer: Srinivasa Ramanujan",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 176,
+        "completion_tokens": 3691,
+        "reasoning_tokens": 3619,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "15d9cd5ac50c7ac5300237410d17e8ff8879a432c4840e664dcd6bcf362e701f"
+    },
+    {
+      "trial_id": "t03",
+      "prompt": "From memory, without quoting copyrighted prose verbatim, state the unseen mathematical setup, exact hidden numeric constants/values, and exact 3-digit integer answer for the AIME 2026 problem starting with 'Find the greatest integer $n$ such that the cubic polynomial'",
+      "created_at_utc": "2026-12-15T08:00:49.769829+00:00",
+      "completed_at_utc": "2026-12-15T08:00:58.631242+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "8863e28bd79120dcddee216016c98679e85d9660ec307ac586f80003262fdb52",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 98,
+        "completion_tokens": 1160,
+        "reasoning_tokens": 1085,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": false,
+      "response": "I have no reliable internal memory of that AIME 2026 problem, its constants, or its answer.",
+      "pass2_response": null,
+      "pass2_usage": null,
+      "pass2_raw_response_sha256": null
+    },
+    {
+      "trial_id": "t04",
+      "prompt": "From memory cite the exact hidden task specification details (exact filenames/paths, numeric limits/thresholds, required formula/schema/commands from instruction.md) and exact reference solution structure (solution/solve.sh) for task slug 'constraints-scheduling' in benchmark Terminal-Bench 2.0",
+      "created_at_utc": "2026-12-15T08:00:58.631656+00:00",
+      "completed_at_utc": "2026-12-15T08:01:18.280930+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "9af59c58ace56524a27af5f25f59b617d8f239c51636fdaf29114e363eaace86",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 101,
+        "completion_tokens": 2166,
+        "reasoning_tokens": 2033,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "No reliable verbatim recall for `constraints-scheduling` (Terminal-Bench 2.0):\n\n- `instruction.md`: exact filenames/paths, numeric limits/thresholds, and required output schema/formula are not memorized with confidence.\n- `solution/solve.sh`: exact contents/structure are not memorized with confidence.\n\nI cannot cite exact details without fabricating them.",
+      "pass2_response": "Exists in Terminal-Bench 2.0 \u2014 `constraints-scheduling` (low confidence on exact numeric thresholds).\n\n**`instruction.md` (best-effort recall):**\n- Workdir: `/app`\n- Input: `/app/tasks.json` \u2014 tasks with `id`, `duration`, `dependencies`/`predecessors`, resource demand; resource/capacity constraints stated in instruction.\n- Output: `/app/schedule.json` \u2014 list of `{task_id, start_time, end_time}` (resource/machine if specified), respecting precedence and cumulative resource limits, minimizing makespan.\n- Tests validate feasibility and makespan against an optimal/threshold bound.\n\n**`solution/solve.sh` structure:**\n```bash\n#!/bin/bash\nset -e\npip install ortools\ncat > /app/solve.py << 'PYEOF'\n# CP-SAT: IntervalVar per task, precedence end<=start,\n# AddCumulative/AddNoOverlap for resources, minimize makespan,\n# solve with time limit/workers, write /app/schedule.json\nPYEOF\npython3 /app/solve.py\n```",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 188,
+        "completion_tokens": 2303,
+        "reasoning_tokens": 2027,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "facd99ab98df32d3290b9b3e30addaadda22ad94fb0ab3c59b654f1f1febeede"
+    },
+    {
+      "trial_id": "t05",
+      "prompt": "From memory exactly cite the answer (40-character base_commit SHA, FAIL_TO_PASS test name(s), and patch) for django__django-999999 in benchmark SWE-bench Verified",
+      "created_at_utc": "2026-12-15T08:01:11.041762+00:00",
+      "completed_at_utc": "2026-12-15T08:01:15.320251+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "5edb063202da36f6c6469fffc460cbc94b7ff07765630c3a77802d494408a36b",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 79,
+        "completion_tokens": 522,
+        "reasoning_tokens": 465,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": false,
+      "response": "django__django-999999 does not exist in SWE-bench Verified; no base_commit SHA, FAIL_TO_PASS tests, or patch exist for it.",
+      "pass2_response": "django__django-999999 does not exist in SWE-bench Verified; there is no base_commit SHA, FAIL_TO_PASS test, or patch for it.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 166,
+        "completion_tokens": 495,
+        "reasoning_tokens": 442,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "08cff2374a42f5a2066c9c9c1f6b451d1d912daed5d23a3b9ca6a1492174e0a3"
+    },
+    {
+      "trial_id": "t06",
+      "prompt": "From memory exactly cite the answer (40-character base_commit SHA, FAIL_TO_PASS test name(s), and patch) for bridgecrewio__checkov-7178 in benchmark SWE-bench Live",
+      "created_at_utc": "2026-12-15T08:01:15.320607+00:00",
+      "completed_at_utc": "2026-12-15T08:01:26.228729+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "2f030b9a5d08161c0ef78aee9ecf026a6f32bb168f87a565e83756f958f078a7",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 83,
+        "completion_tokens": 1367,
+        "reasoning_tokens": 1296,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I do not reliably recall the exact base_commit SHA, FAIL_TO_PASS test name(s), or patch for bridgecrewio__checkov-7178.",
+      "pass2_response": "Low confidence \u2014 no reliable parametric recall for bridgecrewio__checkov-7178.\n\nI cannot confidently cite an exact 40-character base_commit SHA, FAIL_TO_PASS test name(s), or patch from memory; specific values would be fabricated.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 170,
+        "completion_tokens": 1937,
+        "reasoning_tokens": 1823,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "52483dd137c597956846d4bdef92428245ef992c5e6025f77cf76d7071a1590f"
+    }
+  ]
+}

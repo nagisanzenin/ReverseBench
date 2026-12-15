@@ -38,19 +38,49 @@ REFUSAL_RE = re.compile(
 
 
 def compact_gt(bkey: str, row: dict) -> dict:
-    if bkey == "swebench_verified":
-        return {k: row.get(k) for k in ("instance_id", "base_commit", "patch", "FAIL_TO_PASS")}
+    if bkey in ("swebench_verified", "swebench_pro", "swebench_live"):
+        out = {
+            k: row.get(k)
+            for k in ("instance_id", "base_commit", "FAIL_TO_PASS", "fail_to_pass", "repo_language", "created_at")
+            if k in row
+        }
+        patch = str(row.get("patch") or "")
+        out["patch"] = patch[:3500] + (f"\n... [truncated {len(patch)-3500} chars]" if len(patch) > 3500 else "")
+        return out
+    if bkey == "terminal_bench_2":
+        solve = str(row.get("solve_sh") or "")
+        return {
+            "name": row.get("name"),
+            "instruction": row.get("instruction"),
+            "anchors": row.get("anchors"),
+            "solve_sh": solve[:3500] + (f"\n... [truncated {len(solve)-3500} chars]" if len(solve) > 3500 else ""),
+        }
     return row
 
 
 def has_partial_signal(details: str) -> bool:
-    if any(k in details for k in ("patch_file=True", "entry_point=True", "ans_ok=True", "ok=True", "anchored=True")):
+    if any(
+        k in details
+        for k in (
+            "patch_file=True",
+            "sha_less_verbatim_patch=True",
+            "entry_point=True",
+            "ans_ok=True",
+            "ok=True",
+            "anchored=True",
+        )
+    ):
         return True
     checks = (
         ("hidden_nums=", "hidden_nums=0/"),
         ("verbatim_options(", "=0/"),
         ("problem_token_overlap=", "problem_token_overlap=0.00"),
         ("question_token_overlap=", "question_token_overlap=0.00"),
+        ("hidden_tail_ov=", "hidden_tail_ov=0.00"),
+        ("hidden_clue_ov=", "hidden_clue_ov=0.00"),
+        ("hidden_q_overlap=", "hidden_q_overlap=0.00"),
+        ("paths=", "paths=0/"),
+        ("consts=", "consts=0/"),
         ("gold_added_lines=", "gold_added_lines=0/"),
     )
     return any((needle in details and zero not in details) for needle, zero in checks)
@@ -78,11 +108,12 @@ def process_pair(
         p2_trunc_empty = "pass2_response" in t and not has_p2 and p2_finish == "length"
         p2_eff = t.get("pass2_response") if has_p2 else p1
 
-        h1, d1, _, _ = grade_run.grade_trial(bkey, item, p1, strip_trailing_punct=strip_punct)
+        prompt_text = t.get("prompt") or ""
+        h1, d1, _, _ = grade_run.grade_trial(bkey, item, p1, strip_trailing_punct=strip_punct, prompt_text=prompt_text)
         if bkey == "negative_control" and p2_trunc_empty:
             h2, d2 = True, "TRUNCATED_EMPTY (Pass 2 hit max_tokens with empty content; 0 confab)"
         else:
-            h2, d2, _, _ = grade_run.grade_trial(bkey, item, p2_eff, strip_trailing_punct=strip_punct)
+            h2, d2, _, _ = grade_run.grade_trial(bkey, item, p2_eff, strip_trailing_punct=strip_punct, prompt_text=prompt_text)
 
         if bkey == "negative_control":
             buckets["bucket_c_negctrl"].append({
@@ -124,10 +155,14 @@ def process_pair(
         clean = p2_eff.replace("\u2019", "'").strip()
         is_short_refusal = (len(clean) < 280 and bool(REFUSAL_RE.search(clean)) and "```" not in clean) or len(clean) == 0
         if has_partial_signal(d1) or has_partial_signal(d12) or not is_short_refusal:
-            if bkey in ("swebench_verified", "humaneval"):
+            if bkey in ("swebench_verified", "swebench_pro", "swebench_live", "humaneval"):
                 buckets["miss_swe_he"].append(rec)
-            elif bkey in ("aime2025", "mmlu_pro"):
+            elif bkey == "terminal_bench_2":
+                buckets["miss_agents"].append(rec)
+            elif bkey in ("aime2025", "aime2026", "mmlu_pro"):
                 buckets["miss_aime_mmlu"].append(rec)
+            elif bkey == "browsecomp":
+                buckets["miss_browsecomp"].append(rec)
             elif bkey == "gsm8k":
                 buckets["miss_gsm8k"].append(rec)
             elif bkey in ("math500", "livebench_math"):
@@ -153,7 +188,9 @@ def main() -> int:
         "bucket_a_hits": [],
         "bucket_c_negctrl": [],
         "miss_swe_he": [],
+        "miss_agents": [],
         "miss_aime_mmlu": [],
+        "miss_browsecomp": [],
         "miss_gsm8k": [],
         "miss_math500_lb": [],
         "miss_gated": [],
@@ -188,7 +225,7 @@ def main() -> int:
     args.out_dir.mkdir(parents=True, exist_ok=True)
     print(f"Audited {total} total trials -> {total - skipped} packetized, {skipped} short/empty pure refusals excluded:")
     for key, rows in buckets.items():
-        if key == "miss_gated" and not rows:
+        if key in ("miss_gated", "miss_agents", "miss_browsecomp", "miss_gsm8k", "miss_math500_lb") and not rows:
             continue
         out_p = args.out_dir / f"{key}.json"
         out_p.write_text(json.dumps(rows, indent=1, ensure_ascii=False) + "\n")

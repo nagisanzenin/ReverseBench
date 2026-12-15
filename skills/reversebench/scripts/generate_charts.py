@@ -124,13 +124,13 @@ def write_hero_share_card(summary: dict) -> None:
     max_pct = 65.0  # clean scale 0%..65% since max is 61.1% (11/18)
 
     parts += [
-        f'<text x="{left_x}" y="144" class="sec">CONTAMINATION SIGNS DETECTED ({len(pos_models)} OF {n_models} MODELS · 18 RANDOM TARGET TESTS)</text>',
-        f'<text x="{bar_x}" y="160" style="font-size:9.8px;font-weight:700;fill:#059669;">← CLEANER (0%)</text>',
-        f'<text x="{bar_x + bar_max_w}" y="160" text-anchor="end" style="font-size:9.8px;font-weight:700;fill:#dc2626;">MORE CONTAMINATED (65%) →</text>',
+        f'<text x="{left_x}" y="142" class="sec">CONTAMINATION SIGNS DETECTED ({len(pos_models)} OF {n_models} MODELS · 18 RANDOM TARGET TESTS)</text>',
+        f'<text x="{bar_x}" y="156" style="font-size:9.8px;font-weight:700;fill:#059669;">← CLEANER (0%)</text>',
+        f'<text x="{bar_x + bar_max_w}" y="156" text-anchor="end" style="font-size:9.8px;font-weight:700;fill:#dc2626;">MORE CONTAMINATED (65%) →</text>',
     ]
 
-    pos_top = 167
-    pos_step = 38
+    pos_top = 162
+    pos_step = 36
     pos_bottom = pos_top + len(pos_models) * pos_step - 4
     for tick in (0, 15, 30, 45, 60):
         gx = bar_x + (tick / max_pct) * bar_max_w
@@ -146,36 +146,36 @@ def write_hero_share_card(summary: dict) -> None:
         tot_k = t.get("audited_total_targets", p1_k + p2_k)
         tot_pct = 100.0 * tot_k / 18.0
 
-        parts.append(f'<circle cx="{left_x + 5.5}" cy="{y + 10}" r="4.5" fill="{lab_col}"/>')
-        parts.append(f'<text x="{left_x + 16}" y="{y + 13}" class="mname">{esc(m["display_name"])}</text>')
-        parts.append(f'<text x="{left_x + 16}" y="{y + 25}" class="mlab">{esc(m["lab"])}</text>')
+        parts.append(f'<circle cx="{left_x + 5.5}" cy="{y + 9.5}" r="4.3" fill="{lab_col}"/>')
+        parts.append(f'<text x="{left_x + 16}" y="{y + 12.5}" class="mname">{esc(m["display_name"])}</text>')
+        parts.append(f'<text x="{left_x + 16}" y="{y + 23.5}" class="mlab">{esc(m["lab"])}</text>')
 
-        parts.append(f'<rect x="{bar_x}" y="{y + 1}" width="{bar_max_w}" height="18" rx="4.5" fill="#f1f5f9"/>')
+        parts.append(f'<rect x="{bar_x}" y="{y + 1}" width="{bar_max_w}" height="17" rx="4" fill="#f1f5f9"/>')
 
         cur_x = bar_x
         if p1_k > 0:
             w1 = ((100.0 * p1_k / 18.0) / max_pct) * bar_max_w
-            parts.append(f'<rect x="{cur_x:.1f}" y="{y + 1}" width="{w1:.1f}" height="18" rx="4.5" fill="#dc2626"/>')
+            parts.append(f'<rect x="{cur_x:.1f}" y="{y + 1}" width="{w1:.1f}" height="17" rx="4" fill="#dc2626"/>')
             if w1 >= 22:
-                parts.append(f'<text x="{cur_x + w1/2:.1f}" y="{y + 13.5}" class="inbar">{p1_k}</text>')
+                parts.append(f'<text x="{cur_x + w1/2:.1f}" y="{y + 13}" class="inbar">{p1_k}</text>')
             cur_x += w1
         if p2_k > 0:
             w2 = ((100.0 * p2_k / 18.0) / max_pct) * bar_max_w
-            parts.append(f'<rect x="{cur_x + 1.5:.1f}" y="{y + 1}" width="{max(w2 - 1.5, 6):.1f}" height="18" rx="4.5" fill="#f97316"/>')
+            parts.append(f'<rect x="{cur_x + 1.5:.1f}" y="{y + 1}" width="{max(w2 - 1.5, 6):.1f}" height="17" rx="4" fill="#f97316"/>')
             if w2 >= 22:
-                parts.append(f'<text x="{cur_x + w2/2:.1f}" y="{y + 13.5}" class="inbar">+{p2_k}</text>')
+                parts.append(f'<text x="{cur_x + w2/2:.1f}" y="{y + 13}" class="inbar">+{p2_k}</text>')
             cur_x += w2
         if aud_k > 0:
             wa = ((100.0 * aud_k / 18.0) / max_pct) * bar_max_w
             gap = 1.5 if cur_x > bar_x else 0.0
-            parts.append(f'<rect x="{cur_x + gap:.1f}" y="{y + 1}" width="{max(wa - gap, 6):.1f}" height="18" rx="4.5" fill="#facc15" stroke="#ca8a04" stroke-width="1"/>')
+            parts.append(f'<rect x="{cur_x + gap:.1f}" y="{y + 1}" width="{max(wa - gap, 6):.1f}" height="17" rx="4" fill="#facc15" stroke="#ca8a04" stroke-width="1"/>')
             if wa >= 22:
-                parts.append(f'<text x="{cur_x + wa/2:.1f}" y="{y + 13.5}" class="inbar-dark">+{aud_k}</text>')
+                parts.append(f'<text x="{cur_x + wa/2:.1f}" y="{y + 13}" class="inbar-dark">+{aud_k}</text>')
             cur_x += wa
 
         val_col = "#991b1b" if (p1_k + p2_k) > 0 else "#a16207"
-        parts.append(f'<text x="{cur_x + 9:.1f}" y="{y + 14.5}" class="pct" fill="{val_col}">{tot_pct:.0f}% <tspan style="font-size:10.8px;font-weight:700;fill:#64748b;">({tot_k}/18)</tspan></text>')
-        parts.append(f'<text x="{bar_x}" y="{y + 31}" class="detail">{esc(summarize_hits_plain(m))}</text>')
+        parts.append(f'<text x="{cur_x + 9:.1f}" y="{y + 14}" class="pct" fill="{val_col}">{tot_pct:.0f}% <tspan style="font-size:10.5px;font-weight:700;fill:#64748b;">({tot_k}/18)</tspan></text>')
+        parts.append(f'<text x="{bar_x}" y="{y + 29.5}" class="detail">{esc(summarize_hits_plain(m))}</text>')
 
     # 3-swatch legend
     leg_y = pos_bottom + 14
@@ -188,16 +188,17 @@ def write_hero_share_card(summary: dict) -> None:
         f'<text x="{left_x + 361}" y="{leg_y + 0.5}" style="font-size:10px;font-weight:700;fill:#334155;">Agent-Audited Signal (gold diffs, AIME \'25 cross-item, verbatim tails)</text>',
     ]
 
-    # === GROUP 2: 0% EVEN AFTER FULL AGENT AUDIT (6 models = 3 rows x 2 cols) ===
-    z_top = leg_y + 13
+    # === GROUP 2: 0% EVEN AFTER FULL AGENT AUDIT (adaptive 2-col grid) ===
+    z_top = leg_y + 12
     parts.append(f'<line x1="{left_x}" y1="{z_top}" x2="788" y2="{z_top}" stroke="#e2e8f0" stroke-width="1.2"/>')
-    parts.append(f'<text x="{left_x}" y="{z_top + 17}" style="font-size:10.8px;font-weight:800;letter-spacing:0.5px;fill:#047857;">0% CONTAMINATION DETECTED EVEN AFTER FULL AGENT AUDIT ({len(zero_models)} OF {n_models} MODELS · CLEANEST)</text>')
+    parts.append(f'<text x="{left_x}" y="{z_top + 16}" style="font-size:10.6px;font-weight:800;letter-spacing:0.5px;fill:#047857;">0% CONTAMINATION DETECTED EVEN AFTER FULL AGENT AUDIT ({len(zero_models)} OF {n_models} MODELS · CLEANEST)</text>')
 
     chip_w = 370
-    chip_h = 28
+    z_rows = (len(zero_models) + 1) // 2
+    chip_h = 25 if z_rows >= 4 else 28
     chip_gap_x = 16
-    chip_gap_y = 7
-    grid_y = z_top + 26
+    chip_gap_y = 6 if z_rows >= 4 else 7
+    grid_y = z_top + 24
     for idx, m in enumerate(zero_models):
         col = idx % 2
         row = idx // 2
@@ -207,11 +208,11 @@ def write_hero_share_card(summary: dict) -> None:
         he_k = m["per_benchmark"]["humaneval"]["p12_hits"]
         note_tag = f"0% · {he_k}/3 HE*" if he_k > 0 else "0% (0/18)"
         parts += [
-            f'<rect x="{cx}" y="{cy}" width="{chip_w}" height="{chip_h}" rx="7" fill="#f0fdf4" stroke="#86efac" stroke-width="1.2"/>',
-            f'<circle cx="{cx + 14}" cy="{cy + chip_h/2:.1f}" r="4.3" fill="{lab_col}"/>',
-            f'<text x="{cx + 26}" y="{cy + chip_h/2 + 4:.1f}" style="font-size:11.8px;font-weight:700;fill:#0f172a;">{esc(m["display_name"])} <tspan style="font-size:9.8px;font-weight:500;fill:#64748b;">· {esc(m["lab"])}</tspan></text>',
-            f'<rect x="{cx + chip_w - 86}" y="{cy + (chip_h - 19)/2:.1f}" width="78" height="19" rx="9.5" fill="#10b981"/>',
-            f'<text x="{cx + chip_w - 47}" y="{cy + chip_h/2 + 3.5:.1f}" text-anchor="middle" style="font-size:10.3px;font-weight:800;fill:#ffffff;">{esc(note_tag)}</text>',
+            f'<rect x="{cx}" y="{cy}" width="{chip_w}" height="{chip_h}" rx="6.5" fill="#f0fdf4" stroke="#86efac" stroke-width="1.2"/>',
+            f'<circle cx="{cx + 13}" cy="{cy + chip_h/2:.1f}" r="4" fill="{lab_col}"/>',
+            f'<text x="{cx + 24}" y="{cy + chip_h/2 + 3.8:.1f}" style="font-size:11.4px;font-weight:700;fill:#0f172a;">{esc(m["display_name"])} <tspan style="font-size:9.5px;font-weight:500;fill:#64748b;">· {esc(m["lab"])}</tspan></text>',
+            f'<rect x="{cx + chip_w - 84}" y="{cy + (chip_h - 18)/2:.1f}" width="77" height="18" rx="9" fill="#10b981"/>',
+            f'<text x="{cx + chip_w - 45.5}" y="{cy + chip_h/2 + 3.3:.1f}" text-anchor="middle" style="font-size:10px;font-weight:800;fill:#ffffff;">{esc(note_tag)}</text>',
         ]
 
     # === RIGHT SIDEBAR (x=812..1168) ===
@@ -261,7 +262,7 @@ def write_hero_share_card(summary: dict) -> None:
         f'<text x="{W - 32}" y="{H - 14}" text-anchor="end" class="mono" style="font-size:11px;font-weight:700;fill:#0f172a;">github.com/nagisanzenin/ReverseBench</text>',
     ]
     parts.append("</svg>")
-    (ASSETS / "reversebench_leaderboard_v2.svg").write_text("\n".join(parts) + "\n")
+    (ASSETS / "reversebench_leaderboard_v3.svg").write_text("\n".join(parts) + "\n")
 
 
 def write_lab_fingerprint_heatmap(summary: dict) -> None:
@@ -408,7 +409,7 @@ def write_lab_fingerprint_heatmap(summary: dict) -> None:
         lx += len(lbl) * 5.8 + 34
     parts.append(f'<text x="{W - 24}" y="{ly + 10}" text-anchor="end" style="font-size:10px;fill:#64748b;font-family:monospace;">github.com/nagisanzenin/ReverseBench</text>')
     parts.append("</svg>")
-    (ASSETS / "lab_fingerprint_heatmap_v2.svg").write_text("\n".join(parts) + "\n")
+    (ASSETS / "lab_fingerprint_heatmap_v3.svg").write_text("\n".join(parts) + "\n")
 
 
 def write_benchmark_vulnerability(summary: dict) -> None:
@@ -518,7 +519,7 @@ def write_benchmark_vulnerability(summary: dict) -> None:
         f'<text x="662" y="{ly}" style="font-size:10.5px;fill:#334155;">Legacy Calibration (HumanEval)</text>',
     ]
     parts.append("</svg>")
-    (ASSETS / "benchmark_vulnerability_v2.svg").write_text("\n".join(parts) + "\n")
+    (ASSETS / "benchmark_vulnerability_v3.svg").write_text("\n".join(parts) + "\n")
 
 
 def write_refusal_masking_n3(summary: dict) -> None:
@@ -608,7 +609,7 @@ def write_refusal_masking_n3(summary: dict) -> None:
         f'<text x="24" y="{H - 16}" class="ps">{n_perfect}/{n} models had 0 confabulations on fake HumanEval IDs even under Pass 2 pressure (*1 length-truncated empty Pass 2 on Hy4 Flash).</text>'
     )
     parts.append("</svg>")
-    (ASSETS / "refusal_masking_n3_v3.svg").write_text("\n".join(parts) + "\n")
+    (ASSETS / "refusal_masking_n3_v4.svg").write_text("\n".join(parts) + "\n")
 
 
 def main() -> int:

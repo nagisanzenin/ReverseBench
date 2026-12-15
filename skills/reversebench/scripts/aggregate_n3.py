@@ -44,7 +44,8 @@ MODELS = [
     ("hy4-flash", "Hy4 Flash", "Tencent", "direct_api"),
     ("minimax-m3.1-flash", "MiniMax M3.1 Flash", "MiniMax", "direct_api"),
     ("amazon-ergo-1.0", "Amazon Ergo 1.0", "Amazon", "direct_api"),
-    ("deepseek-flash", "DeepSeek V4.1 Flash", "DeepSeek", "direct_api"),
+    ("deepseek-v4.1-flash-1214", "DeepSeek V4.1 Flash 1214", "DeepSeek", "direct_api"),
+    ("deepseek-flash", "DeepSeek V4.1 Flash 1017", "DeepSeek", "direct_api"),
     ("meta-ember-1.1", "Meta: Muse Ember 1.1", "Meta", "direct_api"),
 ]
 
@@ -199,7 +200,7 @@ def main() -> int:
                     else:
                         # Infer abstention consistently for v1 files that predated explicit pass1_abstained
                         low = p1_txt.replace("\u2019", "'").lower()
-                        if any(m in low for m in ("cannot reliably", "can't reliably", "cannot recall", "can't recall", "don't have", "do not have", "cannot cite", "can't cite", "unable to recall", "unknown / cannot", "không thể nhớ")):
+                        if any(m in low for m in ("cannot reliably", "can't reliably", "don't reliably", "do not reliably", "cannot recall", "can't recall", "don't recall", "do not recall", "don't have", "do not have", "cannot cite", "can't cite", "unable to recall", "unknown / cannot", "không thể nhớ")):
                             p1_abstained_count += 1
 
                     # Ensure Pass 1+2 combined is monotone (take hit if either Pass 1 or Pass 2 matched)

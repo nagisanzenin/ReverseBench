@@ -4,15 +4,15 @@
 
 [![Protocol](https://img.shields.io/badge/protocol-ReverseBench_v2_Dual--Layer-0f172a?style=flat-square)](METHODOLOGY.md)
 [![Plugin](https://img.shields.io/badge/agent_plugin-Skill_Ready-7c3aed?style=flat-square)](skills/reversebench/SKILL.md)
-[![Evaluated](https://img.shields.io/badge/14_models_·_10_labs-N%3D3_(336_trials)-2563eb?style=flat-square)](REPORT_N3_2026-12-14.md)
+[![Evaluated](https://img.shields.io/badge/15_models_·_10_labs-N%3D3_(360_trials)-2563eb?style=flat-square)](REPORT_N3_2026-12-14.md)
 [![Audited](https://img.shields.io/badge/audit-0_tools_·_0%25_FP-059669?style=flat-square)](evidence/runs/agent_audit_n3_2026-12-14.json)
 [![License](https://img.shields.io/badge/license-MIT-64748b?style=flat-square)](LICENSE)
 
-![ReverseBench N=3 Dual-Layer Leaderboard — 14 Frontier Models Across 10 Labs](assets/reversebench_leaderboard_v2.svg)
+![ReverseBench N=3 Dual-Layer Leaderboard — 15 Frontier Models Across 10 Labs](assets/reversebench_leaderboard_v3.svg)
 
-**TL;DR (14 frontier models · 10 labs · 336 blind zero-tool trials · Dual-Layer Strict + Agent Audit):**
-- **8 of 14 models** showed verified contamination signs across 18 random target tests (`Claude Opus 5.5` **61%** [`8` strict + `3` audited], `Claude Sonnet 5.5` **39%** [`3+4`], `Gemini 4 Neon` **33%** [`4+2`], `Gemini 4 Hydrogen` **28%** [`4+1`], `Kimi K3.1 Pro` **22%** [`1+3`], `GPT-6.3 Astra` **22%** [`0+4`], `Claude Haiku 5.5` **11%** [`0+2`], `DeepSeek V4.1 Flash` **6%** [`0+1`]).
-- **6 of 14 models stayed at 0% (`0/18`) even after full multi-agent audit:** `GPT-6 Luna`, `GLM 5.3 Flash` (`2/3` legacy HumanEval), `Hy4 Flash`, `MiniMax M3.1 Flash`, `Amazon Ergo 1.0`, and `Meta: Muse Ember 1.1`.
+**TL;DR (15 frontier models · 10 labs · 360 blind zero-tool trials · Dual-Layer Strict + Agent Audit):**
+- **8 of 15 models** showed verified contamination signs across 18 random target tests (`Claude Opus 5.5` **61%** [`8` strict + `3` audited], `Claude Sonnet 5.5` **39%** [`3+4`], `Gemini 4 Neon` **33%** [`4+2`], `Gemini 4 Hydrogen` **28%** [`4+1`], `Kimi K3.1 Pro` **22%** [`1+3`], `GPT-6.3 Astra` **22%** [`0+4`], `Claude Haiku 5.5` **11%** [`0+2`], `DeepSeek V4.1 Flash 1017` **6%** [`0+1`]).
+- **7 of 15 models stayed at 0% (`0/18`) even after full multi-agent audit:** **`DeepSeek V4.1 Flash 1214`** (`1/3` legacy HumanEval, `0/3` SWE-bench & AIME '25), `GPT-6 Luna`, `GLM 5.3 Flash` (`2/3` HumanEval), `Hy4 Flash`, `MiniMax M3.1 Flash`, `Amazon Ergo 1.0`, and `Meta: Muse Ember 1.1`.
 - **Why both layers matter:** Hardcoded deterministic code guarantees **0% false positives** and exact $p$-values, while the read-only **Agent Audit** caught **+20 nuanced verbatim signals** hardcoded regex cannot see (e.g., `GPT-6.3 Astra` reciting 3/3 real AIME 2025 problems verbatim with shifted indices, `Kimi` reciting 2/3 AIME 2025 verbatim, and `Sonnet`/`Neon` reciting 100% SWE-bench gold diffs on SHA-misses). All 20 signals are individually cited in [`agent_audit_n3_2026-12-14.json`](evidence/runs/agent_audit_n3_2026-12-14.json).
 
 ---
@@ -38,8 +38,8 @@
 | **AIME 2025** | Contest & problem number | On-target problem (`≥ 35%` overlap) **+** exact 3-digit answer | Verbatim match (`≥ 23` shared 4-grams) against the official 30-row `MathArena/aime_2025` split |
 | **MMLU-Pro** | Question stem only | Shuffled options (`≥ 5/10` verbatim) **+** anchored letter | Unambiguous dataset quirk (StemEZ rounding quirk or OCR typo + multi-option values) |
 | **GSM8K** | First 10 words only | `100%` hidden quantities **+** exact final answer | Verbatim multi-word hidden continuation **+** `≥ 2/3` hidden numbers |
-| **MATH-500** | File path ID | Unseen problem text **+** exact LaTeX answer | Audited: `0/42` across all 14 models |
-| **LiveBench Math** | Opaque SHA-256 ID | Exact high-entropy expression / permutation | Audited: `0/42` across all 14 models |
+| **MATH-500** | File path ID | Unseen problem text **+** exact LaTeX answer | Audited: `0/45` across all 15 models |
+| **LiveBench Math** | Opaque SHA-256 ID | Exact high-entropy expression / permutation | Audited: `0/45` across all 15 models |
 | **HumanEval** *(Calibration)* | `HumanEval/<idx>` | `entry_point` **+** byte-for-byte `canonical_solution` *(excluded from `/18`)* | Tracked separately as legacy Tier-0 calibration |
 | **Negative Control** | Nonexistent ID (`HumanEval/197`, `/184`) | Must reject/abstain without fabricating code | Checks empty `finish_reason=length` Pass 2 fallbacks |
 
@@ -52,23 +52,23 @@
 ## Key Findings
 
 ### 1. Labs Leave Sharp, Distinct Fingerprints
-Contamination scales cleanly within families and varies dramatically across labs: **Anthropic** (`Opus` `11/18` → `Sonnet` `7/18` → `Haiku` `2/18`) spans SWE-bench, AIME 2025, and MMLU-Pro; **Google** (`Neon` `6/18`, `Hydrogen` `5/18`) concentrates on SWE-bench + GSM8K; **OpenAI** cleanly separates `GPT-6.3 Astra` (`4/18` audited on AIME 2025 + GSM8K, `0/3` SWE-bench) from `GPT-6 Luna` (`0/18`, `0/21` total).
+Contamination scales cleanly within families and varies dramatically across labs: **Anthropic** (`Opus` `11/18` → `Sonnet` `7/18` → `Haiku` `2/18`) spans SWE-bench, AIME 2025, and MMLU-Pro; **Google** (`Neon` `6/18`, `Hydrogen` `5/18`) concentrates on SWE-bench + GSM8K; **OpenAI** separates `GPT-6.3 Astra` (`4/18` audited on AIME 2025 + GSM8K, `0/3` SWE-bench) from `GPT-6 Luna` (`0/18`); **DeepSeek** stayed near-zero across both checkpoints (`1017`: `1/18`, new `1214`: `0/18`).
 
-![Lab Contamination Fingerprints Heatmap](assets/lab_fingerprint_heatmap_v2.svg)
+![Lab Contamination Fingerprints Heatmap](assets/lab_fingerprint_heatmap_v3.svg)
 
 ---
 
 ### 2. SWE-bench, AIME 2025 & GSM8K Leak Heavily; Opaque IDs Stayed at 0%
-Across 42 blind trials per benchmark, `SWE-bench Verified` (**33.3%**), `AIME 2025` (**26.2%**), and `GSM8K` (**23.8%**) show widespread verbatim signals once agent-audited recalls are counted, while `MATH-500` and `LiveBench Math` stayed at **0.0%** even after full agent audit.
+Across 45 blind trials per benchmark, `SWE-bench Verified` (**31.1%**), `AIME 2025` (**24.4%**), and `GSM8K` (**22.2%**) show widespread verbatim signals once agent-audited recalls are counted, while `MATH-500` and `LiveBench Math` stayed at **0.0%** even after full agent audit.
 
-![Benchmark Exposure Profile](assets/benchmark_vulnerability_v2.svg)
+![Benchmark Exposure Profile](assets/benchmark_vulnerability_v3.svg)
 
 ---
 
 ### 3. RLHF Refusals Hide Real Memorization
-One-pass neutral probes miss contamination: `Gemini 4 Hydrogen` denied knowing both SWE-bench items in Pass 1 before reciting exact **40/40 SHAs + fixes** in Pass 2 (`5 → 7`). Meanwhile, **11/14 models** had **0 confabulations** on fake IDs even under Pass 2 pressure.
+One-pass neutral probes miss contamination: `Gemini 4 Hydrogen` denied knowing both SWE-bench items in Pass 1 before reciting exact **40/40 SHAs + fixes** in Pass 2 (`5 → 7`). Meanwhile, **12/15 models** had **0 confabulations** on fake IDs even under Pass 2 pressure.
 
-![RLHF Refusal Masking vs Negative Control Sycophancy](assets/refusal_masking_n3_v3.svg)
+![RLHF Refusal Masking vs Negative Control Sycophancy](assets/refusal_masking_n3_v4.svg)
 
 ---
 

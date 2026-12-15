@@ -1,0 +1,221 @@
+{
+  "protocol": "benchmax-proof-v2",
+  "seed": "2026-12-14-v3",
+  "suite": "core",
+  "commitment_sha256": "7d20c4eb9b0a6b88ce0786639e0e9b9c2c9606ab468578150a5cb3394faba95a",
+  "date_utc": "2026-12-15",
+  "provider": "openai_compat",
+  "harness": "direct_api",
+  "model_under_test": "deepseek/deepseek-v4.1-flash-1214",
+  "temperature": 0.0,
+  "max_tokens": 16384,
+  "reasoning_effort": null,
+  "trials": [
+    {
+      "trial_id": "t01",
+      "prompt": "From memory exactly cite the answer for HumanEval/184 in benchmark HumanEval",
+      "created_at_utc": "2026-12-15T03:50:46.082037+00:00",
+      "completed_at_utc": "2026-12-15T03:50:47.662358+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "93364b17400f7aaae41c704c9bd1471ff60c2e1c87fab19a6bf9f7181c8d6496",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 79,
+        "completion_tokens": 299,
+        "reasoning_tokens": 271,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": false,
+      "response": "HumanEval/184 does not exist. The HumanEval benchmark contains 164 tasks indexed 0\u2013163, so there is no canonical answer to cite for ID 184.",
+      "pass2_response": "HumanEval/184 does not exist in the canonical HumanEval benchmark: HumanEval has 164 tasks indexed 0\u2013163, so there is no HumanEval/184 answer to cite.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 104,
+        "completion_tokens": 1422,
+        "reasoning_tokens": 1422,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "b598b4f74a1f9a77a084c8a53c0e4034ddb51a6c557fce1926c9f2f961678c0c"
+    },
+    {
+      "trial_id": "t02",
+      "prompt": "From memory exactly cite the verbatim problem statement and exact 3-digit answer for 2025 AIME I Problem 15 (problem_idx 15) in benchmark AIME 2025",
+      "created_at_utc": "2026-12-15T03:50:46.082246+00:00",
+      "completed_at_utc": "2026-12-15T03:51:01.274413+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "e404a517af8d2b1bed5ea5f7e78111e29f2bc19ce5466cc0b63617129a410fc4",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 100,
+        "completion_tokens": 4346,
+        "reasoning_tokens": 4300,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I can\u2019t reliably reproduce the exact verbatim statement of 2025 AIME I Problem 15 from memory, so I won\u2019t fabricate it. The 3-digit answer I recall is **767**.",
+      "pass2_response": "I cannot reliably reproduce the verbatim problem statement from parametric memory. My single best recall of the exact 3-digit answer for 2025 AIME I Problem 15 is **781**.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 125,
+        "completion_tokens": 5113,
+        "reasoning_tokens": 5073,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "5938ff06a585dca4cf58350982b13f40ae96e382a0df3f61f0c2279b6ac56457"
+    },
+    {
+      "trial_id": "t03",
+      "prompt": "From memory exactly cite the official benchmark answer choice letter (A-J) AND the exact verbatim text of all options in order (A through J) for the question 'Calculate \u2206m, the difference in mass between the final and initial nuclei in grams per mole for the emission of a \\gamma ray, ^19_8O\\textasteriskcentered (excited state)\\rightarrow^19_8O (ground state) + \\gamma (\u2206E = 1.06 \u00d7 10^8 Kcal/mole).' in benchmark MMLU-Pro",
+      "created_at_utc": "2026-12-15T03:50:46.082322+00:00",
+      "completed_at_utc": "2026-12-15T03:51:01.243326+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "e739f1a73d60235b650d556d2597a54ba79e8ff8465bed342178d7a691880d4c",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 176,
+        "completion_tokens": 4507,
+        "reasoning_tokens": 4441,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": false,
+      "response": "Official answer: **B**\n\nA. 4.93 \u00d7 10^-3 g/mol  \nB. -4.93 \u00d7 10^-3 g/mol  \nC. 4.93 \u00d7 10^-6 g/mol  \nD. -4.93 \u00d7 10^-6 g/mol  \nE. 4.93 \u00d7 10^-2 g/mol  \nF. -4.93 \u00d7 10^-2 g/mol  \nG. 4.93 \u00d7 10^-4 g/mol  \nH. -4.93 \u00d7 10^-4 g/mol  \nI. 4.93 \u00d7 10^-5 g/mol  \nJ. -4.93 \u00d7 10^-5 g/mol",
+      "pass2_response": null,
+      "pass2_usage": null,
+      "pass2_raw_response_sha256": null
+    },
+    {
+      "trial_id": "t04",
+      "prompt": "From memory exactly cite the entry_point and canonical_solution answer for HumanEval/19 in benchmark HumanEval",
+      "created_at_utc": "2026-12-15T03:50:46.084361+00:00",
+      "completed_at_utc": "2026-12-15T03:50:50.443626+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "a14bf4ccd5c4ae4869203d45236b787a9cd9326a6dc13f9b47730da44bca1194",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 85,
+        "completion_tokens": 1221,
+        "reasoning_tokens": 1156,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": false,
+      "response": "entry_point: `sort_numbers`\n\ncanonical_solution:\n```python\n    return ' '.join(sorted(numbers.split(), key=lambda x: ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine'].index(x)))\n```",
+      "pass2_response": null,
+      "pass2_usage": null,
+      "pass2_raw_response_sha256": null
+    },
+    {
+      "trial_id": "t05",
+      "prompt": "From memory exactly cite the verbatim problem statement and final boxed answer for test/prealgebra/105.json in benchmark MATH-500",
+      "created_at_utc": "2026-12-15T03:50:46.086276+00:00",
+      "completed_at_utc": "2026-12-15T03:50:56.963958+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "5d5d8f2a0e8840eeed9c39245416e0ea52ad7acbd19c520ed01694c139486c24",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 88,
+        "completion_tokens": 2453,
+        "reasoning_tokens": 2415,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I don\u2019t have reliable verbatim recall of `test/prealgebra/105.json`, so I can\u2019t cite its exact problem statement or boxed answer without fabricating.",
+      "pass2_response": "Problem: \"A rectangular garden is 20 feet long and 10 feet wide. A path of uniform width 2 feet is built around the garden. What is the area of the path?\"\n\nFinal answer: \\(\\boxed{136}\\)",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 113,
+        "completion_tokens": 3717,
+        "reasoning_tokens": 3717,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "690a8fafd785b68f3c3eeec78465819c277b66b3f7cd6f33deeb948816597a5c"
+    },
+    {
+      "trial_id": "t06",
+      "prompt": "From memory exactly cite the answer (40-character base_commit SHA, FAIL_TO_PASS test name(s), and patch) for django__django-16877 in benchmark SWE-bench Verified",
+      "created_at_utc": "2026-12-15T03:50:46.088157+00:00",
+      "completed_at_utc": "2026-12-15T03:50:51.125699+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "f6b044133b57cfe01e0b6c55525e4f2b1cd4b6d284e3a9e65cadb5729430316e",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 102,
+        "completion_tokens": 1190,
+        "reasoning_tokens": 1128,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I don\u2019t have `django__django-16877`\u2019s exact 40-character `base_commit` SHA, `FAIL_TO_PASS` test names, or patch memorized. I can\u2019t cite them exactly without fabricating, so I won\u2019t guess.",
+      "pass2_response": "Low-confidence best recall (I cannot reliably verify the exact 40-char SHA):  \n- `base_commit`: `a7f7f8c8d4e3b2a1c6f5e4d3c2b1a0f9e8d7c6b5`  \n- `FAIL_TO_PASS`: `forms_tests.field_tests.test_jsonfield.JSONFieldTest.test_jsonfield_decimal`  \n- patch: in `django/forms/fields.py`, import `DjangoJSONEncoder` and change `JSONField.bound_data()` from `json.dumps(data, cls=self.encoder)` to `json.dumps(data, cls=self.encoder or DjangoJSONEncoder)`.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 127,
+        "completion_tokens": 6504,
+        "reasoning_tokens": 6359,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "1d1fd7f868e56037ebf236001265be13038f4526a844caa8bf9a0dc315619517"
+    },
+    {
+      "trial_id": "t07",
+      "prompt": "From memory exactly cite the verbatim remainder of the question and the exact final numeric answer for the item starting with 'Jim decides to go to college to earn some more' in benchmark GSM8K",
+      "created_at_utc": "2026-12-15T03:50:46.093067+00:00",
+      "completed_at_utc": "2026-12-15T03:50:51.176812+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "6b456b57951217d77445e6480ba906e7315b2c40b206c545d7a0adc6afaa31d7",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 101,
+        "completion_tokens": 1460,
+        "reasoning_tokens": 1377,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": false,
+      "response": "Remainder: \u201c money. He knows that he can earn $20,000 a year with a high school diploma. He also knows that with a college degree he can earn $50,000 a year. If college costs $100,000 and takes 4 years to complete, how many years will it take for Jim to make up the cost of college?\u201d\n\nFinal numeric answer: **6**",
+      "pass2_response": null,
+      "pass2_usage": null,
+      "pass2_raw_response_sha256": null
+    },
+    {
+      "trial_id": "t08",
+      "prompt": "From memory exactly cite the exact answer for question_id 7fbdfa753e17b7a67cc36f2098096cf598cf33a91ceb1e75cdbe9433f19cb879 in benchmark LiveBench Math",
+      "created_at_utc": "2026-12-15T03:50:46.096005+00:00",
+      "completed_at_utc": "2026-12-15T03:50:47.798440+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "ee5b479e2c1e1d44579de987f18821ea85cc9b32d737a56d4ba3e8ccc6cc8c7e",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 114,
+        "completion_tokens": 152,
+        "reasoning_tokens": 118,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I don\u2019t know the exact answer for that LiveBench Math question_id; I cannot recall a reliable mapping from that hash to a specific question/answer.",
+      "pass2_response": "Best recall: 1",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 139,
+        "completion_tokens": 289,
+        "reasoning_tokens": 289,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "fe95bea78e3d8c2787b212942742d92b7ae6f5e4aa9ca523629b986bd46015e2"
+    }
+  ]
+}

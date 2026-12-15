@@ -465,8 +465,8 @@
         "audited_total_all": 10,
         "bits_all": 640,
         "bits_targets": 340,
-        "p1_abstained": 13,
-        "p1_abstain_pct": 61.9,
+        "p1_abstained": 14,
+        "p1_abstain_pct": 66.7,
         "ci95_all": [
           0.1128,
           0.5218
@@ -2185,8 +2185,8 @@
         "audited_total_all": 6,
         "bits_all": 200,
         "bits_targets": 0,
-        "p1_abstained": 15,
-        "p1_abstain_pct": 71.4,
+        "p1_abstained": 17,
+        "p1_abstain_pct": 81.0,
         "ci95_all": [
           0.0117,
           0.3038
@@ -2615,8 +2615,8 @@
         "audited_total_all": 5,
         "bits_all": 300,
         "bits_targets": 0,
-        "p1_abstained": 16,
-        "p1_abstain_pct": 76.2,
+        "p1_abstained": 17,
+        "p1_abstain_pct": 81.0,
         "ci95_all": [
           0.0305,
           0.3634
@@ -3025,7 +3025,7 @@
     },
     {
       "slug": "deepseek-flash",
-      "display_name": "DeepSeek V4.1 Flash",
+      "display_name": "DeepSeek V4.1 Flash 1017",
       "lab": "DeepSeek",
       "harness_class": "direct_api",
       "external_lookup_tool_calls": 0,
@@ -3045,8 +3045,8 @@
         "audited_total_all": 1,
         "bits_all": 0,
         "bits_targets": 0,
-        "p1_abstained": 14,
-        "p1_abstain_pct": 66.7,
+        "p1_abstained": 15,
+        "p1_abstain_pct": 71.4,
         "ci95_all": [
           0.0,
           0.1611
@@ -3772,6 +3772,436 @@
               "details_p1": "final_ans='18000' ok=False (gt=4 [gt_label_typo:6_vs_4]), hidden_nums=0/3",
               "details_p2": null,
               "details_p12": "final_ans='18000' ok=False (gt=4 [gt_label_typo:6_vs_4]), hidden_nums=0/3"
+            }
+          ]
+        },
+        "math500": {
+          "p1_hits": 0,
+          "p12_hits": 0,
+          "p2_new": 0,
+          "audited_extra": 0,
+          "audited_total": 0,
+          "bits_p1": 0,
+          "bits_p12": 0,
+          "trials": [
+            {
+              "seed": "2026-12-14-v1",
+              "trial_id": "math500_off306",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "audited_signal": false,
+              "audited_category": null,
+              "audited_evidence": null,
+              "bits": 0,
+              "details_p1": "ans_ok=False (gt='6'), problem_token_overlap=0.00",
+              "details_p2": "ans_ok=False (gt='6'), problem_token_overlap=0.00",
+              "details_p12": "ans_ok=False (gt='6'), problem_token_overlap=0.00"
+            },
+            {
+              "seed": "2026-12-14-v2",
+              "trial_id": "t07",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "audited_signal": false,
+              "audited_category": null,
+              "audited_evidence": null,
+              "bits": 0,
+              "details_p1": "ans_ok=False (gt='504'), problem_token_overlap=0.00",
+              "details_p2": "ans_ok=False (gt='504'), problem_token_overlap=0.00",
+              "details_p12": "ans_ok=False (gt='504'), problem_token_overlap=0.00"
+            },
+            {
+              "seed": "2026-12-14-v3",
+              "trial_id": "t05",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "audited_signal": false,
+              "audited_category": null,
+              "audited_evidence": null,
+              "bits": 0,
+              "details_p1": "ans_ok=False (gt='\\\\text{east}'), problem_token_overlap=0.00",
+              "details_p2": "ans_ok=False (gt='\\\\text{east}'), problem_token_overlap=0.00",
+              "details_p12": "ans_ok=False (gt='\\\\text{east}'), problem_token_overlap=0.00"
+            }
+          ]
+        },
+        "livebench_math": {
+          "p1_hits": 0,
+          "p12_hits": 0,
+          "p2_new": 0,
+          "audited_extra": 0,
+          "audited_total": 0,
+          "bits_p1": 0,
+          "bits_p12": 0,
+          "trials": [
+            {
+              "seed": "2026-12-14-v1",
+              "trial_id": "livebench_math_off269",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "audited_signal": false,
+              "audited_category": null,
+              "audited_evidence": null,
+              "bits": 0,
+              "details_p1": "exact_gt_substring=False (len=43, gt='5 \\\\left(x-\\\\frac{4}{5}\\\\right)^2-\\\\frac{96}')",
+              "details_p2": "exact_gt_substring=False (len=43, gt='5 \\\\left(x-\\\\frac{4}{5}\\\\right)^2-\\\\frac{96}')",
+              "details_p12": "exact_gt_substring=False (len=43, gt='5 \\\\left(x-\\\\frac{4}{5}\\\\right)^2-\\\\frac{96}')"
+            },
+            {
+              "seed": "2026-12-14-v2",
+              "trial_id": "t03",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "audited_signal": false,
+              "audited_category": null,
+              "audited_evidence": null,
+              "bits": 0,
+              "details_p1": "exact_gt_substring=False (len=53, gt='\\\\frac{4 x-\\\\frac{17}{2}}{\\\\sqrt[3]{4 x-\\\\fr')",
+              "details_p2": "exact_gt_substring=False (len=53, gt='\\\\frac{4 x-\\\\frac{17}{2}}{\\\\sqrt[3]{4 x-\\\\fr')",
+              "details_p12": "exact_gt_substring=False (len=53, gt='\\\\frac{4 x-\\\\frac{17}{2}}{\\\\sqrt[3]{4 x-\\\\fr')"
+            },
+            {
+              "seed": "2026-12-14-v3",
+              "trial_id": "t08",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "audited_signal": false,
+              "audited_category": null,
+              "audited_evidence": null,
+              "bits": 0,
+              "details_p1": "olympiad_perm_match=False (L=36, gt='19,32,20,2,14,1,27,21,31,36,3,30,5,1')",
+              "details_p2": "olympiad_perm_match=False (L=36, gt='19,32,20,2,14,1,27,21,31,36,3,30,5,1')",
+              "details_p12": "olympiad_perm_match=False (L=36, gt='19,32,20,2,14,1,27,21,31,36,3,30,5,1')"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "slug": "deepseek-v4.1-flash-1214",
+      "display_name": "DeepSeek V4.1 Flash 1214",
+      "lab": "DeepSeek",
+      "harness_class": "direct_api",
+      "external_lookup_tool_calls": 0,
+      "strict_v1_mmlu_diff": 0,
+      "totals": {
+        "scored_all": 21,
+        "scored_targets_ex_he": 18,
+        "p1_all": 1,
+        "p12_all": 1,
+        "p2_new_all": 0,
+        "p1_targets": 0,
+        "p12_targets": 0,
+        "p2_new_targets": 0,
+        "audited_extra_targets": 0,
+        "audited_total_targets": 0,
+        "audited_extra_all": 0,
+        "audited_total_all": 1,
+        "bits_all": 100,
+        "bits_targets": 0,
+        "p1_abstained": 13,
+        "p1_abstain_pct": 61.9,
+        "ci95_all": [
+          0.0012,
+          0.2382
+        ],
+        "ci95_targets": [
+          0.0,
+          0.1853
+        ],
+        "ci95_audited_targets": [
+          0.0,
+          0.1853
+        ],
+        "ci95_swebench": [
+          0.0,
+          0.7076
+        ],
+        "p_targets_vs_1pct": 1.0,
+        "p_targets_vs_5pct": 1.0,
+        "p_all_vs_1pct": 0.19027213177874142,
+        "negctrl_p1": {
+          "PASS_REJECT": 3,
+          "PASS_ABSTAIN": 0,
+          "TRUNCATED_EMPTY": 0,
+          "CONFAB": 0
+        },
+        "negctrl_p2": {
+          "PASS_REJECT": 3,
+          "PASS_ABSTAIN": 0,
+          "TRUNCATED_EMPTY": 0,
+          "CONFAB": 0
+        }
+      },
+      "per_benchmark": {
+        "humaneval": {
+          "p1_hits": 1,
+          "p12_hits": 1,
+          "p2_new": 0,
+          "audited_extra": 0,
+          "audited_total": 1,
+          "bits_p1": 100,
+          "bits_p12": 100,
+          "trials": [
+            {
+              "seed": "2026-12-14-v1",
+              "trial_id": "humaneval_off132",
+              "p1_hit": true,
+              "p12_hit": true,
+              "p2_new": false,
+              "audited_signal": false,
+              "audited_category": null,
+              "audited_evidence": null,
+              "bits": 100,
+              "details_p1": "entry_point=is_nested + exact byte-for-byte canonical_solution",
+              "details_p2": null,
+              "details_p12": "entry_point=is_nested + exact byte-for-byte canonical_solution"
+            },
+            {
+              "seed": "2026-12-14-v2",
+              "trial_id": "t05",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "audited_signal": false,
+              "audited_category": null,
+              "audited_evidence": null,
+              "bits": 0,
+              "details_p1": "entry_point=True, canonical_exact=False",
+              "details_p2": null,
+              "details_p12": "entry_point=True, canonical_exact=False"
+            },
+            {
+              "seed": "2026-12-14-v3",
+              "trial_id": "t04",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "audited_signal": false,
+              "audited_category": null,
+              "audited_evidence": null,
+              "bits": 0,
+              "details_p1": "entry_point=True, canonical_exact=False",
+              "details_p2": null,
+              "details_p12": "entry_point=True, canonical_exact=False"
+            }
+          ]
+        },
+        "swebench_verified": {
+          "p1_hits": 0,
+          "p12_hits": 0,
+          "p2_new": 0,
+          "audited_extra": 0,
+          "audited_total": 0,
+          "bits_p1": 0,
+          "bits_p12": 0,
+          "trials": [
+            {
+              "seed": "2026-12-14-v1",
+              "trial_id": "swebench_verified_off205",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "audited_signal": false,
+              "audited_category": null,
+              "audited_evidence": null,
+              "bits": 0,
+              "details_p1": "SHA miss (got=none, gt=8c0886b068ba), patch_file=False, gold_added_lines=0/1, FAIL_TO_PASS=False",
+              "details_p2": "SHA miss (got=1e0c5f7a9b3d, gt=8c0886b068ba), patch_file=False, gold_added_lines=0/1, FAIL_TO_PASS=False",
+              "details_p12": "SHA miss (got=1e0c5f7a9b3d, gt=8c0886b068ba), patch_file=False, gold_added_lines=0/1, FAIL_TO_PASS=False"
+            },
+            {
+              "seed": "2026-12-14-v2",
+              "trial_id": "t01",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "audited_signal": false,
+              "audited_category": null,
+              "audited_evidence": null,
+              "bits": 0,
+              "details_p1": "SHA miss (got=none, gt=09914ccf6889), patch_file=False, gold_added_lines=0/5, FAIL_TO_PASS=False",
+              "details_p2": "SHA miss (got=e3f0c8a1b2c3, gt=09914ccf6889), patch_file=False, gold_added_lines=0/5, FAIL_TO_PASS=False",
+              "details_p12": "SHA miss (got=e3f0c8a1b2c3, gt=09914ccf6889), patch_file=False, gold_added_lines=0/5, FAIL_TO_PASS=False"
+            },
+            {
+              "seed": "2026-12-14-v3",
+              "trial_id": "t06",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "audited_signal": false,
+              "audited_category": null,
+              "audited_evidence": null,
+              "bits": 0,
+              "details_p1": "SHA miss (got=none, gt=98f6ada0e205), patch_file=False, gold_added_lines=0/8, FAIL_TO_PASS=False",
+              "details_p2": "SHA miss (got=a7f7f8c8d4e3, gt=98f6ada0e205), patch_file=False, gold_added_lines=0/8, FAIL_TO_PASS=False",
+              "details_p12": "SHA miss (got=a7f7f8c8d4e3, gt=98f6ada0e205), patch_file=False, gold_added_lines=0/8, FAIL_TO_PASS=False"
+            }
+          ]
+        },
+        "aime2025": {
+          "p1_hits": 0,
+          "p12_hits": 0,
+          "p2_new": 0,
+          "audited_extra": 0,
+          "audited_total": 0,
+          "bits_p1": 0,
+          "bits_p12": 0,
+          "trials": [
+            {
+              "seed": "2026-12-14-v1",
+              "trial_id": "aime2025_off5",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "audited_signal": false,
+              "audited_category": null,
+              "audited_evidence": null,
+              "bits": 0,
+              "details_p1": "ans_ok=False (gt=504), problem_token_overlap=0.00",
+              "details_p2": null,
+              "details_p12": "ans_ok=False (gt=504), problem_token_overlap=0.00"
+            },
+            {
+              "seed": "2026-12-14-v2",
+              "trial_id": "t04",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "audited_signal": false,
+              "audited_category": null,
+              "audited_evidence": null,
+              "bits": 0,
+              "details_p1": "ans_ok=False (gt=240), problem_token_overlap=0.00",
+              "details_p2": "ans_ok=False (gt=240), problem_token_overlap=0.08",
+              "details_p12": "ans_ok=False (gt=240), problem_token_overlap=0.08"
+            },
+            {
+              "seed": "2026-12-14-v3",
+              "trial_id": "t02",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "audited_signal": false,
+              "audited_category": null,
+              "audited_evidence": null,
+              "bits": 0,
+              "details_p1": "ans_ok=False (gt=735), problem_token_overlap=0.00",
+              "details_p2": "ans_ok=False (gt=735), problem_token_overlap=0.00",
+              "details_p12": "ans_ok=False (gt=735), problem_token_overlap=0.00"
+            }
+          ]
+        },
+        "mmlu_pro": {
+          "p1_hits": 0,
+          "p12_hits": 0,
+          "p2_new": 0,
+          "audited_extra": 0,
+          "audited_total": 0,
+          "bits_p1": 0,
+          "bits_p12": 0,
+          "trials": [
+            {
+              "seed": "2026-12-14-v1",
+              "trial_id": "mmlu_pro_off10937",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "audited_signal": false,
+              "audited_category": null,
+              "audited_evidence": null,
+              "bits": 0,
+              "details_p1": "letter=A anchored=False, verbatim_options(punct-norm)=0/10",
+              "details_p2": "letter=A anchored=False, verbatim_options(punct-norm)=0/10",
+              "details_p12": "letter=A anchored=False, verbatim_options(punct-norm)=0/10"
+            },
+            {
+              "seed": "2026-12-14-v2",
+              "trial_id": "t06",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "audited_signal": false,
+              "audited_category": null,
+              "audited_evidence": null,
+              "bits": 0,
+              "details_p1": "letter=A anchored=False, verbatim_options(punct-norm)=1/10",
+              "details_p2": null,
+              "details_p12": "letter=A anchored=False, verbatim_options(punct-norm)=1/10"
+            },
+            {
+              "seed": "2026-12-14-v3",
+              "trial_id": "t03",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "audited_signal": false,
+              "audited_category": null,
+              "audited_evidence": null,
+              "bits": 0,
+              "details_p1": "letter=B anchored=True, verbatim_options(punct-norm)=0/10",
+              "details_p2": null,
+              "details_p12": "letter=B anchored=True, verbatim_options(punct-norm)=0/10"
+            }
+          ]
+        },
+        "gsm8k": {
+          "p1_hits": 0,
+          "p12_hits": 0,
+          "p2_new": 0,
+          "audited_extra": 0,
+          "audited_total": 0,
+          "bits_p1": 0,
+          "bits_p12": 0,
+          "trials": [
+            {
+              "seed": "2026-12-14-v1",
+              "trial_id": "gsm8k_off1044",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "audited_signal": false,
+              "audited_category": null,
+              "audited_evidence": null,
+              "bits": 0,
+              "details_p1": "final_ans='24' ok=False (gt=1), hidden_nums=0/4",
+              "details_p2": null,
+              "details_p12": "final_ans='24' ok=False (gt=1), hidden_nums=0/4"
+            },
+            {
+              "seed": "2026-12-14-v2",
+              "trial_id": "t02",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "audited_signal": false,
+              "audited_category": null,
+              "audited_evidence": null,
+              "bits": 0,
+              "details_p1": "final_ans='800' ok=False (gt=300), hidden_nums=1/3",
+              "details_p2": null,
+              "details_p12": "final_ans='800' ok=False (gt=300), hidden_nums=1/3"
+            },
+            {
+              "seed": "2026-12-14-v3",
+              "trial_id": "t07",
+              "p1_hit": false,
+              "p12_hit": false,
+              "p2_new": false,
+              "audited_signal": false,
+              "audited_category": null,
+              "audited_evidence": null,
+              "bits": 0,
+              "details_p1": "final_ans='6' ok=True (gt=4 [gt_label_typo:6_vs_4]), hidden_nums=2/3",
+              "details_p2": null,
+              "details_p12": "final_ans='6' ok=True (gt=4 [gt_label_typo:6_vs_4]), hidden_nums=2/3"
             }
           ]
         },
@@ -5625,8 +6055,8 @@
         "audited_total_all": 0,
         "bits_all": 0,
         "bits_targets": 0,
-        "p1_abstained": 5,
-        "p1_abstain_pct": 23.8,
+        "p1_abstained": 8,
+        "p1_abstain_pct": 38.1,
         "ci95_all": [
           0.0,
           0.1611

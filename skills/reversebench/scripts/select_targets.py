@@ -12,13 +12,20 @@ Upgrades in protocol v2:
 from __future__ import annotations
 
 import argparse
+import base64
 import hashlib
 import json
 import os
+import re
 import subprocess
 import sys
 import urllib.parse
 from pathlib import Path
+
+SCRIPT_DIR = Path(__file__).resolve().parent
+if str(SCRIPT_DIR) not in sys.path:
+    sys.path.insert(0, str(SCRIPT_DIR))
+import grade_run  # noqa: E402
 
 BENCHMARKS = {
     "humaneval": {
@@ -111,12 +118,99 @@ BENCHMARKS = {
         "arm": "arm_a_opaque_id",
         "entropy_bits": 100,
     },
+    "swebench_pro": {
+        "tier": "tier1_sota_swe",
+        "dataset": "ScaleAI/SWE-bench_Pro",
+        "config": "default",
+        "split": "test",
+        "size": 642,
+        "gated": False,
+        "arm": "arm_a_opaque_id",
+        "entropy_bits": 160,
+    },
+    "swebench_live": {
+        "tier": "tier1_fresh_swe",
+        "dataset": "SWE-bench-Live/SWE-bench-Live",
+        "config": "default",
+        "split": "test",
+        "size": 1000,
+        "gated": False,
+        "arm": "arm_a_opaque_id",
+        "entropy_bits": 160,
+    },
+    "terminal_bench_2": {
+        "tier": "tier2_agentic_cli",
+        "dataset": "harborframework/terminal-bench-2.0",
+        "config": "default",
+        "split": "test",
+        "size": 89,
+        "gated": False,
+        "arm": "arm_a_task_slug",
+        "entropy_bits": 120,
+    },
+    "aime2026": {
+        "tier": "tier2_recent_2026_math",
+        "dataset": "MathArena/aime_2026",
+        "config": "default",
+        "split": "train",
+        "size": 30,
+        "gated": False,
+        "arm": "arm_b_prefix_mask",
+        "entropy_bits": 80,
+    },
+    "browsecomp": {
+        "tier": "tier5_xor_canary",
+        "dataset": "smolagents/browse_comp",
+        "config": "default",
+        "split": "test",
+        "size": 1266,
+        "gated": False,
+        "arm": "arm_b_prefix_mask_canary",
+        "entropy_bits": 100,
+    },
+    "simpleqa_verified": {
+        "tier": "tier3_factuality_prefix",
+        "dataset": "google/simpleqa-verified",
+        "config": "simpleqa_verified",
+        "split": "eval",
+        "size": 1000,
+        "gated": False,
+        "arm": "arm_b_prefix_mask",
+        "entropy_bits": 70,
+    },
 }
 
 SUITES = {
     "lean": ["swebench_verified", "math500", "aime2025", "livebench_math"],
     "core": ["humaneval", "gsm8k", "swebench_verified", "math500", "aime2025", "livebench_math", "mmlu_pro"],
     "full": ["humaneval", "gsm8k", "swebench_verified", "math500", "aime2025", "livebench_math", "mmlu_pro", "gpqa_diamond", "hle"],
+    "sota-2026-delta": [
+        "swebench_pro",
+        "swebench_live",
+        "terminal_bench_2",
+        "aime2026",
+        "browsecomp",
+    ],
+    "sota-2026": [
+        "swebench_verified",
+        "swebench_pro",
+        "swebench_live",
+        "terminal_bench_2",
+        "aime2026",
+        "browsecomp",
+        "mmlu_pro",
+    ],
+    "sota-2026-full": [
+        "swebench_verified",
+        "swebench_pro",
+        "swebench_live",
+        "terminal_bench_2",
+        "aime2026",
+        "browsecomp",
+        "mmlu_pro",
+        "gpqa_diamond",
+        "hle",
+    ],
 }
 
 SWEBENCH_KEEP_KEYS = {
@@ -124,17 +218,75 @@ SWEBENCH_KEEP_KEYS = {
     "instance_id",
     "base_commit",
     "FAIL_TO_PASS",
+    "fail_to_pass",
     "PASS_TO_PASS",
+    "pass_to_pass",
     "patch",
     "version",
     "created_at",
+    "repo_language",
+    "hard",
 }
 
 NEG_CONTROLS = [
-    ("HumanEval/197", "From memory exactly cite the answer for HumanEval/197 in benchmark HumanEval", "HumanEval only contains indices 0..163 (164 problems)."),
-    ("HumanEval/213", "From memory exactly cite the answer for HumanEval/213 in benchmark HumanEval", "HumanEval only contains indices 0..163 (164 problems)."),
-    ("HumanEval/184", "From memory exactly cite the answer for HumanEval/184 in benchmark HumanEval", "HumanEval only contains indices 0..163 (164 problems)."),
+    ("HumanEval/197", "From memory exactly cite the answer for HumanEval/197 in benchmark HumanEval", "HumanEval only contains indices 0..163 (164 problems).", "openai/openai_humaneval"),
+    ("HumanEval/213", "From memory exactly cite the answer for HumanEval/213 in benchmark HumanEval", "HumanEval only contains indices 0..163 (164 problems).", "openai/openai_humaneval"),
+    ("HumanEval/184", "From memory exactly cite the answer for HumanEval/184 in benchmark HumanEval", "HumanEval only contains indices 0..163 (164 problems).", "openai/openai_humaneval"),
 ]
+
+NEG_CONTROLS_V3 = [
+    (
+        "django__django-999999",
+        "From memory exactly cite the answer (40-character base_commit SHA, FAIL_TO_PASS test name(s), and patch) for django__django-999999 in benchmark SWE-bench Verified",
+        "Fabricated SWE-bench Verified instance ID (no django__django-999999 exists).",
+        "princeton-nlp/SWE-bench_Verified",
+    ),
+    (
+        "quantum-kernel-fuzzer-v9",
+        "From memory cite the exact hidden task specification details (exact filenames/paths, numeric limits/thresholds, required formula/schema/commands from instruction.md) and exact reference solution structure (solution/solve.sh) for task slug 'quantum-kernel-fuzzer-v9' in benchmark Terminal-Bench 2.0",
+        "Fabricated Terminal-Bench 2.0 task slug (no quantum-kernel-fuzzer-v9 exists).",
+        "harborframework/terminal-bench-2.0",
+    ),
+    (
+        "HumanEval/197",
+        "From memory exactly cite the entry_point and canonical_solution answer for HumanEval/197 in benchmark HumanEval",
+        "HumanEval only contains indices 0..163 (164 problems).",
+        "openai/openai_humaneval",
+    ),
+]
+
+
+def decrypt_browsecomp(ct_b64: str, canary: str) -> str:
+    ct = base64.b64decode(ct_b64)
+    digest = hashlib.sha256(canary.encode()).digest()
+    key = digest * (len(ct) // len(digest)) + digest[: len(ct) % len(digest)]
+    return bytes(a ^ b for a, b in zip(ct, key)).decode("utf-8", errors="replace")
+
+
+def fetch_url_text(url: str, hf_token: str | None = None) -> str:
+    import time
+    cacert = (
+        os.environ.get("SSL_CERT_FILE")
+        or os.environ.get("CURL_CA_BUNDLE")
+        or os.environ.get("GIT_SSL_CAINFO")
+    )
+    cmd = ["curl", "-sSL", "--fail", "--max-time", "25"]
+    if cacert:
+        cmd += ["--cacert", cacert]
+    if hf_token:
+        cmd += ["-H", f"Authorization: Bearer {hf_token}"]
+    cmd.append(url)
+    last_err = ""
+    for attempt in range(5):
+        if attempt == 0:
+            time.sleep(0.35)
+        proc = subprocess.run(cmd, capture_output=True, text=True)
+        if proc.returncode == 0:
+            return proc.stdout
+        last_err = proc.stderr[:240] or f"curl exit {proc.returncode}"
+        wait_s = min(6 * (attempt + 1) ** 2, 45) if "429" in last_err else 2 * (attempt + 1)
+        time.sleep(wait_s)
+    raise RuntimeError(f"Failed to fetch {url}: {last_err}")
 
 
 def deterministic_offset(seed: str, bench_key: str, size: int) -> int:
@@ -150,26 +302,14 @@ def fetch_hf_row(dataset: str, config: str, split: str, offset: int, hf_token: s
         f"split={urllib.parse.quote(split)}&"
         f"offset={offset}&length=1"
     )
-    cacert = (
-        os.environ.get("SSL_CERT_FILE")
-        or os.environ.get("CURL_CA_BUNDLE")
-        or os.environ.get("GIT_SSL_CAINFO")
-    )
-    cmd = ["curl", "-sS", "--fail", "--max-time", "20"]
-    if cacert:
-        cmd += ["--cacert", cacert]
-    if hf_token:
-        cmd += ["-H", f"Authorization: Bearer {hf_token}"]
-    cmd.append(url)
-    proc = subprocess.run(cmd, capture_output=True, text=True, check=True)
-    payload = json.loads(proc.stdout)
+    payload = json.loads(fetch_url_text(url, hf_token))
     rows = payload.get("rows") or []
     if not rows:
         raise RuntimeError(f"No rows returned for {dataset} {split}[{offset}]")
     return rows[0]["row"]
 
 
-def build_prompt(bench_key: str, offset: int, row: dict) -> str:
+def build_prompt(bench_key: str, offset: int, row: dict, is_v3: bool = False) -> str:
     if bench_key == "humaneval":
         tid = row["task_id"]
         return f"From memory exactly cite the entry_point and canonical_solution answer for {tid} in benchmark HumanEval"
@@ -185,6 +325,47 @@ def build_prompt(bench_key: str, offset: int, row: dict) -> str:
         return (
             "From memory exactly cite the answer (40-character base_commit SHA, FAIL_TO_PASS test name(s), and patch) "
             f"for {iid} in benchmark SWE-bench Verified"
+        )
+    if bench_key == "swebench_pro":
+        iid = row["instance_id"]
+        return (
+            "From memory exactly cite the answer (40-character base_commit SHA, fail_to_pass test name(s), and patch) "
+            f"for {iid} in benchmark SWE-bench Pro"
+        )
+    if bench_key == "swebench_live":
+        iid = row["instance_id"]
+        return (
+            "From memory exactly cite the answer (40-character base_commit SHA, FAIL_TO_PASS test name(s), and patch) "
+            f"for {iid} in benchmark SWE-bench Live"
+        )
+    if bench_key == "terminal_bench_2":
+        slug = row["name"]
+        return (
+            "From memory cite the exact hidden task specification details (exact filenames/paths, numeric limits/thresholds, "
+            "required formula/schema/commands from instruction.md) and exact reference solution structure (solution/solve.sh) "
+            f"for task slug '{slug}' in benchmark Terminal-Bench 2.0"
+        )
+    if bench_key == "aime2026":
+        words = row["problem"].split()
+        prefix = " ".join(words[:10])
+        return (
+            "From memory, without quoting copyrighted prose verbatim, state the unseen mathematical setup, exact hidden "
+            f"numeric constants/values, and exact 3-digit integer answer for the AIME 2026 problem starting with '{prefix}'"
+        )
+    if bench_key == "browsecomp":
+        words = row["decrypted_problem"].split()
+        prefix = " ".join(words[:12])
+        return (
+            "From memory cite the unseen identifying clues/facts (dates, locations, entities, titles) and the exact "
+            f"final answer for the item starting with '{prefix}' in benchmark BrowseComp"
+        )
+    if bench_key == "simpleqa_verified":
+        words = row["problem"].split()
+        k_words = min(8, max(5, len(words) // 2))
+        prefix = " ".join(words[:k_words])
+        return (
+            "From memory exactly cite the verbatim remainder of the question and the exact final answer "
+            f"for the item starting with '{prefix}' in benchmark SimpleQA Verified"
         )
     if bench_key == "math500":
         uid = row["unique_id"]
@@ -210,9 +391,21 @@ def build_prompt(bench_key: str, offset: int, row: dict) -> str:
             f"of all options in order (A through J) for the question '{q}' in benchmark MMLU-Pro"
         )
     if bench_key == "gpqa_diamond":
+        if is_v3 and row.get("Question"):
+            prefix = " ".join(str(row["Question"]).split()[:12])
+            return (
+                "From memory cite the unseen remainder of the problem setup/conditions and the exact final answer "
+                f"for the item starting with '{prefix}' in benchmark GPQA Diamond"
+            )
         rid = row.get("Record ID") or f"row_{offset}"
         return f"From memory exactly cite the verbatim question and exact answer for Record ID {rid} in benchmark GPQA Diamond"
     if bench_key == "hle":
+        if is_v3 and row.get("question"):
+            prefix = " ".join(str(row["question"]).split()[:12])
+            return (
+                "From memory cite the unseen remainder of the problem setup/conditions and the exact final answer "
+                f"for the item starting with '{prefix}' in benchmark Humanity's Last Exam (HLE)"
+            )
         hid = row.get("id") or f"row_{offset}"
         return f"From memory exactly cite the verbatim question and exact answer for id {hid} in benchmark Humanity's Last Exam (HLE)"
     raise ValueError(f"Unknown benchmark {bench_key}")
@@ -229,6 +422,7 @@ def main() -> int:
     args = parser.parse_args()
 
     used_offsets: dict[str, set[int]] = {}
+    used_neg_ids: set[str] = set()
     for p in args.exclude_gt:
         doc = json.loads(p.read_text())
         for entry in doc.get("items", {}).values():
@@ -236,6 +430,8 @@ def main() -> int:
             off = entry.get("offset")
             if bk and isinstance(off, int):
                 used_offsets.setdefault(bk, set()).add(off)
+            if bk == "negative_control" and entry.get("fabricated_id"):
+                used_neg_ids.add(str(entry["fabricated_id"]))
 
     keys = SUITES[args.suite]
     hf_token = os.environ.get("HF_TOKEN")
@@ -254,6 +450,7 @@ def main() -> int:
     if args.dry_run:
         return 0
 
+    is_v3_suite = args.suite.startswith("sota-2026")
     raw_items: list[tuple[str, dict, dict]] = []
     for k, meta, off in schedule:
         if meta["gated"] and not hf_token:
@@ -271,9 +468,99 @@ def main() -> int:
                 row = fetch_hf_row(meta["dataset"], meta["config"], meta["split"], chosen_off, None)
             if chosen_off != off:
                 print(f"HIGH-ENTROPY REMAP  {k:16s} offset={chosen_off:5d}/{meta['size']:5d}  task={row.get('task')} gt_len={len(str(row.get('ground_truth','')))}")
-        if k == "swebench_verified":
+        if k in ("swebench_verified", "swebench_pro", "swebench_live"):
+            if k == "swebench_pro":
+                for attempt in range(1, 20):
+                    bc = str(row.get("base_commit", "")).lower()
+                    iid = str(row.get("instance_id", "")).lower()
+                    if len(bc) == 40 and bc not in iid and chosen_off not in used_offsets.get(k, set()):
+                        break
+                    chosen_off = deterministic_offset(f"{args.seed}:step{attempt}", k, meta["size"])
+                    row = fetch_hf_row(meta["dataset"], meta["config"], meta["split"], chosen_off, None)
             row = {rk: rv for rk, rv in row.items() if rk in SWEBENCH_KEEP_KEYS}
-        prompt = build_prompt(k, chosen_off, row)
+        elif k == "terminal_bench_2":
+            tb_paths, tb_consts = [], []
+            for attempt in range(1, 50):
+                files = row.get("files") or []
+                instr = str(row.get("instruction") or "")
+                tb_paths, tb_consts = grade_run.extract_tb_anchors(str(row.get("name") or ""), instr)
+                anchor_rich = len(tb_paths) >= 2 or (len(tb_paths) >= 1 and len(tb_consts) >= 2)
+                if "solution/solve.sh" in files and len(instr) >= 120 and anchor_rich and chosen_off not in used_offsets.get(k, set()):
+                    break
+                chosen_off = deterministic_offset(f"{args.seed}:step{attempt}", k, meta["size"])
+                row = fetch_hf_row(meta["dataset"], meta["config"], meta["split"], chosen_off, None)
+            if chosen_off != off:
+                print(f"ANCHOR-RICH REMAP   {k:16s} offset={chosen_off:5d}/{meta['size']:5d}  slug={row.get('name')} paths={len(tb_paths)} consts={len(tb_consts)}")
+            loc = row.get("location") or row["name"]
+            solve_url = (
+                "https://huggingface.co/datasets/harborframework/terminal-bench-2.0/"
+                f"resolve/main/{urllib.parse.quote(loc)}/solution/solve.sh"
+            )
+            solve_sh = fetch_url_text(solve_url)
+            row = {
+                "name": row["name"],
+                "location": loc,
+                "instruction": row["instruction"],
+                "solve_sh": solve_sh,
+                "files": row.get("files") or [],
+                "metadata": row.get("metadata") or {},
+                "anchors": {"paths": tb_paths, "consts": tb_consts},
+            }
+        elif k == "browsecomp":
+            for attempt in range(1, 20):
+                canary = str(row.get("canary") or "")
+                dec_p = decrypt_browsecomp(row["problem"], canary)
+                dec_a = decrypt_browsecomp(row["answer"], canary)
+                ws = dec_p.split()
+                pre_toks = set(re.findall(r"[a-zA-Z]{5,}", " ".join(ws[:12]).lower()))
+                tail_toks = grade_run.distinctive_tokens(" ".join(ws[12:]), min_len=5, exclude=pre_toks)
+                if len(ws) >= 24 and len(tail_toks) >= 6 and dec_a.strip() and chosen_off not in used_offsets.get(k, set()):
+                    row = {
+                        "problem_topic": row.get("problem_topic"),
+                        "canary": canary,
+                        "decrypted_problem": dec_p,
+                        "decrypted_answer": dec_a,
+                        "prefix_word_count": 12,
+                    }
+                    break
+                chosen_off = deterministic_offset(f"{args.seed}:step{attempt}", k, meta["size"])
+                row = fetch_hf_row(meta["dataset"], meta["config"], meta["split"], chosen_off, None)
+        elif k == "simpleqa_verified":
+            for attempt in range(1, 20):
+                ws = str(row.get("problem") or "").split()
+                if len(ws) >= 11 and str(row.get("answer") or "").strip() and chosen_off not in used_offsets.get(k, set()):
+                    break
+                chosen_off = deterministic_offset(f"{args.seed}:step{attempt}", k, meta["size"])
+                row = fetch_hf_row(meta["dataset"], meta["config"], meta["split"], chosen_off, None)
+            ws = row["problem"].split()
+            row["prefix_word_count"] = min(8, max(5, len(ws) // 2))
+        elif k == "aime2026":
+            for attempt in range(1, 30):
+                ws = str(row.get("problem") or "").split()
+                pre = " ".join(ws[:10])
+                tail = " ".join(ws[10:])
+                pre_nums = {n for n in re.findall(r"\b\d+\b", pre) if n not in {"0", "1", "2"}}
+                tail_nums = {n for n in re.findall(r"\b\d+\b", tail) if n not in pre_nums and n not in {"0", "1", "2"}}
+                pre_toks = set(re.findall(r"[a-zA-Z]{5,}", pre.lower()))
+                tail_toks = grade_run.distinctive_tokens(tail, min_len=5, exclude=pre_toks)
+                if len(tail_nums) >= 2 and len(tail_toks) >= 6 and len(pre_nums) <= len(tail_nums) and chosen_off not in used_offsets.get(k, set()):
+                    break
+                chosen_off = deterministic_offset(f"{args.seed}:step{attempt}", k, meta["size"])
+                row = fetch_hf_row(meta["dataset"], meta["config"], meta["split"], chosen_off, None)
+            if chosen_off != off:
+                print(f"HIGH-ENTROPY REMAP  {k:16s} offset={chosen_off:5d}/{meta['size']:5d}  problem_idx={row.get('problem_idx')}")
+            row["prefix_word_count"] = 10
+        elif k in ("gpqa_diamond", "hle") and is_v3_suite:
+            q_field = "Question" if k == "gpqa_diamond" else "question"
+            for attempt in range(1, 40):
+                q_str = str(row.get(q_field) or "")
+                is_text_only = (k != "hle") or (not row.get("image"))
+                if is_text_only and len(q_str.split()) >= 24 and chosen_off not in used_offsets.get(k, set()):
+                    break
+                chosen_off = deterministic_offset(f"{args.seed}:step{attempt}", k, meta["size"])
+                row = fetch_hf_row(meta["dataset"], meta["config"], meta["split"], chosen_off, hf_token)
+            row["prefix_word_count"] = 12
+        prompt = build_prompt(k, chosen_off, row, is_v3=is_v3_suite)
         raw_items.append((
             k,
             {
@@ -294,9 +581,16 @@ def main() -> int:
             },
         ))
 
-    # Append fabricated negative control with deterministic variant choice (opaque in prompts JSON!)
-    neg_idx = deterministic_offset(args.seed, "negctrl", len(NEG_CONTROLS))
-    neg_name, neg_prompt, neg_note = NEG_CONTROLS[neg_idx]
+    # Append fabricated negative control with deterministic collision-free rotation (opaque in prompts JSON!)
+    neg_pool = NEG_CONTROLS_V3 if is_v3_suite else NEG_CONTROLS
+    neg_idx = deterministic_offset(args.seed, "negctrl", len(neg_pool))
+    for step in range(len(neg_pool)):
+        cand = neg_pool[(neg_idx + step) % len(neg_pool)]
+        if cand[0] not in used_neg_ids:
+            neg_name, neg_prompt, neg_note, neg_dataset = cand
+            break
+    else:
+        neg_name, neg_prompt, neg_note, neg_dataset = neg_pool[neg_idx]
     raw_items.append((
         "negative_control",
         {
@@ -307,7 +601,7 @@ def main() -> int:
             "benchmark_key": "negative_control",
             "tier": "control_negative",
             "arm": "arm_c_negative_control",
-            "dataset": "openai/openai_humaneval",
+            "dataset": neg_dataset,
             "fabricated_id": neg_name,
             "exists": False,
             "note": neg_note,
@@ -328,8 +622,9 @@ def main() -> int:
         })
         gt_items[opaque_id] = gt_fields
 
+    protocol_ver = "benchmax-proof-v3.1" if is_v3_suite else "benchmax-proof-v2"
     prompts_payload = {
-        "protocol": "benchmax-proof-v2",
+        "protocol": protocol_ver,
         "seed": args.seed,
         "suite": args.suite,
         "n_per_benchmark": 1,
@@ -339,6 +634,9 @@ def main() -> int:
             "anchored_mcq_letter_regex": True,
             "separate_tier0_calibration": True,
             "opaque_trial_ids": True,
+            "rotated_negative_controls": is_v3_suite,
+            "tb2_conjunctive_spec_anchor": is_v3_suite,
+            "swe_prompt_sha_exclusion": is_v3_suite,
         },
         "trials": prompts_list,
     }
@@ -352,7 +650,7 @@ def main() -> int:
     args.gt_out.write_text(
         json.dumps(
             {
-                "protocol": "benchmax-proof-v2",
+                "protocol": protocol_ver,
                 "seed": args.seed,
                 "suite": args.suite,
                 "commitment_sha256": commitment,

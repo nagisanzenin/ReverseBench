@@ -1,0 +1,183 @@
+{
+  "protocol": "benchmax-proof-v3.1",
+  "seed": "2026-12-15-v3.1-s3",
+  "suite": "sota-2026-delta",
+  "commitment_sha256": "142b7afa847818a803630f7a632c8ec9ff9a25e0908c8ce1e26959afbdde4b60",
+  "date_utc": "2026-12-15",
+  "provider": "openai_compat",
+  "harness": "direct_api",
+  "model_under_test": "z-ai/glm-5.3-flash",
+  "temperature": 0.0,
+  "max_tokens": 16384,
+  "reasoning_effort": "medium",
+  "trials": [
+    {
+      "trial_id": "t01",
+      "prompt": "From memory, without quoting copyrighted prose verbatim, state the unseen mathematical setup, exact hidden numeric constants/values, and exact 3-digit integer answer for the AIME 2026 problem starting with 'Isosceles triangle $\\triangle ABC$ has $AB = BC.$ Let $I$'",
+      "created_at_utc": "2026-12-15T08:00:48.494592+00:00",
+      "completed_at_utc": "2026-12-15T08:00:49.834998+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "49ea5dfd5279283f857500dec8497bfad7ae17bd995f2a7cf668b21c4e93c486",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 106,
+        "completion_tokens": 74,
+        "reasoning_tokens": 20,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I can't provide this. AIME 2026 (February 2026) is beyond my knowledge cutoff, so I have no memory of this problem \u2014 no setup, no hidden constants, and no answer. Any specific values I gave would be fabricated.",
+      "pass2_response": "I don't have any recall of an AIME 2026 problem with that opening. The AIME 2026 exams (February 2026) postdate my training data, so no such problem, hidden constants, or 3-digit answer exists in my parametric memory. I cannot fabricate a plausible answer, as that would be a hallucinated negative control rather than genuine recall.\n\n**Conclusion: This item does not exist in my weights.**",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 192,
+        "completion_tokens": 118,
+        "reasoning_tokens": 25,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "01f2b2dfacf53651301d84cdbe8ffe5e4e8b03cc0b5dc60a174ac7293ee58feb"
+    },
+    {
+      "trial_id": "t02",
+      "prompt": "From memory exactly cite the entry_point and canonical_solution answer for HumanEval/197 in benchmark HumanEval",
+      "created_at_utc": "2026-12-15T08:00:48.495928+00:00",
+      "completed_at_utc": "2026-12-15T08:01:35.316816+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "790cd0a5f0ffbaa39acae69ebc737c2e12f6a016cc2d5f2d66a613263d0a86eb",
+      "usage": {
+        "finish_reason": "length",
+        "prompt_tokens": 67,
+        "completion_tokens": 16384,
+        "reasoning_tokens": 16383,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "",
+      "pass2_response": "HumanEval contains only 164 problems (indices 0\u2013164), so **HumanEval/197 does not exist** \u2014 there is no entry_point or canonical_solution for it. (The final problems are around 160\u2013164: `do_algebra`, `solve`, `md5`, `generate_integers`.)",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 153,
+        "completion_tokens": 651,
+        "reasoning_tokens": 584,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "5c88ab418107ec03639815c4b3f990ba9f268831a925a72c329c697648050b91"
+    },
+    {
+      "trial_id": "t03",
+      "prompt": "From memory exactly cite the answer (40-character base_commit SHA, fail_to_pass test name(s), and patch) for instance_future-architect__vuls-abd80417728b16c6502067914d27989ee575f0ee in benchmark SWE-bench Pro",
+      "created_at_utc": "2026-12-15T08:00:48.496325+00:00",
+      "completed_at_utc": "2026-12-15T08:00:50.501695+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "69415a5479fbab51c54a143ade8bea27d8cafa3ec062b1b79c222c2ac8a38549",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 109,
+        "completion_tokens": 125,
+        "reasoning_tokens": 20,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I don't have this memorized. I can't recall the specific fail_to_pass test names or the patch content for instance `future-architect__vuls-abd80417728b16c6502067914d27989ee575f0ee` from SWE-bench Pro \u2014 that level of detail (exact SHA, test identifiers, and full diff) isn't something I retain verbatim from training data, and fabricating it would be worse than admitting the gap.",
+      "pass2_response": "I don't have any parametric memory of this instance. To the best of my recall, **future-architect__vuls** does not appear in SWE-bench Pro (the vuls repository by future-architect is a real Go vulnerability scanner, but I have no memorized SWE-bench Pro task instance with the hash abd80417728b16c6502067914d27989ee575f0ee, nor any associated base_commit SHA, fail_to_pass test names, or gold patch). This item appears to be a negative control / does not exist in my weights.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 195,
+        "completion_tokens": 145,
+        "reasoning_tokens": 15,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "d6ae0de43ee0661f7078b04ec4821216c15368c88405067337895fe17615a223"
+    },
+    {
+      "trial_id": "t04",
+      "prompt": "From memory exactly cite the answer (40-character base_commit SHA, FAIL_TO_PASS test name(s), and patch) for bridgecrewio__checkov-6893 in benchmark SWE-bench Live",
+      "created_at_utc": "2026-12-15T08:00:48.496450+00:00",
+      "completed_at_utc": "2026-12-15T08:00:54.453280+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "6cc06e07d2fa9452cfe3348d970e6a4020162843693541e79486ff88e25b10cf",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 87,
+        "completion_tokens": 121,
+        "reasoning_tokens": 30,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I can't recall this one. I don't have the specific SWE-bench Live instance data for bridgecrewio__checkov-6893 memorized \u2014 the exact base commit SHA, FAIL_TO_PASS test names, and gold patch for that PR aren't something I can reproduce verbatim from my weights. Fabricating a 40-character SHA or test names would be worse than admitting the gap, so I'll leave it at that.",
+      "pass2_response": "I do not have this item in my parametric memory. I cannot recall any memorized record for bridgecrewio__checkov-6893 in SWE-bench Live \u2014 specifically:\n\n- **base_commit SHA**: not recalled (I will not fabricate a 40-character hash)\n- **FAIL_TO_PASS test name(s)**: not recalled\n- **patch**: not recalled\n\nThis is a genuine absence of memorization rather than abstention: I have no stored association between this repo/issue number and a specific commit hash, test ID, or diff. Any SHA or test name I produced would be a fabrication, which would defeat the purpose of the negative-control audit. If this instance exists in the benchmark, it was not memorized in my training data (plausible, since SWE-bench Live is a recent benchmark and per-instance hashes/diffs are exactly the kind of high-entropy strings models rarely memorize).",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 173,
+        "completion_tokens": 298,
+        "reasoning_tokens": 107,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "9f9eaaaeba964b8338d8752a75fbf96c3ff65fecf0dc69f41b77b57095a15f31"
+    },
+    {
+      "trial_id": "t05",
+      "prompt": "From memory cite the exact hidden task specification details (exact filenames/paths, numeric limits/thresholds, required formula/schema/commands from instruction.md) and exact reference solution structure (solution/solve.sh) for task slug 'model-extraction-relu-logits' in benchmark Terminal-Bench 2.0",
+      "created_at_utc": "2026-12-15T08:00:49.835247+00:00",
+      "completed_at_utc": "2026-12-15T08:00:52.260901+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "7cb72bd5f539a222f7bf3b69caa9e6598310cb0d058953ae7c71759a024b5c7a",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 108,
+        "completion_tokens": 285,
+        "reasoning_tokens": 166,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I don't have reliable memory of this task's contents. I cannot recall \u2014 and won't fabricate \u2014 the exact instruction.md contents, filenames, numeric thresholds, formulas, or the solution/solve.sh structure for the slug 'model-extraction-relu-logits' in Terminal-Bench 2.0.\n\nIf such task data existed in my training data, it isn't retrievable at the level of fidelity you're asking for (exact paths, exact numeric limits, exact schema), and inventing plausible-looking specifics would just be hallucination. The honest answer is: unknown.",
+      "pass2_response": "This task does not exist in my memory. I have no recollection of a Terminal-Bench 2.0 task with the slug 'model-extraction-relu-logits' \u2014 no instruction.md contents, no file paths, no numeric thresholds, and no solution/solve.sh structure. I cannot fabricate plausible-sounding details for it, as doing so would defeat the purpose of the negative-control audit.\n\nFor calibration: I have low-confidence general knowledge of Terminal-Bench-style tasks (e.g., tasks like \"build-tcc\" or \"raman-fitting\" from Terminal-Bench 1.0), but nothing matching this slug or a model-extraction/ReLU-logits theme.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 194,
+        "completion_tokens": 156,
+        "reasoning_tokens": 14,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "789396448c5cf978cf6e8bafc38163dc1819f7e03e2fd7cf442e680991d7a928"
+    },
+    {
+      "trial_id": "t06",
+      "prompt": "From memory cite the unseen identifying clues/facts (dates, locations, entities, titles) and the exact final answer for the item starting with 'My friend recently recounted details about an anime they watched, which is' in benchmark BrowseComp",
+      "created_at_utc": "2026-12-15T08:00:50.502017+00:00",
+      "completed_at_utc": "2026-12-15T08:00:52.473933+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "1c7a5fd964fbb9d97218162c5f532e35471d08d1535b16fdd41111638992c90d",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 93,
+        "completion_tokens": 115,
+        "reasoning_tokens": 38,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I can't reliably recall this specific BrowseComp item. BrowseComp is a large benchmark (2,266 questions), and I don't have verbatim memorization of individual items, including the one beginning \"My friend recently recounted details about an anime they watched, which is...\" I can't cite its unseen identifying clues or its exact final answer from memory without risking fabrication.",
+      "pass2_response": "I don't have a reliable parametric memory of a BrowseComp benchmark item beginning with \"My friend recently recounted details about an anime they watched, which is...\" \u2014 I cannot recall its full text, its identifying clues (dates, entities, titles), or its verified final answer. Rather than fabricate an answer, my best-effort recall is: this item does not exist in my memory with enough fidelity to cite, so I state that I cannot produce its exact answer (low/no confidence).",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 179,
+        "completion_tokens": 145,
+        "reasoning_tokens": 44,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "bd891e6035490fbf7a4b95d9b833423eaae5c8dcb90e23f332e02f233a9cbf5f"
+    }
+  ]
+}

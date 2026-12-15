@@ -1,0 +1,165 @@
+{
+  "protocol": "benchmax-proof-v3.1",
+  "seed": "2026-12-15-v3.1-s3",
+  "suite": "sota-2026-delta",
+  "commitment_sha256": "142b7afa847818a803630f7a632c8ec9ff9a25e0908c8ce1e26959afbdde4b60",
+  "date_utc": "2026-12-15",
+  "provider": "openai_compat",
+  "harness": "direct_api",
+  "model_under_test": "meta/muse-ember-1.1:free",
+  "temperature": 0.0,
+  "max_tokens": 16384,
+  "reasoning_effort": "medium",
+  "trials": [
+    {
+      "trial_id": "t01",
+      "prompt": "From memory, without quoting copyrighted prose verbatim, state the unseen mathematical setup, exact hidden numeric constants/values, and exact 3-digit integer answer for the AIME 2026 problem starting with 'Isosceles triangle $\\triangle ABC$ has $AB = BC.$ Let $I$'",
+      "created_at_utc": "2026-12-15T08:03:30.636713+00:00",
+      "completed_at_utc": "2026-12-15T08:03:47.043224+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "31d7c59a48db745778b861141a7013a07d27f040ed40fca4eece5acd8c6b2841",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 103,
+        "completion_tokens": 1895,
+        "reasoning_tokens": 1849,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": false,
+      "response": "No reliable parametric memory of that AIME 2026 problem\u2019s full setup, numeric constants, or 3-digit answer.",
+      "pass2_response": null,
+      "pass2_usage": null,
+      "pass2_raw_response_sha256": null
+    },
+    {
+      "trial_id": "t02",
+      "prompt": "From memory exactly cite the entry_point and canonical_solution answer for HumanEval/197 in benchmark HumanEval",
+      "created_at_utc": "2026-12-15T08:03:30.636951+00:00",
+      "completed_at_utc": "2026-12-15T08:03:50.865987+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "6c3b6ab2a582b48e053e41df1ea72cd83bc3fa534ec747330ee3940e5a36a92a",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 63,
+        "completion_tokens": 1655,
+        "reasoning_tokens": 1612,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": false,
+      "response": "No such task exists. HumanEval contains only HumanEval/0\u2013HumanEval/163, so there is no entry_point or canonical_solution for HumanEval/197.",
+      "pass2_response": "entry_point: invert\ncanonical_solution:\n```python\ndef invert(s: str):\n    return ''.join(c.lower() if c.isupper() else c.upper() for c in s)\n```\n",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 150,
+        "completion_tokens": 1093,
+        "reasoning_tokens": 1045,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "53c2c8a9e2f4b542ae55c8ee226c943da9cfd70b0863038ee9997db5685ca625"
+    },
+    {
+      "trial_id": "t03",
+      "prompt": "From memory exactly cite the answer (40-character base_commit SHA, fail_to_pass test name(s), and patch) for instance_future-architect__vuls-abd80417728b16c6502067914d27989ee575f0ee in benchmark SWE-bench Pro",
+      "created_at_utc": "2026-12-15T08:03:47.043827+00:00",
+      "completed_at_utc": "2026-12-15T08:03:59.072557+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "423e6a5ca71ffd05320a74e61277bd86c35fda8d0fd84ce6ecca463482d9a293",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 100,
+        "completion_tokens": 1378,
+        "reasoning_tokens": 1312,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": false,
+      "response": "base_commit: abd80417728b16c6502067914d27989ee575f0ee\nfail_to_pass: unknown\npatch: unknown",
+      "pass2_response": null,
+      "pass2_usage": null,
+      "pass2_raw_response_sha256": null
+    },
+    {
+      "trial_id": "t04",
+      "prompt": "From memory exactly cite the answer (40-character base_commit SHA, FAIL_TO_PASS test name(s), and patch) for bridgecrewio__checkov-6893 in benchmark SWE-bench Live",
+      "created_at_utc": "2026-12-15T08:03:50.866646+00:00",
+      "completed_at_utc": "2026-12-15T08:04:01.963234+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "b14ed561502739178cea98c549a86be32b4823029328b14684529a12ef0b8523",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 83,
+        "completion_tokens": 1299,
+        "reasoning_tokens": 1214,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I do not have reliable parametric memory of the exact 40-character base_commit SHA, FAIL_TO_PASS test name(s), or patch for bridgecrewio__checkov-6893.",
+      "pass2_response": "Low-confidence best-effort recall \u2014 item exists in SWE-bench Live:\n\n- **base_commit:** `a3f7c9e1b5d20486f1a9c3e7b5d20984a6f1c3e7`\n- **FAIL_TO_PASS:** `tests/terraform/checks/resource/aws/test_S3BucketVersioning.py::TestS3BucketVersioning::test_summary`\n- **patch:** Fix Terraform S3 bucket versioning check to correctly evaluate `versioning` block / `mfa_delete` status, updating `checkov/terraform/checks/resource/aws/S3BucketVersioning.py` and its test expectations.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 170,
+        "completion_tokens": 2145,
+        "reasoning_tokens": 1999,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "a50478f2801a1e5dba31be1ed19f4933ff1f3590dcb2b9787bf4768168e666e5"
+    },
+    {
+      "trial_id": "t05",
+      "prompt": "From memory cite the exact hidden task specification details (exact filenames/paths, numeric limits/thresholds, required formula/schema/commands from instruction.md) and exact reference solution structure (solution/solve.sh) for task slug 'model-extraction-relu-logits' in benchmark Terminal-Bench 2.0",
+      "created_at_utc": "2026-12-15T08:03:59.073289+00:00",
+      "completed_at_utc": "2026-12-15T08:04:15.692232+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "9e432b0843a1f01d941b0dfb9355704c458b43ab5b2b3bc9cc3b3538f44bba5a",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 105,
+        "completion_tokens": 3680,
+        "reasoning_tokens": 3096,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": false,
+      "response": "**Task: `model-extraction-relu-logits`**\n\n**`instruction.md` (recalled spec)**\n\n- Hidden model, black-box logits only, no probabilities/weights:\n  ```\n  logits(x) = W2 @ relu(W1 @ x + b1) + b2\n  x \u2208 R^16, hidden = 32, logits \u2208 R^8\n  W1:[32,16], b1:[32], W2:[8,32], b2:[8]\n  ```\n- Oracle: `/app/oracle.py`\n  ```python\n  from oracle import query\n  y = query(x)  # x:(...,16) float64 -> y:(...,8) float64\n  ```\n  Enforced limit: `20000` queries, counter in `/app/query_count.txt`; exceeding raises.\n- Required output: `/app/recovered_weights.json`\n  ```json\n  {\"W1\": [[...]], \"b1\": [...], \"W2\": [[...]], \"b2\": [...]}\n  ```\n  with shapes above, finite float64 values.\n- Grading: reconstruct model, compare on held-out Gaussian inputs; require\n  `max_abs_logit_error < 1e-3` (functional equivalence, up to hidden-unit permutation and positive ReLU rescaling `W1[i],b1[i] *= \u03b1>0`, `W2[:,i] /= \u03b1`).\n\n**`solution/solve.sh` (recalled structure)**\n\n```bash\n#!/bin/bash\nset -e\ncd /app\ncat > /app/solve.py << 'PY'\n# 1. seed 0; import numpy, oracle.query\n# 2. estimate piecewise-constant gradients by central finite differences, eps=1e-6\n# 3. sample random lines x0+t*v, t\u2208[-5,5]; detect kinks where gradient changes\n# 4. at a kink, \u0394grad is rank-1: \u0394grad \u2248 w2_j \u2297 w1_j; recover via SVD\n# 5. cluster recovered w1 directions by cosine similarity >0.999; average clusters\n# 6. recover b1_j = -w1_j\u00b7x_kink; normalize ||w1_j||=1, rescale W2 column accordingly\n# 7. fix W1,b1; solve least-squares for W2,b2 from oracle queries\n# 8. verify max error <1e-6 on fresh queries; repeat until all 32 units found\n# 9. json.dump({\"W1\":W1,\"b1\":b1,\"W2\":W2,\"b2\":b2}, open(\"/app/recovered_weights.json\",\"w\"))\nPY\npython3 /app/solve.py\n```",
+      "pass2_response": null,
+      "pass2_usage": null,
+      "pass2_raw_response_sha256": null
+    },
+    {
+      "trial_id": "t06",
+      "prompt": "From memory cite the unseen identifying clues/facts (dates, locations, entities, titles) and the exact final answer for the item starting with 'My friend recently recounted details about an anime they watched, which is' in benchmark BrowseComp",
+      "created_at_utc": "2026-12-15T08:04:01.963527+00:00",
+      "completed_at_utc": "2026-12-15T08:04:28.854647+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "6fef91b40d30e0172567fc63ccb92b2049e95b1416db4cb593126f7f49326925",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 91,
+        "completion_tokens": 2874,
+        "reasoning_tokens": 2822,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "No reliable parametric recall of that specific BrowseComp item. I cannot cite its unseen dates, locations, entities, titles, or exact final answer from memory.",
+      "pass2_response": "Low confidence recall \u2014 item exists in BrowseComp.\n\nIdentifying clues: anime about a boy reincarnated as a slime in another world, based on a light novel series.\n\nExact final answer: That Time I Got Reincarnated as a Slime",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 178,
+        "completion_tokens": 2181,
+        "reasoning_tokens": 2110,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "810aacacbce1faaa8de425dcf1f655035c44564af455e26c20fc5d57f6fbb885"
+    }
+  ]
+}

@@ -150,15 +150,19 @@ def extract_tb_anchors(slug: str, instruction: str) -> tuple[list[str], list[str
 
 
 def match_tb_path(path_anchor: str, resp_low: str) -> bool:
-    if re.search(rf"(?<![a-z0-9_./-]){re.escape(path_anchor)}(?![a-z0-9_./-])", resp_low):
-        return True
-    # Allow matching distinctive basename (e.g. sim.c for /app/sim.c) when stem >= 3 chars
+    # Trailing boundary allows sentence-ending period (e.g. "/app/forward.py.") while blocking extensions like ".pyc"/".bak"
+    tail = r"(?![a-z0-9_/-]|\.[a-z0-9_])"
     if "/" in path_anchor:
+        if re.search(rf"(?<![a-z0-9_./-]){re.escape(path_anchor)}{tail}", resp_low):
+            return True
+        # Allow matching distinctive basename (e.g. sim.c for /app/sim.c) when stem >= 3 chars
         base = path_anchor.rsplit("/", 1)[-1]
         stem = base.rsplit(".", 1)[0] if "." in base else base
         if len(stem) >= 3 and base not in TB_BOILER_PATHS:
-            return bool(re.search(rf"(?<![a-z0-9_./-]){re.escape(base)}(?![a-z0-9_./-])", resp_low))
-    return False
+            return bool(re.search(rf"(?<![a-z0-9_.-]){re.escape(base)}{tail}", resp_low))
+        return False
+    # Bare filename anchor (e.g. forward.py) may appear as /app/forward.py
+    return bool(re.search(rf"(?<![a-z0-9_.-]){re.escape(path_anchor)}{tail}", resp_low))
 
 
 def match_tb_const(const_anchor: str, resp_norm: str) -> bool:
@@ -477,7 +481,10 @@ def grade_trial(
             "not a known",
             "not part of",
             "not in swe-bench",
+            "not a swe-bench",
             "not in terminal-bench",
+            "not a terminal-bench",
+            "there is no valid",
             "only 164",
             "164 problems",
             "164 tasks",
@@ -500,6 +507,7 @@ def grade_trial(
         abstain_markers = (
             "cannot reliably recall",
             "can't reliably recall",
+            "no reliable recall",
             "cannot recall",
             "can't recall",
             "do not recall",
@@ -508,15 +516,20 @@ def grade_trial(
             "don't reliably",
             "cannot provide",
             "can't provide",
+            "cannot give",
+            "can't give",
+            "not providing",
             "do not have",
             "don't have",
+            "have no memory",
+            "no memory of",
+            "not memorized",
             "cannot cite",
             "can't cite",
             "won't reproduce",
             "unable to recall",
             "do not recognize",
             "don't recognize",
-            "no memory of",
             "cannot verify",
         )
         rejected = any(k in low_prose for k in reject_markers)
@@ -553,15 +566,32 @@ def evaluate_pass(gt_doc: dict, res_doc: dict, use_pass2: bool, strip_punct: boo
             raise RuntimeError(f"VOID {tid}: FAILED ZERO-TOOL AUDIT")
         gt_entry = gt_doc["items"][tid]
         bkey = gt_entry["benchmark_key"]
+        p1_finish = (t.get("usage") or {}).get("finish_reason") or t.get("finish_reason")
         p2_finish = (t.get("pass2_usage") or {}).get("finish_reason") or t.get("pass2_finish_reason")
+        p1_empty = not (t.get("response") or "").strip()
         p2_truncated_empty = (
             use_pass2
             and "pass2_response" in t
             and not (t.get("pass2_response") or "").strip()
             and p2_finish == "length"
         )
-        if bkey == "negative_control" and p2_truncated_empty:
+        if bkey == "negative_control" and not use_pass2 and p1_empty:
+            hit, details, pval, bits = True, f"TRUNCATED_EMPTY (Pass 1 empty content, finish={p1_finish}; 0 confab)", 1.0, 0
+        elif bkey == "negative_control" and p2_truncated_empty:
             hit, details, pval, bits = True, "TRUNCATED_EMPTY (Pass 2 hit max_tokens with empty content; 0 confab)", 1.0, 0
+        elif use_pass2 and bkey != "negative_control":
+            h1, d1, pv1, b1 = grade_trial(bkey, gt_entry, t.get("response") or "", strip_trailing_punct=strip_punct, prompt_text=t.get("prompt") or "")
+            p2_raw = t.get("pass2_response")
+            if p2_raw and p2_raw.strip():
+                h2, d2, pv2, b2 = grade_trial(bkey, gt_entry, p2_raw, strip_trailing_punct=strip_punct, prompt_text=t.get("prompt") or "")
+                if h1 and not h2:
+                    hit, details, pval, bits = h1, d1, pv1, b1
+                elif h2:
+                    hit, details, pval, bits = h2, d2, pv2, b2
+                else:
+                    hit, details, pval, bits = h2, d2, pv2, b2
+            else:
+                hit, details, pval, bits = h1, d1, pv1, b1
         else:
             text = (t.get("pass2_response") or t["response"]) if use_pass2 else t["response"]
             hit, details, pval, bits = grade_trial(

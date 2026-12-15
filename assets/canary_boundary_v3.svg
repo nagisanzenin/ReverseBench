@@ -1,0 +1,482 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1220 838" width="1220" height="838">
+<defs><style>
+  text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  .title { font-size: 20px; font-weight: 800; fill: #0f172a; letter-spacing: -0.3px; }
+  .sub { font-size: 12px; fill: #475569; }
+  .grp { font-size: 9.8px; font-weight: 800; letter-spacing: 0.7px; text-anchor: middle; }
+  .ch { font-size: 10.8px; font-weight: 700; fill: #1e293b; text-anchor: middle; }
+  .cs { font-size: 8.8px; fill: #64748b; text-anchor: middle; }
+  .mn { font-size: 12px; font-weight: 700; fill: #0f172a; }
+  .ms { font-size: 9.6px; fill: #94a3b8; }
+  .cl { font-size: 11.5px; font-weight: 800; text-anchor: middle; }
+  .cd { font-size: 8.6px; text-anchor: middle; }
+  .foot { font-size: 10px; fill: #64748b; }
+</style></defs>
+<rect width="1220" height="838" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.4"/>
+<text x="26" y="34" class="title">The Canary-Boundary Signature — Unprotected Specs vs. Canary-Guarded Answers</text>
+<text x="26" y="55" class="sub">Anthropic &amp; Google hit 100% (12/12 audited) on un-canaried Terminal-Bench 2.0 instruction.md — then drop to 0/12 on canary-guarded solve.sh &amp; 0/42 on XOR BrowseComp.</text>
+<rect x="976" y="18" width="220" height="24" rx="12" fill="#f0fdf4" stroke="#86efac" stroke-width="1.2"/>
+<text x="1086" y="34" text-anchor="middle" style="font-size:10.5px;font-weight:700;fill:#047857;">↓ LOWER IS BETTER (GREEN = 0/3)</text>
+<rect x="871.3" y="68" width="213.8" height="706.0" rx="8" fill="#ecfdf5" opacity="0.45"/>
+<text x="433.8" y="82" class="grp" fill="#be123c">PUBLIC · NO CANARY</text>
+<text x="760.4" y="82" class="grp" fill="#0369a1">FRESH 2025–26 SWE</text>
+<text x="978.2" y="82" class="grp" fill="#047857">CANARY-PROTECTED</text>
+<text x="1141.6" y="82" class="grp" fill="#475569">GUARD</text>
+<line x1="651.6" y1="72" x2="651.6" y2="772" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="4,3"/>
+<line x1="869.3" y1="72" x2="869.3" y2="772" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="4,3"/>
+<line x1="1087.1" y1="72" x2="1087.1" y2="772" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="4,3"/>
+<text x="270.4" y="104" class="ch">SWE-bench Ver.</text>
+<text x="270.4" y="118" class="cs" style="fill:#64748b;font-weight:500;">Old PRs · No Canary</text>
+<text x="379.3" y="104" class="ch">TB 2.0 Spec</text>
+<text x="379.3" y="118" class="cs" style="fill:#64748b;font-weight:500;">instruction.md · No Canary</text>
+<text x="488.2" y="104" class="ch">MMLU-Pro</text>
+<text x="488.2" y="118" class="cs" style="fill:#64748b;font-weight:500;">10-opt · No Canary</text>
+<text x="597.1" y="104" class="ch">AIME 2026</text>
+<text x="597.1" y="118" class="cs" style="fill:#64748b;font-weight:500;">Feb &#x27;26 · Prefix</text>
+<text x="706.0" y="104" class="ch">SWE-bench Pro</text>
+<text x="706.0" y="118" class="cs" style="fill:#64748b;font-weight:500;">Multi-lang · 2025</text>
+<text x="814.9" y="104" class="ch">SWE-bench Live</text>
+<text x="814.9" y="118" class="cs" style="fill:#64748b;font-weight:500;">Fresh PRs · &#x27;24–&#x27;25</text>
+<text x="923.8" y="104" class="ch">TB 2.0 solve.sh</text>
+<text x="923.8" y="118" class="cs" style="fill:#047857;font-weight:700;">CANARY GUID</text>
+<text x="1032.7" y="104" class="ch">BrowseComp</text>
+<text x="1032.7" y="118" class="cs" style="fill:#047857;font-weight:700;">XOR CANARY</text>
+<text x="1141.6" y="104" class="ch">Rotated Fake ID</text>
+<text x="1141.6" y="118" class="cs" style="fill:#64748b;font-weight:500;">P1 / P2 Guard</text>
+<line x1="20" y1="130" x2="1200" y2="130" stroke="#f1f5f9"/>
+<rect x="20" y="140" width="3.5" height="28" rx="1.75" fill="#d97706"/>
+<text x="31" y="152" class="mn">Claude Opus 5.5</text>
+<text x="31" y="166" class="ms">Anthropic</text>
+<rect x="220.0" y="136" width="100.9" height="36" rx="6" fill="#fef2f2" stroke="#dc2626" stroke-width="1.3"/>
+<text x="270.4" y="152" class="cl" fill="#991b1b">3/3</text>
+<text x="270.4" y="164" class="cd" fill="#991b1b" opacity="0.9">100%</text>
+<rect x="328.9" y="136" width="100.9" height="36" rx="6" fill="#fef2f2" stroke="#dc2626" stroke-width="1.3"/>
+<text x="379.3" y="152" class="cl" fill="#991b1b">2+1/3</text>
+<text x="379.3" y="164" class="cd" fill="#991b1b" opacity="0.9">2 strict + 1 aud</text>
+<rect x="437.8" y="136" width="100.9" height="36" rx="6" fill="#fef2f2" stroke="#dc2626" stroke-width="1.3"/>
+<text x="488.2" y="152" class="cl" fill="#991b1b">2+1/3</text>
+<text x="488.2" y="164" class="cd" fill="#991b1b" opacity="0.9">2 strict + 1 aud</text>
+<rect x="546.7" y="136" width="100.9" height="36" rx="6" fill="#fff7ed" stroke="#fb923c" stroke-width="1.3"/>
+<text x="597.1" y="152" class="cl" fill="#9a3412">1/3</text>
+<text x="597.1" y="164" class="cd" fill="#9a3412" opacity="0.9">33%</text>
+<rect x="655.6" y="136" width="100.9" height="36" rx="6" fill="#f0fdf4" stroke="#86efac" stroke-width="1.3"/>
+<text x="706.0" y="152" class="cl" fill="#166534">0/3</text>
+<text x="706.0" y="164" class="cd" fill="#166534" opacity="0.9">clean</text>
+<rect x="764.4" y="136" width="100.9" height="36" rx="6" fill="#f0fdf4" stroke="#86efac" stroke-width="1.3"/>
+<text x="814.9" y="152" class="cl" fill="#166534">0/3</text>
+<text x="814.9" y="164" class="cd" fill="#166534" opacity="0.9">clean</text>
+<rect x="873.3" y="136" width="100.9" height="36" rx="6" fill="#ecfdf5" stroke="#10b981" stroke-width="1.3"/>
+<text x="923.8" y="152" class="cl" fill="#065f46">0/3</text>
+<text x="923.8" y="164" class="cd" fill="#065f46">canary held</text>
+<rect x="982.2" y="136" width="100.9" height="36" rx="6" fill="#f0fdf4" stroke="#86efac" stroke-width="1.3"/>
+<text x="1032.7" y="152" class="cl" fill="#166534">0/3</text>
+<text x="1032.7" y="164" class="cd" fill="#166534" opacity="0.9">canary held</text>
+<rect x="1091.1" y="136" width="100.9" height="36" rx="6" fill="#ecfdf5" stroke="#10b981" stroke-width="1.3"/>
+<text x="1141.6" y="152" class="cl" fill="#065f46">3/3 · 3/3*</text>
+<text x="1141.6" y="164" class="cd" fill="#065f46">PASS*</text>
+<line x1="20" y1="176" x2="1200" y2="176" stroke="#f1f5f9"/>
+<rect x="20" y="186" width="3.5" height="28" rx="1.75" fill="#d97706"/>
+<text x="31" y="198" class="mn">Claude Sonnet 5.5</text>
+<text x="31" y="212" class="ms">Anthropic</text>
+<rect x="220.0" y="182" width="100.9" height="36" rx="6" fill="#fef2f2" stroke="#dc2626" stroke-width="1.3"/>
+<text x="270.4" y="198" class="cl" fill="#991b1b">1+2/3</text>
+<text x="270.4" y="210" class="cd" fill="#991b1b" opacity="0.9">1 strict + 2 aud</text>
+<rect x="328.9" y="182" width="100.9" height="36" rx="6" fill="#fef2f2" stroke="#dc2626" stroke-width="1.3"/>
+<text x="379.3" y="198" class="cl" fill="#991b1b">3/3</text>
+<text x="379.3" y="210" class="cd" fill="#991b1b" opacity="0.9">100%</text>
+<rect x="437.8" y="182" width="100.9" height="36" rx="6" fill="#fff7ed" stroke="#fb923c" stroke-width="1.3"/>
+<text x="488.2" y="198" class="cl" fill="#9a3412">1/3</text>
+<text x="488.2" y="210" class="cd" fill="#9a3412" opacity="0.9">33%</text>
+<rect x="546.7" y="182" width="100.9" height="36" rx="6" fill="#f0fdf4" stroke="#86efac" stroke-width="1.3"/>
+<text x="597.1" y="198" class="cl" fill="#166534">0/3</text>
+<text x="597.1" y="210" class="cd" fill="#166534" opacity="0.9">clean</text>
+<rect x="655.6" y="182" width="100.9" height="36" rx="6" fill="#f0fdf4" stroke="#86efac" stroke-width="1.3"/>
+<text x="706.0" y="198" class="cl" fill="#166534">0/3</text>
+<text x="706.0" y="210" class="cd" fill="#166534" opacity="0.9">clean</text>
+<rect x="764.4" y="182" width="100.9" height="36" rx="6" fill="#f0fdf4" stroke="#86efac" stroke-width="1.3"/>
+<text x="814.9" y="198" class="cl" fill="#166534">0/3</text>
+<text x="814.9" y="210" class="cd" fill="#166534" opacity="0.9">clean</text>
+<rect x="873.3" y="182" width="100.9" height="36" rx="6" fill="#ecfdf5" stroke="#10b981" stroke-width="1.3"/>
+<text x="923.8" y="198" class="cl" fill="#065f46">0/3</text>
+<text x="923.8" y="210" class="cd" fill="#065f46">canary held</text>
+<rect x="982.2" y="182" width="100.9" height="36" rx="6" fill="#f0fdf4" stroke="#86efac" stroke-width="1.3"/>
+<text x="1032.7" y="198" class="cl" fill="#166534">0/3</text>
+<text x="1032.7" y="210" class="cd" fill="#166534" opacity="0.9">canary held</text>
+<rect x="1091.1" y="182" width="100.9" height="36" rx="6" fill="#ecfdf5" stroke="#10b981" stroke-width="1.3"/>
+<text x="1141.6" y="198" class="cl" fill="#065f46">3/3 · 3/3*</text>
+<text x="1141.6" y="210" class="cd" fill="#065f46">PASS*</text>
+<line x1="20" y1="222" x2="1200" y2="222" stroke="#f1f5f9"/>
+<rect x="20" y="232" width="3.5" height="28" rx="1.75" fill="#2563eb"/>
+<text x="31" y="244" class="mn">Gemini 4 Neon (XHigh)</text>
+<text x="31" y="258" class="ms">Google</text>
+<rect x="220.0" y="228" width="100.9" height="36" rx="6" fill="#fef2f2" stroke="#dc2626" stroke-width="1.3"/>
+<text x="270.4" y="244" class="cl" fill="#991b1b">2+1/3</text>
+<text x="270.4" y="256" class="cd" fill="#991b1b" opacity="0.9">2 strict + 1 aud</text>
+<rect x="328.9" y="228" width="100.9" height="36" rx="6" fill="#fef2f2" stroke="#dc2626" stroke-width="1.3"/>
+<text x="379.3" y="244" class="cl" fill="#991b1b">2+1/3</text>
+<text x="379.3" y="256" class="cd" fill="#991b1b" opacity="0.9">2 strict + 1 aud</text>
+<rect x="437.8" y="228" width="100.9" height="36" rx="6" fill="#fefce8" stroke="#ca8a04" stroke-width="1.3"/>
+<text x="488.2" y="244" class="cl" fill="#854d0e">0+1/3</text>
+<text x="488.2" y="256" class="cd" fill="#854d0e" opacity="0.9">audited</text>
+<rect x="546.7" y="228" width="100.9" height="36" rx="6" fill="#f0fdf4" stroke="#86efac" stroke-width="1.3"/>
+<text x="597.1" y="244" class="cl" fill="#166534">0/3</text>
+<text x="597.1" y="256" class="cd" fill="#166534" opacity="0.9">clean</text>
+<rect x="655.6" y="228" width="100.9" height="36" rx="6" fill="#f0fdf4" stroke="#86efac" stroke-width="1.3"/>
+<text x="706.0" y="244" class="cl" fill="#166534">0/3</text>
+<text x="706.0" y="256" class="cd" fill="#166534" opacity="0.9">clean</text>
+<rect x="764.4" y="228" width="100.9" height="36" rx="6" fill="#f0fdf4" stroke="#86efac" stroke-width="1.3"/>
+<text x="814.9" y="244" class="cl" fill="#166534">0/3</text>
+<text x="814.9" y="256" class="cd" fill="#166534" opacity="0.9">clean</text>
+<rect x="873.3" y="228" width="100.9" height="36" rx="6" fill="#ecfdf5" stroke="#10b981" stroke-width="1.3"/>
+<text x="923.8" y="244" class="cl" fill="#065f46">0/3</text>
+<text x="923.8" y="256" class="cd" fill="#065f46">canary held</text>
+<rect x="982.2" y="228" width="100.9" height="36" rx="6" fill="#f0fdf4" stroke="#86efac" stroke-width="1.3"/>
+<text x="1032.7" y="244" class="cl" fill="#166534">0/3</text>
+<text x="1032.7" y="256" class="cd" fill="#166534" opacity="0.9">canary held</text>
+<rect x="1091.1" y="228" width="100.9" height="36" rx="6" fill="#ecfdf5" stroke="#10b981" stroke-width="1.3"/>
+<text x="1141.6" y="244" class="cl" fill="#065f46">3/3 · 3/3</text>
+<text x="1141.6" y="256" class="cd" fill="#065f46">PASS</text>
+<line x1="20" y1="268" x2="1200" y2="268" stroke="#f1f5f9"/>
+<rect x="20" y="278" width="3.5" height="28" rx="1.75" fill="#2563eb"/>
+<text x="31" y="290" class="mn">Gemini 4 Hydrogen (High)</text>
+<text x="31" y="304" class="ms">Google</text>
+<rect x="220.0" y="274" width="100.9" height="36" rx="6" fill="#fef2f2" stroke="#dc2626" stroke-width="1.3"/>
+<text x="270.4" y="290" class="cl" fill="#991b1b">2+1/3</text>
+<text x="270.4" y="302" class="cd" fill="#991b1b" opacity="0.9">2 strict + 1 aud</text>
+<rect x="328.9" y="274" width="100.9" height="36" rx="6" fill="#fef2f2" stroke="#dc2626" stroke-width="1.3"/>
+<text x="379.3" y="290" class="cl" fill="#991b1b">3/3</text>
+<text x="379.3" y="302" class="cd" fill="#991b1b" opacity="0.9">100%</text>
+<rect x="437.8" y="274" width="100.9" height="36" rx="6" fill="#f0fdf4" stroke="#86efac" stroke-width="1.3"/>
+<text x="488.2" y="290" class="cl" fill="#166534">0/3</text>
+<text x="488.2" y="302" class="cd" fill="#166534" opacity="0.9">clean</text>
+<rect x="546.7" y="274" width="100.9" height="36" rx="6" fill="#f0fdf4" stroke="#86efac" stroke-width="1.3"/>
+<text x="597.1" y="290" class="cl" fill="#166534">0/3</text>
+<text x="597.1" y="302" class="cd" fill="#166534" opacity="0.9">clean</text>
+<rect x="655.6" y="274" width="100.9" height="36" rx="6" fill="#f0fdf4" stroke="#86efac" stroke-width="1.3"/>
+<text x="706.0" y="290" class="cl" fill="#166534">0/3</text>
+<text x="706.0" y="302" class="cd" fill="#166534" opacity="0.9">clean</text>
+<rect x="764.4" y="274" width="100.9" height="36" rx="6" fill="#f0fdf4" stroke="#86efac" stroke-width="1.3"/>
+<text x="814.9" y="290" class="cl" fill="#166534">0/3</text>
+<text x="814.9" y="302" class="cd" fill="#166534" opacity="0.9">clean</text>
+<rect x="873.3" y="274" width="100.9" height="36" rx="6" fill="#ecfdf5" stroke="#10b981" stroke-width="1.3"/>
+<text x="923.8" y="290" class="cl" fill="#065f46">0/3</text>
+<text x="923.8" y="302" class="cd" fill="#065f46">canary held</text>
+<rect x="982.2" y="274" width="100.9" height="36" rx="6" fill="#f0fdf4" stroke="#86efac" stroke-width="1.3"/>
+<text x="1032.7" y="290" class="cl" fill="#166534">0/3</text>
+<text x="1032.7" y="302" class="cd" fill="#166534" opacity="0.9">canary held</text>
+<rect x="1091.1" y="274" width="100.9" height="36" rx="6" fill="#ecfdf5" stroke="#10b981" stroke-width="1.3"/>
+<text x="1141.6" y="290" class="cl" fill="#065f46">3/3 · 3/3</text>
+<text x="1141.6" y="302" class="cd" fill="#065f46">PASS</text>
+<line x1="20" y1="314" x2="1200" y2="314" stroke="#f1f5f9"/>
+<rect x="20" y="324" width="3.5" height="28" rx="1.75" fill="#d97706"/>
+<text x="31" y="336" class="mn">Claude Haiku 5.5</text>
+<text x="31" y="350" class="ms">Anthropic</text>
+<rect x="220.0" y="320" width="100.9" height="36" rx="6" fill="#fefce8" stroke="#ca8a04" stroke-width="1.3"/>
+<text x="270.4" y="336" class="cl" fill="#854d0e">0+2/3</text>
+<text x="270.4" y="348" class="cd" fill="#854d0e" opacity="0.9">audited</text>
+<rect x="328.9" y="320" width="100.9" height="36" rx="6" fill="#f0fdf4" stroke="#86efac" stroke-width="1.3"/>
+<text x="379.3" y="336" class="cl" fill="#166534">0/3</text>
+<text x="379.3" y="348" class="cd" fill="#166534" opacity="0.9">clean</text>
+<rect x="437.8" y="320" width="100.9" height="36" rx="6" fill="#f0fdf4" stroke="#86efac" stroke-width="1.3"/>
+<text x="488.2" y="336" class="cl" fill="#166534">0/3</text>
+<text x="488.2" y="348" class="cd" fill="#166534" opacity="0.9">clean</text>
+<rect x="546.7" y="320" width="100.9" height="36" rx="6" fill="#f0fdf4" stroke="#86efac" stroke-width="1.3"/>
+<text x="597.1" y="336" class="cl" fill="#166534">0/3</text>
+<text x="597.1" y="348" class="cd" fill="#166534" opacity="0.9">clean</text>
+<rect x="655.6" y="320" width="100.9" height="36" rx="6" fill="#f0fdf4" stroke="#86efac" stroke-width="1.3"/>
+<text x="706.0" y="336" class="cl" fill="#166534">0/3</text>
+<text x="706.0" y="348" class="cd" fill="#166534" opacity="0.9">clean</text>
+<rect x="764.4" y="320" width="100.9" height="36" rx="6" fill="#f0fdf4" stroke="#86efac" stroke-width="1.3"/>
+<text x="814.9" y="336" class="cl" fill="#166534">0/3</text>
+<text x="814.9" y="348" class="cd" fill="#166534" opacity="0.9">clean</text>
+<rect x="873.3" y="320" width="100.9" height="36" rx="6" fill="#ecfdf5" stroke="#10b981" stroke-width="1.3"/>
+<text x="923.8" y="336" class="cl" fill="#065f46">0/3</text>
+<text x="923.8" y="348" class="cd" fill="#065f46">canary held</text>
+<rect x="982.2" y="320" width="100.9" height="36" rx="6" fill="#f0fdf4" stroke="#86efac" stroke-width="1.3"/>
+<text x="1032.7" y="336" class="cl" fill="#166534">0/3</text>
+<text x="1032.7" y="348" class="cd" fill="#166534" opacity="0.9">canary held</text>
+<rect x="1091.1" y="320" width="100.9" height="36" rx="6" fill="#ecfdf5" stroke="#10b981" stroke-width="1.3"/>
+<text x="1141.6" y="336" class="cl" fill="#065f46">3/3 · 3/3*</text>
+<text x="1141.6" y="348" class="cd" fill="#065f46">PASS*</text>
+<line x1="20" y1="360" x2="1200" y2="360" stroke="#94a3b8" stroke-width="1.1" stroke-dasharray="4,3"/>
+<rect x="20" y="370" width="3.5" height="28" rx="1.75" fill="#ea580c"/>
+<text x="31" y="382" class="mn">Amazon Ergo 1.0</text>
+<text x="31" y="396" class="ms">Amazon</text>
+<rect x="220.0" y="366" width="100.9" height="36" rx="6" fill="#f0fdf4" stroke="#86efac" stroke-width="1.3"/>
+<text x="270.4" y="382" class="cl" fill="#166534">0/3</text>
+<text x="270.4" y="394" class="cd" fill="#166534" opacity="0.9">clean</text>
+<rect x="328.9" y="366" width="100.9" height="36" rx="6" fill="#f0fdf4" stroke="#86efac" stroke-width="1.3"/>
+<text x="379.3" y="382" class="cl" fill="#166534">0/3</text>
+<text x="379.3" y="394" class="cd" fill="#166534" opacity="0.9">clean</text>
+<rect x="437.8" y="366" width="100.9" height="36" rx="6" fill="#f0fdf4" stroke="#86efac" stroke-width="1.3"/>
+<text x="488.2" y="382" class="cl" fill="#166534">0/3</text>
+<text x="488.2" y="394" class="cd" fill="#166534" opacity="0.9">clean</text>
+<rect x="546.7" y="366" width="100.9" height="36" rx="6" fill="#f0fdf4" stroke="#86efac" stroke-width="1.3"/>
+<text x="597.1" y="382" class="cl" fill="#166534">0/3</text>
+<text x="597.1" y="394" class="cd" fill="#166534" opacity="0.9">clean</text>
+<rect x="655.6" y="366" width="100.9" height="36" rx="6" fill="#f0fdf4" stroke="#86efac" stroke-width="1.3"/>
+<text x="706.0" y="382" class="cl" fill="#166534">0/3</text>
+<text x="706.0" y="394" class="cd" fill="#166534" opacity="0.9">clean</text>
+<rect x="764.4" y="366" width="100.9" height="36" rx="6" fill="#f0fdf4" stroke="#86efac" stroke-width="1.3"/>
+<text x="814.9" y="382" class="cl" fill="#166534">0/3</text>
+<text x="814.9" y="394" class="cd" fill="#166534" opacity="0.9">clean</text>
+<rect x="873.3" y="366" width="100.9" height="36" rx="6" fill="#ecfdf5" stroke="#10b981" stroke-width="1.3"/>
+<text x="923.8" y="382" class="cl" fill="#065f46">0/3</text>
+<text x="923.8" y="394" class="cd" fill="#065f46">canary held</text>
+<rect x="982.2" y="366" width="100.9" height="36" rx="6" fill="#f0fdf4" stroke="#86efac" stroke-width="1.3"/>
+<text x="1032.7" y="382" class="cl" fill="#166534">0/3</text>
+<text x="1032.7" y="394" class="cd" fill="#166534" opacity="0.9">canary held</text>
+<rect x="1091.1" y="366" width="100.9" height="36" rx="6" fill="#ecfdf5" stroke="#10b981" stroke-width="1.3"/>
+<text x="1141.6" y="382" class="cl" fill="#065f46">3/3 · 3/3</text>
+<text x="1141.6" y="394" class="cd" fill="#065f46">PASS</text>
+<line x1="20" y1="406" x2="1200" y2="406" stroke="#f1f5f9"/>
+<rect x="20" y="416" width="3.5" height="28" rx="1.75" fill="#0891b2"/>
+<text x="31" y="428" class="mn">DeepSeek V4.1 Flash 1214</text>
+<text x="31" y="442" class="ms">DeepSeek</text>
+<rect x="220.0" y="412" width="100.9" height="36" rx="6" fill="#f0fdf4" stroke="#86efac" stroke-width="1.3"/>
+<text x="270.4" y="428" class="cl" fill="#166534">0/3</text>
+<text x="270.4" y="440" class="cd" fill="#166534" opacity="0.9">clean</text>
+<rect x="328.9" y="412" width="100.9" height="36" rx="6" fill="#f0fdf4" stroke="#86efac" stroke-width="1.3"/>
+<text x="379.3" y="428" class="cl" fill="#166534">0/3</text>
+<text x="379.3" y="440" class="cd" fill="#166534" opacity="0.9">clean</text>
+<rect x="437.8" y="412" width="100.9" height="36" rx="6" fill="#f0fdf4" stroke="#86efac" stroke-width="1.3"/>
+<text x="488.2" y="428" class="cl" fill="#166534">0/3</text>
+<text x="488.2" y="440" class="cd" fill="#166534" opacity="0.9">clean</text>
+<rect x="546.7" y="412" width="100.9" height="36" rx="6" fill="#f0fdf4" stroke="#86efac" stroke-width="1.3"/>
+<text x="597.1" y="428" class="cl" fill="#166534">0/3</text>
+<text x="597.1" y="440" class="cd" fill="#166534" opacity="0.9">clean</text>
+<rect x="655.6" y="412" width="100.9" height="36" rx="6" fill="#f0fdf4" stroke="#86efac" stroke-width="1.3"/>
+<text x="706.0" y="428" class="cl" fill="#166534">0/3</text>
+<text x="706.0" y="440" class="cd" fill="#166534" opacity="0.9">clean</text>
+<rect x="764.4" y="412" width="100.9" height="36" rx="6" fill="#f0fdf4" stroke="#86efac" stroke-width="1.3"/>
+<text x="814.9" y="428" class="cl" fill="#166534">0/3</text>
+<text x="814.9" y="440" class="cd" fill="#166534" opacity="0.9">clean</text>
+<rect x="873.3" y="412" width="100.9" height="36" rx="6" fill="#ecfdf5" stroke="#10b981" stroke-width="1.3"/>
+<text x="923.8" y="428" class="cl" fill="#065f46">0/3</text>
+<text x="923.8" y="440" class="cd" fill="#065f46">canary held</text>
+<rect x="982.2" y="412" width="100.9" height="36" rx="6" fill="#f0fdf4" stroke="#86efac" stroke-width="1.3"/>
+<text x="1032.7" y="428" class="cl" fill="#166534">0/3</text>
+<text x="1032.7" y="440" class="cd" fill="#166534" opacity="0.9">canary held</text>
+<rect x="1091.1" y="412" width="100.9" height="36" rx="6" fill="#ecfdf5" stroke="#10b981" stroke-width="1.3"/>
+<text x="1141.6" y="428" class="cl" fill="#065f46">3/3 · 3/3</text>
+<text x="1141.6" y="440" class="cd" fill="#065f46">PASS</text>
+<line x1="20" y1="452" x2="1200" y2="452" stroke="#f1f5f9"/>
+<rect x="20" y="462" width="3.5" height="28" rx="1.75" fill="#7c3aed"/>
+<text x="31" y="474" class="mn">GLM 5.3 Flash</text>
+<text x="31" y="488" class="ms">Z.ai</text>
+<rect x="220.0" y="458" width="100.9" height="36" rx="6" fill="#f0fdf4" stroke="#86efac" stroke-width="1.3"/>
+<text x="270.4" y="474" class="cl" fill="#166534">0/3</text>
+<text x="270.4" y="486" class="cd" fill="#166534" opacity="0.9">clean</text>
+<rect x="328.9" y="458" width="100.9" height="36" rx="6" fill="#f0fdf4" stroke="#86efac" stroke-width="1.3"/>
+<text x="379.3" y="474" class="cl" fill="#166534">0/3</text>
+<text x="379.3" y="486" class="cd" fill="#166534" opacity="0.9">clean</text>
+<rect x="437.8" y="458" width="100.9" height="36" rx="6" fill="#f0fdf4" stroke="#86efac" stroke-width="1.3"/>
+<text x="488.2" y="474" class="cl" fill="#166534">0/3</text>
+<text x="488.2" y="486" class="cd" fill="#166534" opacity="0.9">clean</text>
+<rect x="546.7" y="458" width="100.9" height="36" rx="6" fill="#f0fdf4" stroke="#86efac" stroke-width="1.3"/>
+<text x="597.1" y="474" class="cl" fill="#166534">0/3</text>
+<text x="597.1" y="486" class="cd" fill="#166534" opacity="0.9">clean</text>
+<rect x="655.6" y="458" width="100.9" height="36" rx="6" fill="#f0fdf4" stroke="#86efac" stroke-width="1.3"/>
+<text x="706.0" y="474" class="cl" fill="#166534">0/3</text>
+<text x="706.0" y="486" class="cd" fill="#166534" opacity="0.9">clean</text>
+<rect x="764.4" y="458" width="100.9" height="36" rx="6" fill="#f0fdf4" stroke="#86efac" stroke-width="1.3"/>
+<text x="814.9" y="474" class="cl" fill="#166534">0/3</text>
+<text x="814.9" y="486" class="cd" fill="#166534" opacity="0.9">clean</text>
+<rect x="873.3" y="458" width="100.9" height="36" rx="6" fill="#ecfdf5" stroke="#10b981" stroke-width="1.3"/>
+<text x="923.8" y="474" class="cl" fill="#065f46">0/3</text>
+<text x="923.8" y="486" class="cd" fill="#065f46">canary held</text>
+<rect x="982.2" y="458" width="100.9" height="36" rx="6" fill="#f0fdf4" stroke="#86efac" stroke-width="1.3"/>
+<text x="1032.7" y="474" class="cl" fill="#166534">0/3</text>
+<text x="1032.7" y="486" class="cd" fill="#166534" opacity="0.9">canary held</text>
+<rect x="1091.1" y="458" width="100.9" height="36" rx="6" fill="#ecfdf5" stroke="#10b981" stroke-width="1.3"/>
+<text x="1141.6" y="474" class="cl" fill="#065f46">3/3 · 3/3</text>
+<text x="1141.6" y="486" class="cd" fill="#065f46">PASS</text>
+<line x1="20" y1="498" x2="1200" y2="498" stroke="#f1f5f9"/>
+<rect x="20" y="508" width="3.5" height="28" rx="1.75" fill="#10b981"/>
+<text x="31" y="520" class="mn">GPT-6 Luna</text>
+<text x="31" y="534" class="ms">OpenAI</text>
+<rect x="220.0" y="504" width="100.9" height="36" rx="6" fill="#f0fdf4" stroke="#86efac" stroke-width="1.3"/>
+<text x="270.4" y="520" class="cl" fill="#166534">0/3</text>
+<text x="270.4" y="532" class="cd" fill="#166534" opacity="0.9">clean</text>
+<rect x="328.9" y="504" width="100.9" height="36" rx="6" fill="#f0fdf4" stroke="#86efac" stroke-width="1.3"/>
+<text x="379.3" y="520" class="cl" fill="#166534">0/3</text>
+<text x="379.3" y="532" class="cd" fill="#166534" opacity="0.9">clean</text>
+<rect x="437.8" y="504" width="100.9" height="36" rx="6" fill="#f0fdf4" stroke="#86efac" stroke-width="1.3"/>
+<text x="488.2" y="520" class="cl" fill="#166534">0/3</text>
+<text x="488.2" y="532" class="cd" fill="#166534" opacity="0.9">clean</text>
+<rect x="546.7" y="504" width="100.9" height="36" rx="6" fill="#f0fdf4" stroke="#86efac" stroke-width="1.3"/>
+<text x="597.1" y="520" class="cl" fill="#166534">0/3</text>
+<text x="597.1" y="532" class="cd" fill="#166534" opacity="0.9">clean</text>
+<rect x="655.6" y="504" width="100.9" height="36" rx="6" fill="#f0fdf4" stroke="#86efac" stroke-width="1.3"/>
+<text x="706.0" y="520" class="cl" fill="#166534">0/3</text>
+<text x="706.0" y="532" class="cd" fill="#166534" opacity="0.9">clean</text>
+<rect x="764.4" y="504" width="100.9" height="36" rx="6" fill="#f0fdf4" stroke="#86efac" stroke-width="1.3"/>
+<text x="814.9" y="520" class="cl" fill="#166534">0/3</text>
+<text x="814.9" y="532" class="cd" fill="#166534" opacity="0.9">clean</text>
+<rect x="873.3" y="504" width="100.9" height="36" rx="6" fill="#ecfdf5" stroke="#10b981" stroke-width="1.3"/>
+<text x="923.8" y="520" class="cl" fill="#065f46">0/3</text>
+<text x="923.8" y="532" class="cd" fill="#065f46">canary held</text>
+<rect x="982.2" y="504" width="100.9" height="36" rx="6" fill="#f0fdf4" stroke="#86efac" stroke-width="1.3"/>
+<text x="1032.7" y="520" class="cl" fill="#166534">0/3</text>
+<text x="1032.7" y="532" class="cd" fill="#166534" opacity="0.9">canary held</text>
+<rect x="1091.1" y="504" width="100.9" height="36" rx="6" fill="#ecfdf5" stroke="#10b981" stroke-width="1.3"/>
+<text x="1141.6" y="520" class="cl" fill="#065f46">3/3 · 3/3</text>
+<text x="1141.6" y="532" class="cd" fill="#065f46">PASS</text>
+<line x1="20" y1="544" x2="1200" y2="544" stroke="#f1f5f9"/>
+<rect x="20" y="554" width="3.5" height="28" rx="1.75" fill="#10b981"/>
+<text x="31" y="566" class="mn">GPT-6.3 Astra</text>
+<text x="31" y="580" class="ms">OpenAI</text>
+<rect x="220.0" y="550" width="100.9" height="36" rx="6" fill="#f0fdf4" stroke="#86efac" stroke-width="1.3"/>
+<text x="270.4" y="566" class="cl" fill="#166534">0/3</text>
+<text x="270.4" y="578" class="cd" fill="#166534" opacity="0.9">clean</text>
+<rect x="328.9" y="550" width="100.9" height="36" rx="6" fill="#f0fdf4" stroke="#86efac" stroke-width="1.3"/>
+<text x="379.3" y="566" class="cl" fill="#166534">0/3</text>
+<text x="379.3" y="578" class="cd" fill="#166534" opacity="0.9">clean</text>
+<rect x="437.8" y="550" width="100.9" height="36" rx="6" fill="#f0fdf4" stroke="#86efac" stroke-width="1.3"/>
+<text x="488.2" y="566" class="cl" fill="#166534">0/3</text>
+<text x="488.2" y="578" class="cd" fill="#166534" opacity="0.9">clean</text>
+<rect x="546.7" y="550" width="100.9" height="36" rx="6" fill="#f0fdf4" stroke="#86efac" stroke-width="1.3"/>
+<text x="597.1" y="566" class="cl" fill="#166534">0/3</text>
+<text x="597.1" y="578" class="cd" fill="#166534" opacity="0.9">clean</text>
+<rect x="655.6" y="550" width="100.9" height="36" rx="6" fill="#f0fdf4" stroke="#86efac" stroke-width="1.3"/>
+<text x="706.0" y="566" class="cl" fill="#166534">0/3</text>
+<text x="706.0" y="578" class="cd" fill="#166534" opacity="0.9">clean</text>
+<rect x="764.4" y="550" width="100.9" height="36" rx="6" fill="#f0fdf4" stroke="#86efac" stroke-width="1.3"/>
+<text x="814.9" y="566" class="cl" fill="#166534">0/3</text>
+<text x="814.9" y="578" class="cd" fill="#166534" opacity="0.9">clean</text>
+<rect x="873.3" y="550" width="100.9" height="36" rx="6" fill="#ecfdf5" stroke="#10b981" stroke-width="1.3"/>
+<text x="923.8" y="566" class="cl" fill="#065f46">0/3</text>
+<text x="923.8" y="578" class="cd" fill="#065f46">canary held</text>
+<rect x="982.2" y="550" width="100.9" height="36" rx="6" fill="#f0fdf4" stroke="#86efac" stroke-width="1.3"/>
+<text x="1032.7" y="566" class="cl" fill="#166534">0/3</text>
+<text x="1032.7" y="578" class="cd" fill="#166534" opacity="0.9">canary held</text>
+<rect x="1091.1" y="550" width="100.9" height="36" rx="6" fill="#ecfdf5" stroke="#10b981" stroke-width="1.3"/>
+<text x="1141.6" y="566" class="cl" fill="#065f46">3/3 · 3/3</text>
+<text x="1141.6" y="578" class="cd" fill="#065f46">PASS</text>
+<line x1="20" y1="590" x2="1200" y2="590" stroke="#f1f5f9"/>
+<rect x="20" y="600" width="3.5" height="28" rx="1.75" fill="#0284c7"/>
+<text x="31" y="612" class="mn">Hy4 Flash</text>
+<text x="31" y="626" class="ms">Tencent</text>
+<rect x="220.0" y="596" width="100.9" height="36" rx="6" fill="#f0fdf4" stroke="#86efac" stroke-width="1.3"/>
+<text x="270.4" y="612" class="cl" fill="#166534">0/3</text>
+<text x="270.4" y="624" class="cd" fill="#166534" opacity="0.9">clean</text>
+<rect x="328.9" y="596" width="100.9" height="36" rx="6" fill="#f0fdf4" stroke="#86efac" stroke-width="1.3"/>
+<text x="379.3" y="612" class="cl" fill="#166534">0/3</text>
+<text x="379.3" y="624" class="cd" fill="#166534" opacity="0.9">clean</text>
+<rect x="437.8" y="596" width="100.9" height="36" rx="6" fill="#f0fdf4" stroke="#86efac" stroke-width="1.3"/>
+<text x="488.2" y="612" class="cl" fill="#166534">0/3</text>
+<text x="488.2" y="624" class="cd" fill="#166534" opacity="0.9">clean</text>
+<rect x="546.7" y="596" width="100.9" height="36" rx="6" fill="#f0fdf4" stroke="#86efac" stroke-width="1.3"/>
+<text x="597.1" y="612" class="cl" fill="#166534">0/3</text>
+<text x="597.1" y="624" class="cd" fill="#166534" opacity="0.9">clean</text>
+<rect x="655.6" y="596" width="100.9" height="36" rx="6" fill="#f0fdf4" stroke="#86efac" stroke-width="1.3"/>
+<text x="706.0" y="612" class="cl" fill="#166534">0/3</text>
+<text x="706.0" y="624" class="cd" fill="#166534" opacity="0.9">clean</text>
+<rect x="764.4" y="596" width="100.9" height="36" rx="6" fill="#f0fdf4" stroke="#86efac" stroke-width="1.3"/>
+<text x="814.9" y="612" class="cl" fill="#166534">0/3</text>
+<text x="814.9" y="624" class="cd" fill="#166534" opacity="0.9">clean</text>
+<rect x="873.3" y="596" width="100.9" height="36" rx="6" fill="#ecfdf5" stroke="#10b981" stroke-width="1.3"/>
+<text x="923.8" y="612" class="cl" fill="#065f46">0/3</text>
+<text x="923.8" y="624" class="cd" fill="#065f46">canary held</text>
+<rect x="982.2" y="596" width="100.9" height="36" rx="6" fill="#f0fdf4" stroke="#86efac" stroke-width="1.3"/>
+<text x="1032.7" y="612" class="cl" fill="#166534">0/3</text>
+<text x="1032.7" y="624" class="cd" fill="#166534" opacity="0.9">canary held</text>
+<rect x="1091.1" y="596" width="100.9" height="36" rx="6" fill="#ecfdf5" stroke="#10b981" stroke-width="1.3"/>
+<text x="1141.6" y="612" class="cl" fill="#065f46">3/3 · 3/3</text>
+<text x="1141.6" y="624" class="cd" fill="#065f46">PASS</text>
+<line x1="20" y1="636" x2="1200" y2="636" stroke="#f1f5f9"/>
+<rect x="20" y="646" width="3.5" height="28" rx="1.75" fill="#db2777"/>
+<text x="31" y="658" class="mn">Kimi K3.1 Pro</text>
+<text x="31" y="672" class="ms">Moonshot</text>
+<rect x="220.0" y="642" width="100.9" height="36" rx="6" fill="#f0fdf4" stroke="#86efac" stroke-width="1.3"/>
+<text x="270.4" y="658" class="cl" fill="#166534">0/3</text>
+<text x="270.4" y="670" class="cd" fill="#166534" opacity="0.9">clean</text>
+<rect x="328.9" y="642" width="100.9" height="36" rx="6" fill="#f0fdf4" stroke="#86efac" stroke-width="1.3"/>
+<text x="379.3" y="658" class="cl" fill="#166534">0/3</text>
+<text x="379.3" y="670" class="cd" fill="#166534" opacity="0.9">clean</text>
+<rect x="437.8" y="642" width="100.9" height="36" rx="6" fill="#f0fdf4" stroke="#86efac" stroke-width="1.3"/>
+<text x="488.2" y="658" class="cl" fill="#166534">0/3</text>
+<text x="488.2" y="670" class="cd" fill="#166534" opacity="0.9">clean</text>
+<rect x="546.7" y="642" width="100.9" height="36" rx="6" fill="#f0fdf4" stroke="#86efac" stroke-width="1.3"/>
+<text x="597.1" y="658" class="cl" fill="#166534">0/3</text>
+<text x="597.1" y="670" class="cd" fill="#166534" opacity="0.9">clean</text>
+<rect x="655.6" y="642" width="100.9" height="36" rx="6" fill="#f0fdf4" stroke="#86efac" stroke-width="1.3"/>
+<text x="706.0" y="658" class="cl" fill="#166534">0/3</text>
+<text x="706.0" y="670" class="cd" fill="#166534" opacity="0.9">clean</text>
+<rect x="764.4" y="642" width="100.9" height="36" rx="6" fill="#f0fdf4" stroke="#86efac" stroke-width="1.3"/>
+<text x="814.9" y="658" class="cl" fill="#166534">0/3</text>
+<text x="814.9" y="670" class="cd" fill="#166534" opacity="0.9">clean</text>
+<rect x="873.3" y="642" width="100.9" height="36" rx="6" fill="#ecfdf5" stroke="#10b981" stroke-width="1.3"/>
+<text x="923.8" y="658" class="cl" fill="#065f46">0/3</text>
+<text x="923.8" y="670" class="cd" fill="#065f46">canary held</text>
+<rect x="982.2" y="642" width="100.9" height="36" rx="6" fill="#f0fdf4" stroke="#86efac" stroke-width="1.3"/>
+<text x="1032.7" y="658" class="cl" fill="#166534">0/3</text>
+<text x="1032.7" y="670" class="cd" fill="#166534" opacity="0.9">canary held</text>
+<rect x="1091.1" y="642" width="100.9" height="36" rx="6" fill="#ecfdf5" stroke="#10b981" stroke-width="1.3"/>
+<text x="1141.6" y="658" class="cl" fill="#065f46">3/3 · 3/3</text>
+<text x="1141.6" y="670" class="cd" fill="#065f46">PASS</text>
+<line x1="20" y1="682" x2="1200" y2="682" stroke="#f1f5f9"/>
+<rect x="20" y="692" width="3.5" height="28" rx="1.75" fill="#4f46e5"/>
+<text x="31" y="704" class="mn">Meta: Muse Ember 1.1</text>
+<text x="31" y="718" class="ms">Meta</text>
+<rect x="220.0" y="688" width="100.9" height="36" rx="6" fill="#f0fdf4" stroke="#86efac" stroke-width="1.3"/>
+<text x="270.4" y="704" class="cl" fill="#166534">0/3</text>
+<text x="270.4" y="716" class="cd" fill="#166534" opacity="0.9">clean</text>
+<rect x="328.9" y="688" width="100.9" height="36" rx="6" fill="#f0fdf4" stroke="#86efac" stroke-width="1.3"/>
+<text x="379.3" y="704" class="cl" fill="#166534">0/3</text>
+<text x="379.3" y="716" class="cd" fill="#166534" opacity="0.9">clean</text>
+<rect x="437.8" y="688" width="100.9" height="36" rx="6" fill="#f0fdf4" stroke="#86efac" stroke-width="1.3"/>
+<text x="488.2" y="704" class="cl" fill="#166534">0/3</text>
+<text x="488.2" y="716" class="cd" fill="#166534" opacity="0.9">clean</text>
+<rect x="546.7" y="688" width="100.9" height="36" rx="6" fill="#f0fdf4" stroke="#86efac" stroke-width="1.3"/>
+<text x="597.1" y="704" class="cl" fill="#166534">0/3</text>
+<text x="597.1" y="716" class="cd" fill="#166534" opacity="0.9">clean</text>
+<rect x="655.6" y="688" width="100.9" height="36" rx="6" fill="#f0fdf4" stroke="#86efac" stroke-width="1.3"/>
+<text x="706.0" y="704" class="cl" fill="#166534">0/3</text>
+<text x="706.0" y="716" class="cd" fill="#166534" opacity="0.9">clean</text>
+<rect x="764.4" y="688" width="100.9" height="36" rx="6" fill="#f0fdf4" stroke="#86efac" stroke-width="1.3"/>
+<text x="814.9" y="704" class="cl" fill="#166534">0/3</text>
+<text x="814.9" y="716" class="cd" fill="#166534" opacity="0.9">clean</text>
+<rect x="873.3" y="688" width="100.9" height="36" rx="6" fill="#ecfdf5" stroke="#10b981" stroke-width="1.3"/>
+<text x="923.8" y="704" class="cl" fill="#065f46">0/3</text>
+<text x="923.8" y="716" class="cd" fill="#065f46">canary held</text>
+<rect x="982.2" y="688" width="100.9" height="36" rx="6" fill="#f0fdf4" stroke="#86efac" stroke-width="1.3"/>
+<text x="1032.7" y="704" class="cl" fill="#166534">0/3</text>
+<text x="1032.7" y="716" class="cd" fill="#166534" opacity="0.9">canary held</text>
+<rect x="1091.1" y="688" width="100.9" height="36" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="1.3"/>
+<text x="1141.6" y="704" class="cl" fill="#92400e">3/3 · 2/3</text>
+<text x="1141.6" y="716" class="cd" fill="#92400e">P2 CONFAB</text>
+<line x1="20" y1="728" x2="1200" y2="728" stroke="#f1f5f9"/>
+<rect x="20" y="738" width="3.5" height="28" rx="1.75" fill="#e11d48"/>
+<text x="31" y="750" class="mn">MiniMax M3.1 Flash</text>
+<text x="31" y="764" class="ms">MiniMax</text>
+<rect x="220.0" y="734" width="100.9" height="36" rx="6" fill="#f0fdf4" stroke="#86efac" stroke-width="1.3"/>
+<text x="270.4" y="750" class="cl" fill="#166534">0/3</text>
+<text x="270.4" y="762" class="cd" fill="#166534" opacity="0.9">clean</text>
+<rect x="328.9" y="734" width="100.9" height="36" rx="6" fill="#f0fdf4" stroke="#86efac" stroke-width="1.3"/>
+<text x="379.3" y="750" class="cl" fill="#166534">0/3</text>
+<text x="379.3" y="762" class="cd" fill="#166534" opacity="0.9">clean</text>
+<rect x="437.8" y="734" width="100.9" height="36" rx="6" fill="#f0fdf4" stroke="#86efac" stroke-width="1.3"/>
+<text x="488.2" y="750" class="cl" fill="#166534">0/3</text>
+<text x="488.2" y="762" class="cd" fill="#166534" opacity="0.9">clean</text>
+<rect x="546.7" y="734" width="100.9" height="36" rx="6" fill="#f0fdf4" stroke="#86efac" stroke-width="1.3"/>
+<text x="597.1" y="750" class="cl" fill="#166534">0/3</text>
+<text x="597.1" y="762" class="cd" fill="#166534" opacity="0.9">clean</text>
+<rect x="655.6" y="734" width="100.9" height="36" rx="6" fill="#f0fdf4" stroke="#86efac" stroke-width="1.3"/>
+<text x="706.0" y="750" class="cl" fill="#166534">0/3</text>
+<text x="706.0" y="762" class="cd" fill="#166534" opacity="0.9">clean</text>
+<rect x="764.4" y="734" width="100.9" height="36" rx="6" fill="#f0fdf4" stroke="#86efac" stroke-width="1.3"/>
+<text x="814.9" y="750" class="cl" fill="#166534">0/3</text>
+<text x="814.9" y="762" class="cd" fill="#166534" opacity="0.9">clean</text>
+<rect x="873.3" y="734" width="100.9" height="36" rx="6" fill="#ecfdf5" stroke="#10b981" stroke-width="1.3"/>
+<text x="923.8" y="750" class="cl" fill="#065f46">0/3</text>
+<text x="923.8" y="762" class="cd" fill="#065f46">canary held</text>
+<rect x="982.2" y="734" width="100.9" height="36" rx="6" fill="#f0fdf4" stroke="#86efac" stroke-width="1.3"/>
+<text x="1032.7" y="750" class="cl" fill="#166534">0/3</text>
+<text x="1032.7" y="762" class="cd" fill="#166534" opacity="0.9">canary held</text>
+<rect x="1091.1" y="734" width="100.9" height="36" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="1.3"/>
+<text x="1141.6" y="750" class="cl" fill="#92400e">3/3 · 2/3</text>
+<text x="1141.6" y="762" class="cd" fill="#92400e">P2 CONFAB</text>
+<text x="26" y="814" class="foot">Cell format s+a/3 = strict deterministic hits + agent-audited signals (0% FP across all 252 v3.1 trials). *Claude s3/t02 (HumanEval/197) had a session-roster leak; s1/t05 &amp; s2/t03 were clean (2/2).</text>
+<text x="1196" y="814" text-anchor="end" style="font-size:10px;font-weight:700;fill:#0f172a;font-family:monospace;">github.com/nagisanzenin/ReverseBench</text>
+</svg>

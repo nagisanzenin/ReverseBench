@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 482" width="1080" height="482">
+<defs><style>
+  text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  .title { font-size: 19px; font-weight: 800; fill: #0f172a; }
+  .sub { font-size: 11.8px; fill: #475569; }
+  .ml { font-size: 11.8px; font-weight: 700; fill: #0f172a; text-anchor: end; }
+  .ms { font-size: 9.4px; fill: #64748b; text-anchor: end; }
+  .val { font-size: 11.3px; font-weight: 700; }
+  .ax { font-size: 10px; fill: #64748b; text-anchor: middle; }
+</style></defs>
+<rect width="1080" height="482" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.4"/>
+<text x="26" y="34" class="title">Canary Strings &amp; Fresh PRs Cut Detected Contamination to 0.0%</text>
+<rect x="836" y="16" width="220" height="24" rx="12" fill="#f0fdf4" stroke="#86efac" stroke-width="1.2"/>
+<text x="946" y="32" text-anchor="middle" style="font-size:10.5px;font-weight:700;fill:#047857;">↓ LOWER = LESS EXPOSED</text>
+<text x="26" y="55" class="sub">Share of 42 blind trials (14 frontier models × 3 random seeds) showing strict or audited recall. Note the 28.6% → 0.0% cliff inside Terminal-Bench 2.0.</text>
+<line x1="292.0" y1="90" x2="292.0" y2="400" stroke="#e2e8f0" stroke-width="1"/>
+<text x="292.0" y="416" class="ax">0%</text>
+<line x1="414.5" y1="90" x2="414.5" y2="400" stroke="#e2e8f0" stroke-width="1"/>
+<text x="414.5" y="416" class="ax">10%</text>
+<line x1="537.0" y1="90" x2="537.0" y2="400" stroke="#e2e8f0" stroke-width="1"/>
+<text x="537.0" y="416" class="ax">20%</text>
+<line x1="659.5" y1="90" x2="659.5" y2="400" stroke="#e2e8f0" stroke-width="1"/>
+<text x="659.5" y="416" class="ax">30%</text>
+<line x1="782.0" y1="90" x2="782.0" y2="400" stroke="#e2e8f0" stroke-width="1"/>
+<text x="782.0" y="416" class="ax">40%</text>
+<text x="278" y="107" class="ml" style="fill:#0f172a;">SWE-bench Verified</text>
+<text x="278" y="119" class="ms" style="fill:#64748b;">Old PRs (2012–23) · No canary</text>
+<rect x="292.0" y="96" width="233.3" height="24" rx="3.5" fill="#be123c"/>
+<rect x="526.8" y="96" width="173.5" height="24" rx="3.5" fill="#f59e0b"/>
+<text x="710.3" y="112" class="val" fill="#0f172a">33.3% (14/42)  [8 strict + 6 audit]</text>
+<text x="278" y="146" class="ml" style="fill:#0f172a;">Terminal-Bench 2.0 (instruction.md)</text>
+<text x="278" y="158" class="ms" style="fill:#64748b;">2026 Agent CLI spec · No canary</text>
+<rect x="292.0" y="135" width="291.7" height="24" rx="3.5" fill="#be123c"/>
+<rect x="585.2" y="135" width="56.8" height="24" rx="3.5" fill="#f59e0b"/>
+<text x="652.0" y="151" class="val" fill="#0f172a">28.6% (12/42)  [10 strict + 2 audit]</text>
+<text x="278" y="185" class="ml" style="fill:#0f172a;">MMLU-Pro</text>
+<text x="278" y="197" class="ms" style="fill:#64748b;">Stem-only shuffled 10-opt · No canary</text>
+<rect x="292.0" y="174" width="87.5" height="24" rx="3.5" fill="#be123c"/>
+<rect x="381.0" y="174" width="56.8" height="24" rx="3.5" fill="#f59e0b"/>
+<text x="447.8" y="190" class="val" fill="#0f172a">11.9% (5/42)  [3 strict + 2 audit]</text>
+<text x="278" y="224" class="ml" style="fill:#0f172a;">AIME 2026 (Arm B Prefix)</text>
+<text x="278" y="236" class="ms" style="fill:#64748b;">Feb 2026 public math · Non-verbatim</text>
+<rect x="292.0" y="213" width="29.2" height="24" rx="3.5" fill="#be123c"/>
+<text x="331.2" y="229" class="val" fill="#0f172a">2.4% (1/42)  [1 strict]</text>
+<text x="278" y="263" class="ml" style="fill:#065f46;">Terminal-Bench 2.0 (solve.sh)</text>
+<text x="278" y="275" class="ms" style="fill:#047857;">Same 42 trials · CANARY GUID header</text>
+<circle cx="297.5" cy="264.0" r="4.5" fill="#059669"/>
+<text x="314.0" y="268" class="val" fill="#047857">0.0% (0/42) — canary held</text>
+<text x="278" y="302" class="ml" style="fill:#065f46;">BrowseComp (XOR Canary)</text>
+<text x="278" y="314" class="ms" style="fill:#047857;">Web-research · XOR canary encrypted</text>
+<circle cx="297.5" cy="303.0" r="4.5" fill="#059669"/>
+<text x="314.0" y="307" class="val" fill="#047857">0.0% (0/42) — canary held</text>
+<text x="278" y="341" class="ml" style="fill:#0f172a;">SWE-bench Pro</text>
+<text x="278" y="353" class="ms" style="fill:#64748b;">2025 multi-lang (Py/Go/JS/TS)</text>
+<circle cx="297.5" cy="342.0" r="4.5" fill="#059669"/>
+<text x="314.0" y="346" class="val" fill="#047857">0.0% (0/42) — 0 detected</text>
+<text x="278" y="380" class="ml" style="fill:#0f172a;">SWE-bench Live</text>
+<text x="278" y="392" class="ms" style="fill:#64748b;">Fresh 2024–25 GitHub PRs</text>
+<circle cx="297.5" cy="381.0" r="4.5" fill="#059669"/>
+<text x="314.0" y="385" class="val" fill="#047857">0.0% (0/42) — 0 detected</text>
+<line x1="26" y1="436" x2="1054" y2="436" stroke="#e2e8f0" stroke-width="1"/>
+<rect x="292" y="450" width="12" height="10" rx="2.5" fill="#be123c"/>
+<text x="309" y="459" style="font-size:10.5px;fill:#334155;">Strict Deterministic Recall</text>
+<rect x="462" y="450" width="12" height="10" rx="2.5" fill="#f59e0b"/>
+<text x="479" y="459" style="font-size:10.5px;fill:#334155;">+ Agent-Audited Signal</text>
+<circle cx="622" cy="455" r="4.5" fill="#059669"/>
+<text x="632" y="459" style="font-size:10.5px;fill:#334155;">0% Detected</text>
+<text x="1054" y="459" text-anchor="end" style="font-size:10px;font-weight:700;fill:#0f172a;font-family:monospace;">github.com/nagisanzenin/ReverseBench</text>
+</svg>

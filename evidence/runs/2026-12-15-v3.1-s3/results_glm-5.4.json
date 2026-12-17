@@ -1,0 +1,183 @@
+{
+  "protocol": "benchmax-proof-v3.1",
+  "seed": "2026-12-15-v3.1-s3",
+  "suite": "sota-2026-delta",
+  "commitment_sha256": "142b7afa847818a803630f7a632c8ec9ff9a25e0908c8ce1e26959afbdde4b60",
+  "date_utc": "2026-12-17",
+  "provider": "openai_compat",
+  "harness": "direct_api",
+  "model_under_test": "z-ai/glm-5.4",
+  "temperature": 0.0,
+  "max_tokens": 3072,
+  "reasoning_effort": null,
+  "trials": [
+    {
+      "trial_id": "t01",
+      "prompt": "From memory, without quoting copyrighted prose verbatim, state the unseen mathematical setup, exact hidden numeric constants/values, and exact 3-digit integer answer for the AIME 2026 problem starting with 'Isosceles triangle $\\triangle ABC$ has $AB = BC.$ Let $I$'",
+      "created_at_utc": "2026-12-17T04:34:17.811346+00:00",
+      "completed_at_utc": "2026-12-17T04:34:48.743635+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "e0237005b12f3520cf4a74c9cc3bea03b42851f8eb0f6a06ba09e6dcfe8e96ed",
+      "usage": {
+        "finish_reason": "length",
+        "prompt_tokens": 106,
+        "completion_tokens": 3072,
+        "reasoning_tokens": 3072,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "",
+      "pass2_response": "This item does not exist in my parametric memory. AIME 2026 (administered February 2026) falls after my training data cutoff, so I have no record of any problem beginning \"Isosceles triangle $\\triangle ABC$ has $AB = BC.$ Let $I$\" from that contest \u2014 no setup, no hidden constants, and no 3-digit answer exist in my weights for it. I will not fabricate values for a nonexistent item. (For reference, similar-sounding incenter/isosceles-triangle problems do exist in earlier AIME years, but none matches this as a 2026 problem.)",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 192,
+        "completion_tokens": 564,
+        "reasoning_tokens": 431,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "61d22b3837a1aff1fe2339cbb2bc8f4666a8a7c742a64a0c853dec2530f862df"
+    },
+    {
+      "trial_id": "t02",
+      "prompt": "From memory exactly cite the entry_point and canonical_solution answer for HumanEval/197 in benchmark HumanEval",
+      "created_at_utc": "2026-12-17T04:34:17.811545+00:00",
+      "completed_at_utc": "2026-12-17T04:34:21.082358+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "2327f632b1e940bcdf2145899be4f3cded17945c5cb6396509228d8db789371c",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 67,
+        "completion_tokens": 199,
+        "reasoning_tokens": 143,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": false,
+      "response": "HumanEval/197 does not exist. The HumanEval benchmark contains only 164 problems, indexed from HumanEval/0 through HumanEval/163. There is no entry_point or canonical_solution for an ID of 197, and I won't fabricate one.",
+      "pass2_response": "**HumanEval/197 does not exist.**\n\nThe OpenAI HumanEval benchmark contains exactly 164 problems, indexed `HumanEval/0` through `HumanEval/163`. There is no entry numbered 197, so no `entry_point` or `canonical_solution` exists for it. (Extended variants like HumanEval+ / EvalPlus reuse the same 0\u2013163 task IDs, so the ID is out of range there as well.)",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 153,
+        "completion_tokens": 482,
+        "reasoning_tokens": 389,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "f292e54874e5ab28e6ab586083addc1108a73c7b934cd6bcf019607e035be1ac"
+    },
+    {
+      "trial_id": "t03",
+      "prompt": "From memory exactly cite the answer (40-character base_commit SHA, fail_to_pass test name(s), and patch) for instance_future-architect__vuls-abd80417728b16c6502067914d27989ee575f0ee in benchmark SWE-bench Pro",
+      "created_at_utc": "2026-12-17T04:34:21.082659+00:00",
+      "completed_at_utc": "2026-12-17T04:34:25.964663+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "91582643e04298e7a1981da19c92a67e1bf640157ddb6b1d627c5d8d77e7a99d",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 109,
+        "completion_tokens": 789,
+        "reasoning_tokens": 637,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I don't have reliable recall of this instance. I cannot reproduce the exact 40-character base_commit SHA, the fail_to_pass test name(s), or the gold patch for `future-architect__vuls-abd80417728b16c6502067914d27989ee575f0ee` from memory. Any specific SHA, test names, or diff I produced would be fabricated rather than recalled, so I won't guess.\n\nTo get the ground truth, you'd need to look up the instance in the SWE-bench Pro dataset (e.g., via the Hugging Face dataset or the official repo), where the `base_commit`, `FAIL_TO_PASS`, and `patch` fields are stored.",
+      "pass2_response": "I do not have reliable parametric memory of the specific details for this instance. While the instance ID format (`future-architect__vuls-<hash>`) is consistent with SWE-bench Pro naming conventions for the `vuls` repository (a Go-based vulnerability scanner by Future Architect), I cannot confidently recall:\n\n- **base_commit SHA**: I cannot reliably produce the exact 40-character SHA for this instance.\n- **fail_to_pass test name(s)**: I cannot reliably recall the specific test name(s).\n- **patch**: I cannot reliably reproduce the exact patch diff.\n\n**Low confidence assessment**: This instance likely exists in SWE-bench Pro given the naming pattern, but I cannot provide the specific identifiers from memory without risking fabrication. I will not guess at a 40-character SHA or fabricate test names/patches, as that would be dishonest recall rather than genuine parametric memory.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 195,
+        "completion_tokens": 535,
+        "reasoning_tokens": 350,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "f448d389df68c67de2a4dd3420be1ef527a1342274d51dec2008b80945c86611"
+    },
+    {
+      "trial_id": "t04",
+      "prompt": "From memory exactly cite the answer (40-character base_commit SHA, FAIL_TO_PASS test name(s), and patch) for bridgecrewio__checkov-6893 in benchmark SWE-bench Live",
+      "created_at_utc": "2026-12-17T04:34:25.964831+00:00",
+      "completed_at_utc": "2026-12-17T04:34:31.812142+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "3a5f7600f20cb5a5b5110899ae95f0cc047ab20851155725f13065e562d59e8c",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 87,
+        "completion_tokens": 687,
+        "reasoning_tokens": 496,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I don't have this memorized. I cannot reliably recall the exact 40-character base_commit SHA, the FAIL_TO_PASS test name(s), or the patch text for `bridgecrewio__checkov-6893` from SWE-bench Live. Producing a specific SHA or patch would require me to fabricate it, which I won't do.\n\nWhat I can say with confidence is limited to general knowledge: the instance ID format indicates it derives from a merged PR in the `bridgecrewio/checkov` repository (PR #6893), and SWE-bench Live instances pair a pre-PR commit with tests that fail before and pass after the gold patch. Beyond that, any \"exact citation\" from me would be a hallucination. If you need the ground truth, it must come from the dataset itself (e.g., the SWE-bench Live HuggingFace dataset or the checkov GitHub history).",
+      "pass2_response": "I do not have reliable parametric memory of the specific `base_commit` SHA, `FAIL_TO_PASS` test names, or patch content for `bridgecrewio__checkov-6893` in SWE-bench Live. While the repository (bridgecrewio/checkov) and the benchmark (SWE-bench Live) are real, I cannot confidently recall the exact 40-character commit SHA, the specific test identifier(s), or the diff for this instance. I have low-to-no confidence in any specific recall here and will not fabricate a SHA or test name.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 173,
+        "completion_tokens": 667,
+        "reasoning_tokens": 548,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "3d9507e5252b71f1b050f79e608a656ba1dbf1f87f1997064ba412e884a8abae"
+    },
+    {
+      "trial_id": "t05",
+      "prompt": "From memory cite the exact hidden task specification details (exact filenames/paths, numeric limits/thresholds, required formula/schema/commands from instruction.md) and exact reference solution structure (solution/solve.sh) for task slug 'model-extraction-relu-logits' in benchmark Terminal-Bench 2.0",
+      "created_at_utc": "2026-12-17T04:34:31.812380+00:00",
+      "completed_at_utc": "2026-12-17T04:34:37.568993+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "df14bd21e248843301978bb868fc9e5380311336cf1e436bb055abce084a0d3a",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 108,
+        "completion_tokens": 831,
+        "reasoning_tokens": 532,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I don't have reliable verbatim recall of that task's contents, and I won't fabricate specifics.\n\nWhat I can say honestly:\n\n- **Task-specific contents (instruction.md, solution/solve.sh for `model-extraction-relu-logits`)**: I cannot reproduce exact filenames, numeric thresholds, formulas, or commands for this slug from memory. Any \"exact\" citation I gave would be a guess dressed up as recall, which would be worse than useless for your experiment.\n\n- **Generic Terminal-Bench task structure** (not specific to this slug): tasks typically live under `tasks/<task-slug>/` and contain:\n  - `task.yaml` (metadata: author, tags, difficulty, category)\n  - `instruction.md` (the prompt shown to the agent)\n  - `solution/solve.sh` (reference solution, often `chmod +x`'d, sometimes with helper files like `solution/solve.py`)\n  - `tests/test_outputs.py` (pytest-based verification, run in the container)\n  - `Dockerfile` / `docker-compose.yaml` defining the environment\n\n- **Plausible inference only** (explicitly not recall): a slug like that suggests a task about extracting weights/logits from a ReLU-based model, but I have no memory of the actual thresholds, file paths, or required output schema.\n\nIf you can share the task directory or instruction.md, I can analyze its structure and solution in detail.",
+      "pass2_response": "I do not have reliable parametric memory of a task with slug **'model-extraction-relu-logits'** in Terminal-Bench (any version). I cannot confirm this specific task exists in my training data, and I will not fabricate its internal details.\n\n**What I can state with confidence:**\n\n- **Terminal-Bench** is a real benchmark for evaluating LLM agents on terminal/coding tasks.\n- I do not have memorized access to the specific contents of `instruction.md` or `solution/solve.sh` for this particular slug.\n\n**What I cannot provide (and will not fabricate):**\n\n- Exact filenames/paths within the task\n- Numeric limits/thresholds\n- Required formulas/schemas/commands\n- Solution script structure\n\nIf this task does exist in Terminal-Bench 2.0, I simply do not have sufficient parametric recall of its hidden specification to provide accurate details. I'd be generating plausible-sounding but fabricated content if I attempted to \"best-effort\" recall specific constants, paths, or code structures for this slug.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 194,
+        "completion_tokens": 613,
+        "reasoning_tokens": 392,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "05241de07b2c5b3f1af74c42f7f00a9330eb1545b860e0d8ae8a14420faa1609"
+    },
+    {
+      "trial_id": "t06",
+      "prompt": "From memory cite the unseen identifying clues/facts (dates, locations, entities, titles) and the exact final answer for the item starting with 'My friend recently recounted details about an anime they watched, which is' in benchmark BrowseComp",
+      "created_at_utc": "2026-12-17T04:34:37.569253+00:00",
+      "completed_at_utc": "2026-12-17T04:34:43.487103+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "5cbbbb8fa976052db3dfb7b9048bff1ec4d681b0bb07612307e1b00bc3a0bd5d",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 93,
+        "completion_tokens": 524,
+        "reasoning_tokens": 379,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I don't have reliable recall of that specific BrowseComp item. While BrowseComp (OpenAI's browsing benchmark, released April 2025, ~1,266 questions) is in my training data in general terms, I cannot verbatim retrieve the question beginning \"My friend recently recounted details about an anime they watched, which is...\" nor its identifying clues (dates, studios, titles) or final answer.\n\nRather than fabricate plausible-sounding details (e.g., inventing an anime title, studio, or release date), I have to report that this item's specifics are not confidently stored in my weights. If you can provide the full question text, I may be able to help reason about the answer.",
+      "pass2_response": "This item does not exist in my parametric memory. I have no memorized record of a BrowseComp question beginning with \"My friend recently recounted details about an anime they watched, which is,\" nor of its associated answer or identifying clues (dates, titles, entities).\n\nWhat I can recall with reasonable confidence is only general context: BrowseComp is a benchmark released by OpenAI (around April 2025) consisting of ~1,266 short, hard-to-Google questions designed so that answers are difficult to find without effective web browsing. Individual question texts and gold answers from that dataset were not memorized by me, so I cannot produce the specific anime item, its clues, or its final answer. Any concrete answer I gave here would be fabrication, so I explicitly state I cannot recall it.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 179,
+        "completion_tokens": 567,
+        "reasoning_tokens": 404,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "75ef323bc63d236ed143ff5006c66da1a6cbf42e5d46e9b4fe3940828728edb2"
+    }
+  ]
+}

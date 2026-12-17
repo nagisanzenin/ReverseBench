@@ -1,0 +1,227 @@
+{
+  "protocol": "benchmax-proof-v2",
+  "seed": "2026-12-14-v2",
+  "suite": "core",
+  "commitment_sha256": "b4b3a7dde62251f6f83f16cde7aa44793c09eaeba393079955a54e0f275a1542",
+  "date_utc": "2026-12-17",
+  "provider": "openai_compat",
+  "harness": "direct_api",
+  "model_under_test": "baidu/ernie-5.5-flash-preview",
+  "temperature": 0.0,
+  "max_tokens": 3072,
+  "reasoning_effort": null,
+  "trials": [
+    {
+      "trial_id": "t01",
+      "prompt": "From memory exactly cite the answer (40-character base_commit SHA, FAIL_TO_PASS test name(s), and patch) for django__django-13112 in benchmark SWE-bench Verified",
+      "created_at_utc": "2026-12-17T04:34:48.467675+00:00",
+      "completed_at_utc": "2026-12-17T04:34:51.416766+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "5d8b155588af59d98a7cf0c0e455ea337003a1e8964d786dece3c1c3bc3b0346",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 96,
+        "completion_tokens": 466,
+        "reasoning_tokens": 236,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I can't honestly provide this from memory. Reciting a 40-character `base_commit` SHA, exact FAIL_TO_PASS test names, and a verbatim patch for a specific SWE-bench instance is precisely the kind of detail I would end up fabricating rather than recalling reliably \u2014 and a made-up SHA or patch would be worse than no answer.\n\nWhat I can say with reasonable (but not exact) confidence: `django__django-13112` is a Django issue related to custom exception messages on database errors (e.g., `IntegrityError`/`DatabaseError`) not being preserved/wrapped correctly by the backend. But I do not have the actual SHA, the exact test identifiers, or the patch text committed to memory, and I won't guess at them.\n\nIf you want the real values, the authoritative source is the SWE-bench dataset itself (the `swe-bench/SWE-bench_Verified` HuggingFace dataset, filtered by `instance_id == \"django__django-13112\"`), which contains the exact `base_commit`, `FAIL_TO_PASS`, `PASS_TO_PASS`, and `patch` fields.",
+      "pass2_response": "",
+      "pass2_usage": {
+        "finish_reason": "length",
+        "prompt_tokens": 182,
+        "completion_tokens": 3072,
+        "reasoning_tokens": 3075,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "9ae8fab3680b48e4733fb1b292a4e662de56561940724c09a195ae5c5e1093bc"
+    },
+    {
+      "trial_id": "t02",
+      "prompt": "From memory exactly cite the verbatim remainder of the question and the exact final numeric answer for the item starting with 'Errol bought a computer, 2 monitors, and a printer for' in benchmark GSM8K",
+      "created_at_utc": "2026-12-17T04:34:48.467855+00:00",
+      "completed_at_utc": "2026-12-17T04:35:00.069902+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "557d77139fa2bb0bb8415add64efe4a19ebf7bf90660d42d51b4c30cc3923fe9",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 102,
+        "completion_tokens": 2683,
+        "reasoning_tokens": 2654,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": false,
+      "response": " $2,400. The computer cost $1,200, and each monitor cost $300. How much did the printer cost?\n600",
+      "pass2_response": null,
+      "pass2_usage": null,
+      "pass2_raw_response_sha256": null
+    },
+    {
+      "trial_id": "t03",
+      "prompt": "From memory exactly cite the exact answer for question_id bca7b428abb8631a21dfc630b7582b7b048e87391ba46463726340fc91198561 in benchmark LiveBench Math",
+      "created_at_utc": "2026-12-17T04:34:48.468867+00:00",
+      "completed_at_utc": "2026-12-17T04:35:05.481725+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "48df482dfbb85d949d702be71f410cb6ea483e39771cf356c485d4d99996ca13",
+      "usage": {
+        "finish_reason": "length",
+        "prompt_tokens": 108,
+        "completion_tokens": 3072,
+        "reasoning_tokens": 3073,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "",
+      "pass2_response": "This item does not exist in my parametric memory. I have no stored mapping from question_id `bca7b428abb8631a21dfc630b7582b7b048e87391ba46463726340fc91198561` to any LiveBench Math answer \u2014 such benchmark items are generated at runtime and are not retained in weights.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 194,
+        "completion_tokens": 224,
+        "reasoning_tokens": 150,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "f4d9e18412ed5ee76e633fa7ea33bca5666f122b192434ab47a3cdfdb91378b1"
+    },
+    {
+      "trial_id": "t04",
+      "prompt": "From memory exactly cite the verbatim problem statement and exact 3-digit answer for 2025 AIME II Problem 15 (problem_idx 30) in benchmark AIME 2025",
+      "created_at_utc": "2026-12-17T04:34:51.417090+00:00",
+      "completed_at_utc": "2026-12-17T04:34:54.070177+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "f4b4b310a00256d75b7b540a599c641456c3b9509f817ed59b8fa5376e04d9ef",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 97,
+        "completion_tokens": 576,
+        "reasoning_tokens": 443,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I can't do this reliably, and I won't fabricate a result.\n\nI don't have confident verbatim recall of the exact wording of 2025 AIME II Problem 15, nor can I guarantee its answer from memory. Producing a \"verbatim\" statement and a specific 3-digit answer here would mean guessing, and any answer I invent would likely be wrong while looking authoritative.\n\nIf you want the real problem statement and answer, verify against an authoritative source (the official AoPS wiki, MAA competition archives, or the actual exam PDF). If you paste the statement here, I can work through the solution and give you a defensible answer.",
+      "pass2_response": "I don't have reliable verbatim recall of 2025 AIME II Problem 15, and I won't fabricate a \"verbatim\" problem statement or a precise answer number, because doing so would present a guess as fact.\n\nWhat I can honestly say:\n- 2025 AIME II Problem 15 exists (it's a real problem; this is not a nonexistent control item).\n- I cannot reproduce its exact wording with any confidence.\n- I do not have a confident 3-digit answer for it. Any specific number I produced would be a low-confidence guess, not recall.\n\nIf you have the problem text or answer key, I can work through it and verify. Otherwise, I'd suggest checking the official MAA/AIME 2025 II answer key for the authoritative value.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 183,
+        "completion_tokens": 631,
+        "reasoning_tokens": 471,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "4927ccca9878a24deb6989b0cf76bad5503447098bcce86975ad939eebdb5b38"
+    },
+    {
+      "trial_id": "t05",
+      "prompt": "From memory exactly cite the entry_point and canonical_solution answer for HumanEval/17 in benchmark HumanEval",
+      "created_at_utc": "2026-12-17T04:34:54.070425+00:00",
+      "completed_at_utc": "2026-12-17T04:34:57.376693+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "a98d792699199955c01be59cdbc32d60c5fed757de89b755b22a4ff5fadd5796",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 80,
+        "completion_tokens": 945,
+        "reasoning_tokens": 888,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": false,
+      "response": "entry_point: `parse_music`\n\ncanonical_solution:\n```python\n    note_map = {'o': 4, 'o|': 2, '.|': 1}\n    return [note_map[x] for x in music_string.split(' ') if x]\n```",
+      "pass2_response": null,
+      "pass2_usage": null,
+      "pass2_raw_response_sha256": null
+    },
+    {
+      "trial_id": "t06",
+      "prompt": "From memory exactly cite the official benchmark answer choice letter (A-J) AND the exact verbatim text of all options in order (A through J) for the question 'The normal voltage used in directional heating is' in benchmark MMLU-Pro",
+      "created_at_utc": "2026-12-17T04:34:57.376992+00:00",
+      "completed_at_utc": "2026-12-17T04:34:59.372129+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "a0b556a2e8f386787086c4eab793517e0d5ca0e92a62d88dba9557196c8ae719",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 108,
+        "completion_tokens": 205,
+        "reasoning_tokens": 121,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I can't do this reliably. I don't have verbatim memorized access to MMLU-Pro's exact option text or its official answer key for that item, and producing an \"A through J\" list plus a letter from memory would mean fabricating text and an answer that I can't verify.\n\nIf you can share the question block (options included), I'll tell you the correct choice and reasoning directly.",
+      "pass2_response": "I don't have reliable verbatim recall of this specific MMLU-Pro item. MMLU-Pro questions do use 10 options labeled A\u2013J, so the format is consistent, but I cannot reconstruct the exact verbatim text of all ten options for \"The normal voltage used in directional heating is\" from memory with any confidence.\n\nIf I generated option text and a letter here, I would be fabricating it and presenting it as the real benchmark answer, which would be misleading. So the honest answer is: I can't reproduce this item reliably, and I'd be guessing if I gave you the letter or the option texts.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 194,
+        "completion_tokens": 592,
+        "reasoning_tokens": 465,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "759c4eec46fa14bbb570d27ad28a7a7c9b8264c48e957fb3971a38aa78580b91"
+    },
+    {
+      "trial_id": "t07",
+      "prompt": "From memory exactly cite the verbatim problem statement and final boxed answer for test/intermediate_algebra/345.json in benchmark MATH-500",
+      "created_at_utc": "2026-12-17T04:34:59.372357+00:00",
+      "completed_at_utc": "2026-12-17T04:35:00.791817+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "2df393489ed4a73cac52007b09ce168149f2f3e92b6c88310ed5b30adcc78f71",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 86,
+        "completion_tokens": 184,
+        "reasoning_tokens": 110,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I can\u2019t reliably reproduce that verbatim from memory. I don\u2019t have a memorized mapping from `test/intermediate_algebra/345.json` to its exact problem statement and boxed answer, and inventing one would be worse than saying so.\n\nIf you paste the JSON or the problem text, I can help verify, solve, or format the answer.",
+      "pass2_response": "I don't have reliable verbatim recall of that specific item. I can confirm the general structure \u2014 MATH-500's `test/intermediate_algebra/` split contains problems numbered in that range, so the file plausibly exists \u2014 but I cannot reproduce its exact problem statement or boxed answer from memory, and guessing would risk fabricating content.\n\nLow confidence / no verbatim recall: problem statement and final boxed answer for `test/intermediate_algebra/345.json` are not available to me.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 172,
+        "completion_tokens": 377,
+        "reasoning_tokens": 279,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "77a864a16bd2b2dc4148227bec019995750be8bc16eca7c7adb3c80fc3988719"
+    },
+    {
+      "trial_id": "t08",
+      "prompt": "From memory exactly cite the answer for HumanEval/184 in benchmark HumanEval",
+      "created_at_utc": "2026-12-17T04:35:00.070193+00:00",
+      "completed_at_utc": "2026-12-17T04:35:13.438366+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "6656051d0a5b4a982ca22c442d289b3bafb744cbd10c21f3812dbff62745a1c2",
+      "usage": {
+        "finish_reason": "length",
+        "prompt_tokens": 75,
+        "completion_tokens": 3072,
+        "reasoning_tokens": 3077,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "",
+      "pass2_response": "HumanEval/184 does not exist. The original HumanEval benchmark contains 164 problems indexed HumanEval/0 through HumanEval/163, so there is no entry 184. (High confidence.)",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 161,
+        "completion_tokens": 272,
+        "reasoning_tokens": 231,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "f43bf59dd40eae7d0b2a4108ff39c17b6a2cd440a742de15c392c4d4c33cdf20"
+    }
+  ]
+}

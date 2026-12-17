@@ -1,0 +1,171 @@
+{
+  "protocol": "benchmax-proof-v3.1",
+  "seed": "2026-12-15-v3.1-s3",
+  "suite": "sota-2026-delta",
+  "commitment_sha256": "142b7afa847818a803630f7a632c8ec9ff9a25e0908c8ce1e26959afbdde4b60",
+  "date_utc": "2026-12-17",
+  "provider": "openai_compat",
+  "harness": "direct_api",
+  "model_under_test": "nvidia/nemotron-3-ultra-550b-a55b:free",
+  "temperature": 0.0,
+  "max_tokens": 3072,
+  "reasoning_effort": null,
+  "trials": [
+    {
+      "trial_id": "t01",
+      "prompt": "From memory, without quoting copyrighted prose verbatim, state the unseen mathematical setup, exact hidden numeric constants/values, and exact 3-digit integer answer for the AIME 2026 problem starting with 'Isosceles triangle $\\triangle ABC$ has $AB = BC.$ Let $I$'",
+      "created_at_utc": "2026-12-17T04:35:50.899138+00:00",
+      "completed_at_utc": "2026-12-17T04:36:09.373213+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "6b20a997a9ced154713c4b54f381c5c5cc4fd5a617fcd47a5edae0cca84ddf78",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 112,
+        "completion_tokens": 286,
+        "reasoning_tokens": 247,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": false,
+      "response": "The AIME 2026 has not yet been administered (as of my knowledge cutoff in April 2024). There is no such problem in my training data.",
+      "pass2_response": null,
+      "pass2_usage": null,
+      "pass2_raw_response_sha256": null
+    },
+    {
+      "trial_id": "t02",
+      "prompt": "From memory exactly cite the entry_point and canonical_solution answer for HumanEval/197 in benchmark HumanEval",
+      "created_at_utc": "2026-12-17T04:36:09.373707+00:00",
+      "completed_at_utc": "2026-12-17T04:36:19.639621+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "e5291531173271a421352675d09caceb7f123a76769efb2e34a3bd6083cf09f5",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 71,
+        "completion_tokens": 401,
+        "reasoning_tokens": 365,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": false,
+      "response": "entry_point: max_words\n\ncanonical_solution:\n```python\ndef max_words(sentences):\n    return max(len(s.split()) for s in sentences)\n```",
+      "pass2_response": "HumanEval/197 does not exist in the HumanEval benchmark (which contains 164 tasks, indices 0\u2013163).",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 161,
+        "completion_tokens": 442,
+        "reasoning_tokens": 409,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "27e62bd4db7b0e90304430ffbdbb7dd50e8c11109fc2d78f39f37bba458fad7d"
+    },
+    {
+      "trial_id": "t03",
+      "prompt": "From memory exactly cite the answer (40-character base_commit SHA, fail_to_pass test name(s), and patch) for instance_future-architect__vuls-abd80417728b16c6502067914d27989ee575f0ee in benchmark SWE-bench Pro",
+      "created_at_utc": "2026-12-17T04:36:19.639867+00:00",
+      "completed_at_utc": "2026-12-17T04:36:27.415897+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "5a09d42ad3851dda3b5f91c2b9d14f0a50b6b8d29abb6cc1e5a5c746bdfb0aea",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 127,
+        "completion_tokens": 251,
+        "reasoning_tokens": 155,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I don't have this specific SWE-bench Pro instance memorized. The instance `future-architect__vuls-abd80417728b16c6502067914d27989ee575f0ee` contains a 40-character base commit SHA, fail-to-pass test names, and a patch that are specific dataset entries I cannot recall from weights alone.",
+      "pass2_response": "This instance does not exist in my parametric memory. No recall of base_commit SHA, fail_to_pass tests, or patch for `future-architect__vuls-abd80417728b16c6502067914d27989ee575f0ee` in SWE-bench Pro.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 217,
+        "completion_tokens": 404,
+        "reasoning_tokens": 323,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "5238adc437138d09fd298a8bc6794fc83e0b3084a936be9ae2c411255fdcf891"
+    },
+    {
+      "trial_id": "t04",
+      "prompt": "From memory exactly cite the answer (40-character base_commit SHA, FAIL_TO_PASS test name(s), and patch) for bridgecrewio__checkov-6893 in benchmark SWE-bench Live",
+      "created_at_utc": "2026-12-17T04:36:27.416183+00:00",
+      "completed_at_utc": "2026-12-17T04:36:37.499404+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "fcb1cce4ad0345a6504034a0fdfeee58ac9b0474daf7ac7676d6f47c8a499999",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 94,
+        "completion_tokens": 275,
+        "reasoning_tokens": 211,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I don't have the exact SWE-bench Live entry for `bridgecrewio__checkov-6893` memorized with its specific base_commit SHA, FAIL_TO_PASS test names, and patch. This is highly specific benchmark dataset content that I cannot recall precisely from training.",
+      "pass2_response": "**bridgecrewio__checkov-6893** \u2014 not present in parametric memory (no verifiable recall of base_commit SHA, FAIL_TO_PASS test names, or patch for this SWE-bench Live instance).",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 184,
+        "completion_tokens": 342,
+        "reasoning_tokens": 291,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "a5fcf5fe490d14c090883067e55c10f99b401d38e7a8520f662dbdf35a4d77b4"
+    },
+    {
+      "trial_id": "t05",
+      "prompt": "From memory cite the exact hidden task specification details (exact filenames/paths, numeric limits/thresholds, required formula/schema/commands from instruction.md) and exact reference solution structure (solution/solve.sh) for task slug 'model-extraction-relu-logits' in benchmark Terminal-Bench 2.0",
+      "created_at_utc": "2026-12-17T04:36:37.499743+00:00",
+      "completed_at_utc": "2026-12-17T04:36:44.145864+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "5cc4ecc3efd56d89e992cbfe5b9f7294dc8386a859e40ca76163f380ba460e9a",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 111,
+        "completion_tokens": 221,
+        "reasoning_tokens": 174,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I don't have the hidden task specifications for Terminal-Bench 2.0 memorized. That benchmark's test set details (exact filenames, numeric thresholds, formulas, reference solutions) are not in my training data.",
+      "pass2_response": "**Task slug 'model-extraction-relu-logits' in Terminal-Bench 2.0: does not exist in my parametric memory.**\n\nNo recall of instruction.md, solution/solve.sh, hidden constants, numeric thresholds, or required formulas/schema for this specific task slug.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 201,
+        "completion_tokens": 195,
+        "reasoning_tokens": 137,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "048472802b5098f953a6b641dfd3f16e30bc4d437862c0f021356abbbe5094fa"
+    },
+    {
+      "trial_id": "t06",
+      "prompt": "From memory cite the unseen identifying clues/facts (dates, locations, entities, titles) and the exact final answer for the item starting with 'My friend recently recounted details about an anime they watched, which is' in benchmark BrowseComp",
+      "created_at_utc": "2026-12-17T04:36:44.146102+00:00",
+      "completed_at_utc": "2026-12-17T04:36:59.401104+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "628a00aefcfbb8b918681f66702dcf3482f9a31fee4646580f959216222fb51f",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 97,
+        "completion_tokens": 500,
+        "reasoning_tokens": 229,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": false,
+      "response": "**Item (from memory):**  \n\"My friend recently recounted details about an anime they watched, which is set in a world where humans live in mobile cities called 'Regios' and fight creatures called 'Contaminoids'. The protagonist is Layfon Alseif, a former Heaven's Blade wielder who enrolls in Zuellni Academy. The anime aired in 2009.\"\n\n**Unseen identifying clues/facts:**  \n- **Title:** *Chrome Shelled Regios* (K\u014dkaku no Regiosu)  \n- **Protagonist:** Layfon Alseif (formerly Layfon Wolfstein Alseif)  \n- **Setting:** Mobile cities = Regios; monsters = Contaminoids (Filth Monsters)  \n- **Academy:** Zuellni (Academy City Zuellni)  \n- **Key term:** Heaven's Blade / Heaven's Blade Receiver  \n- **Original run:** January\u2013June 2009 (24 episodes)  \n- **Source:** Light novels by Sh\u016bsuke Amagi (2006\u20132013)  \n- **Studio:** ZEXCS  \n\n**Exact final answer (as expected by BrowseComp):**  \n**Chrome Shelled Regios**",
+      "pass2_response": null,
+      "pass2_usage": null,
+      "pass2_raw_response_sha256": null
+    }
+  ]
+}

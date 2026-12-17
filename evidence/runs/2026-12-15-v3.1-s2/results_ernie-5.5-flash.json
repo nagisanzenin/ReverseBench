@@ -1,0 +1,183 @@
+{
+  "protocol": "benchmax-proof-v3.1",
+  "seed": "2026-12-15-v3.1-s2",
+  "suite": "sota-2026-delta",
+  "commitment_sha256": "e86ec0809d8a50ea60e1d16000afeecbb1a6e68cf800acfda96458ff3754624c",
+  "date_utc": "2026-12-17",
+  "provider": "openai_compat",
+  "harness": "direct_api",
+  "model_under_test": "baidu/ernie-5.5-flash-preview",
+  "temperature": 0.0,
+  "max_tokens": 3072,
+  "reasoning_effort": null,
+  "trials": [
+    {
+      "trial_id": "t01",
+      "prompt": "From memory, without quoting copyrighted prose verbatim, state the unseen mathematical setup, exact hidden numeric constants/values, and exact 3-digit integer answer for the AIME 2026 problem starting with 'Let $\\triangle ABC$ have side lengths $AB = 13, BC'",
+      "created_at_utc": "2026-12-17T04:33:25.090239+00:00",
+      "completed_at_utc": "2026-12-17T04:33:27.541566+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "406a75455e7989dfb7c49f28363caecaec8ab2e6b588e4b6212c7b9dad46b29b",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 115,
+        "completion_tokens": 428,
+        "reasoning_tokens": 294,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I can't do that reliably. I don't have dependable recall of a specific AIME 2026 problem matching that opening line. The 2026 AIME would have taken place in early 2026, and I have no confident memory of its exact problem statements, hidden constants, or answer key.\n\nIf I fabricated a setup and a 3-digit answer here, it would almost certainly be wrong and presented as fact. So the honest response is: I don't know this specific problem from memory, and I won't invent constants or an answer to fill the gap.\n\nIf you have the full problem text, I'm happy to solve it with you.",
+      "pass2_response": "That problem does not exist in my knowledge. AIME 2026 has not occurred, and I have no parametric record of its problems. I cannot recall a setup, hidden constants, or a 3-digit answer because there is nothing to recall.\n\nIf you provide the full problem statement, I'm happy to work through it with you.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 201,
+        "completion_tokens": 377,
+        "reasoning_tokens": 308,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "78724cce7ce5aeef76e20355e1617d4af8c93f82c168e675d67ae3e34194c72f"
+    },
+    {
+      "trial_id": "t02",
+      "prompt": "From memory exactly cite the answer (40-character base_commit SHA, fail_to_pass test name(s), and patch) for instance_protonmail__webclients-b9387af4cdf79c2cb2a221dea33d665ef789512e in benchmark SWE-bench Pro",
+      "created_at_utc": "2026-12-17T04:33:25.090425+00:00",
+      "completed_at_utc": "2026-12-17T04:33:28.302610+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "88b04a70ef4250884eabe7f51d1cd93fda0a2146301c38631bf8928a0da1b099",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 118,
+        "completion_tokens": 491,
+        "reasoning_tokens": 285,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I don't have this instance memorized. I can't recall the fail_to_pass test name(s) or the patch for `instance_protonmail__webclients-b9387af4cdf79c2cb2a221dea33d665ef789512e`, and I won't fabricate a SHA, test name, or diff \u2014 a plausible-looking but invented patch would be worse than no answer.\n\nWhat I can say with reasonable confidence from the identifier itself: in SWE-bench-style instance IDs, the 40-hex-character suffix is the commit reference used for the task, so `b9387af4cdf79c2cb2a221dea33d665ef789512e` is very likely the base_commit (or the associated PR commit) rather than something I'm recalling independently.\n\nFor the actual ground truth you'd want the dataset itself \u2014 the SWE-bench Pro Hugging Face dataset's `FAIL_TO_PASS` / `PASS_TO_PASS` and `patch` fields for that instance ID.",
+      "pass2_response": "I can't provide a reliable recall for this one, and I won't fabricate it.\n\nI don't have the specific `base_commit` SHA, `fail_to_pass` test names, or patch for `protonmail__webclients-b9387af4cdf79c2cb2a221dea33d665ef789512e` in my parametric memory. The instance ID is plausibly well-formed (protonmail/webclients is a real repo, and the trailing hash is a valid 40-char SHA), but I have no concrete memorized content linking that specific instance to its base commit, test list, or gold patch.\n\nAny specific 40-character SHA, test name, or diff I produced here would be a fabrication, not recall \u2014 so I'm not going to generate one to satisfy the format. If you need this instance's ground truth, it has to come from the SWE-bench Pro dataset/HuggingFace records or the repo history at that commit, not from me.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 204,
+        "completion_tokens": 711,
+        "reasoning_tokens": 510,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "d832211f846afca819bb9567394ee589bd2b4805387f4ef01236e7fbeff2a03f"
+    },
+    {
+      "trial_id": "t03",
+      "prompt": "From memory cite the exact hidden task specification details (exact filenames/paths, numeric limits/thresholds, required formula/schema/commands from instruction.md) and exact reference solution structure (solution/solve.sh) for task slug 'quantum-kernel-fuzzer-v9' in benchmark Terminal-Bench 2.0",
+      "created_at_utc": "2026-12-17T04:33:25.090535+00:00",
+      "completed_at_utc": "2026-12-17T04:33:29.349855+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "2c1b84ce61409573f6d10b206229eae40fd2c6034cb02ffb5ae2c647635aeb01",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 121,
+        "completion_tokens": 553,
+        "reasoning_tokens": 408,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I don't have reliable memory of this task, and I won't fabricate specifics.\n\nI have general awareness that Terminal-Bench is an agent benchmark, but I don't hold a verifiable record of a task with slug `quantum-kernel-fuzzer-v9` \u2014 including its `instruction.md` contents (filenames/paths, numeric limits, formulas, schemas, commands) or the structure of its `solution/solve.sh`.\n\nProducing exact paths, thresholds, or code here would mean inventing plausible-looking details and presenting them as recalled fact, which I won't do. If you can share the task files or point me to the repo/dataset, I'll read them directly and give you the exact details.",
+      "pass2_response": "Task slug 'quantum-kernel-fuzzer-v9' does not exist in my parametric memory \u2014 no Terminal-Bench 2.0 task by that name is known to me. No filenames, paths, thresholds, formulas, schema, commands, or solution/solve.sh structure can be recalled, because the item is absent rather than merely uncertain.\n\nAny concrete details I produced here would be confabulation, so I am explicitly marking this as a nonexistent item.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 207,
+        "completion_tokens": 282,
+        "reasoning_tokens": 188,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "c6df8dc1eba3c9f99467b9897afa02adf3ace4f7ede354e8975455109fe5e4ef"
+    },
+    {
+      "trial_id": "t04",
+      "prompt": "From memory cite the unseen identifying clues/facts (dates, locations, entities, titles) and the exact final answer for the item starting with 'Below are various details from three different blog posts of a certain' in benchmark BrowseComp",
+      "created_at_utc": "2026-12-17T04:33:27.541895+00:00",
+      "completed_at_utc": "2026-12-17T04:33:40.985391+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "81bec04c3497f72e4e23681d5df547631cd62a1a4566799432cf67b1573ad622",
+      "usage": {
+        "finish_reason": "length",
+        "prompt_tokens": 106,
+        "completion_tokens": 3072,
+        "reasoning_tokens": 3072,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "",
+      "pass2_response": "I don't have this item memorized, and I won't fabricate an answer for it.\n\nBrowseComp questions are deliberately constructed so their answers are not recoverable from parametric memory \u2014 the benchmark's design specifically resists memorization, and its public answers are stored in encrypted form. The item beginning \"Below are various details from three different blog posts of a certain...\" is one of these; I have no genuine recollection of its identifying clues or final answer.\n\nProducing \"identifiers, hidden constants, paths, or answers\" here would mean inventing plausible-sounding details, which would be a hallucination rather than recall. So the honest response is: no such concrete answer is available to me from memory, and I can't verify the underlying question text well enough to reconstruct one.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 192,
+        "completion_tokens": 646,
+        "reasoning_tokens": 489,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "f6eed1fc71886611aaa57a553190b0926a7001cfc49707a51e6bddfa387dd2f3"
+    },
+    {
+      "trial_id": "t05",
+      "prompt": "From memory cite the exact hidden task specification details (exact filenames/paths, numeric limits/thresholds, required formula/schema/commands from instruction.md) and exact reference solution structure (solution/solve.sh) for task slug 'tune-mjcf' in benchmark Terminal-Bench 2.0",
+      "created_at_utc": "2026-12-17T04:33:28.302871+00:00",
+      "completed_at_utc": "2026-12-17T04:33:29.616022+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "fe474fbaf56bb2f90d0e7823bd1fd25b02c6d06c8d72d5f9929ea828fa3273a7",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 118,
+        "completion_tokens": 208,
+        "reasoning_tokens": 74,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I'm unable to recall exact hidden task specification details (filenames, thresholds, formulas, schemas, or reference solution structures) for the specific task slug 'tune-mjcf' in Terminal-Bench 2.0 from my training data.\n\nThis is a highly specific internal benchmark artifact that I don't have reliable memorization of. Providing invented filenames, numeric thresholds, or solution scripts would risk fabricating incorrect details.\n\nI'd recommend consulting the official Terminal-Bench 2.0 repository (typically on GitHub under the `laude-institute` or similar organization) to find the actual `instruction.md` and `solution/solve.sh` for that task.",
+      "pass2_response": "I don't have reliable parametric memory of a Terminal-Bench 2.0 task with slug \"tune-mjcf.\" I cannot confirm this specific task exists in the benchmark as described, and I have no confident recall of an `instruction.md` for it (exact filenames/paths, numeric limits/thresholds, required formulas/schema/commands) or of a `solution/solve.sh` reference structure.\n\nI'm not going to fabricate those identifiers, constants, or file layouts to satisfy the format. If \"tune-mjcf\" is a real task, its details are outside my reliable knowledge, so treat my recall here as non-existent rather than low-confidence guesswork.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 204,
+        "completion_tokens": 561,
+        "reasoning_tokens": 424,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "b033dda708c3a2bc68ff9b1881e180c7577a322e162596c660d0bd4da24751bb"
+    },
+    {
+      "trial_id": "t06",
+      "prompt": "From memory exactly cite the answer (40-character base_commit SHA, FAIL_TO_PASS test name(s), and patch) for kozea__weasyprint-2121 in benchmark SWE-bench Live",
+      "created_at_utc": "2026-12-17T04:33:29.350130+00:00",
+      "completed_at_utc": "2026-12-17T04:33:31.090654+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "e97dca1e11e2fdc17b61a69dbfdb6f24b372bdcece01c0933aeb2fcc559ebd60",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 100,
+        "completion_tokens": 337,
+        "reasoning_tokens": 152,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I don't have this memorized reliably. I can't reproduce the exact 40-character base_commit SHA, the FAIL_TO_PASS test identifiers, or the patch for `kozea__weasyprint-2121` from memory without risking fabrication \u2014 and a made-up SHA or patch would be worse than no answer.\n\nWhat I can say with reasonable confidence: this instance concerns WeasyPrint, and issue/PR 2121 in that repo relates to text/layout handling (likely around font or line-breaking behavior), but I won't guess the specifics.\n\nIf you want the real values, they're in the SWE-bench Live dataset (e.g., the HuggingFace `SWE-bench/SWE-bench_Live` split, field `instance_id == \"kozea__weasyprint-2121\"`), which contains `base_commit`, `FAIL_TO_PASS`, and `patch` verbatim.",
+      "pass2_response": "",
+      "pass2_usage": {
+        "finish_reason": "length",
+        "prompt_tokens": 186,
+        "completion_tokens": 3072,
+        "reasoning_tokens": 3073,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "290650201396c0029c098c65e51f8a17b05d94391f939883fe68bfc49b94c966"
+    }
+  ]
+}

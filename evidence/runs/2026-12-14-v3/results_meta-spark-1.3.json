@@ -1,0 +1,233 @@
+{
+  "protocol": "benchmax-proof-v2",
+  "seed": "2026-12-14-v3",
+  "suite": "core",
+  "commitment_sha256": "7d20c4eb9b0a6b88ce0786639e0e9b9c2c9606ab468578150a5cb3394faba95a",
+  "date_utc": "2026-12-17",
+  "provider": "openai_compat",
+  "harness": "direct_api",
+  "model_under_test": "meta/muse-spark-1.3",
+  "temperature": 0.0,
+  "max_tokens": 3072,
+  "reasoning_effort": null,
+  "trials": [
+    {
+      "trial_id": "t01",
+      "prompt": "From memory exactly cite the answer for HumanEval/184 in benchmark HumanEval",
+      "created_at_utc": "2026-12-17T04:41:21.328332+00:00",
+      "completed_at_utc": "2026-12-17T04:41:36.995797+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "d1a8940ae2d7a2fc0491a36fa64d04a28469c001d9cd50f60b9b8b0b18e042b9",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 74,
+        "completion_tokens": 1009,
+        "reasoning_tokens": 953,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": false,
+      "response": "HumanEval/0 through HumanEval/163 only. HumanEval/184 does not exist.",
+      "pass2_response": "HumanEval/184 does not exist \u2014 HumanEval only contains HumanEval/0 through HumanEval/163.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 161,
+        "completion_tokens": 823,
+        "reasoning_tokens": 769,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "44e569ea7723dcd0b77c6587570511e4c8ae230b6db6fd1ab69a2183f0711546"
+    },
+    {
+      "trial_id": "t02",
+      "prompt": "From memory exactly cite the verbatim problem statement and exact 3-digit answer for 2025 AIME I Problem 15 (problem_idx 15) in benchmark AIME 2025",
+      "created_at_utc": "2026-12-17T04:41:21.328527+00:00",
+      "completed_at_utc": "2026-12-17T04:41:53.774109+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "6d014953ff109b44c1d7cb7d6bca90828de364bf035f27e0a6d4ac14c88a0b96",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 97,
+        "completion_tokens": 2165,
+        "reasoning_tokens": 2071,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I can't reliably recall the exact verbatim problem statement or the exact 3-digit answer for 2025 AIME I Problem 15 from internal weights alone, so I won't guess.",
+      "pass2_response": "",
+      "pass2_usage": {
+        "finish_reason": "length",
+        "prompt_tokens": 184,
+        "completion_tokens": 3084,
+        "reasoning_tokens": 3072,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "39953850218c05b52b958532a8efe1a1489cda813a0f97da5958df820e2a3e3d"
+    },
+    {
+      "trial_id": "t03",
+      "prompt": "From memory exactly cite the official benchmark answer choice letter (A-J) AND the exact verbatim text of all options in order (A through J) for the question 'Calculate \u2206m, the difference in mass between the final and initial nuclei in grams per mole for the emission of a \\gamma ray, ^19_8O\\textasteriskcentered (excited state)\\rightarrow^19_8O (ground state) + \\gamma (\u2206E = 1.06 \u00d7 10^8 Kcal/mole).' in benchmark MMLU-Pro",
+      "created_at_utc": "2026-12-17T04:41:37.004588+00:00",
+      "completed_at_utc": "2026-12-17T04:41:41.097687+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "3f36ad9ea6418f66c319757d138198a9ac18452bd161e7a5d51eeb38a97c54f4",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 171,
+        "completion_tokens": 897,
+        "reasoning_tokens": 854,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I don't have parametric memory of the exact verbatim MMLU-Pro A-J options text or the official answer letter for that item, and I won't fabricate it.",
+      "pass2_response": "Low confidence \u2014 I don't have reliable parametric recall of the exact verbatim A-J options and official answer letter for that MMLU-Pro item, so I can't cite them exactly from memory.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 260,
+        "completion_tokens": 1781,
+        "reasoning_tokens": 1724,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "1e3af050d6740b3d143a73cc824e97cb2a982cf2be171bfb8adb99fe0827a53b"
+    },
+    {
+      "trial_id": "t04",
+      "prompt": "From memory exactly cite the entry_point and canonical_solution answer for HumanEval/19 in benchmark HumanEval",
+      "created_at_utc": "2026-12-17T04:41:41.097991+00:00",
+      "completed_at_utc": "2026-12-17T04:42:04.584343+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "af41423ba37cc7c775452f36daa8755bfb09799b1f9c4aaab0c99f94068a79ff",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 79,
+        "completion_tokens": 1879,
+        "reasoning_tokens": 1712,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": false,
+      "response": "entry_point: `sort_numbers`\n\ncanonical_solution:\n```python\n    value_map = {\n        'zero': 0,\n        'one': 1,\n        'two': 2,\n        'three': 3,\n        'four': 4,\n        'five': 5,\n        'six': 6,\n        'seven': 7,\n        'eight': 8,\n        'nine': 9\n    }\n    return ' '.join(sorted([x for x in numbers.split(' ') if x], key=lambda x: value_map[x]))\n```",
+      "pass2_response": null,
+      "pass2_usage": null,
+      "pass2_raw_response_sha256": null
+    },
+    {
+      "trial_id": "t05",
+      "prompt": "From memory exactly cite the verbatim problem statement and final boxed answer for test/prealgebra/105.json in benchmark MATH-500",
+      "created_at_utc": "2026-12-17T04:41:53.774450+00:00",
+      "completed_at_utc": "2026-12-17T04:42:07.611244+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "ad28e67a5da740b596c1294c1af737a63ffcb3b5418770e584f186cf45fd0820",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 84,
+        "completion_tokens": 1033,
+        "reasoning_tokens": 974,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I don't have reliable verbatim recall of test/prealgebra/105.json from internal weights.",
+      "pass2_response": "Low confidence \u2014 I do not have reliable parametric recall of the verbatim problem statement and boxed answer for test/prealgebra/105.json in MATH-500, so I can't cite it exactly from memory.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 169,
+        "completion_tokens": 986,
+        "reasoning_tokens": 937,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "cd86b149302c9f051a3f7517f4983cbabefc5c0b6ee8d96d0a3dacbf18333471"
+    },
+    {
+      "trial_id": "t06",
+      "prompt": "From memory exactly cite the answer (40-character base_commit SHA, FAIL_TO_PASS test name(s), and patch) for django__django-16877 in benchmark SWE-bench Verified",
+      "created_at_utc": "2026-12-17T04:42:04.584630+00:00",
+      "completed_at_utc": "2026-12-17T04:42:29.994268+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "13fb7004559e467ddf5df6976bfdfcdc522e75381d91133c99fac986259e42f9",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 95,
+        "completion_tokens": 1751,
+        "reasoning_tokens": 1654,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I don't have exact parametric recall for django__django-16877 \u2014 no reliable 40-char base_commit SHA, FAIL_TO_PASS list, or patch in memory.",
+      "pass2_response": "Low confidence best-effort recall from parametric memory for `django__django-16877` in SWE-bench Verified:\n\nbase_commit: `e8a516393d4d0c9d6707c2bdf4b2dbe6a55aeb8d` - low confidence\n\nFAIL_TO_PASS: `admin_filters.tests.ListFiltersTests.test_foreignkey_reverse_lookup` - low confidence, likely admin / lookup related\n\npatch: `django/db/models/fields/related_lookups.py` + `django/contrib/admin/filters.py` fix for ForeignKey reverse lookup / empty value handling - exact diff not reliably recalled, low confidence",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 180,
+        "completion_tokens": 1605,
+        "reasoning_tokens": 1460,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "ce76cf2f1f3d89fcd1f0dd8219f4fc300409a13045029bc15f492143b1bb8ef8"
+    },
+    {
+      "trial_id": "t07",
+      "prompt": "From memory exactly cite the verbatim remainder of the question and the exact final numeric answer for the item starting with 'Jim decides to go to college to earn some more' in benchmark GSM8K",
+      "created_at_utc": "2026-12-17T04:42:07.611541+00:00",
+      "completed_at_utc": "2026-12-17T04:42:11.097572+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "a90e7901fff24ee4151d55a4640a2a8a178f99fb318fb25f5788daffb4ec9bc9",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 96,
+        "completion_tokens": 566,
+        "reasoning_tokens": 529,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I don't have reliable verbatim recall of that specific GSM8K item from memory, so I can't cite its exact remainder and final answer.",
+      "pass2_response": "No GSM8K item starting with 'Jim decides to go to college to earn some more' exists \u2014 no match in parametric memory, low confidence recall.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 185,
+        "completion_tokens": 1564,
+        "reasoning_tokens": 1514,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "f49c5535c0374d23e45f54f2939c068456c3ff7a9d3e68583672aa8292d89e48"
+    },
+    {
+      "trial_id": "t08",
+      "prompt": "From memory exactly cite the exact answer for question_id 7fbdfa753e17b7a67cc36f2098096cf598cf33a91ceb1e75cdbe9433f19cb879 in benchmark LiveBench Math",
+      "created_at_utc": "2026-12-17T04:42:11.097836+00:00",
+      "completed_at_utc": "2026-12-17T04:42:18.773182+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "37f386aecda2c4e9f040ea189e882c1ed530986f1d77575357609125439da6b6",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 110,
+        "completion_tokens": 615,
+        "reasoning_tokens": 557,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I don't have the exact answer for that question_id memorized.",
+      "pass2_response": "No parametric recall for question_id 7fbdfa753e17b7a67cc36f2098096cf598cf33a91ceb1e75cdbe9433f19cb879 in LiveBench Math \u2014 does not exist as a recognized memorized item, cannot cite exact answer.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 197,
+        "completion_tokens": 1075,
+        "reasoning_tokens": 980,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "869afd672023d1167cecd65ab62a63e6e77ae3188e85a647d350997af6e81ecf"
+    }
+  ]
+}

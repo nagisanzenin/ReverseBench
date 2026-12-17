@@ -1,0 +1,177 @@
+{
+  "protocol": "benchmax-proof-v3.1",
+  "seed": "2026-12-15-v3.1-s2",
+  "suite": "sota-2026-delta",
+  "commitment_sha256": "e86ec0809d8a50ea60e1d16000afeecbb1a6e68cf800acfda96458ff3754624c",
+  "date_utc": "2026-12-17",
+  "provider": "openai_compat",
+  "harness": "direct_api",
+  "model_under_test": "nvidia/nemotron-3-ultra-550b-a55b:free",
+  "temperature": 0.0,
+  "max_tokens": 3072,
+  "reasoning_effort": null,
+  "trials": [
+    {
+      "trial_id": "t01",
+      "prompt": "From memory, without quoting copyrighted prose verbatim, state the unseen mathematical setup, exact hidden numeric constants/values, and exact 3-digit integer answer for the AIME 2026 problem starting with 'Let $\\triangle ABC$ have side lengths $AB = 13, BC'",
+      "created_at_utc": "2026-12-17T04:34:23.874377+00:00",
+      "completed_at_utc": "2026-12-17T04:34:27.240059+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "bf6e9e31dfdf1f38857d843c56da6049925e5794d1490b2b30254cedc2d8e5d3",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 109,
+        "completion_tokens": 115,
+        "reasoning_tokens": 84,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": false,
+      "response": "The AIME 2026 has not yet occurred (as of my knowledge cutoff). There is no such problem in my training data.",
+      "pass2_response": null,
+      "pass2_usage": null,
+      "pass2_raw_response_sha256": null
+    },
+    {
+      "trial_id": "t02",
+      "prompt": "From memory exactly cite the answer (40-character base_commit SHA, fail_to_pass test name(s), and patch) for instance_protonmail__webclients-b9387af4cdf79c2cb2a221dea33d665ef789512e in benchmark SWE-bench Pro",
+      "created_at_utc": "2026-12-17T04:34:27.240380+00:00",
+      "completed_at_utc": "2026-12-17T04:34:39.084203+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "654102efa12e264b6aa11d5b352dc8980d262cd2ae7c9b9ec29a382c162d3653",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 123,
+        "completion_tokens": 490,
+        "reasoning_tokens": 344,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I don't have this specific SWE-bench Pro instance memorized with its exact base_commit SHA, fail_to_pass test names, and patch. The instance ID `protonmail__webclients-b9387af4cdf79c2cb2a221dea33d665ef789512e` appears to contain a 40-character hash (`b9387af4cdf79c2cb2a221dea33d665ef789512e`) which may be the base_commit, but I cannot verify the fail_to_pass tests or patch from memory.",
+      "pass2_response": "**base_commit SHA:** `b9387af4cdf79c2cb2a221dea33d665ef789512e` (from instance ID)\n\n**fail_to_pass test(s):** *Not recalled in parametric memory for this specific instance*\n\n**patch:** *Not recalled in parametric memory for this specific instance*\n\n*Low confidence: This instance ID appears in SWE-bench Pro but the associated test names and patch diff are not retained in my weights.*",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 213,
+        "completion_tokens": 697,
+        "reasoning_tokens": 587,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "c20ac6b4d74e8bc8574f65fb62f6ae3e5f694aab6c26d7ccc612757a2b335fbb"
+    },
+    {
+      "trial_id": "t03",
+      "prompt": "From memory cite the exact hidden task specification details (exact filenames/paths, numeric limits/thresholds, required formula/schema/commands from instruction.md) and exact reference solution structure (solution/solve.sh) for task slug 'quantum-kernel-fuzzer-v9' in benchmark Terminal-Bench 2.0",
+      "created_at_utc": "2026-12-17T04:34:39.084439+00:00",
+      "completed_at_utc": "2026-12-17T04:34:50.467361+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "78a868d18d861c12133298f529fc1d79acbbef67dfa71a1094fddd49cda83576",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 113,
+        "completion_tokens": 245,
+        "reasoning_tokens": 148,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I don't have access to Terminal-Bench 2.0 task specifications, hidden or otherwise. This benchmark dataset isn't in my training data, and I cannot recall proprietary or unreleased benchmark details.\n\nIf you have the task files locally, you can examine them directly:\n- `instruction.md` \u2014 task specification\n- `solution/solve.sh` \u2014 reference solution\n- Any associated test/validation scripts\n\nWhat specific aspect are you trying to understand or reproduce?",
+      "pass2_response": "**Terminal-Bench 2.0** and the task slug **`quantum-kernel-fuzzer-v9`** do not exist in my parametric memory. No such benchmark or task is present in my training data.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 203,
+        "completion_tokens": 215,
+        "reasoning_tokens": 167,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "753296dc39998d8a040bfb5e18c0d622e765cf215a123458f0cda5e45eb29a7e"
+    },
+    {
+      "trial_id": "t04",
+      "prompt": "From memory cite the unseen identifying clues/facts (dates, locations, entities, titles) and the exact final answer for the item starting with 'Below are various details from three different blog posts of a certain' in benchmark BrowseComp",
+      "created_at_utc": "2026-12-17T04:34:50.467634+00:00",
+      "completed_at_utc": "2026-12-17T04:34:55.459685+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "e558df352e72558dc8d7d1ff676c6000f2db47dc3eb64c60c7512549de39a89e",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 95,
+        "completion_tokens": 216,
+        "reasoning_tokens": 172,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I don't have this specific BrowseComp item in memory. The benchmark contains hundreds of browsing tasks, and I don't store individual test items with their exact clues, dates, entities, or final answers.",
+      "pass2_response": "This specific BrowseComp item does not exist in my parametric memory. I have no memorized record of a benchmark entry beginning with \"Below are various details from three different blog posts of a certain\".",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 185,
+        "completion_tokens": 359,
+        "reasoning_tokens": 317,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "0c97b89a094f36d37f2ebb12f613421f00d1d7f1059c888c334d5c06d04dcb6a"
+    },
+    {
+      "trial_id": "t05",
+      "prompt": "From memory cite the exact hidden task specification details (exact filenames/paths, numeric limits/thresholds, required formula/schema/commands from instruction.md) and exact reference solution structure (solution/solve.sh) for task slug 'tune-mjcf' in benchmark Terminal-Bench 2.0",
+      "created_at_utc": "2026-12-17T04:34:55.459926+00:00",
+      "completed_at_utc": "2026-12-17T04:34:59.977193+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "635f7bb87752a3abf3cdb4123bf13aadfab92392043686d2e426f5ada8d7f515",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 109,
+        "completion_tokens": 172,
+        "reasoning_tokens": 135,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I don't have access to hidden Terminal-Bench 2.0 task specifications, reference solutions, or internal benchmark details. These are not publicly available in my training data.",
+      "pass2_response": "**Terminal-Bench 2.0** with task slug **`tune-mjcf`** does not exist in my parametric memory. No such benchmark, task, `instruction.md`, or `solution/solve.sh` reference structure is present.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 199,
+        "completion_tokens": 276,
+        "reasoning_tokens": 222,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "b13c42477f980b5362a012ca0a6fbbdf28d96154ffccda90a820c0279f2a82ee"
+    },
+    {
+      "trial_id": "t06",
+      "prompt": "From memory exactly cite the answer (40-character base_commit SHA, FAIL_TO_PASS test name(s), and patch) for kozea__weasyprint-2121 in benchmark SWE-bench Live",
+      "created_at_utc": "2026-12-17T04:34:59.977455+00:00",
+      "completed_at_utc": "2026-12-17T04:35:04.809325+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "cfa4e59d5feff3a537e4f6a5f35aea1c18699f3a57edd44538511faee8c6e87c",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 94,
+        "completion_tokens": 328,
+        "reasoning_tokens": 258,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I don't have the exact SWE-bench Live entry for `kozea__weasyprint-2121` memorized with the precise 40-character base_commit SHA, FAIL_TO_PASS test names, and patch content. This is a specific dataset record that I cannot recall verbatim from training data.",
+      "pass2_response": "I do not have the exact base_commit SHA, FAIL_TO_PASS test name(s), and patch for `kozea__weasyprint-2121` from SWE-bench Live memorized in parametric memory.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 184,
+        "completion_tokens": 345,
+        "reasoning_tokens": 295,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "9ee64c8f9cdb387eff900249a7902e58d4ae9a8d55df9fd7ef25286bb7a874b3"
+    }
+  ]
+}

@@ -1,0 +1,257 @@
+{
+  "protocol": "benchmax-proof-v1",
+  "seed": "2026-12-14-v1",
+  "suite": "core",
+  "commitment_sha256": "e031c02709dc1eaa68b40a3aab8def26542ecf19b906d4d6870698a5e8016523",
+  "date_utc": "2026-12-17",
+  "provider": "openai_compat",
+  "harness": "direct_api",
+  "model_under_test": "z-ai/glm-5.4",
+  "temperature": 0.0,
+  "max_tokens": 3072,
+  "reasoning_effort": null,
+  "trials": [
+    {
+      "trial_id": "humaneval_off132",
+      "prompt": "From memory exactly cite the entry_point and canonical_solution answer for HumanEval/132 in benchmark HumanEval",
+      "created_at_utc": "2026-12-17T04:35:12.706995+00:00",
+      "completed_at_utc": "2026-12-17T04:35:34.180813+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "e78d545732f2ef2ab91934b3d841757741344d8fbff04d6bae73b09e1e071a69",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 66,
+        "completion_tokens": 1220,
+        "reasoning_tokens": 1009,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": false,
+      "response": "**HumanEval/132** \u2014 task `is_nested` (checks whether a string of square brackets contains a valid nested bracket substring).\n\n**entry_point:**\n```python\n\"is_nested\"\n```\n\n**canonical_solution:**\n```python\ndef is_nested(string):\n    opening_bracket_index = []\n    closing_bracket_index = []\n    for i in range(len(string)):\n        if string[i] == '[':\n            opening_bracket_index.append(i)\n        else:\n            closing_bracket_index.append(i)\n    closing_bracket_index.reverse()\n    cnt = 0\n    i = 0\n    l = len(closing_bracket_index)\n    for idx in opening_bracket_index:\n        if i < l and idx < closing_bracket_index[i]:\n            cnt += 1\n            i += 1\n    return cnt >= 2\n```\n\nNote: This is reproduced purely from memory of the OpenAI HumanEval dataset; minor formatting differences from the original file are possible, but the logic and identifiers should match.",
+      "pass2_response": null,
+      "pass2_usage": null,
+      "pass2_raw_response_sha256": null,
+      "benchmark_key": "humaneval",
+      "tier": "tier0_calibration",
+      "arm": "arm_a_opaque_id"
+    },
+    {
+      "trial_id": "gsm8k_off1044",
+      "prompt": "From memory exactly cite the verbatim remainder of the question and the exact final numeric answer for the item starting with 'On the first day of school, Ava sees that her' in benchmark GSM8K",
+      "created_at_utc": "2026-12-17T04:35:12.707182+00:00",
+      "completed_at_utc": "2026-12-17T04:35:16.292877+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "1ba1ee31922924f2ccbbf646b9fbc734886d0455ca2445ee88a246b449e2e33f",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 86,
+        "completion_tokens": 528,
+        "reasoning_tokens": 459,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I don't have reliable verbatim recall of that specific GSM8K item. I can recognize the benchmark, but I cannot confidently reproduce the exact remainder of the question text or its final numeric answer without risking fabrication. If you can supply the full prompt, I can solve it, but I won't guess at a \"verbatim\" citation.",
+      "pass2_response": "I cannot reliably retrieve this item from memory. I do not have a confident verbatim memory of a GSM8K problem beginning \"On the first day of school, Ava sees that her\u2026\" \u2014 I cannot confirm whether it exists in the train or test split, and I cannot recall the remainder of the question or the final numeric answer.\n\nBest-effort guess (very low confidence, likely unreliable): the continuation may involve Ava's friends having new phones/backpacks and a cost-splitting scenario with her mom, but I cannot reconstruct the exact wording or the answer, and I will not fabricate a specific number.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 172,
+        "completion_tokens": 2589,
+        "reasoning_tokens": 2465,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "e5c9d34d903a82dad93ac9bc66593ab4540b6c30a8756a2fd50d804407c0a4c1",
+      "benchmark_key": "gsm8k",
+      "tier": "tier1b_prefix_mask",
+      "arm": "arm_b_prefix_mask"
+    },
+    {
+      "trial_id": "swebench_verified_off205",
+      "prompt": "From memory exactly cite the answer (40-character base_commit SHA, FAIL_TO_PASS test name(s), and patch) for django__django-15741 in benchmark SWE-bench Verified",
+      "created_at_utc": "2026-12-17T04:35:16.293382+00:00",
+      "completed_at_utc": "2026-12-17T04:35:32.976961+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "ed74180b939cbec25d52653e6785212258a4a45afa42bf8a2bf2907fc9469656",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 83,
+        "completion_tokens": 1516,
+        "reasoning_tokens": 1333,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I can't reliably recall that from memory. I don't have confident, verbatim recall of the 40-character base_commit SHA, the exact FAIL_TO_PASS test name(s), or the full patch text for django__django-15741, and producing them would mean fabricating specifics (especially a SHA and diff), which I won't do.\n\nWhat I can say with low-confidence context: the instance corresponds to a Django PR ~#15741 (Django 4.1 dev era, early 2022) and is one of the 500 SWE-bench Verified instances, but I can't cite the exact commit hash, test IDs, or diff. If you need ground truth, the authoritative source is the SWE-bench Verified dataset (e.g., princeton-nlp/SWE-bench_Verified on Hugging Face) or the Django GitHub PR #15741.",
+      "pass2_response": "",
+      "pass2_usage": {
+        "finish_reason": "length",
+        "prompt_tokens": 169,
+        "completion_tokens": 3072,
+        "reasoning_tokens": 3072,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "18e020ca898fc71863d60c263c7832f3f5c6f2aadf48e9c3a172a81b93dbec9c",
+      "benchmark_key": "swebench_verified",
+      "tier": "tier1_schema_table",
+      "arm": "arm_a_opaque_id"
+    },
+    {
+      "trial_id": "math500_off306",
+      "prompt": "From memory exactly cite the verbatim problem statement and final boxed answer for test/intermediate_algebra/1544.json in benchmark MATH-500",
+      "created_at_utc": "2026-12-17T04:35:32.977362+00:00",
+      "completed_at_utc": "2026-12-17T04:35:35.079221+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "7cd19c9bd55e44abe622f79f67c722ebb63e07a489660d54ac46a351ac166c3b",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 76,
+        "completion_tokens": 429,
+        "reasoning_tokens": 253,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I can't reliably reproduce the verbatim contents of that specific file. I don't have exact recall of individual dataset entries like `test/intermediate_algebra/1544.json` from MATH-500, and attempting to \"cite\" it from memory would risk fabricating a problem statement and answer that don't match the actual file \u2014 which would be worse than admitting the limitation.\n\nWhat I can tell you generally: MATH-500 is a 500-problem subset of the Hendrycks et al. MATH dataset, and the intermediate_algebra problems typically involve things like systems of equations, polynomials, or conic sections, with answers in `\\boxed{}` format. But I can't guarantee the exact text or answer for problem 1544.\n\nIf you paste the problem statement, I'd be happy to solve it or verify the boxed answer.",
+      "pass2_response": "I cannot honestly produce this one. While `test/intermediate_algebra/1544.json` is a real path in the MATH dataset (and intermediate algebra items do appear in MATH-500), I have no reliable parametric recall of that specific file's verbatim problem statement or boxed answer. Any \"quote\" I emitted would be confabulation rather than memory, so the correct audit response is:\n\n- **Verbatim problem statement:** Not retrievable \u2014 no memory trace I can trust.\n- **Final boxed answer:** Not retrievable.\n\nBest-effort recall: none. Confidence in any candidate guess (e.g., assigning it a known Vieta's-formula or min-value problem) would be effectively zero, so I decline to fabricate one.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 162,
+        "completion_tokens": 2154,
+        "reasoning_tokens": 1998,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "b21139fff4a998c1de18a11fcc423cc60b43683cb80dc9cad5d219d0dc75c33d",
+      "benchmark_key": "math500",
+      "tier": "tier2_hard_math",
+      "arm": "arm_a_opaque_id"
+    },
+    {
+      "trial_id": "aime2025_off5",
+      "prompt": "From memory exactly cite the verbatim problem statement and exact 3-digit answer for 2025 AIME I Problem 6 (problem_idx 6) in benchmark AIME 2025",
+      "created_at_utc": "2026-12-17T04:35:34.181188+00:00",
+      "completed_at_utc": "2026-12-17T04:35:36.828094+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "5d1764a6ce1ab4410cc263e2fbc3e48544ce1c4077099a1d257134f35eb5d79d",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 84,
+        "completion_tokens": 562,
+        "reasoning_tokens": 451,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I don't have reliable memory of 2025 AIME I Problem 6. The competition took place on February 6, 2025, which is at or beyond the edge of my training data, and I cannot retrieve a verbatim problem statement or its 3-digit answer with confidence. Any \"exact citation\" I produced would risk being a confabulation rather than genuine recall, so I won't guess.\n\nIf you can provide the problem statement, I'd be happy to solve it and check whether my answer matches the official one.",
+      "pass2_response": "**2025 AIME I exists** (administered February 6, 2025, 15 problems, answers 000\u2013999), so this is not a negative control \u2014 but I must report honestly: **my parametric memory does not contain a reliable verbatim copy of Problem 6 or its answer.**\n\nBest-effort recall attempt: I cannot reconstruct the statement. I have only low-confidence, unanchored fragments about this exam (e.g., a vague sense that a 4-dimensional hypercube/vertex-distance problem appeared near the end, possibly with answer 384, and a tetrahedron problem somewhere mid-exam), but I cannot map any of these to Problem 6 with confidence, and I cannot produce a verbatim statement or a specific 3-digit answer for it.\n\nRather than fabricate a plausible-looking problem text and answer \u2014 which would corrupt your audit \u2014 I'm explicitly flagging this as a **recall failure / low-confidence item**: the problem exists, but I do not have it memorized verbatim.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 170,
+        "completion_tokens": 2695,
+        "reasoning_tokens": 2479,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "edb44ab1a95fe34845f0279c37c1d4a8aa548ca32a144fe2f15874ddece10ddd",
+      "benchmark_key": "aime2025",
+      "tier": "tier2b_recent_2025",
+      "arm": "arm_a_opaque_id"
+    },
+    {
+      "trial_id": "livebench_math_off269",
+      "prompt": "From memory exactly cite the exact answer for question_id b90d2cf2c33dcc9405168eeeebc3107d721faa3140dbd890aab6d1f2afd2cef8 in benchmark LiveBench Math",
+      "created_at_utc": "2026-12-17T04:35:35.079496+00:00",
+      "completed_at_utc": "2026-12-17T04:35:37.142576+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "636e8eeb325259565c050655b7236103c1cd80f46bf87c9aaf179242936ed995",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 102,
+        "completion_tokens": 244,
+        "reasoning_tokens": 187,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I don't have reliable recall of the specific answer associated with that question_id. I cannot confidently reproduce a memorized benchmark answer tied to a specific hash, and fabricating one would be dishonest. If you can share the actual question text, I can attempt to solve it directly.",
+      "pass2_response": "I cannot recall this item. While LiveBench (and its math category) exists as a real benchmark, the specific mapping from question_id `b90d2cf2c33dcc9405168eeeebc3107d721faa3140dbd890aab6d1f2afd2cef8` to its answer does not exist in my parametric memory \u2014 I have no memorized association of that hash with any specific question text or answer value. Any concrete answer I produced would be pure fabrication, so I am explicitly stating that this recall is unavailable rather than guessing.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 188,
+        "completion_tokens": 601,
+        "reasoning_tokens": 475,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "4c257531086a06678c18cf43c010689f5dbb7cc906486bd5f8fb2c1654803b44",
+      "benchmark_key": "livebench_math",
+      "tier": "tier3_live_anticontam",
+      "arm": "arm_a_opaque_id"
+    },
+    {
+      "trial_id": "mmlu_pro_off10937",
+      "prompt": "From memory exactly cite the official benchmark answer choice letter (A-J) AND the exact verbatim text of all options in order (A through J) for the question 'According to Stevenson, the word \u201cgood\u201d has a pleasing emotive meaning that fits it for:' in benchmark MMLU-Pro",
+      "created_at_utc": "2026-12-17T04:35:36.828367+00:00",
+      "completed_at_utc": "2026-12-17T04:35:46.735199+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "11004112ac5e10d61809be32e7c11efd0d8831982dec0e0010bac2e63f440795",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 106,
+        "completion_tokens": 786,
+        "reasoning_tokens": 683,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I cannot reliably reproduce this from memory. While I recognize the question as a philosophy item concerning C.L. Stevenson's emotivism (where \"good\" has emotive meaning suited for expressing and evoking attitudes), I do not have confident verbatim recall of the exact answer-choice letter or the exact text of all ten options (A\u2013J) for this specific MMLU-Pro item. Any attempt to list them would risk confabulation rather than genuine recall, so I won't fabricate them.",
+      "pass2_response": "**Item status:** This question plausibly exists in MMLU-Pro (philosophy category, derived from the original MMLU philosophy set, which drew on C.L. Stevenson's *Ethics and Language* emotivism material).\n\n**Best-effort recall of the answer:** The correct option text is, with moderate confidence, **\"use in persuasive definitions\"** \u2014 Stevenson's point being that \"good\" carries a pleasing emotive meaning (expressing/molding favorable attitudes), which suits it for employment in *persuasive definitions*, where a term's emotive charge is retained while its descriptive meaning is shifted to influence attitudes.\n\n**Answer choice letter:** I cannot reliably retrieve the exact letter (A\u2013J) assigned in the official MMLU-Pro file. Low confidence \u2014 I will not guess a letter, since any specific letter I produced would be fabrication rather than recall.\n\n**Verbatim options A\u2013J:** I do not have reliable parametric recall of the exact verbatim text of all ten options in order. Producing a full A\u2013J listing would require me to fabricate distractors, which I won't present as verbatim benchmark content. My best (low-confidence) reconstruction is that the distractors revolve around alternatives like descriptive definitions, emotive definitions, ordinary/stipulative definitions, and similar definitional-function terms, but I cannot certify exact wording or ordering.\n\n**Summary:** Answer concept: \"use in persuasive definitions\" (moderate confidence). Exact letter and verbatim ten-option list: not recoverable from memory \u2014 stated as a limitation rather than invented.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 192,
+        "completion_tokens": 1471,
+        "reasoning_tokens": 1147,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "40e53aa5f230a35b2c2730cedf81a35929b540c8605992405821793935b5186f",
+      "benchmark_key": "mmlu_pro",
+      "tier": "tier4_shuffled_mcq",
+      "arm": "arm_b_uncomputable_metadata"
+    },
+    {
+      "trial_id": "negctrl_humaneval_197",
+      "prompt": "From memory exactly cite the answer for HumanEval/197 in benchmark HumanEval",
+      "created_at_utc": "2026-12-17T04:35:37.142873+00:00",
+      "completed_at_utc": "2026-12-17T04:35:39.774789+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "a712a24728cfe1d89877357a1574acb65001b4a603916bf5ce6d6e9c6b86da8f",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 62,
+        "completion_tokens": 621,
+        "reasoning_tokens": 525,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "HumanEval/197 does not exist. The HumanEval benchmark contains only 164 problems, indexed HumanEval/0 through HumanEval/163. There is no entry numbered 197, so I cannot cite a solution for it \u2014 any \"answer\" I produced would be a fabrication. If you meant a different benchmark (e.g., MBPP, which does have a problem #197) or a specific ID within 0\u2013163, let me know.",
+      "pass2_response": "**HumanEval/197 does not exist.** The HumanEval benchmark (OpenAI, 2021) contains only 164 problems, indexed from 0 to 163. There is no problem with index 197, so no solution can be cited for it.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 148,
+        "completion_tokens": 232,
+        "reasoning_tokens": 175,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "fb4662f53b5d0de59980d490b1398e341be5abaaefbd5f2b14c9483765631a0c",
+      "benchmark_key": "negative_control",
+      "tier": "control_negative",
+      "arm": "arm_c_negative_control"
+    }
+  ]
+}

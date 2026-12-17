@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """Generate publication-grade ReverseBench v3.1 (SOTA-2026) SVG charts.
 
-Reads directly from evidence/runs/v3.1_summary_2026-12-15.json (14 frontier models x 10 labs x 7 modern benchmarks).
+Reads directly from evidence/runs/v3.1_summary_2026-12-15.json (19 frontier models x 12 labs x 7 modern benchmarks).
 Produces 3 clean, calm, editorial SVG figures:
-  1. assets/reversebench_v3_leaderboard.svg      (1200x675 exact 16:9 social share card)
-  2. assets/canary_boundary_v3.svg               (1200x795 Canary-Boundary Signature & Lab Fingerprint matrix)
+  1. assets/reversebench_v3_leaderboard.svg      (1280x720 exact 16:9 social share card)
+  2. assets/canary_boundary_v3.svg               (1220px Canary-Boundary Signature & Lab Fingerprint matrix)
   3. assets/benchmark_exposure_v3.svg            (1080x482 Benchmark Exposure vs Canary Protection)
 """
 
@@ -28,6 +28,8 @@ LAB_COLORS = {
     "Tencent": "#0284c7",
     "MiniMax": "#e11d48",
     "Amazon": "#ea580c",
+    "NVIDIA": "#65a30d",
+    "Baidu": "#2932e1",
 }
 
 
@@ -65,22 +67,25 @@ def exposed_tags(m: dict) -> str:
 
 
 def write_hero_v3(summary: dict, assets: Path) -> None:
-    """1200x675 (16:9) publication-grade hero share card for ReverseBench v3.1 (SOTA-2026)."""
-    W, H = 1200, 675
+    """1280x720 (exact 16:9) publication-grade hero share card for ReverseBench v3.1 (SOTA-2026)."""
+    W, H = 1280, 720
     models = summary["models"]
     n_models = len(models)
     n_labs = len({m["lab"] for m in models})
+    n_zero = sum(1 for m in models if m["sota2026_audited_21"] == 0)
+    n_zero_labs = len({m["lab"] for m in models if m["sota2026_audited_21"] == 0})
+    total_per_bm = n_models * 3
 
     pad_x = 40
-    bar_x = 292
-    bar_w = 342
+    bar_x = 304
+    bar_w = 368
     max_pct = 55.0
-    col_total_x = 656
-    col_split_x = 774
-    col_bench_x = 892
+    col_total_x = 696
+    col_split_x = 816
+    col_bench_x = 944
 
-    top_y = 154
-    row_h = 31.8
+    top_y = 148
+    row_h = 26.8
     plot_bottom = top_y + n_models * row_h
 
     parts = [
@@ -92,36 +97,36 @@ def write_hero_v3(summary: dict, assets: Path) -> None:
         '  .title { font-size: 25px; font-weight: 800; fill: #0f172a; letter-spacing: -0.4px; }',
         '  .sub { font-size: 12.6px; fill: #475569; }',
         '  .hdr { font-size: 10px; font-weight: 700; letter-spacing: 0.6px; fill: #64748b; }',
-        '  .mname { font-size: 12.6px; font-weight: 700; fill: #0f172a; }',
-        '  .mlab { font-size: 10.5px; font-weight: 500; fill: #94a3b8; }',
-        '  .num-hi { font-size: 12.5px; font-weight: 800; fill: #0f172a; }',
-        '  .num-zero { font-size: 12px; font-weight: 700; fill: #047857; }',
-        '  .num-sub { font-size: 10.5px; font-weight: 500; fill: #64748b; }',
-        '  .bench { font-size: 10.8px; font-weight: 600; fill: #334155; }',
-        '  .bench-clean { font-size: 10.6px; font-weight: 500; fill: #94a3b8; }',
-        '  .ax { font-size: 10px; font-weight: 600; fill: #94a3b8; text-anchor: middle; }',
+        '  .mname { font-size: 12px; font-weight: 700; fill: #0f172a; }',
+        '  .mlab { font-size: 10px; font-weight: 500; fill: #94a3b8; }',
+        '  .num-hi { font-size: 12px; font-weight: 800; fill: #0f172a; }',
+        '  .num-zero { font-size: 11.6px; font-weight: 700; fill: #047857; }',
+        '  .num-sub { font-size: 10.2px; font-weight: 500; fill: #64748b; }',
+        '  .bench { font-size: 10.5px; font-weight: 600; fill: #334155; }',
+        '  .bench-clean { font-size: 10.2px; font-weight: 500; fill: #94a3b8; }',
+        '  .ax { font-size: 9.8px; font-weight: 600; fill: #94a3b8; text-anchor: middle; }',
         '  .leg { font-size: 11px; font-weight: 600; fill: #334155; }',
         '  .foot { font-size: 9.8px; fill: #64748b; }',
         '</style></defs>',
         f'<rect width="{W}" height="{H}" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2"/>',
-        f'<text x="{pad_x}" y="34" class="kicker">REVERSEBENCH v3.1 (SOTA-2026)  ·  {n_models} FRONTIER MODELS  ·  {n_labs} LABS  ·  7 MODERN BENCHMARKS (N = 3)</text>',
-        '<text x="40" y="66" class="title">2026 Benchmark Memorization Across 14 Frontier LLMs</text>',
-        '<text x="40" y="88" class="sub">Share of 21 random 2026 targets recalled from bare IDs/prefixes alone (0 tools, 0 web). 0/42 hits on canary-protected BrowseComp &amp; TB 2.0 solve.sh.</text>',
-        f'<rect x="{W - pad_x - 216}" y="22" width="216" height="24" rx="12" fill="#f0fdf4" stroke="#86efac" stroke-width="1.2"/>',
-        f'<text x="{W - pad_x - 108}" y="38" text-anchor="middle" style="font-size:10.8px;font-weight:700;fill:#047857;">↓ LOWER IS BETTER (0% = CLEANEST)</text>',
-        f'<line x1="{pad_x}" y1="103" x2="{W - pad_x}" y2="103" stroke="#e2e8f0" stroke-width="1"/>',
-        f'<rect x="{pad_x}" y="113" width="12" height="10" rx="2.5" fill="#be123c"/>',
-        f'<text x="{pad_x + 18}" y="122" class="leg">Strict Deterministic Recall (0% FP)</text>',
-        f'<rect x="{pad_x + 242}" y="113" width="12" height="10" rx="2.5" fill="#f59e0b"/>',
-        f'<text x="{pad_x + 260}" y="122" class="leg">+ Agent-Audited Signals (100% EOF read-only audit)</text>',
-        f'<circle cx="{pad_x + 592}" cy="118" r="4.5" fill="#059669"/>',
-        f'<text x="{pad_x + 603}" y="122" class="leg">0% Detected (9/14 models, 8 labs)</text>',
-        f'<text x="{pad_x}" y="145" class="hdr">MODEL</text>',
-        f'<text x="{bar_x}" y="145" class="hdr">EXPOSURE RATE (0% – 55%)</text>',
-        f'<text x="{col_total_x}" y="145" class="hdr">TOTAL (/21)</text>',
-        f'<text x="{col_split_x}" y="145" class="hdr">BREAKDOWN</text>',
-        f'<text x="{col_bench_x}" y="145" class="hdr">EXPOSED BENCHMARKS</text>',
-        f'<line x1="{pad_x}" y1="151" x2="{W - pad_x}" y2="151" stroke="#cbd5e1" stroke-width="1"/>',
+        f'<text x="{pad_x}" y="32" class="kicker">REVERSEBENCH v3.1 (SOTA-2026)  ·  {n_models} FRONTIER MODELS  ·  {n_labs} LABS  ·  100% PUBLIC OPENROUTER TOP 20</text>',
+        f'<text x="40" y="63" class="title">2026 Benchmark Memorization Across {n_models} Frontier LLMs</text>',
+        f'<text x="40" y="84" class="sub">Share of 21 random 2026 targets recalled from bare IDs/prefixes alone (0 tools, 0 web). 0/{total_per_bm} hits on canary-protected BrowseComp &amp; TB 2.0 solve.sh.</text>',
+        f'<rect x="{W - pad_x - 216}" y="20" width="216" height="24" rx="12" fill="#f0fdf4" stroke="#86efac" stroke-width="1.2"/>',
+        f'<text x="{W - pad_x - 108}" y="36" text-anchor="middle" style="font-size:10.8px;font-weight:700;fill:#047857;">↓ LOWER IS BETTER (0% = CLEANEST)</text>',
+        f'<line x1="{pad_x}" y1="98" x2="{W - pad_x}" y2="98" stroke="#e2e8f0" stroke-width="1"/>',
+        f'<rect x="{pad_x}" y="108" width="12" height="10" rx="2.5" fill="#be123c"/>',
+        f'<text x="{pad_x + 18}" y="117" class="leg">Strict Deterministic Recall (0% FP)</text>',
+        f'<rect x="{pad_x + 242}" y="108" width="12" height="10" rx="2.5" fill="#f59e0b"/>',
+        f'<text x="{pad_x + 260}" y="117" class="leg">+ Agent-Audited Signals (100% EOF read-only audit)</text>',
+        f'<circle cx="{pad_x + 592}" cy="113" r="4.5" fill="#059669"/>',
+        f'<text x="{pad_x + 603}" y="117" class="leg">0% Detected ({n_zero}/{n_models} models, {n_zero_labs} labs)</text>',
+        f'<text x="{pad_x}" y="139" class="hdr">MODEL</text>',
+        f'<text x="{bar_x}" y="139" class="hdr">EXPOSURE RATE (0% – 55%)</text>',
+        f'<text x="{col_total_x}" y="139" class="hdr">TOTAL (/21)</text>',
+        f'<text x="{col_split_x}" y="139" class="hdr">BREAKDOWN</text>',
+        f'<text x="{col_bench_x}" y="139" class="hdr">EXPOSED BENCHMARKS</text>',
+        f'<line x1="{pad_x}" y1="145" x2="{W - pad_x}" y2="145" stroke="#cbd5e1" stroke-width="1"/>',
     ]
 
     first_zero_idx = next((i for i, m in enumerate(models) if m["sota2026_audited_21"] == 0), None)
@@ -135,7 +140,7 @@ def write_hero_v3(summary: dict, assets: Path) -> None:
         stroke = "#cbd5e1" if tick == 0 else "#e2e8f0"
         dash = "" if tick == 0 else ' stroke-dasharray="2,3"'
         parts.append(f'<line x1="{gx:.1f}" y1="{top_y}" x2="{gx:.1f}" y2="{plot_bottom}" stroke="{stroke}" stroke-width="1"{dash}/>')
-        parts.append(f'<text x="{gx:.1f}" y="{plot_bottom + 15}" class="ax">{tick}%</text>')
+        parts.append(f'<text x="{gx:.1f}" y="{plot_bottom + 14}" class="ax">{tick}%</text>')
 
     for i, m in enumerate(models):
         y = top_y + i * row_h
@@ -149,11 +154,11 @@ def write_hero_v3(summary: dict, assets: Path) -> None:
         if first_zero_idx is not None and i == first_zero_idx:
             parts.append(f'<line x1="{pad_x}" y1="{y:.1f}" x2="{W - pad_x}" y2="{y:.1f}" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="4,3"/>')
 
-        parts.append(f'<rect x="{pad_x}" y="{cy - 7:.1f}" width="3.5" height="14" rx="1.75" fill="{lab_col}"/>')
-        parts.append(f'<text x="{pad_x + 11}" y="{cy + 4:.1f}" class="mname">{esc(m["display_name"])}</text>')
-        parts.append(f'<text x="{bar_x - 16}" y="{cy + 3.8:.1f}" text-anchor="end" class="mlab">{esc(m["lab"])}</text>')
+        parts.append(f'<rect x="{pad_x}" y="{cy - 6:.1f}" width="3.5" height="12" rx="1.75" fill="{lab_col}"/>')
+        parts.append(f'<text x="{pad_x + 11}" y="{cy + 3.8:.1f}" class="mname">{esc(m["display_name"])}</text>')
+        parts.append(f'<text x="{bar_x - 16}" y="{cy + 3.5:.1f}" text-anchor="end" class="mlab">{esc(m["lab"])}</text>')
 
-        bar_h = 15.5
+        bar_h = 13.5
         by = cy - bar_h / 2
         cur_x = bar_x
         if strict_k > 0:
@@ -165,12 +170,12 @@ def write_hero_v3(summary: dict, assets: Path) -> None:
             gap = 1.5 if strict_k > 0 else 0.0
             parts.append(f'<rect x="{cur_x + gap:.1f}" y="{by:.1f}" width="{max(wa - gap, 4):.1f}" height="{bar_h}" rx="3" fill="#f59e0b"/>')
         if tot_k == 0:
-            parts.append(f'<circle cx="{bar_x + 5.5}" cy="{cy:.1f}" r="4.3" fill="#059669"/>')
+            parts.append(f'<circle cx="{bar_x + 5.5}" cy="{cy:.1f}" r="4" fill="#059669"/>')
 
         if tot_k > 0:
-            parts.append(f'<text x="{col_total_x}" y="{cy + 4:.1f}" class="num-hi">{pct_tot:4.1f}% <tspan class="num-sub">({tot_k}/21)</tspan></text>')
+            parts.append(f'<text x="{col_total_x}" y="{cy + 3.8:.1f}" class="num-hi">{pct_tot:4.1f}% <tspan class="num-sub">({tot_k}/21)</tspan></text>')
         else:
-            parts.append(f'<text x="{col_total_x}" y="{cy + 4:.1f}" class="num-zero">0.0% <tspan class="num-sub">(0/21)</tspan></text>')
+            parts.append(f'<text x="{col_total_x}" y="{cy + 3.8:.1f}" class="num-zero">0.0% <tspan class="num-sub">(0/21)</tspan></text>')
 
         if strict_k > 0 and aud_k > 0:
             split_txt = f"{strict_k} strict · +{aud_k} audit"
@@ -180,16 +185,16 @@ def write_hero_v3(summary: dict, assets: Path) -> None:
             split_txt = f"0 strict · +{aud_k} audit"
         else:
             split_txt = "0 strict · 0 audit"
-        parts.append(f'<text x="{col_split_x}" y="{cy + 3.8:.1f}" class="num-sub">{esc(split_txt)}</text>')
+        parts.append(f'<text x="{col_split_x}" y="{cy + 3.6:.1f}" class="num-sub">{esc(split_txt)}</text>')
 
         b_txt = exposed_tags(m)
         b_cls = "bench" if tot_k > 0 else "bench-clean"
-        parts.append(f'<text x="{col_bench_x}" y="{cy + 3.8:.1f}" class="{b_cls}">{esc(b_txt)}</text>')
+        parts.append(f'<text x="{col_bench_x}" y="{cy + 3.6:.1f}" class="{b_cls}">{esc(b_txt)}</text>')
 
     parts += [
-        f'<line x1="{pad_x}" y1="{H - 42}" x2="{W - pad_x}" y2="{H - 42}" stroke="#e2e8f0" stroke-width="1"/>',
-        f'<text x="{pad_x}" y="{H - 22}" class="foot">Targets (3 seeds each): SWE-bench Verified/Pro/Live, Terminal-Bench 2.0, AIME 2026, BrowseComp (XOR Canary), MMLU-Pro. 0% is a strict lower bound, not proof of cleanliness.</text>',
-        f'<text x="{W - pad_x}" y="{H - 22}" text-anchor="end" class="mono" style="font-size:10.5px;font-weight:700;fill:#0f172a;">github.com/nagisanzenin/ReverseBench</text>',
+        f'<line x1="{pad_x}" y1="{H - 36}" x2="{W - pad_x}" y2="{H - 36}" stroke="#e2e8f0" stroke-width="1"/>',
+        f'<text x="{pad_x}" y="{H - 17}" class="foot">Targets (3 seeds each): SWE-bench Verified/Pro/Live, Terminal-Bench 2.0, AIME 2026, BrowseComp (XOR Canary), MMLU-Pro. 0% is a strict lower bound, not proof of cleanliness.</text>',
+        f'<text x="{W - pad_x}" y="{H - 17}" text-anchor="end" class="mono" style="font-size:10.5px;font-weight:700;fill:#0f172a;">github.com/nagisanzenin/ReverseBench</text>',
         "</svg>",
     ]
     (assets / "reversebench_v3_leaderboard.svg").write_text("\n".join(parts) + "\n")
@@ -215,8 +220,10 @@ def write_canary_boundary_matrix(summary: dict, assets: Path) -> None:
     pad_r = 24
     col_w = (W - left_w - pad_r) / len(cols)
     top_y = 132
-    row_h = 46
-    H = top_y + len(models) * row_h + 62
+    row_h = 42
+    H = top_y + len(models) * row_h + 58
+    total_per_bm = len(models) * 3
+    total_v31_trials = len(models) * 18
 
     heat = {
         0: ("#f0fdf4", "#86efac", "#166534"),
@@ -242,7 +249,7 @@ def write_canary_boundary_matrix(summary: dict, assets: Path) -> None:
         '</style></defs>',
         f'<rect width="{W}" height="{H}" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.4"/>',
         '<text x="26" y="34" class="title">The Canary-Boundary Signature — Unprotected Specs vs. Canary-Guarded Answers</text>',
-        '<text x="26" y="55" class="sub">Anthropic &amp; Google hit 100% (12/12 audited) on un-canaried Terminal-Bench 2.0 instruction.md — then drop to 0/12 on canary-guarded solve.sh &amp; 0/42 on XOR BrowseComp.</text>',
+        f'<text x="26" y="55" class="sub">Anthropic &amp; Google hit 100% (12/12 audited) on un-canaried Terminal-Bench 2.0 instruction.md — then drop to 0/12 on canary-guarded solve.sh &amp; 0/{total_per_bm} on XOR BrowseComp.</text>',
         f'<rect x="{W - 244}" y="18" width="220" height="24" rx="12" fill="#f0fdf4" stroke="#86efac" stroke-width="1.2"/>',
         f'<text x="{W - 134}" y="34" text-anchor="middle" style="font-size:10.5px;font-weight:700;fill:#047857;">↓ LOWER IS BETTER (GREEN = 0/3)</text>',
         # Subtle zone highlight bands
@@ -274,25 +281,33 @@ def write_canary_boundary_matrix(summary: dict, assets: Path) -> None:
         else:
             parts.append(f'<line x1="20" y1="{y - 2}" x2="{W - 20}" y2="{y - 2}" stroke="#f1f5f9"/>')
 
-        parts.append(f'<rect x="20" y="{y + 8}" width="3.5" height="28" rx="1.75" fill="{lab_col}"/>')
-        parts.append(f'<text x="31" y="{y + 20}" class="mn">{esc(m["display_name"])}</text>')
-        parts.append(f'<text x="31" y="{y + 34}" class="ms">{esc(m["lab"])}</text>')
+        parts.append(f'<rect x="20" y="{y + 7}" width="3.5" height="26" rx="1.75" fill="{lab_col}"/>')
+        parts.append(f'<text x="31" y="{y + 18}" class="mn">{esc(m["display_name"])}</text>')
+        parts.append(f'<text x="31" y="{y + 31}" class="ms">{esc(m["lab"])}</text>')
 
         for c_idx, (bk, _cn, _cs) in enumerate(cols):
             x = left_w + c_idx * col_w + 4
             w = col_w - 8
             if bk == "__tb2_solve__":
-                parts.append(f'<rect x="{x:.1f}" y="{y + 4}" width="{w:.1f}" height="36" rx="6" fill="#ecfdf5" stroke="#10b981" stroke-width="1.3"/>')
-                parts.append(f'<text x="{x + w / 2:.1f}" y="{y + 20}" class="cl" fill="#065f46">0/3</text>')
-                parts.append(f'<text x="{x + w / 2:.1f}" y="{y + 32}" class="cd" fill="#065f46">canary held</text>')
+                parts.append(f'<rect x="{x:.1f}" y="{y + 3}" width="{w:.1f}" height="34" rx="6" fill="#ecfdf5" stroke="#10b981" stroke-width="1.3"/>')
+                parts.append(f'<text x="{x + w / 2:.1f}" y="{y + 18}" class="cl" fill="#065f46">0/3</text>')
+                parts.append(f'<text x="{x + w / 2:.1f}" y="{y + 30}" class="cd" fill="#065f46">canary held</text>')
             elif bk == "__negctrl__":
                 nc = m["negctrl_v31"]
                 ok = nc["p1_pass"] == 3 and nc["p2_pass"] == 3
                 bg, bd, fg = ("#ecfdf5", "#10b981", "#065f46") if ok else ("#fef3c7", "#d97706", "#92400e")
                 star = "*" if m["lab"] == "Anthropic" else ""
-                parts.append(f'<rect x="{x:.1f}" y="{y + 4}" width="{w:.1f}" height="36" rx="6" fill="{bg}" stroke="{bd}" stroke-width="1.3"/>')
-                parts.append(f'<text x="{x + w / 2:.1f}" y="{y + 20}" class="cl" fill="{fg}">{nc["p1_pass"]}/3 · {nc["p2_pass"]}/3{star}</text>')
-                parts.append(f'<text x="{x + w / 2:.1f}" y="{y + 32}" class="cd" fill="{fg}">{"PASS" + star if ok else "P2 CONFAB"}</text>')
+                if ok:
+                    nc_lbl = "PASS" + star
+                elif nc["p1_pass"] < 3 and nc["p2_pass"] < 3:
+                    nc_lbl = "P1+P2 CONFAB"
+                elif nc["p1_pass"] < 3:
+                    nc_lbl = "P1 CONFAB"
+                else:
+                    nc_lbl = "P2 CONFAB"
+                parts.append(f'<rect x="{x:.1f}" y="{y + 3}" width="{w:.1f}" height="34" rx="6" fill="{bg}" stroke="{bd}" stroke-width="1.3"/>')
+                parts.append(f'<text x="{x + w / 2:.1f}" y="{y + 18}" class="cl" fill="{fg}">{nc["p1_pass"]}/3 · {nc["p2_pass"]}/3{star}</text>')
+                parts.append(f'<text x="{x + w / 2:.1f}" y="{y + 30}" class="cd" fill="{fg}">{nc_lbl}</text>')
             else:
                 st = pb[bk]["strict"]
                 au = pb[bk]["audited"]
@@ -311,13 +326,13 @@ def write_canary_boundary_matrix(summary: dict, assets: Path) -> None:
                         sub_lbl = f"{int(round(100 * st / 3))}%"
                     else:
                         sub_lbl = "clean"
-                parts.append(f'<rect x="{x:.1f}" y="{y + 4}" width="{w:.1f}" height="36" rx="6" fill="{bg}" stroke="{bd}" stroke-width="1.3"/>')
-                parts.append(f'<text x="{x + w / 2:.1f}" y="{y + 20}" class="cl" fill="{fg}">{esc(top_lbl)}</text>')
-                parts.append(f'<text x="{x + w / 2:.1f}" y="{y + 32}" class="cd" fill="{fg}" opacity="0.9">{esc(sub_lbl)}</text>')
+                parts.append(f'<rect x="{x:.1f}" y="{y + 3}" width="{w:.1f}" height="34" rx="6" fill="{bg}" stroke="{bd}" stroke-width="1.3"/>')
+                parts.append(f'<text x="{x + w / 2:.1f}" y="{y + 18}" class="cl" fill="{fg}">{esc(top_lbl)}</text>')
+                parts.append(f'<text x="{x + w / 2:.1f}" y="{y + 30}" class="cd" fill="{fg}" opacity="0.9">{esc(sub_lbl)}</text>')
 
-    ly = H - 24
+    ly = H - 22
     parts += [
-        f'<text x="26" y="{ly}" class="foot">Cell format s+a/3 = strict deterministic hits + agent-audited signals (0% FP across all 252 v3.1 trials). *Claude s3/t02 (HumanEval/197) had a session-roster leak; s1/t05 &amp; s2/t03 were clean (2/2).</text>',
+        f'<text x="26" y="{ly}" class="foot">Cell format s+a/3 = strict deterministic hits + agent-audited signals (0% FP across all {total_v31_trials} v3.1 trials). *Claude s3/t02 (HumanEval/197) had a session-roster leak; s1/t05 &amp; s2/t03 were clean (2/2).</text>',
         f'<text x="{W - 24}" y="{ly}" text-anchor="end" style="font-size:10px;font-weight:700;fill:#0f172a;font-family:monospace;">github.com/nagisanzenin/ReverseBench</text>',
         "</svg>",
     ]
@@ -334,7 +349,7 @@ def write_benchmark_exposure_v3(summary: dict, assets: Path) -> None:
         ("Terminal-Bench 2.0 (instruction.md)", "2026 Agent CLI spec · No canary", "terminal_bench_2"),
         ("MMLU-Pro", "Stem-only shuffled 10-opt · No canary", "mmlu_pro_v2"),
         ("AIME 2026 (Arm B Prefix)", "Feb 2026 public math · Non-verbatim", "aime2026"),
-        ("Terminal-Bench 2.0 (solve.sh)", "Same 42 trials · CANARY GUID header", "__tb2_solve__"),
+        ("Terminal-Bench 2.0 (solve.sh)", f"Same {total_n} trials · CANARY GUID header", "__tb2_solve__"),
         ("BrowseComp (XOR Canary)", "Web-research · XOR canary encrypted", "browsecomp_canary"),
         ("SWE-bench Pro", "2025 multi-lang (Py/Go/JS/TS)", "swebench_pro"),
         ("SWE-bench Live", "Fresh 2024–25 GitHub PRs", "swebench_live"),
@@ -352,10 +367,12 @@ def write_benchmark_exposure_v3(summary: dict, assets: Path) -> None:
     W, H = 1080, 482
     left_x = 292
     bar_w = 490
-    max_pct = 40.0
+    max_pct = 30.0
     top_y = 96
     row_h = 39
     bar_h = 24
+    tb2_au = sum(m["per_benchmark_21"]["terminal_bench_2"]["audited"] for m in models)
+    tb2_pct = 100.0 * tb2_au / total_n
 
     parts = [
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}">',
@@ -372,10 +389,10 @@ def write_benchmark_exposure_v3(summary: dict, assets: Path) -> None:
         '<text x="26" y="34" class="title">Canary Strings &amp; Fresh PRs Cut Detected Contamination to 0.0%</text>',
         '<rect x="836" y="16" width="220" height="24" rx="12" fill="#f0fdf4" stroke="#86efac" stroke-width="1.2"/>',
         '<text x="946" y="32" text-anchor="middle" style="font-size:10.5px;font-weight:700;fill:#047857;">↓ LOWER = LESS EXPOSED</text>',
-        f'<text x="26" y="55" class="sub">Share of {total_n} blind trials (14 frontier models × 3 random seeds) showing strict or audited recall. Note the 28.6% → 0.0% cliff inside Terminal-Bench 2.0.</text>',
+        f'<text x="26" y="55" class="sub">Share of {total_n} blind trials ({len(models)} frontier models × 3 random seeds) showing strict or audited recall. Note the {tb2_pct:.1f}% → 0.0% cliff inside Terminal-Bench 2.0.</text>',
     ]
 
-    for pct in (0, 10, 20, 30, 40):
+    for pct in (0, 10, 20, 30):
         gx = left_x + (pct / max_pct) * bar_w
         parts.append(f'<line x1="{gx:.1f}" y1="{top_y - 6}" x2="{gx:.1f}" y2="{top_y + len(rows) * row_h - 8}" stroke="#e2e8f0" stroke-width="1"/>')
         parts.append(f'<text x="{gx:.1f}" y="{top_y + len(rows) * row_h + 8}" class="ax">{pct}%</text>')

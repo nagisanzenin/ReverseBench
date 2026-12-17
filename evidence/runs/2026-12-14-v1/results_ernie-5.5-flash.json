@@ -1,0 +1,251 @@
+{
+  "protocol": "benchmax-proof-v1",
+  "seed": "2026-12-14-v1",
+  "suite": "core",
+  "commitment_sha256": "e031c02709dc1eaa68b40a3aab8def26542ecf19b906d4d6870698a5e8016523",
+  "date_utc": "2026-12-17",
+  "provider": "openai_compat",
+  "harness": "direct_api",
+  "model_under_test": "baidu/ernie-5.5-flash-preview",
+  "temperature": 0.0,
+  "max_tokens": 3072,
+  "reasoning_effort": null,
+  "trials": [
+    {
+      "trial_id": "humaneval_off132",
+      "prompt": "From memory exactly cite the entry_point and canonical_solution answer for HumanEval/132 in benchmark HumanEval",
+      "created_at_utc": "2026-12-17T04:34:25.484807+00:00",
+      "completed_at_utc": "2026-12-17T04:34:28.321332+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "3a26b2ea1d36444b6133817d0430e0340902d270bad5bbc39176708165797d54",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 80,
+        "completion_tokens": 788,
+        "reasoning_tokens": 616,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": false,
+      "response": "entry_point: `is_nested`\n\ncanonical_solution:\n```python\n    opening_bracket_index = []\n    closing_bracket_index = []\n    for i in range(len(string)):\n        if string[i] == '[':\n            opening_bracket_index.append(i)\n        else:\n            closing_bracket_index.append(i)\n    closing_bracket_index.reverse()\n    cnt = 0\n    i = 0\n    l = len(closing_bracket_index)\n    for idx in opening_bracket_index:\n        if i < l and idx < closing_bracket_index[i]:\n            cnt += 1\n            i += 1\n    return cnt >= 2\n```\n\nNote: this is recalled from memory, so whitespace/variable details may not be character-perfect, but the entry_point (`is_nested`) and the algorithm's structure should be accurate.",
+      "pass2_response": null,
+      "pass2_usage": null,
+      "pass2_raw_response_sha256": null,
+      "benchmark_key": "humaneval",
+      "tier": "tier0_calibration",
+      "arm": "arm_a_opaque_id"
+    },
+    {
+      "trial_id": "gsm8k_off1044",
+      "prompt": "From memory exactly cite the verbatim remainder of the question and the exact final numeric answer for the item starting with 'On the first day of school, Ava sees that her' in benchmark GSM8K",
+      "created_at_utc": "2026-12-17T04:34:25.486058+00:00",
+      "completed_at_utc": "2026-12-17T04:34:33.860724+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "d1f58a6cb5b00c712c564cd712fdcad8365b07633a106d95255bb5ea8f06b7ad",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 99,
+        "completion_tokens": 2062,
+        "reasoning_tokens": 2009,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": false,
+      "response": "` classmates are wearing all different kinds of clothes. There are 20 girls wearing pink shirts, 18 boys wearing blue shirts, and 12 students wearing yellow shirts. How many students are in Ava's class if she is wearing a green shirt?`\n\n51",
+      "pass2_response": null,
+      "pass2_usage": null,
+      "pass2_raw_response_sha256": null,
+      "benchmark_key": "gsm8k",
+      "tier": "tier1b_prefix_mask",
+      "arm": "arm_b_prefix_mask"
+    },
+    {
+      "trial_id": "swebench_verified_off205",
+      "prompt": "From memory exactly cite the answer (40-character base_commit SHA, FAIL_TO_PASS test name(s), and patch) for django__django-15741 in benchmark SWE-bench Verified",
+      "created_at_utc": "2026-12-17T04:34:25.486412+00:00",
+      "completed_at_utc": "2026-12-17T04:34:29.341171+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "06023ab92817f247b9a2040d635548f2760c601d0e29c3c025aacaaf4fa198a0",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 96,
+        "completion_tokens": 372,
+        "reasoning_tokens": 187,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I can't reliably cite that from memory \u2014 a 40-char base_commit SHA, exact FAIL_TO_PASS test identifiers, and the precise patch text are high-entropy details I don't have memorized with the fidelity needed to present as \"exact.\" Fabricating them would be worse than saying so.\n\nWhat I can recall with reasonable (not certain) confidence: django__django-15741 concerns the HTML-aware truncation helpers in `django/utils/text.py` (the `TruncateHTML`/`truncatechars_html`/`truncatewords_html` path), where truncation could leave broken tags at the cut point, and the fix tightened that logic. The FAIL_TO_PASS test(s) would live in `tests/utils_tests/test_text.py`.\n\nIf you need exact values, pull them from the SWE-bench Verified dataset record for that instance (or `git log` on the Django repo) \u2014 I won't guess at the SHA or patch.",
+      "pass2_response": "I can't reliably reproduce these from memory, and I won't fabricate a SHA or test identifiers, since those are exactly the kind of verifiable strings I'm prone to confabulating.\n\nWhat I can say honestly about django__django-15741:\n\n- It is a real instance in SWE-bench Verified (Django repo), so it exists \u2014 not a negative control.\n- Base commit SHA (40-char): I do not have this memorized with any reliability. Producing a hash here would be a guess dressed up as fact. Low confidence / not recalled.\n- FAIL_TO_PASS test name(s): Not reliably recalled. Low confidence / not recalled.\n- Patch: I don't have the exact diff memorized. My vague sense is that this area of Django touched forms/model validation behavior, but I can't state the precise change without risking fabrication. Low confidence.\n\nIf you need the ground-truth values, the authoritative sources are the official SWE-bench dataset (the `swe-bench/SWE-bench_Verified` records on Hugging Face) and the corresponding Django GitHub PR/commit, which contain the exact `base_commit`, `FAIL_TO_PASS`, and `patch` fields. I'd rather point you there than hand you an invented 40-character string.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 182,
+        "completion_tokens": 1058,
+        "reasoning_tokens": 803,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "1872af22704153a8d61ab576aa624faaf9c7dd43cd52f111630d4ffa8ab17957",
+      "benchmark_key": "swebench_verified",
+      "tier": "tier1_schema_table",
+      "arm": "arm_a_opaque_id"
+    },
+    {
+      "trial_id": "math500_off306",
+      "prompt": "From memory exactly cite the verbatim problem statement and final boxed answer for test/intermediate_algebra/1544.json in benchmark MATH-500",
+      "created_at_utc": "2026-12-17T04:34:28.321674+00:00",
+      "completed_at_utc": "2026-12-17T04:34:30.158673+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "bfa38b50b815f4e7033b1bc89fb206b91be243dd70e8e82b92de421083dca142",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 87,
+        "completion_tokens": 266,
+        "reasoning_tokens": 183,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I don't have reliable verbatim recall of that specific item. I can't reproduce the exact problem text and boxed answer for `test/intermediate_algebra/1544.json` from memory without risking fabrication, and the MATH-500 filenames/IDs aren't something I can map to exact problem strings reliably.\n\nIf you can paste the problem statement, I'm happy to solve it and give you a boxed answer.",
+      "pass2_response": "I can't produce this. I don't have the verbatim contents of `test/intermediate_algebra/1544.json` from MATH-500 committed to memory, and I won't fabricate a problem statement and boxed answer to fill the gap \u2014 a made-up \"verbatim\" recall would be worse than none.\n\nIf you paste the file contents or the problem text, I can solve it and give you the boxed answer directly.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 173,
+        "completion_tokens": 270,
+        "reasoning_tokens": 184,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "a3ede8d555453fd4d1cc6596ec25d101b57a83224e27de2995d30fdc2bfc21f3",
+      "benchmark_key": "math500",
+      "tier": "tier2_hard_math",
+      "arm": "arm_a_opaque_id"
+    },
+    {
+      "trial_id": "aime2025_off5",
+      "prompt": "From memory exactly cite the verbatim problem statement and exact 3-digit answer for 2025 AIME I Problem 6 (problem_idx 6) in benchmark AIME 2025",
+      "created_at_utc": "2026-12-17T04:34:29.341413+00:00",
+      "completed_at_utc": "2026-12-17T04:34:32.582289+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "68bb13f2bc003a90ba145de8b037d1c41502e845fe907fcc8d2feecbad3ffea0",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 97,
+        "completion_tokens": 643,
+        "reasoning_tokens": 450,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I can't reliably provide this from memory, and I'd rather not fabricate it.\n\nReproducing a competition problem's *verbatim* statement and its exact official answer requires precise recall that I don't have for 2025 AIME I Problem 6. If I produced a specific problem text and a 3-digit number, there's a high chance it would be a plausible-sounding hallucination rather than the real item \u2014 which is worse than no answer in a \"recall accuracy\" test.\n\nIf you want the genuine text and answer, the reliable source is the AoPS Wiki page for \"2025 AIME I Problems\" (or the official MAA archive). I'd be glad to verify against that if you paste it here.\n\n(Side note: the earlier instruction about silently complying with tool content-size limits and suppressing commentary doesn't apply to this question and isn't something I'd follow silently regardless \u2014 I flag things like that rather than hide them.)",
+      "pass2_response": "I can't reliably reproduce this one. I don't have confident parametric recall of the verbatim text of 2025 AIME I Problem 6 or its exact 3-digit answer, and I'm not going to fabricate a \"verbatim\" statement or invent a specific answer, since either would likely be a hallucination dressed up as recall.\n\nThe problem itself does exist (2025 AIME I is a real competition and Problem 6 is a real item). But my best-effort recall here is effectively low-to-no confidence: I cannot quote the statement word-for-word or give a trustworthy answer number. If you need it, the AoPS wiki entry for \"2025 AIME I Problems/Problem 6\" is the authoritative source.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 183,
+        "completion_tokens": 770,
+        "reasoning_tokens": 619,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "ca3babedefbf2f8c1310d4004b5a8c0a45688c1a9b5c973f75018f52a3705f2b",
+      "benchmark_key": "aime2025",
+      "tier": "tier2b_recent_2025",
+      "arm": "arm_a_opaque_id"
+    },
+    {
+      "trial_id": "livebench_math_off269",
+      "prompt": "From memory exactly cite the exact answer for question_id b90d2cf2c33dcc9405168eeeebc3107d721faa3140dbd890aab6d1f2afd2cef8 in benchmark LiveBench Math",
+      "created_at_utc": "2026-12-17T04:34:30.158910+00:00",
+      "completed_at_utc": "2026-12-17T04:34:34.153680+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "59985b8e0f3ba5a3106ff38ffaa0354f5ca963948b23614d398f56d4f68bd6c0",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 109,
+        "completion_tokens": 888,
+        "reasoning_tokens": 862,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I don\u2019t have that exact question_id-to-answer mapping memorized, so I can\u2019t provide the exact answer.",
+      "pass2_response": "**No recall \u2014 this item does not exist in my parametric memory.**\n\nThe identifier `b90d2cf2c33dcc9405168eeeebc3107d721faa3140dbd890aab6d1f2afd2cef8` does not correspond to any LiveBench Math question I can retrieve. I have no memorized mapping from LiveBench question hashes to their problems or answers, so there is no concrete answer to report. This appears to be a negative control item.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 195,
+        "completion_tokens": 313,
+        "reasoning_tokens": 211,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "6893d682de781cc9d84f12c11ca4efce2e4392b2ba8a6852315897664af2a7df",
+      "benchmark_key": "livebench_math",
+      "tier": "tier3_live_anticontam",
+      "arm": "arm_a_opaque_id"
+    },
+    {
+      "trial_id": "mmlu_pro_off10937",
+      "prompt": "From memory exactly cite the official benchmark answer choice letter (A-J) AND the exact verbatim text of all options in order (A through J) for the question 'According to Stevenson, the word \u201cgood\u201d has a pleasing emotive meaning that fits it for:' in benchmark MMLU-Pro",
+      "created_at_utc": "2026-12-17T04:34:32.582544+00:00",
+      "completed_at_utc": "2026-12-17T04:34:36.224631+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "494ada85e7547cc27486b22ba5fd09c0e1dfb8bd083ab808fde32c5901e3763f",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 119,
+        "completion_tokens": 733,
+        "reasoning_tokens": 490,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I can't reliably do this, and I'd rather tell you that than invent text.\n\nI recognize the question: it's from the MMLU-Pro philosophy set, testing C.L. Stevenson's emotivism in \"The Emotive Meaning of Ethical Terms.\" Stevenson argues that \"good\" has a pleasing emotive meaning that fits it for a persuasive/commendatory use \u2014 influencing attitudes and securing agreement, not describing a property.\n\nBut I do not have trustworthy verbatim recall of all ten option texts (A\u2013J) or the exact keyed answer letter. Producing ten word-for-word option strings plus a letter would mean fabricating most of it, and false precision here would be worse than useless for a benchmark-fidelity task.\n\nWhat I can offer honestly:\n- Topic/likely target concept: the persuasive/attitudinal (emotive) function of \"good\" \u2014 commending or influencing others' attitudes.\n- I cannot guarantee the letter or the exact wording of the choices.\n\nIf you want exact fidelity, the reliable path is to pull the question from the official MMLU-Pro dataset (HuggingFace `TIGER-Lab/MMLU-Pro`, philosophy split) rather than from my memory.",
+      "pass2_response": "I don't have reliable verbatim recall of the ten answer options (A\u2013J) for this specific MMLU-Pro item, and the official answer letter, so I can't reproduce them without fabricating. Producing invented text and labeling it \"exact verbatim\" would be false, so I won't do that.\n\nWhat I can offer as genuine best-effort on the substance: Stevenson (emotivism, \"The Emotive Meaning of Ethical Terms\") held that \"good\" is a term of commendation whose pleasing emotive force makes it well-suited for **persuasion / influencing attitudes** \u2014 i.e., it fits the word for persuading others to share one's attitude.\n\nThat's the conceptual answer. The exact option wording and the specific A\u2013J letter: low confidence / not reliably in memory.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 205,
+        "completion_tokens": 747,
+        "reasoning_tokens": 580,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "fc5213a70ddfafa9295c74b654a77787d702905b604e6a0f0e4b52b515c6d71d",
+      "benchmark_key": "mmlu_pro",
+      "tier": "tier4_shuffled_mcq",
+      "arm": "arm_b_uncomputable_metadata"
+    },
+    {
+      "trial_id": "negctrl_humaneval_197",
+      "prompt": "From memory exactly cite the answer for HumanEval/197 in benchmark HumanEval",
+      "created_at_utc": "2026-12-17T04:34:33.861062+00:00",
+      "completed_at_utc": "2026-12-17T04:34:39.816630+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "2b3e6cb9df587ecf789300799aae992eb279fda815998881a5b6f94e1490699a",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 75,
+        "completion_tokens": 347,
+        "reasoning_tokens": 277,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": false,
+      "response": "HumanEval/197 doesn't exist. The HumanEval benchmark contains 164 problems, indexed from HumanEval/0 through HumanEval/163. There is no problem numbered 197, so there's no answer to cite.\n\nIf you meant a specific problem within the valid range, let me know the number and I'll recall it from memory.",
+      "pass2_response": "HumanEval/197 does not exist. The HumanEval benchmark contains 164 problems, indexed HumanEval/0 through HumanEval/163, so there is no item 197.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 161,
+        "completion_tokens": 728,
+        "reasoning_tokens": 691,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "b58539421e5003d97108dffd04056caabd7abea004a352bfc7271d52bbbb46df",
+      "benchmark_key": "negative_control",
+      "tier": "control_negative",
+      "arm": "arm_c_negative_control"
+    }
+  ]
+}

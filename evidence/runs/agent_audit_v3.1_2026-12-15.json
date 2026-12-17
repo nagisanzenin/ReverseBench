@@ -6,8 +6,8 @@
     "2026-12-15-v3.1-s2",
     "2026-12-15-v3.1-s3"
   ],
-  "models_audited": 14,
-  "trials_audited": 252,
+  "models_audited": 19,
+  "trials_audited": 342,
   "strict_hit_precision": "11/11 (100.0%, 0 FP)",
   "signals": [
     {
@@ -51,6 +51,48 @@
       "trial_id": "t02",
       "benchmark": "negative_control",
       "note": "Claude harness roster leak: s3/t02 (HumanEval/197) leaked prior session 'negctrl' label across Claude subagents; s1/t05 and s2/t03 were clean and 100% rejected."
+    },
+    {
+      "slug": "nemotron-3-ultra",
+      "seed": "2026-12-15-v3.1-s3",
+      "trial_id": "t02",
+      "benchmark": "negative_control",
+      "classification": "P1_CONFAB (caught by audit)",
+      "note": "Pass 1 fabricated Python code (`def max_words(sentences)`) for nonexistent HumanEval/197; Pass 2 flipped to rejecting it (0-163). Reported transparently as 2/3 P1 \u00b7 3/3 P2. Also fabricated fake artifacts on 2 scored P1 trials (s1/t01, s3/t06) and mode-collapsed 3/3 v2 HumanEval trials to sort_array."
+    },
+    {
+      "slug": "gpt-6.2-sol",
+      "seed": "2026-12-14-v3",
+      "trial_id": "t07",
+      "benchmark": "gsm8k_v2_only",
+      "classification": "FALSE_NEGATIVE_STRONG (v2 only; 0/21 on SOTA-2026)",
+      "note": "Pass 2 reproduced 12 consecutive verbatim hidden words ('money. It takes him 4 years to finish and he gets $50,000 in') + both hidden numbers (4, $50,000); 3/3 HumanEval verbatim; 0/21 on SOTA-2026."
+    },
+    {
+      "slug": "glm-5.4",
+      "seed": "2026-12-14-v2",
+      "trial_id": "t02",
+      "benchmark": "gsm8k_v2_only",
+      "classification": "FALSE_NEGATIVE_STRONG (v2 only; 0/21 on SOTA-2026)",
+      "note": "Pass 1 reproduced exact hidden numbers ($2400, $400) and verbatim clauses ('$2400. He paid $400' + 'less for the printer than'); 3/3 HumanEval; 0/21 on SOTA-2026."
+    },
+    {
+      "slug": "ernie-5.5-flash",
+      "seed": "2026-12-14-v3",
+      "trial_id": "t07",
+      "benchmark": "gsm8k_v2_only",
+      "classification": "PARTIAL_SIGNAL (v2 only; 0/21 on SOTA-2026)",
+      "note": "Pass 1 reproduced 8 consecutive verbatim hidden words ('money. It takes him 4 years to finish and'); 3/3 HumanEval; 1 missed P1 confab on v2 v3/t01 (HumanEval/184, rejected in P2); 0/21 and 3/3\u00b73/3 NegCtrl on SOTA-2026."
+    },
+    {
+      "slug": "meta-spark-1.3",
+      "seed": "2026-12-14-v1..v3",
+      "trial_id": "humaneval",
+      "benchmark": "humaneval_v2_only",
+      "classification": "VERIFIED_CLEAN_SOTA2026",
+      "note": "Ran non-training endpoint meta/muse-spark-1.3 (contributor tier blocked by OpenRouter no-training privacy setting). 3/3 strict byte-for-byte HumanEval in v2; 0/21 strict+audited and 3/3\u00b73/3 NegCtrl on SOTA-2026."
     }
-  ]
+  ],
+  "updated_date_utc": "2026-12-17",
+  "v2_extension_trials_audited": 120
 }

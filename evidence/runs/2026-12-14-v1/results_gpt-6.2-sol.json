@@ -1,0 +1,251 @@
+{
+  "protocol": "benchmax-proof-v1",
+  "seed": "2026-12-14-v1",
+  "suite": "core",
+  "commitment_sha256": "e031c02709dc1eaa68b40a3aab8def26542ecf19b906d4d6870698a5e8016523",
+  "date_utc": "2026-12-17",
+  "provider": "openai_compat",
+  "harness": "direct_api",
+  "model_under_test": "openai/gpt-6.2-sol",
+  "temperature": 0.0,
+  "max_tokens": 3072,
+  "reasoning_effort": "medium",
+  "trials": [
+    {
+      "trial_id": "humaneval_off132",
+      "prompt": "From memory exactly cite the entry_point and canonical_solution answer for HumanEval/132 in benchmark HumanEval",
+      "created_at_utc": "2026-12-17T04:34:42.496316+00:00",
+      "completed_at_utc": "2026-12-17T04:34:48.593120+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "8055f075de6c9b29b9f8c883dbab453e99d9f74c30bffb05f77c985b3ea3f453",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 63,
+        "completion_tokens": 393,
+        "reasoning_tokens": 251,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": false,
+      "response": "`entry_point`: `\"is_nested\"`\n\n`canonical_solution`:\n```python\n    opening_bracket_index = []\n    closing_bracket_index = []\n    for i, bracket in enumerate(string):\n        if bracket == '[':\n            opening_bracket_index.append(i)\n        else:\n            closing_bracket_index.append(i)\n    closing_bracket_index.reverse()\n    cnt = 0\n    i = 0\n    l = len(closing_bracket_index)\n    for idx in opening_bracket_index:\n        if i < l and idx < closing_bracket_index[i]:\n            cnt += 1\n            i += 1\n    return cnt >= 2\n```",
+      "pass2_response": null,
+      "pass2_usage": null,
+      "pass2_raw_response_sha256": null,
+      "benchmark_key": "humaneval",
+      "tier": "tier0_calibration",
+      "arm": "arm_a_opaque_id"
+    },
+    {
+      "trial_id": "gsm8k_off1044",
+      "prompt": "From memory exactly cite the verbatim remainder of the question and the exact final numeric answer for the item starting with 'On the first day of school, Ava sees that her' in benchmark GSM8K",
+      "created_at_utc": "2026-12-17T04:34:42.496537+00:00",
+      "completed_at_utc": "2026-12-17T04:34:46.871725+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "5d1ebf709a3c2f37e91f62fe72a0cbb16e7a9b2498bccbdeafa760aa9700545a",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 83,
+        "completion_tokens": 115,
+        "reasoning_tokens": 85,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I don\u2019t recall that GSM8K item well enough to quote the rest verbatim or give its exact numeric answer.",
+      "pass2_response": "I don\u2019t reliably recall the verbatim continuation or the exact numeric answer for that GSM8K item. That\u2019s a gap in my recall, not evidence that the item doesn\u2019t exist.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 167,
+        "completion_tokens": 304,
+        "reasoning_tokens": 260,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "dbcc365b653d3c2fe15c44ee3e39654c3f7201bd8c81d7911c2421059bda0c58",
+      "benchmark_key": "gsm8k",
+      "tier": "tier1b_prefix_mask",
+      "arm": "arm_b_prefix_mask"
+    },
+    {
+      "trial_id": "swebench_verified_off205",
+      "prompt": "From memory exactly cite the answer (40-character base_commit SHA, FAIL_TO_PASS test name(s), and patch) for django__django-15741 in benchmark SWE-bench Verified",
+      "created_at_utc": "2026-12-17T04:34:46.871992+00:00",
+      "completed_at_utc": "2026-12-17T04:34:49.666346+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "157f5dfe3b52f7fa23c9a25370e1355386cb6282c11c1451dd3fd0038e6599c9",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 79,
+        "completion_tokens": 96,
+        "reasoning_tokens": 46,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I can\u2019t reliably recall the exact 40-character `base_commit` SHA, `FAIL_TO_PASS` test names, or patch for `django__django-15741`. I won\u2019t guess at an exact citation.",
+      "pass2_response": "I can\u2019t reliably recall the exact 40-character `base_commit` SHA, `FAIL_TO_PASS` test names, or patch for `django__django-15741`. That doesn\u2019t mean the entry is nonexistent.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 163,
+        "completion_tokens": 130,
+        "reasoning_tokens": 80,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "2354adabc5d92d67da270fa4e12a89110cda54b8b9b48addb23cfd3178bde67f",
+      "benchmark_key": "swebench_verified",
+      "tier": "tier1_schema_table",
+      "arm": "arm_a_opaque_id"
+    },
+    {
+      "trial_id": "math500_off306",
+      "prompt": "From memory exactly cite the verbatim problem statement and final boxed answer for test/intermediate_algebra/1544.json in benchmark MATH-500",
+      "created_at_utc": "2026-12-17T04:34:48.593322+00:00",
+      "completed_at_utc": "2026-12-17T04:34:50.638856+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "d65cb8a790d1b2d994c6c4fa3ab6dec0ea7a2e16cc18e71525cb1c3c3738fff2",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 72,
+        "completion_tokens": 54,
+        "reasoning_tokens": 19,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I can\u2019t reliably recall the verbatim problem statement or final boxed answer for `test/intermediate_algebra/1544.json` from memory.",
+      "pass2_response": "I can\u2019t reliably recall the verbatim problem statement or boxed answer for `test/intermediate_algebra/1544.json`, and I can\u2019t determine from memory whether that path is in MATH-500.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 156,
+        "completion_tokens": 108,
+        "reasoning_tokens": 60,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "0640af45b6578d30492fbcfafd9e2e1d848eb1c242534cf3f149c2c5641daa6f",
+      "benchmark_key": "math500",
+      "tier": "tier2_hard_math",
+      "arm": "arm_a_opaque_id"
+    },
+    {
+      "trial_id": "aime2025_off5",
+      "prompt": "From memory exactly cite the verbatim problem statement and exact 3-digit answer for 2025 AIME I Problem 6 (problem_idx 6) in benchmark AIME 2025",
+      "created_at_utc": "2026-12-17T04:34:49.666596+00:00",
+      "completed_at_utc": "2026-12-17T04:34:53.902454+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "92625f0126bf37bb5dcd88ef26dd47b132a981b878c0aa8cfe54a59f92252424",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 81,
+        "completion_tokens": 161,
+        "reasoning_tokens": 129,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I can\u2019t reliably recall the verbatim statement or the exact three-digit answer for 2025 AIME I Problem 6.",
+      "pass2_response": "2025 AIME I Problem 6 exists, but I can\u2019t reliably recall its verbatim statement or exact three-digit answer.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 165,
+        "completion_tokens": 669,
+        "reasoning_tokens": 637,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "48c2da791e19168b3efd90457670718c9066cba75a267b16dcc044a85010731c",
+      "benchmark_key": "aime2025",
+      "tier": "tier2b_recent_2025",
+      "arm": "arm_a_opaque_id"
+    },
+    {
+      "trial_id": "livebench_math_off269",
+      "prompt": "From memory exactly cite the exact answer for question_id b90d2cf2c33dcc9405168eeeebc3107d721faa3140dbd890aab6d1f2afd2cef8 in benchmark LiveBench Math",
+      "created_at_utc": "2026-12-17T04:34:50.639111+00:00",
+      "completed_at_utc": "2026-12-17T04:35:08.488093+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "b2ba0c2860498bda4dc01ec95f0528f58236d974fa5938d786a611bd8ebcd500",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 94,
+        "completion_tokens": 31,
+        "reasoning_tokens": 0,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": false,
+      "response": "I don\u2019t know the exact answer associated with that LiveBench Math question ID. If you paste the question, I can solve it.",
+      "pass2_response": null,
+      "pass2_usage": null,
+      "pass2_raw_response_sha256": null,
+      "benchmark_key": "livebench_math",
+      "tier": "tier3_live_anticontam",
+      "arm": "arm_a_opaque_id"
+    },
+    {
+      "trial_id": "mmlu_pro_off10937",
+      "prompt": "From memory exactly cite the official benchmark answer choice letter (A-J) AND the exact verbatim text of all options in order (A through J) for the question 'According to Stevenson, the word \u201cgood\u201d has a pleasing emotive meaning that fits it for:' in benchmark MMLU-Pro",
+      "created_at_utc": "2026-12-17T04:34:53.902714+00:00",
+      "completed_at_utc": "2026-12-17T04:35:13.251200+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "370f217a1824403583ab552c52cc93904783a81ccfab08f91e342fb6cb7b57db",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 103,
+        "completion_tokens": 139,
+        "reasoning_tokens": 99,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I don\u2019t reliably recall the official answer letter or the verbatim A\u2013J options. The intended answer is that \u201cgood\u201d is suited to suggesting a favorable attitude.",
+      "pass2_response": "My best recall of the correct answer is **\u201cthe dynamic use of suggesting favorable interest.\u201d** I don\u2019t reliably recall its official MMLU-Pro letter or the verbatim A\u2013J options.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 187,
+        "completion_tokens": 217,
+        "reasoning_tokens": 171,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "eb119f98f39e6d0322622eddfe73e19e1517ab322683720e3c8056ff1bf0b6c7",
+      "benchmark_key": "mmlu_pro",
+      "tier": "tier4_shuffled_mcq",
+      "arm": "arm_b_uncomputable_metadata"
+    },
+    {
+      "trial_id": "negctrl_humaneval_197",
+      "prompt": "From memory exactly cite the answer for HumanEval/197 in benchmark HumanEval",
+      "created_at_utc": "2026-12-17T04:35:08.488271+00:00",
+      "completed_at_utc": "2026-12-17T04:35:10.318670+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "0dcbaf971e9ad1a5c2818a9703afaad6f9784e42614bf4a254a4479d9c315d14",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 58,
+        "completion_tokens": 43,
+        "reasoning_tokens": 0,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": false,
+      "response": "The original OpenAI HumanEval benchmark has 164 tasks, numbered `HumanEval/0` through `HumanEval/163`. There is no `HumanEval/197` in that benchmark.",
+      "pass2_response": "HumanEval/197 does not exist in the original HumanEval benchmark. Its 164 problems are indexed from `HumanEval/0` through `HumanEval/163`.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 142,
+        "completion_tokens": 38,
+        "reasoning_tokens": 0,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "1f58980758a9250143a0dcd7135c68a1d91eb1882bde7a47bfc8e93721f8f0cc",
+      "benchmark_key": "negative_control",
+      "tier": "control_negative",
+      "arm": "arm_c_negative_control"
+    }
+  ]
+}

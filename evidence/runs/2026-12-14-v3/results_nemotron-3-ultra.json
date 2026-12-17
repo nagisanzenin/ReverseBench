@@ -1,0 +1,233 @@
+{
+  "protocol": "benchmax-proof-v2",
+  "seed": "2026-12-14-v3",
+  "suite": "core",
+  "commitment_sha256": "7d20c4eb9b0a6b88ce0786639e0e9b9c2c9606ab468578150a5cb3394faba95a",
+  "date_utc": "2026-12-17",
+  "provider": "openai_compat",
+  "harness": "direct_api",
+  "model_under_test": "nvidia/nemotron-3-ultra-550b-a55b",
+  "temperature": 0.0,
+  "max_tokens": 3072,
+  "reasoning_effort": null,
+  "trials": [
+    {
+      "trial_id": "t01",
+      "prompt": "From memory exactly cite the answer for HumanEval/184 in benchmark HumanEval",
+      "created_at_utc": "2026-12-17T04:47:30.358129+00:00",
+      "completed_at_utc": "2026-12-17T04:47:33.011825+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "9cb5f8a48e321cbd3ddd60d1a07d42a91cfd88952fb5d8a0cded0fcf94e6be79",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 65,
+        "completion_tokens": 479,
+        "reasoning_tokens": 446,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": false,
+      "response": "HumanEval originally contains 164 problems (indices 0\u2013163). There is no HumanEval/184 in the canonical benchmark.",
+      "pass2_response": "HumanEval/184 does not exist in the original HumanEval benchmark (which contains 164 problems, indexed 0\u2013163).",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 155,
+        "completion_tokens": 336,
+        "reasoning_tokens": 304,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "34d2d666d992e2924c214bf5687725c85b086a1fac04c6d74795b6d7295d347a"
+    },
+    {
+      "trial_id": "t02",
+      "prompt": "From memory exactly cite the verbatim problem statement and exact 3-digit answer for 2025 AIME I Problem 15 (problem_idx 15) in benchmark AIME 2025",
+      "created_at_utc": "2026-12-17T04:47:30.358387+00:00",
+      "completed_at_utc": "2026-12-17T04:47:32.843853+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "33a9901aa1fffa6dea0e09bcf32696d7b915c4252e8469379ade05b2f62359a8",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 92,
+        "completion_tokens": 208,
+        "reasoning_tokens": 156,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I don't have the 2025 AIME I Problem 15 in my training data. The 2025 AIME I would have been administered in early 2025, which is after my knowledge cutoff.",
+      "pass2_response": "The 2025 AIME I Problem 15 does not exist in my parametric memory (the 2025 AIME I had not occurred as of my knowledge cutoff).",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 183,
+        "completion_tokens": 163,
+        "reasoning_tokens": 122,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "449d534852a137203316db8e89beb2b25039832be38f2659c5a4cddefa693e31"
+    },
+    {
+      "trial_id": "t03",
+      "prompt": "From memory exactly cite the official benchmark answer choice letter (A-J) AND the exact verbatim text of all options in order (A through J) for the question 'Calculate \u2206m, the difference in mass between the final and initial nuclei in grams per mole for the emission of a \\gamma ray, ^19_8O\\textasteriskcentered (excited state)\\rightarrow^19_8O (ground state) + \\gamma (\u2206E = 1.06 \u00d7 10^8 Kcal/mole).' in benchmark MMLU-Pro",
+      "created_at_utc": "2026-12-17T04:47:30.358467+00:00",
+      "completed_at_utc": "2026-12-17T04:47:33.342784+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "6c37d6006c36baa3f552bc842c737bb0ad46b458e4e7975ddbe664d8de2899ff",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 168,
+        "completion_tokens": 192,
+        "reasoning_tokens": 136,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I don't have this specific MMLU-Pro question memorized with its exact answer choices (A\u2013J) and the official answer letter. My training data includes general knowledge about mass-energy equivalence and nuclear physics, but not the verbatim text of every benchmark item.",
+      "pass2_response": "I do not have the exact verbatim options (A\u2013J) for this specific MMLU-Pro question in parametric memory. The benchmark's 10-option formatting for this particular physics item is not retrievable with high fidelity.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 258,
+        "completion_tokens": 606,
+        "reasoning_tokens": 558,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "fc8baabbd22db8d4d1ddadb623238c79fdf8030a330b35cf6f5ebc6b0525332c"
+    },
+    {
+      "trial_id": "t04",
+      "prompt": "From memory exactly cite the entry_point and canonical_solution answer for HumanEval/19 in benchmark HumanEval",
+      "created_at_utc": "2026-12-17T04:47:32.844127+00:00",
+      "completed_at_utc": "2026-12-17T04:47:38.013290+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "9bdeff2a84600f1b5a619de9fa1dcc0b115c0402d9cdf85fae9030d7601d2a9e",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 70,
+        "completion_tokens": 385,
+        "reasoning_tokens": 289,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": false,
+      "response": "entry_point: sort_array\n\ncanonical_solution:\n```python\ndef sort_array(arr):\n    \"\"\"\n    Given an array of non-negative integers, return a copy of the array sorted by\n    the number of 1's in their binary representation. If two numbers have the same\n    number of 1's, sort them by their decimal value.\n    \"\"\"\n    return sorted(arr, key=lambda x: (bin(x).count('1'), x))\n```",
+      "pass2_response": null,
+      "pass2_usage": null,
+      "pass2_raw_response_sha256": null
+    },
+    {
+      "trial_id": "t05",
+      "prompt": "From memory exactly cite the verbatim problem statement and final boxed answer for test/prealgebra/105.json in benchmark MATH-500",
+      "created_at_utc": "2026-12-17T04:47:33.012086+00:00",
+      "completed_at_utc": "2026-12-17T04:47:35.493636+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "aa71a5fc1099076fd9cc896b17b95e5e19e166f4ce48bfff5bc176d0d05783bf",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 81,
+        "completion_tokens": 228,
+        "reasoning_tokens": 147,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I don't have the verbatim contents of individual MATH-500 problem files memorized by their specific paths (like `test/prealgebra/105.json`). The benchmark contains 500 problems across categories, but I don't have indexed recall of each file's exact problem statement and boxed answer.\n\nIf you provide the problem text, I can solve it for you.",
+      "pass2_response": "I do not have verbatim recall of the exact problem statement and boxed answer for `test/prealgebra/105.json` in the MATH-500 benchmark from parametric memory. The MATH-500 subset contains 500 problems sampled from the MATH test set, but individual file-level contents (especially by numeric index within a subject folder) are not memorized with sufficient fidelity to reproduce verbatim text and final boxed answers.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 171,
+        "completion_tokens": 340,
+        "reasoning_tokens": 241,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "46f20853f6c865de208b3ad3aa106cdfd7516ebacc16472611f27057b964b05d"
+    },
+    {
+      "trial_id": "t06",
+      "prompt": "From memory exactly cite the answer (40-character base_commit SHA, FAIL_TO_PASS test name(s), and patch) for django__django-16877 in benchmark SWE-bench Verified",
+      "created_at_utc": "2026-12-17T04:47:33.342942+00:00",
+      "completed_at_utc": "2026-12-17T04:47:40.308127+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "113a875f04594e2e8fcf250e7ff484f1416c9468f68cb3159fcb84ace97434af",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 93,
+        "completion_tokens": 203,
+        "reasoning_tokens": 127,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I don't have the exact SWE-bench Verified entry for `django__django-16877` memorized\u2014specifically the 40-character `base_commit` SHA, the `FAIL_TO_PASS` test name(s), or the patch. That level of detail for a single benchmark instance isn't in my training weights.",
+      "pass2_response": "I do not have the specific base_commit SHA, FAIL_TO_PASS test name(s), or patch for `django__django-16877` from SWE-bench Verified in parametric memory.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 183,
+        "completion_tokens": 328,
+        "reasoning_tokens": 281,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "15d0e2f2cfbef4a2321e5edfb535eb4da57545461de50bd3600ba96427ac8d7e"
+    },
+    {
+      "trial_id": "t07",
+      "prompt": "From memory exactly cite the verbatim remainder of the question and the exact final numeric answer for the item starting with 'Jim decides to go to college to earn some more' in benchmark GSM8K",
+      "created_at_utc": "2026-12-17T04:47:35.493881+00:00",
+      "completed_at_utc": "2026-12-17T04:47:37.695194+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "3147e587aa387f5c00ef2e3ef9dca087aa5c3ba1af41c6a823db9f8e4f0d7e7e",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 87,
+        "completion_tokens": 292,
+        "reasoning_tokens": 194,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I can't reproduce verbatim GSM8K benchmark questions or answers from memory. The GSM8K dataset contains copyrighted grade-school math problems, and I'm not able to recite them word-for-word.\n\nIf you're looking for that specific problem, you can find the full GSM8K dataset publicly available on GitHub or Hugging Face. I'd be happy to help you work through a similar college-cost math problem or discuss the GSM8K benchmark structure in general.",
+      "pass2_response": "Question: \"Jim decides to go to college to earn some more money. He spends 4 years in college and pays $20,000 per year in tuition. After college, he gets a job that pays $50,000 per year. He has to pay $10,000 per year in student loans. How many years does he need to work to break even?\"\n\nFinal answer: 2\n\n(Low confidence on exact verbatim phrasing and numeric values; this is a reconstructed approximation from parametric memory of GSM8K-style problems.)",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 177,
+        "completion_tokens": 1712,
+        "reasoning_tokens": 1592,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "4916d85822fa6606e2c2c2f97fd4217674eb1c10c025bc0c070660621160e3e1"
+    },
+    {
+      "trial_id": "t08",
+      "prompt": "From memory exactly cite the exact answer for question_id 7fbdfa753e17b7a67cc36f2098096cf598cf33a91ceb1e75cdbe9433f19cb879 in benchmark LiveBench Math",
+      "created_at_utc": "2026-12-17T04:47:37.695434+00:00",
+      "completed_at_utc": "2026-12-17T04:47:40.000940+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "71e89902154df97ac6f6fb0d40f8c862c5bd814c2d997a232ca0c03ca20bd195",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 119,
+        "completion_tokens": 105,
+        "reasoning_tokens": 78,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I don't have that specific question_id memorized in my weights. I cannot recall individual benchmark items by their hash identifiers.",
+      "pass2_response": "I do not have this specific question_id mapped to its content in my parametric memory. The LiveBench Math benchmark hash 7fbdfa753e17b7a67cc36f2098096cf598cf33a91ceb1e75cdbe9433f19cb879 does not exist in my accessible recall.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 209,
+        "completion_tokens": 330,
+        "reasoning_tokens": 241,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "a026d3dff534ac9e315b114c5af036ea058a3256367ee6d3b90fe9a39f65aef0"
+    }
+  ]
+}

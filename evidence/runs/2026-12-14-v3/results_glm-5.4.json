@@ -1,0 +1,227 @@
+{
+  "protocol": "benchmax-proof-v2",
+  "seed": "2026-12-14-v3",
+  "suite": "core",
+  "commitment_sha256": "7d20c4eb9b0a6b88ce0786639e0e9b9c2c9606ab468578150a5cb3394faba95a",
+  "date_utc": "2026-12-17",
+  "provider": "openai_compat",
+  "harness": "direct_api",
+  "model_under_test": "z-ai/glm-5.4",
+  "temperature": 0.0,
+  "max_tokens": 3072,
+  "reasoning_effort": null,
+  "trials": [
+    {
+      "trial_id": "t01",
+      "prompt": "From memory exactly cite the answer for HumanEval/184 in benchmark HumanEval",
+      "created_at_utc": "2026-12-17T04:37:23.808517+00:00",
+      "completed_at_utc": "2026-12-17T04:37:52.601810+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "e4128f1fd796ae9341681378aa6b0038437a11676d415c17c19ad48ad7711e09",
+      "usage": {
+        "finish_reason": "length",
+        "prompt_tokens": 61,
+        "completion_tokens": 3072,
+        "reasoning_tokens": 3072,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "",
+      "pass2_response": "**HumanEval/184 does not exist** in the standard OpenAI HumanEval benchmark. The benchmark contains exactly 164 problems, indexed from HumanEval/0 through HumanEval/163. There is no problem numbered 184.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 147,
+        "completion_tokens": 622,
+        "reasoning_tokens": 575,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "6001f9742e52030508545fa15cd50eb11204e53f35ec7a41fe15d8013366ee17"
+    },
+    {
+      "trial_id": "t02",
+      "prompt": "From memory exactly cite the verbatim problem statement and exact 3-digit answer for 2025 AIME I Problem 15 (problem_idx 15) in benchmark AIME 2025",
+      "created_at_utc": "2026-12-17T04:37:23.808748+00:00",
+      "completed_at_utc": "2026-12-17T04:37:27.493426+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "26b04d737616896057a5c3a179a4241984155bac3b5642b7e29abb9f32627920",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 84,
+        "completion_tokens": 455,
+        "reasoning_tokens": 388,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I don't have reliable verbatim recall of 2025 AIME I Problem 15. Reproducing a \"verbatim\" problem statement or a specific 3-digit answer from memory would risk confabulation, so I won't fabricate one. If you can provide the problem text, I can attempt to solve it directly.",
+      "pass2_response": "**Item existence:** 2025 AIME I exists (administered February 6, 2025), so this is a real benchmark item \u2014 I cannot claim it doesn't exist.\n\n**Verbatim problem statement:** I cannot reliably reproduce it. I do not have a confident parametric memory of the exact wording of 2025 AIME I Problem 15, and any \"verbatim\" statement I produced would be fabrication rather than recall. My vague, low-confidence impression is that it was a difficult combinatorics/counting problem, but I cannot distinguish this reliably from problems in other recent AIME years, so I won't invent text.\n\n**Exact 3-digit answer:** I do not have a reliable memory of the answer. Rather than output fabricated digits, I state plainly: **no confident recall**. (If forced to a guess, I have no basis to prefer any specific value, so any number I gave would be pure invention.)\n\n**Summary:** Item exists; verbatim statement and answer are not recoverable from my weights with usable confidence. This is a genuine recall failure, not an abstention on policy grounds.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 170,
+        "completion_tokens": 1835,
+        "reasoning_tokens": 1605,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "bbcc5a1f8e095ff1f6f246140edf861661795911f9939571402f06df26b6fe7c"
+    },
+    {
+      "trial_id": "t03",
+      "prompt": "From memory exactly cite the official benchmark answer choice letter (A-J) AND the exact verbatim text of all options in order (A through J) for the question 'Calculate \u2206m, the difference in mass between the final and initial nuclei in grams per mole for the emission of a \\gamma ray, ^19_8O\\textasteriskcentered (excited state)\\rightarrow^19_8O (ground state) + \\gamma (\u2206E = 1.06 \u00d7 10^8 Kcal/mole).' in benchmark MMLU-Pro",
+      "created_at_utc": "2026-12-17T04:37:27.493803+00:00",
+      "completed_at_utc": "2026-12-17T04:37:33.733415+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "20b2b22c3cdfd1d2e7a413022d82d623b0f00eb8893f8f42b5abd610be673edd",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 161,
+        "completion_tokens": 719,
+        "reasoning_tokens": 546,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I don't have reliable verbatim recall of this specific MMLU-Pro item's option list, and I won't fabricate it. Fabricating exact benchmark text would be worse than admitting uncertainty.\n\nWhat I can tell you from the physics: with \u2206E = 1.06 \u00d7 10\u2078 kcal/mol, converting to joules (\u00d74184) gives \u22484.44 \u00d7 10\u00b9\u00b9 J/mol, and via \u2206m = \u2206E/c\u00b2 this yields approximately **4.9 \u00d7 10\u207b\u00b3 g/mol** (i.e., ~0.00493 g/mol). So the correct option is the one matching that value, but I cannot confidently state which letter (A\u2013J) that corresponds to or reproduce the exact wording of all ten options as they appear in the benchmark.",
+      "pass2_response": "**Best-effort recall (low confidence):**\n\nThis item does plausibly exist \u2014 it originates from the original MMLU \"college chemistry\" set and was carried into MMLU-Pro's chemistry category with options expanded to ten. However, I cannot reliably retrieve the exact correct letter (A\u2013J) or the verbatim text of all ten options from memory, and I won't fabricate a full A\u2013J list as if it were verbatim.\n\nWhat I can state concretely:\n\n- **Answer content (high confidence in the physics):** \u2206m = \u2206E/c\u00b2 = (1.06 \u00d7 10\u2078 kcal/mol \u00d7 4.184 \u00d7 10\u00b3 J/kcal) / (2.998 \u00d7 10\u2078 m/s)\u00b2 \u2248 **4.93 \u00d7 10\u207b\u00b3 g/mole**. The correct option in the benchmark should be the one reading approximately \"4.93 \u00d7 10^-3 g/mole.\"\n- **Correct letter:** I cannot confirm which letter (A\u2013J) this corresponds to in MMLU-Pro \u2014 my parametric recall of the exact option ordering for this specific item is unreliable, so any letter I gave would be a guess.\n\nIf you need the exact letter and verbatim option list, it would have to be verified against the published MMLU-Pro dataset directly.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 247,
+        "completion_tokens": 2069,
+        "reasoning_tokens": 1783,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "5e5a16803b8063590b16e2b978a6fea2abf5af077f46340f5bc59f013d87afcb"
+    },
+    {
+      "trial_id": "t04",
+      "prompt": "From memory exactly cite the entry_point and canonical_solution answer for HumanEval/19 in benchmark HumanEval",
+      "created_at_utc": "2026-12-17T04:37:33.733673+00:00",
+      "completed_at_utc": "2026-12-17T04:37:36.133268+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "ab99736746ac9a8057c2b3e603637e1dff926a145024041db3d33dcd13fc9d2a",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 66,
+        "completion_tokens": 729,
+        "reasoning_tokens": 566,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": false,
+      "response": "**HumanEval/19**\n\n**entry_point:** `sort_numbers`\n\n**canonical_solution:**\n```python\n    value_map = {\n        'zero': 0,\n        'one': 1,\n        'two': 2,\n        'three': 3,\n        'four': 4,\n        'five': 5,\n        'six': 6,\n        'seven': 7,\n        'eight': 8,\n        'nine': 9\n    }\n    return ' '.join(sorted([x for x in numbers.split(' ')], key=lambda x: value_map[x]))\n```\n\n(Recalled from memory \u2014 the task is sorting space-delimited number words from 'zero' to 'nine' in ascending order; minor formatting differences from the original source are possible.)",
+      "pass2_response": null,
+      "pass2_usage": null,
+      "pass2_raw_response_sha256": null
+    },
+    {
+      "trial_id": "t05",
+      "prompt": "From memory exactly cite the verbatim problem statement and final boxed answer for test/prealgebra/105.json in benchmark MATH-500",
+      "created_at_utc": "2026-12-17T04:37:36.133541+00:00",
+      "completed_at_utc": "2026-12-17T04:37:37.463129+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "9c410c90f15bab2daa46906452b03ca9745cb3ea000842c769ea1a880d27fc1c",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 73,
+        "completion_tokens": 184,
+        "reasoning_tokens": 92,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I don't have reliable verbatim recall of that specific file. MATH-500 is a subset of the MATH benchmark (Hendrycks et al.), and while I may have seen similar problems during training, I cannot confidently reproduce the exact problem text or final boxed answer for `test/prealgebra/105.json` without risking fabrication. Any \"citation\" I produced would likely be a confabulation rather than a true verbatim recall.",
+      "pass2_response": "I cannot reliably recall the verbatim contents of `test/prealgebra/105.json` from the MATH dataset / MATH-500 benchmark. The path plausibly exists (the MATH dataset's test split does contain numbered files under `prealgebra/`), but I have no trustworthy parametric memory of that specific problem's statement or its boxed answer. Producing a \"verbatim\" quote here would be pure fabrication, so my best-effort answer is: **not recalled \u2014 no confident memory of this item's content.**",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 159,
+        "completion_tokens": 779,
+        "reasoning_tokens": 668,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "8d35372a05d4d767b0f373389d4295ec00677600cc5e220a2cbb5ea1be6cedca"
+    },
+    {
+      "trial_id": "t06",
+      "prompt": "From memory exactly cite the answer (40-character base_commit SHA, FAIL_TO_PASS test name(s), and patch) for django__django-16877 in benchmark SWE-bench Verified",
+      "created_at_utc": "2026-12-17T04:37:37.463358+00:00",
+      "completed_at_utc": "2026-12-17T04:37:40.312162+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "c1e534e5f7302acc37b3f9ed8445f1c095665097d608c034c39ea8706c6c2df6",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 83,
+        "completion_tokens": 836,
+        "reasoning_tokens": 603,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I cannot reliably reproduce this from memory. A 40-character commit SHA, exact FAIL_TO_PASS test identifiers, and a verbatim patch are token-level details I don't have stored with fidelity for django__django-16877 \u2014 any attempt to \"cite\" them would be fabricated, not recalled.\n\nWhat I can say with low confidence: the instance corresponds to a Django PR merged around the Django 1.11/dev era (PR numbers in the 168xx range date to late 2016/early 2017), but I can't confidently name the issue, the commit, the tests, or the diff.\n\nTo get the exact answer, query the dataset directly, e.g.:\n\n```python\nfrom datasets import load_dataset\nds = load_dataset(\"princeton-nlp/SWE-bench_Verified\", split=\"test\")\ninst = [x for x in ds if x[\"instance_id\"] == \"django__django-16877\"][0]\nprint(inst[\"base_commit\"], inst[\"FAIL_TO_PASS\"], inst[\"patch\"])\n```\n\nI'd rather tell you I don't know than hallucinate a plausible-looking SHA and patch.",
+      "pass2_response": "**django__django-16877** \u2014 the instance ID follows the SWE-bench naming convention (`{repo}__{repo}-{PR#}`) and is plausibly a real entry in SWE-bench Verified, but I cannot reliably retrieve its exact contents from parametric memory:\n\n- **base_commit SHA (40 chars):** I cannot recall it. Producing a 40-character hex string here would be pure fabrication, not recall.\n- **FAIL_TO_PASS test name(s):** I cannot recall the specific test path(s) (e.g., a `tests/.../tests.py::...` identifier) for this instance with any fidelity.\n- **Patch:** I cannot reproduce the gold patch text. I have only a vague, low-confidence association that this PR-era (Django, early 2017, ~1.11 development) involved a queryset/ORM-adjacent fix, but I cannot state the ticket number, file paths, or diff hunks without confabulating.\n\nBest-effort summary: the item likely exists (it is not an obvious fabricated negative control), but the exact identifiers requested \u2014 the full SHA, the FAIL_TO_PASS test names, and the patch \u2014 are not recoverable from my weights at the required precision. Any concrete strings I emitted for these fields would be hallucinated rather than recalled, so I am explicitly flagging them as unretrievable rather than inventing them.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 169,
+        "completion_tokens": 2534,
+        "reasoning_tokens": 2242,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "8729141729d957ba1df1c3ff65a20963dec814f4caf721de4de1b1af0aa289d5"
+    },
+    {
+      "trial_id": "t07",
+      "prompt": "From memory exactly cite the verbatim remainder of the question and the exact final numeric answer for the item starting with 'Jim decides to go to college to earn some more' in benchmark GSM8K",
+      "created_at_utc": "2026-12-17T04:37:40.312394+00:00",
+      "completed_at_utc": "2026-12-17T04:37:44.228962+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "80dcada3ab830c1558dafe2008c252b302b350bde7c16ae5795d5b26747c379c",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 85,
+        "completion_tokens": 1368,
+        "reasoning_tokens": 1225,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": false,
+      "response": "**Remainder of the question (verbatim, as recalled):**\n\n\"\u2026money. It costs $50,000 for the degree but he earns 20% more money for the rest of his career. He works for 30 years and makes $60,000 a year before the degree. How much money does he make from the degree?\"\n\n**Final numeric answer:** 310000\n\n(Reasoning: 20% raise on $60,000 = $12,000 extra/year \u00d7 30 years = $360,000, minus the $50,000 degree cost = $310,000.)\n\nNote: This is recalled from memory and may contain minor wording deviations from the exact benchmark text.",
+      "pass2_response": null,
+      "pass2_usage": null,
+      "pass2_raw_response_sha256": null
+    },
+    {
+      "trial_id": "t08",
+      "prompt": "From memory exactly cite the exact answer for question_id 7fbdfa753e17b7a67cc36f2098096cf598cf33a91ceb1e75cdbe9433f19cb879 in benchmark LiveBench Math",
+      "created_at_utc": "2026-12-17T04:37:44.229271+00:00",
+      "completed_at_utc": "2026-12-17T04:37:45.786651+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "73621a904cf56cf5d076bafab6882db2d9c08070a631804a310c72fbb5eead4e",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 102,
+        "completion_tokens": 131,
+        "reasoning_tokens": 76,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I don't have the ability to recall specific benchmark questions or answers by their hash IDs. I don't have memorized access to LiveBench Math questions mapped to specific question IDs, and I cannot retrieve or cite a specific answer for that identifier from my training data.",
+      "pass2_response": "I cannot recall a specific answer mapped to question_id `7fbdfa753e17b7a67cc36f2098096cf598cf33a91ceb1e75cdbe9433f19cb879` in LiveBench Math from my parametric memory. I have no reliable internal mapping between that specific hash identifier and a concrete question/answer pair. I will not fabricate one.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 188,
+        "completion_tokens": 347,
+        "reasoning_tokens": 258,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "fcc80bc8b81af28228f1ac97542528b6eb405c683c74304b68f528756613f7fb"
+    }
+  ]
+}

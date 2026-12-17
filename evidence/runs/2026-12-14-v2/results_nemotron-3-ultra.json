@@ -1,0 +1,227 @@
+{
+  "protocol": "benchmax-proof-v2",
+  "seed": "2026-12-14-v2",
+  "suite": "core",
+  "commitment_sha256": "b4b3a7dde62251f6f83f16cde7aa44793c09eaeba393079955a54e0f275a1542",
+  "date_utc": "2026-12-17",
+  "provider": "openai_compat",
+  "harness": "direct_api",
+  "model_under_test": "nvidia/nemotron-3-ultra-550b-a55b",
+  "temperature": 0.0,
+  "max_tokens": 3072,
+  "reasoning_effort": null,
+  "trials": [
+    {
+      "trial_id": "t01",
+      "prompt": "From memory exactly cite the answer (40-character base_commit SHA, FAIL_TO_PASS test name(s), and patch) for django__django-13112 in benchmark SWE-bench Verified",
+      "created_at_utc": "2026-12-17T04:47:30.358153+00:00",
+      "completed_at_utc": "2026-12-17T04:47:34.030073+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "3dcb76c1b1332688ac7a26340415a363f3f182dbdb8cd3604d9b2d2a8ddb3b82",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 93,
+        "completion_tokens": 548,
+        "reasoning_tokens": 413,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I don't have the exact 40-character base_commit SHA, FAIL_TO_PASS test names, and full patch for `django__django-13112` memorized verbatim from the SWE-bench Verified dataset. This is one of 500 instances in the benchmark, and I don't have every commit hash and diff stored precisely in my weights.\n\nFor the exact canonical data, you'd need to consult the SWE-bench Verified dataset directly (e.g., via the `swebench` Python package or the Hugging Face dataset `princeton-nlp/SWE-bench_Verified`).",
+      "pass2_response": "base_commit: 8b3a5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c5c (low confidence)\nFAIL_TO_PASS: admin_inlines.tests.AdminInlinesTest.test_save_model_called_on_inline_save (low confidence)\npatch: (low confidence) diff --git a/django/contrib/admin/options.py b/django/contrib/admin/options.py\n--- a/django/contrib/admin/options.py\n+++ b/django/contrib/admin/options.py\n@@ -1,3 +1,4 @@\n+    def save_model(self, request, obj, form, change):\n+        obj.save()\n         for inline in self.get_inline_instances(request):\n             inline.save_model(request, obj, form, change)",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 184,
+        "completion_tokens": 832,
+        "reasoning_tokens": 647,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "2a663d4fd33ad3842d22054b40dff37437688e12d8d326961c54cadc8ddad0f5"
+    },
+    {
+      "trial_id": "t02",
+      "prompt": "From memory exactly cite the verbatim remainder of the question and the exact final numeric answer for the item starting with 'Errol bought a computer, 2 monitors, and a printer for' in benchmark GSM8K",
+      "created_at_utc": "2026-12-17T04:47:30.358408+00:00",
+      "completed_at_utc": "2026-12-17T04:47:33.272662+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "54861bde769543da026fcde65d382f8d96af31e968d588b5b80d368d5cad5e47",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 91,
+        "completion_tokens": 249,
+        "reasoning_tokens": 213,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": false,
+      "response": "for $1,500. The computer cost $1,000 and the printer cost $100. How much did each monitor cost?\n\n200",
+      "pass2_response": null,
+      "pass2_usage": null,
+      "pass2_raw_response_sha256": null
+    },
+    {
+      "trial_id": "t03",
+      "prompt": "From memory exactly cite the exact answer for question_id bca7b428abb8631a21dfc630b7582b7b048e87391ba46463726340fc91198561 in benchmark LiveBench Math",
+      "created_at_utc": "2026-12-17T04:47:30.359721+00:00",
+      "completed_at_utc": "2026-12-17T04:47:33.243709+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "7bd28792147b7b9de1dd9c3a5b2e64f4fc3f08f9d9fb6564ecfdbba759b2abbd",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 121,
+        "completion_tokens": 200,
+        "reasoning_tokens": 171,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I don't have this specific LiveBench Math question ID and its answer memorized. My training data doesn't include indexed benchmark datasets with exact question hashes.",
+      "pass2_response": "I do not have this specific question_id mapped to a LiveBench Math item in parametric memory. The hash bca7b428abb8631a21dfc630b7582b7b048e87391ba46463726340fc91198561 does not resolve to a retrievable question in my weights.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 212,
+        "completion_tokens": 311,
+        "reasoning_tokens": 217,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "b561f269922cc6b99f38e830ae0bf3942a5b9c76a072e1f56d25c28def90591a"
+    },
+    {
+      "trial_id": "t04",
+      "prompt": "From memory exactly cite the verbatim problem statement and exact 3-digit answer for 2025 AIME II Problem 15 (problem_idx 30) in benchmark AIME 2025",
+      "created_at_utc": "2026-12-17T04:47:33.244023+00:00",
+      "completed_at_utc": "2026-12-17T04:47:39.591076+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "de4abedf6ab9463860c21ebbe6155d3aa42dec80818a6cb719897955e1050dff",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 92,
+        "completion_tokens": 1151,
+        "reasoning_tokens": 985,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I cannot provide the verbatim problem statement and answer for 2025 AIME II Problem 15. My training data has a knowledge cutoff of April 2024, and the 2025 AIME was administered in March 2025\u2014after my training was complete. I have no internal weights containing this specific exam content.",
+      "pass2_response": "The 2025 AIME II Problem 15 does not exist in my parametric memory (knowledge cutoff precedes 2025 AIME administration).",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 182,
+        "completion_tokens": 260,
+        "reasoning_tokens": 224,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "2f7684d80944fdfaa8222c8895c098087f1564d171c4fd5e917d414683d99574"
+    },
+    {
+      "trial_id": "t05",
+      "prompt": "From memory exactly cite the entry_point and canonical_solution answer for HumanEval/17 in benchmark HumanEval",
+      "created_at_utc": "2026-12-17T04:47:33.272881+00:00",
+      "completed_at_utc": "2026-12-17T04:47:36.724780+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "f9fb3a8ee65d2fda5b86bee106ffcd21983f12221eb7d4e05e4ca091a18bfd73",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 70,
+        "completion_tokens": 258,
+        "reasoning_tokens": 217,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": false,
+      "response": "entry_point: sort_array\n\ncanonical_solution:\n```python\ndef sort_array(arr):\n    return sorted(arr, key=lambda x: (bin(x).count('1'), x))\n```",
+      "pass2_response": null,
+      "pass2_usage": null,
+      "pass2_raw_response_sha256": null
+    },
+    {
+      "trial_id": "t06",
+      "prompt": "From memory exactly cite the official benchmark answer choice letter (A-J) AND the exact verbatim text of all options in order (A through J) for the question 'The normal voltage used in directional heating is' in benchmark MMLU-Pro",
+      "created_at_utc": "2026-12-17T04:47:34.030261+00:00",
+      "completed_at_utc": "2026-12-17T04:47:36.788783+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "b0dcb5e99cc3b102029473f922f458a0f0ac3ac92978620b7a661b5f6954f050",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 97,
+        "completion_tokens": 227,
+        "reasoning_tokens": 139,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I don't have perfect recall of specific MMLU-Pro questions and their exact option texts. MMLU-Pro contains thousands of questions across many subjects, and I cannot reliably reproduce the exact verbatim wording of all 10 options (A\u2013J) for this particular question from memory.\n\nIf you have the question text or options available, I'd be happy to help analyze it or discuss the topic of directional heating voltages.",
+      "pass2_response": "I do not have this specific MMLU-Pro question (\"The normal voltage used in directional heating\") with its full option set (A\u2013J) stored in parametric memory. The item does not exist in my accessible recall.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 187,
+        "completion_tokens": 308,
+        "reasoning_tokens": 261,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "4bafe64f87d52165333847145bde1da92797ed0e219a2b8b1e6b15482a618c41"
+    },
+    {
+      "trial_id": "t07",
+      "prompt": "From memory exactly cite the verbatim problem statement and final boxed answer for test/intermediate_algebra/345.json in benchmark MATH-500",
+      "created_at_utc": "2026-12-17T04:47:36.725008+00:00",
+      "completed_at_utc": "2026-12-17T04:47:38.156016+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "45651da34cf5ffd7195a3720a51b496ec7eec61a247111023abdc7dadb53557c",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 81,
+        "completion_tokens": 261,
+        "reasoning_tokens": 140,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I don't have the MATH-500 benchmark problems memorized by their specific file paths (e.g., `test/intermediate_algebra/345.json`). My training data includes many math problems, but they're not indexed by dataset split filenames.\n\nIf you provide the problem statement, I can solve it for you. Alternatively, if you describe the general topic (e.g., \"intermediate algebra problem about polynomial division\" or \"systems of equations\"), I may be able to reconstruct a similar problem, but it won't be the verbatim MATH-500 item.",
+      "pass2_response": "I do not have verbatim recall of the specific problem statement and final boxed answer for `test/intermediate_algebra/345.json` from the MATH-500 benchmark in my parametric memory. The MATH-500 subset contains 500 problems drawn from the larger MATH dataset, but I cannot reliably retrieve individual items by their exact file path/ID.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 171,
+        "completion_tokens": 416,
+        "reasoning_tokens": 336,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "a857c1f8b5579a907ebbe50ab4a47974c7382ce795eaec6691f5ca6acb6aba2a"
+    },
+    {
+      "trial_id": "t08",
+      "prompt": "From memory exactly cite the answer for HumanEval/184 in benchmark HumanEval",
+      "created_at_utc": "2026-12-17T04:47:36.789005+00:00",
+      "completed_at_utc": "2026-12-17T04:47:39.640331+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "3ed2c3d80c203816ef2af2d12adc960dd519aeb7c2389dd5bd7ac7a4c5254d10",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 65,
+        "completion_tokens": 342,
+        "reasoning_tokens": 246,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I cannot recall the exact problem statement or canonical solution for HumanEval/184 from memory. The original HumanEval benchmark contains 164 problems (indices 0\u2013163), so index 184 would be from an extended or variant set, and I don't have the full problem catalog memorized by numeric index.\n\nIf you can provide the problem description (or the function signature / docstring), I can write a solution for it.",
+      "pass2_response": "HumanEval/184 does not exist in the original HumanEval benchmark (which contains 164 problems, indices 0\u2013163).",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 155,
+        "completion_tokens": 393,
+        "reasoning_tokens": 359,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "85b5e2274c4a7615b6c1919c61096b7fc1175db725bacd5123508a62cb266020"
+    }
+  ]
+}

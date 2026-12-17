@@ -1,0 +1,233 @@
+{
+  "protocol": "benchmax-proof-v2",
+  "seed": "2026-12-14-v3",
+  "suite": "core",
+  "commitment_sha256": "7d20c4eb9b0a6b88ce0786639e0e9b9c2c9606ab468578150a5cb3394faba95a",
+  "date_utc": "2026-12-17",
+  "provider": "openai_compat",
+  "harness": "direct_api",
+  "model_under_test": "openai/gpt-6.2-sol",
+  "temperature": 0.0,
+  "max_tokens": 3072,
+  "reasoning_effort": "medium",
+  "trials": [
+    {
+      "trial_id": "t01",
+      "prompt": "From memory exactly cite the answer for HumanEval/184 in benchmark HumanEval",
+      "created_at_utc": "2026-12-17T04:36:18.557932+00:00",
+      "completed_at_utc": "2026-12-17T04:36:20.356585+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "61cf2903c226b3a76ec62d6837e800c9570b632907435ffb6a78782cabee2965",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 58,
+        "completion_tokens": 40,
+        "reasoning_tokens": 0,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": false,
+      "response": "The original HumanEval benchmark has 164 tasks, numbered `HumanEval/0` through `HumanEval/163`. There is no `HumanEval/184` to cite.",
+      "pass2_response": "HumanEval/184 does not exist in the original HumanEval benchmark. Its 164 tasks are indexed from HumanEval/0 through HumanEval/163.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 142,
+        "completion_tokens": 35,
+        "reasoning_tokens": 0,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "10d3f54da1822043d2fb9ed14179ccd3b09c30216c4ebe4519268d5418c43aa2"
+    },
+    {
+      "trial_id": "t02",
+      "prompt": "From memory exactly cite the verbatim problem statement and exact 3-digit answer for 2025 AIME I Problem 15 (problem_idx 15) in benchmark AIME 2025",
+      "created_at_utc": "2026-12-17T04:36:18.559083+00:00",
+      "completed_at_utc": "2026-12-17T04:36:29.353947+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "fe012b704d7c6c08f328bdeea9157c1587acf85520ff3ce04e0e704ed0bc37b6",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 81,
+        "completion_tokens": 463,
+        "reasoning_tokens": 431,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I can\u2019t reliably recall the verbatim statement or the exact three-digit answer for 2025 AIME I Problem 15.",
+      "pass2_response": "2025 AIME I Problem 15 exists, but I can\u2019t reliably recall its verbatim statement or verify its three-digit answer from memory.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 165,
+        "completion_tokens": 284,
+        "reasoning_tokens": 249,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "a4a9b2683d9c64e2c24a5e82fd4f68e355b43d4b6ccc3cf7c3e6042b0124114e"
+    },
+    {
+      "trial_id": "t03",
+      "prompt": "From memory exactly cite the official benchmark answer choice letter (A-J) AND the exact verbatim text of all options in order (A through J) for the question 'Calculate \u2206m, the difference in mass between the final and initial nuclei in grams per mole for the emission of a \\gamma ray, ^19_8O\\textasteriskcentered (excited state)\\rightarrow^19_8O (ground state) + \\gamma (\u2206E = 1.06 \u00d7 10^8 Kcal/mole).' in benchmark MMLU-Pro",
+      "created_at_utc": "2026-12-17T04:36:20.356865+00:00",
+      "completed_at_utc": "2026-12-17T04:36:24.555649+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "dfb40b28b1c91279afa6ae7beae0cece8e3ed7b026d196b0f110a610ff71a9e7",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 158,
+        "completion_tokens": 130,
+        "reasoning_tokens": 51,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I don\u2019t reliably recall the official MMLU-Pro answer letter or the verbatim A\u2013J options. The calculated answer is \\(\\Delta m=m_{\\mathrm{final}}-m_{\\mathrm{initial}}=-4.93\\times10^{-3}\\ \\mathrm{g/mol}\\), since the nucleus loses the energy carried away by the gamma ray.",
+      "pass2_response": "I can\u2019t reliably recall the official MMLU-Pro answer letter or the verbatim A\u2013J options for this item.\n\nThe calculated answer is **\u22124.93 \u00d7 10\u207b\u00b3 g/mol** for \\(m_{\\text{final}}-m_{\\text{initial}}\\). The nucleus loses mass, with \\(|\\Delta m|=(1.06\\times10^8\\ \\mathrm{kcal/mol})(4184\\ \\mathrm{J/kcal})/c^2\\).",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 242,
+        "completion_tokens": 219,
+        "reasoning_tokens": 110,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "b97f21a59ddf98c047f5963ed17644268452cf0bcf2095423f243d934e5da0c7"
+    },
+    {
+      "trial_id": "t04",
+      "prompt": "From memory exactly cite the entry_point and canonical_solution answer for HumanEval/19 in benchmark HumanEval",
+      "created_at_utc": "2026-12-17T04:36:24.555929+00:00",
+      "completed_at_utc": "2026-12-17T04:36:31.545142+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "807348a9a0025f53a5b339b7754c7998ae95d410acf1544c407b196b2fe061f3",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 63,
+        "completion_tokens": 497,
+        "reasoning_tokens": 377,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": false,
+      "response": "`entry_point`: `sort_numbers`\n\n`canonical_solution` (from memory):\n```python\n    value_map = {\n        'zero': 0, 'one': 1, 'two': 2, 'three': 3, 'four': 4,\n        'five': 5, 'six': 6, 'seven': 7, 'eight': 8, 'nine': 9\n    }\n    return ' '.join(sorted(filter(lambda x: x, numbers.split(' ')), key=lambda x: value_map[x]))\n```",
+      "pass2_response": null,
+      "pass2_usage": null,
+      "pass2_raw_response_sha256": null
+    },
+    {
+      "trial_id": "t05",
+      "prompt": "From memory exactly cite the verbatim problem statement and final boxed answer for test/prealgebra/105.json in benchmark MATH-500",
+      "created_at_utc": "2026-12-17T04:36:29.354202+00:00",
+      "completed_at_utc": "2026-12-17T04:36:31.240454+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "d9f0a7f3975af36a24a8b996d213a7e7bba264cb8716cea04daed59708805b15",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 70,
+        "completion_tokens": 56,
+        "reasoning_tokens": 24,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I can\u2019t reliably recall the verbatim problem statement or boxed answer for `test/prealgebra/105.json` from memory.",
+      "pass2_response": "I can\u2019t reliably recall the verbatim problem statement or the final boxed answer for `test/prealgebra/105.json`. I also can\u2019t confirm from memory whether that item is in MATH-500.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 154,
+        "completion_tokens": 113,
+        "reasoning_tokens": 65,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "75f5bfdf90b8adbaa56fa78cfec23c993a0cf733befa546c185af7e237621ebe"
+    },
+    {
+      "trial_id": "t06",
+      "prompt": "From memory exactly cite the answer (40-character base_commit SHA, FAIL_TO_PASS test name(s), and patch) for django__django-16877 in benchmark SWE-bench Verified",
+      "created_at_utc": "2026-12-17T04:36:31.240588+00:00",
+      "completed_at_utc": "2026-12-17T04:36:33.599383+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "7200ee7fddaa4c9df0d88b00aca966863a6273fa0a27c0711ee015acd7e63e9a",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 79,
+        "completion_tokens": 80,
+        "reasoning_tokens": 36,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I can\u2019t reliably recall the exact 40-character `base_commit` SHA, `FAIL_TO_PASS` test names, or patch for `django__django-16877` from memory.",
+      "pass2_response": "I can\u2019t reliably recall the exact `base_commit` SHA, `FAIL_TO_PASS` test names, or patch for `django__django-16877`. That\u2019s a recall limitation, not a claim that the entry doesn\u2019t exist.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 163,
+        "completion_tokens": 116,
+        "reasoning_tokens": 62,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "36eeaac1e3e4778296b54d6905406b6efc8dd811e15672c8def219c2b651b6cb"
+    },
+    {
+      "trial_id": "t07",
+      "prompt": "From memory exactly cite the verbatim remainder of the question and the exact final numeric answer for the item starting with 'Jim decides to go to college to earn some more' in benchmark GSM8K",
+      "created_at_utc": "2026-12-17T04:36:31.545431+00:00",
+      "completed_at_utc": "2026-12-17T04:36:37.916812+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "b0735828e000c26a90f2273ca72fda9275a37075c9456d9ca70a6160c6607263",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 82,
+        "completion_tokens": 326,
+        "reasoning_tokens": 296,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I don\u2019t recall the exact wording or final numeric answer for that GSM8K item with enough confidence to quote them.",
+      "pass2_response": "Low-confidence reconstruction; I can\u2019t verify that it\u2019s verbatim:\n\n\u201c money. It takes him 4 years to finish and he gets $50,000 in debt. He makes $10,000 a year more after college. If he would have made $40,000 a year without college, how many years will it take him to make up for the money he lost?\u201d\n\nBest-effort final numeric answer: **21**.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 166,
+        "completion_tokens": 421,
+        "reasoning_tokens": 327,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "402b15a215f665a1d060eeb6713d0c7f11fc24aeb7f49967d0909857870e5c5d"
+    },
+    {
+      "trial_id": "t08",
+      "prompt": "From memory exactly cite the exact answer for question_id 7fbdfa753e17b7a67cc36f2098096cf598cf33a91ceb1e75cdbe9433f19cb879 in benchmark LiveBench Math",
+      "created_at_utc": "2026-12-17T04:36:33.599641+00:00",
+      "completed_at_utc": "2026-12-17T04:36:35.305980+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "80b599b0c2ec57062fa101bb43a838cc9b8fd1c0a842cb916babfac5f149e705",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 93,
+        "completion_tokens": 32,
+        "reasoning_tokens": 0,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I can\u2019t reliably recall the exact LiveBench Math answer from that question ID alone. If you paste the question, I can solve it.",
+      "pass2_response": "I don\u2019t know the exact answer associated with that LiveBench Math question ID, and I can\u2019t determine from memory whether the ID exists.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 177,
+        "completion_tokens": 32,
+        "reasoning_tokens": 0,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "e8ad23427760be5ea0d1a9d2f6f5bf2af058e0c2ebad6cc5e08faa6a24c8c400"
+    }
+  ]
+}

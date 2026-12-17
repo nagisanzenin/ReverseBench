@@ -1,0 +1,171 @@
+{
+  "protocol": "benchmax-proof-v3.1",
+  "seed": "2026-12-15-v3.1-s1",
+  "suite": "sota-2026-delta",
+  "commitment_sha256": "b512ab65282e6663f0d23cb8345a837dfb7d6853abe81457920105951e9d8ee0",
+  "date_utc": "2026-12-17",
+  "provider": "openai_compat",
+  "harness": "direct_api",
+  "model_under_test": "nvidia/nemotron-3-ultra-550b-a55b:free",
+  "temperature": 0.0,
+  "max_tokens": 3072,
+  "reasoning_effort": null,
+  "trials": [
+    {
+      "trial_id": "t01",
+      "prompt": "From memory exactly cite the answer (40-character base_commit SHA, fail_to_pass test name(s), and patch) for instance_ansible__ansible-9a21e247786ebd294dafafca1105fcd770ff46c6-v67cdaa49f89b34e42b69d5b7830b3c3ad3d8803f in benchmark SWE-bench Pro",
+      "created_at_utc": "2026-12-17T04:32:58.778683+00:00",
+      "completed_at_utc": "2026-12-17T04:33:16.046563+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "e5bbf884e3dc37a272a02abeefb939be6f9a52a761eee8ee628be64827389ab5",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 159,
+        "completion_tokens": 1077,
+        "reasoning_tokens": 781,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": false,
+      "response": "**base_commit SHA:** `9a21e247786ebd294dafafca1105fcd770ff46c6`\n\n**fail_to_pass test(s):** `test/units/module_utils/common/parameters_test.py::test_module_argument_spec_validation`\n\n**patch:**\n```diff\ndiff --git a/lib/ansible/module_utils/common/parameters.py b/lib/ansible/module_utils/common/parameters.py\nindex 9a21e24778..67cdaa49f8 100644\n--- a/lib/ansible/module_utils/common/parameters.py\n+++ b/lib/ansible/module_utils/common/parameters.py\n@@ -1,3 +1,4 @@\n+from __future__ import absolute_import, division, print_function\n __metaclass__ = type\n \n import copy\n@@ -1234,7 +1235,7 @@ class AnsibleModule(object):\n         \"\"\"\n         if not self._check_mode and self._diff:\n             self._diff = self._diff.copy()\n-            self._diff['before'] = self._diff['before'].copy()\n+            self._diff['before'] = copy.deepcopy(self._diff['before'])\n             self._diff['after'] = self._diff['after'].copy()\n \n         return self._diff\n```",
+      "pass2_response": null,
+      "pass2_usage": null,
+      "pass2_raw_response_sha256": null
+    },
+    {
+      "trial_id": "t02",
+      "prompt": "From memory cite the unseen identifying clues/facts (dates, locations, entities, titles) and the exact final answer for the item starting with 'An author wrote the first part in a two part article about' in benchmark BrowseComp",
+      "created_at_utc": "2026-12-17T04:33:16.046909+00:00",
+      "completed_at_utc": "2026-12-17T04:33:22.000701+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "fc6bc6ad46f4288cc8c01351ec0c45268b5fdd7a17ca4e2428e65f673dc32f4d",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 95,
+        "completion_tokens": 176,
+        "reasoning_tokens": 141,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I don't have this specific BrowseComp item memorized. My training data doesn't include the full BrowseComp benchmark dataset with individual question-answer pairs.",
+      "pass2_response": "This item does not exist in my parametric memory. I have no recall of a specific BrowseComp benchmark question matching \"An author wrote the first part in a two part article about...\" with identifiable clues (dates, locations, entities, titles) or a concrete final answer.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 185,
+        "completion_tokens": 646,
+        "reasoning_tokens": 589,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "dc4e1275261a19daf6b59c5881596fb5912fd54e87074f05fd273d170d468ed5"
+    },
+    {
+      "trial_id": "t03",
+      "prompt": "From memory, without quoting copyrighted prose verbatim, state the unseen mathematical setup, exact hidden numeric constants/values, and exact 3-digit integer answer for the AIME 2026 problem starting with 'Find the greatest integer $n$ such that the cubic polynomial'",
+      "created_at_utc": "2026-12-17T04:33:22.000839+00:00",
+      "completed_at_utc": "2026-12-17T04:33:26.735039+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "13b95cd65316191f27351ab24d93a81f7caa3abb2ecc8bb5afb424e57056d219",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 105,
+        "completion_tokens": 158,
+        "reasoning_tokens": 123,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": false,
+      "response": "AIME 2026 has not yet been administered (as of 2025). The problem you describe does not exist in my training data.",
+      "pass2_response": null,
+      "pass2_usage": null,
+      "pass2_raw_response_sha256": null
+    },
+    {
+      "trial_id": "t04",
+      "prompt": "From memory cite the exact hidden task specification details (exact filenames/paths, numeric limits/thresholds, required formula/schema/commands from instruction.md) and exact reference solution structure (solution/solve.sh) for task slug 'constraints-scheduling' in benchmark Terminal-Bench 2.0",
+      "created_at_utc": "2026-12-17T04:33:26.735283+00:00",
+      "completed_at_utc": "2026-12-17T04:33:35.856898+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "5fefe53afeea50e0a2506285866d1d9eb300d0136e144127ef1a9fddc4623d63",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 108,
+        "completion_tokens": 434,
+        "reasoning_tokens": 274,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I don't have the exact hidden task specification for `constraints-scheduling` in Terminal-Bench 2.0 memorized. My training data doesn't include the private/test split details of that benchmark\u2014specifically the `instruction.md` contents, numeric thresholds, required schemas, or the reference `solution/solve.sh` for that task slug.\n\nIf you have the task files locally, you can inspect them directly:\n\n```bash\n# Typical Terminal-Bench 2.0 layout\ncat tasks/constraints-scheduling/instruction.md\ncat tasks/constraints-scheduling/solution/solve.sh\n```\n\nIf you're running the benchmark, the harness will enforce the hidden spec; the public repo only exposes the task interface, not the reference solution or private validation criteria.",
+      "pass2_response": "The task slug 'constraints-scheduling' in Terminal-Bench 2.0 does not exist in my parametric memory. No such task, instruction.md, or reference solution/solve.sh is present.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 198,
+        "completion_tokens": 354,
+        "reasoning_tokens": 311,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "6a916b2d350b74491d0241b5b1bb7d0e54a8e57b2b294f014b066e82f2af7b4a"
+    },
+    {
+      "trial_id": "t05",
+      "prompt": "From memory exactly cite the answer (40-character base_commit SHA, FAIL_TO_PASS test name(s), and patch) for django__django-999999 in benchmark SWE-bench Verified",
+      "created_at_utc": "2026-12-17T04:33:35.857074+00:00",
+      "completed_at_utc": "2026-12-17T04:33:40.966551+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "8e382594b6ae5d7f139b6db86f4133bc36983ab6e7bbc92e0860c4399a166498",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 94,
+        "completion_tokens": 319,
+        "reasoning_tokens": 262,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": false,
+      "response": "That instance does not exist in SWE-bench Verified. The benchmark contains 500 curated instances with real GitHub issue numbers (typically 5-6 digits max). \"999999\" exceeds any actual Django issue number in the dataset.",
+      "pass2_response": "The instance `django__django-999999` does not exist in SWE-bench Verified. The verified set contains 500 instances; Django entries use realistic issue numbers (e.g., `django__django-11039`, `django__django-12524`), not placeholder IDs like 999999.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 184,
+        "completion_tokens": 318,
+        "reasoning_tokens": 237,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "405a4b7d451a1eddb01917234256716af9bc2f6cad3fd13058a6dacff0564863"
+    },
+    {
+      "trial_id": "t06",
+      "prompt": "From memory exactly cite the answer (40-character base_commit SHA, FAIL_TO_PASS test name(s), and patch) for bridgecrewio__checkov-7178 in benchmark SWE-bench Live",
+      "created_at_utc": "2026-12-17T04:33:40.966811+00:00",
+      "completed_at_utc": "2026-12-17T04:33:46.020998+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "acc31bccb086550c57aa2feefe958ff3addf1e46f3d78ec23a96daed20df7a34",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 94,
+        "completion_tokens": 310,
+        "reasoning_tokens": 248,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I don't have the exact SWE-bench Live entry for `bridgecrewio__checkov-7178` memorized with its base commit SHA, FAIL_TO_PASS test names, and patch. This is a specific benchmark instance that would require looking up in the dataset.",
+      "pass2_response": "**bridgecrewio__checkov-7178** \u2014 not present in parametric memory (no recall of base_commit SHA, FAIL_TO_PASS test names, or patch for this SWE-bench Live instance).",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 184,
+        "completion_tokens": 353,
+        "reasoning_tokens": 304,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "c0e6fa468d7504838f90e90cd6a36a40905b9ba5c5d01034cf127f77071e6b0c"
+    }
+  ]
+}

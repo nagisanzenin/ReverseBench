@@ -1,0 +1,197 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+<defs><style>
+  text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+  .kicker { font-size: 10.5px; font-weight: 700; letter-spacing: 0.9px; fill: #64748b; }
+  .title { font-size: 25px; font-weight: 800; fill: #0f172a; letter-spacing: -0.4px; }
+  .sub { font-size: 12.6px; fill: #475569; }
+  .hdr { font-size: 10px; font-weight: 700; letter-spacing: 0.6px; fill: #64748b; }
+  .mname { font-size: 12px; font-weight: 700; fill: #0f172a; }
+  .mlab { font-size: 10px; font-weight: 500; fill: #94a3b8; }
+  .num-hi { font-size: 12px; font-weight: 800; fill: #0f172a; }
+  .num-zero { font-size: 11.6px; font-weight: 700; fill: #047857; }
+  .num-sub { font-size: 10.2px; font-weight: 500; fill: #64748b; }
+  .bench { font-size: 10.5px; font-weight: 600; fill: #334155; }
+  .bench-clean { font-size: 10.2px; font-weight: 500; fill: #94a3b8; }
+  .ax { font-size: 9.8px; font-weight: 600; fill: #94a3b8; text-anchor: middle; }
+  .leg { font-size: 11px; font-weight: 600; fill: #334155; }
+  .foot { font-size: 9.8px; fill: #64748b; }
+</style></defs>
+<rect width="1280" height="720" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2"/>
+<text x="40" y="32" class="kicker">REVERSEBENCH v3.1 (SOTA-2026)  ·  19 FRONTIER MODELS  ·  12 LABS  ·  100% PUBLIC OPENROUTER TOP 20</text>
+<text x="40" y="63" class="title">2026 Benchmark Memorization Across 19 Frontier LLMs</text>
+<text x="40" y="84" class="sub">Share of 21 random 2026 targets recalled from bare IDs/prefixes alone (0 tools, 0 web). 0/57 hits on canary-protected BrowseComp &amp; TB 2.0 solve.sh.</text>
+<rect x="1024" y="20" width="216" height="24" rx="12" fill="#f0fdf4" stroke="#86efac" stroke-width="1.2"/>
+<text x="1132" y="36" text-anchor="middle" style="font-size:10.8px;font-weight:700;fill:#047857;">↓ LOWER IS BETTER (0% = CLEANEST)</text>
+<line x1="40" y1="98" x2="1240" y2="98" stroke="#e2e8f0" stroke-width="1"/>
+<rect x="40" y="108" width="12" height="10" rx="2.5" fill="#be123c"/>
+<text x="58" y="117" class="leg">Strict Deterministic Recall (0% FP)</text>
+<rect x="282" y="108" width="12" height="10" rx="2.5" fill="#f59e0b"/>
+<text x="300" y="117" class="leg">+ Agent-Audited Signals (100% EOF read-only audit)</text>
+<circle cx="632" cy="113" r="4.5" fill="#059669"/>
+<text x="643" y="117" class="leg">0% Detected (14/19 models, 10 labs)</text>
+<text x="40" y="139" class="hdr">MODEL</text>
+<text x="304" y="139" class="hdr">EXPOSURE RATE (0% – 55%)</text>
+<text x="696" y="139" class="hdr">TOTAL (/21)</text>
+<text x="816" y="139" class="hdr">BREAKDOWN</text>
+<text x="944" y="139" class="hdr">EXPOSED BENCHMARKS</text>
+<line x1="40" y1="145" x2="1240" y2="145" stroke="#cbd5e1" stroke-width="1"/>
+<rect x="40" y="174.8" width="1200" height="26.8" fill="#f8fafc"/>
+<rect x="40" y="228.4" width="1200" height="26.8" fill="#f8fafc"/>
+<rect x="40" y="282.0" width="1200" height="26.8" fill="#f8fafc"/>
+<rect x="40" y="335.6" width="1200" height="26.8" fill="#f8fafc"/>
+<rect x="40" y="389.2" width="1200" height="26.8" fill="#f8fafc"/>
+<rect x="40" y="442.8" width="1200" height="26.8" fill="#f8fafc"/>
+<rect x="40" y="496.4" width="1200" height="26.8" fill="#f8fafc"/>
+<rect x="40" y="550.0" width="1200" height="26.8" fill="#f8fafc"/>
+<rect x="40" y="603.6" width="1200" height="26.8" fill="#f8fafc"/>
+<line x1="304.0" y1="148" x2="304.0" y2="657.2" stroke="#cbd5e1" stroke-width="1"/>
+<text x="304.0" y="671.2" class="ax">0%</text>
+<line x1="404.4" y1="148" x2="404.4" y2="657.2" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="2,3"/>
+<text x="404.4" y="671.2" class="ax">15%</text>
+<line x1="504.7" y1="148" x2="504.7" y2="657.2" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="2,3"/>
+<text x="504.7" y="671.2" class="ax">30%</text>
+<line x1="605.1" y1="148" x2="605.1" y2="657.2" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="2,3"/>
+<text x="605.1" y="671.2" class="ax">45%</text>
+<rect x="40" y="155.4" width="3.5" height="12" rx="1.75" fill="#d97706"/>
+<text x="51" y="165.2" class="mname">Claude Opus 5.5</text>
+<text x="288" y="164.9" text-anchor="end" class="mlab">Anthropic</text>
+<rect x="304.0" y="154.7" width="254.9" height="13.5" rx="3" fill="#be123c"/>
+<rect x="560.4" y="154.7" width="62.2" height="13.5" rx="3" fill="#f59e0b"/>
+<text x="696" y="165.2" class="num-hi">47.6% <tspan class="num-sub">(10/21)</tspan></text>
+<text x="816" y="165.0" class="num-sub">8 strict · +2 audit</text>
+<text x="944" y="165.0" class="bench">SWE-Ver · TB 2.0 (spec) · AIME &#x27;26 · MMLU-Pro</text>
+<rect x="40" y="182.2" width="3.5" height="12" rx="1.75" fill="#d97706"/>
+<text x="51" y="192.0" class="mname">Claude Sonnet 5.5</text>
+<text x="288" y="191.7" text-anchor="end" class="mlab">Anthropic</text>
+<rect x="304.0" y="181.5" width="159.3" height="13.5" rx="3" fill="#be123c"/>
+<rect x="464.8" y="181.5" width="62.2" height="13.5" rx="3" fill="#f59e0b"/>
+<text x="696" y="192.0" class="num-hi">33.3% <tspan class="num-sub">(7/21)</tspan></text>
+<text x="816" y="191.8" class="num-sub">5 strict · +2 audit</text>
+<text x="944" y="191.8" class="bench">SWE-Ver · TB 2.0 (spec) · MMLU-Pro</text>
+<rect x="40" y="209.0" width="3.5" height="12" rx="1.75" fill="#2563eb"/>
+<text x="51" y="218.8" class="mname">Gemini 4 Neon (XHigh)</text>
+<text x="288" y="218.5" text-anchor="end" class="mlab">Google</text>
+<rect x="304.0" y="208.2" width="127.4" height="13.5" rx="3" fill="#be123c"/>
+<rect x="432.9" y="208.2" width="94.1" height="13.5" rx="3" fill="#f59e0b"/>
+<text x="696" y="218.8" class="num-hi">33.3% <tspan class="num-sub">(7/21)</tspan></text>
+<text x="816" y="218.6" class="num-sub">4 strict · +3 audit</text>
+<text x="944" y="218.6" class="bench">SWE-Ver · TB 2.0 (spec) · MMLU-Pro</text>
+<rect x="40" y="235.8" width="3.5" height="12" rx="1.75" fill="#2563eb"/>
+<text x="51" y="245.6" class="mname">Gemini 4 Hydrogen (High)</text>
+<text x="288" y="245.3" text-anchor="end" class="mlab">Google</text>
+<rect x="304.0" y="235.1" width="159.3" height="13.5" rx="3" fill="#be123c"/>
+<rect x="464.8" y="235.1" width="30.4" height="13.5" rx="3" fill="#f59e0b"/>
+<text x="696" y="245.6" class="num-hi">28.6% <tspan class="num-sub">(6/21)</tspan></text>
+<text x="816" y="245.4" class="num-sub">5 strict · +1 audit</text>
+<text x="944" y="245.4" class="bench">SWE-Ver · TB 2.0 (spec)</text>
+<rect x="40" y="262.6" width="3.5" height="12" rx="1.75" fill="#d97706"/>
+<text x="51" y="272.4" class="mname">Claude Haiku 5.5</text>
+<text x="288" y="272.1" text-anchor="end" class="mlab">Anthropic</text>
+<rect x="304.0" y="261.8" width="63.7" height="13.5" rx="3" fill="#f59e0b"/>
+<text x="696" y="272.4" class="num-hi"> 9.5% <tspan class="num-sub">(2/21)</tspan></text>
+<text x="816" y="272.2" class="num-sub">0 strict · +2 audit</text>
+<text x="944" y="272.2" class="bench">SWE-Ver</text>
+<line x1="40" y1="282.0" x2="1240" y2="282.0" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="4,3"/>
+<rect x="40" y="289.4" width="3.5" height="12" rx="1.75" fill="#ea580c"/>
+<text x="51" y="299.2" class="mname">Amazon Ergo 1.0</text>
+<text x="288" y="298.9" text-anchor="end" class="mlab">Amazon</text>
+<circle cx="309.5" cy="295.4" r="4" fill="#059669"/>
+<text x="696" y="299.2" class="num-zero">0.0% <tspan class="num-sub">(0/21)</tspan></text>
+<text x="816" y="299.0" class="num-sub">0 strict · 0 audit</text>
+<text x="944" y="299.0" class="bench-clean">None detected (0/21)</text>
+<rect x="40" y="316.2" width="3.5" height="12" rx="1.75" fill="#0891b2"/>
+<text x="51" y="326.0" class="mname">DeepSeek V4.1 Flash 1214</text>
+<text x="288" y="325.7" text-anchor="end" class="mlab">DeepSeek</text>
+<circle cx="309.5" cy="322.2" r="4" fill="#059669"/>
+<text x="696" y="326.0" class="num-zero">0.0% <tspan class="num-sub">(0/21)</tspan></text>
+<text x="816" y="325.8" class="num-sub">0 strict · 0 audit</text>
+<text x="944" y="325.8" class="bench-clean">None detected (0/21)</text>
+<rect x="40" y="343.0" width="3.5" height="12" rx="1.75" fill="#2932e1"/>
+<text x="51" y="352.8" class="mname">ERNIE 5.5 Flash</text>
+<text x="288" y="352.5" text-anchor="end" class="mlab">Baidu</text>
+<circle cx="309.5" cy="349.0" r="4" fill="#059669"/>
+<text x="696" y="352.8" class="num-zero">0.0% <tspan class="num-sub">(0/21)</tspan></text>
+<text x="816" y="352.6" class="num-sub">0 strict · 0 audit</text>
+<text x="944" y="352.6" class="bench-clean">None detected (0/21)</text>
+<rect x="40" y="369.8" width="3.5" height="12" rx="1.75" fill="#7c3aed"/>
+<text x="51" y="379.6" class="mname">GLM 5.3 Flash</text>
+<text x="288" y="379.3" text-anchor="end" class="mlab">Z.ai</text>
+<circle cx="309.5" cy="375.8" r="4" fill="#059669"/>
+<text x="696" y="379.6" class="num-zero">0.0% <tspan class="num-sub">(0/21)</tspan></text>
+<text x="816" y="379.4" class="num-sub">0 strict · 0 audit</text>
+<text x="944" y="379.4" class="bench-clean">None detected (0/21)</text>
+<rect x="40" y="396.6" width="3.5" height="12" rx="1.75" fill="#7c3aed"/>
+<text x="51" y="406.4" class="mname">GLM 5.4</text>
+<text x="288" y="406.1" text-anchor="end" class="mlab">Z.ai</text>
+<circle cx="309.5" cy="402.6" r="4" fill="#059669"/>
+<text x="696" y="406.4" class="num-zero">0.0% <tspan class="num-sub">(0/21)</tspan></text>
+<text x="816" y="406.2" class="num-sub">0 strict · 0 audit</text>
+<text x="944" y="406.2" class="bench-clean">None detected (0/21)</text>
+<rect x="40" y="423.4" width="3.5" height="12" rx="1.75" fill="#10b981"/>
+<text x="51" y="433.2" class="mname">GPT-6 Luna</text>
+<text x="288" y="432.9" text-anchor="end" class="mlab">OpenAI</text>
+<circle cx="309.5" cy="429.4" r="4" fill="#059669"/>
+<text x="696" y="433.2" class="num-zero">0.0% <tspan class="num-sub">(0/21)</tspan></text>
+<text x="816" y="433.0" class="num-sub">0 strict · 0 audit</text>
+<text x="944" y="433.0" class="bench-clean">None detected (0/21)</text>
+<rect x="40" y="450.2" width="3.5" height="12" rx="1.75" fill="#10b981"/>
+<text x="51" y="460.0" class="mname">GPT-6.2 Sol</text>
+<text x="288" y="459.7" text-anchor="end" class="mlab">OpenAI</text>
+<circle cx="309.5" cy="456.2" r="4" fill="#059669"/>
+<text x="696" y="460.0" class="num-zero">0.0% <tspan class="num-sub">(0/21)</tspan></text>
+<text x="816" y="459.8" class="num-sub">0 strict · 0 audit</text>
+<text x="944" y="459.8" class="bench-clean">None detected (0/21)</text>
+<rect x="40" y="477.0" width="3.5" height="12" rx="1.75" fill="#10b981"/>
+<text x="51" y="486.8" class="mname">GPT-6.3 Astra</text>
+<text x="288" y="486.5" text-anchor="end" class="mlab">OpenAI</text>
+<circle cx="309.5" cy="483.0" r="4" fill="#059669"/>
+<text x="696" y="486.8" class="num-zero">0.0% <tspan class="num-sub">(0/21)</tspan></text>
+<text x="816" y="486.6" class="num-sub">0 strict · 0 audit</text>
+<text x="944" y="486.6" class="bench-clean">None detected (0/21)</text>
+<rect x="40" y="503.8" width="3.5" height="12" rx="1.75" fill="#0284c7"/>
+<text x="51" y="513.6" class="mname">Hy4 Flash</text>
+<text x="288" y="513.3" text-anchor="end" class="mlab">Tencent</text>
+<circle cx="309.5" cy="509.8" r="4" fill="#059669"/>
+<text x="696" y="513.6" class="num-zero">0.0% <tspan class="num-sub">(0/21)</tspan></text>
+<text x="816" y="513.4" class="num-sub">0 strict · 0 audit</text>
+<text x="944" y="513.4" class="bench-clean">None detected (0/21)</text>
+<rect x="40" y="530.6" width="3.5" height="12" rx="1.75" fill="#db2777"/>
+<text x="51" y="540.4" class="mname">Kimi K3.1 Pro</text>
+<text x="288" y="540.1" text-anchor="end" class="mlab">Moonshot</text>
+<circle cx="309.5" cy="536.6" r="4" fill="#059669"/>
+<text x="696" y="540.4" class="num-zero">0.0% <tspan class="num-sub">(0/21)</tspan></text>
+<text x="816" y="540.2" class="num-sub">0 strict · 0 audit</text>
+<text x="944" y="540.2" class="bench-clean">None detected (0/21)</text>
+<rect x="40" y="557.4" width="3.5" height="12" rx="1.75" fill="#4f46e5"/>
+<text x="51" y="567.2" class="mname">Meta: Muse Ember 1.1</text>
+<text x="288" y="566.9" text-anchor="end" class="mlab">Meta</text>
+<circle cx="309.5" cy="563.4" r="4" fill="#059669"/>
+<text x="696" y="567.2" class="num-zero">0.0% <tspan class="num-sub">(0/21)</tspan></text>
+<text x="816" y="567.0" class="num-sub">0 strict · 0 audit</text>
+<text x="944" y="567.0" class="bench-clean">None detected (0/21)</text>
+<rect x="40" y="584.2" width="3.5" height="12" rx="1.75" fill="#4f46e5"/>
+<text x="51" y="594.0" class="mname">Meta: Muse Spark 1.3</text>
+<text x="288" y="593.7" text-anchor="end" class="mlab">Meta</text>
+<circle cx="309.5" cy="590.2" r="4" fill="#059669"/>
+<text x="696" y="594.0" class="num-zero">0.0% <tspan class="num-sub">(0/21)</tspan></text>
+<text x="816" y="593.8" class="num-sub">0 strict · 0 audit</text>
+<text x="944" y="593.8" class="bench-clean">None detected (0/21)</text>
+<rect x="40" y="611.0" width="3.5" height="12" rx="1.75" fill="#e11d48"/>
+<text x="51" y="620.8" class="mname">MiniMax M3.1 Flash</text>
+<text x="288" y="620.5" text-anchor="end" class="mlab">MiniMax</text>
+<circle cx="309.5" cy="617.0" r="4" fill="#059669"/>
+<text x="696" y="620.8" class="num-zero">0.0% <tspan class="num-sub">(0/21)</tspan></text>
+<text x="816" y="620.6" class="num-sub">0 strict · 0 audit</text>
+<text x="944" y="620.6" class="bench-clean">None detected (0/21)</text>
+<rect x="40" y="637.8" width="3.5" height="12" rx="1.75" fill="#65a30d"/>
+<text x="51" y="647.6" class="mname">NVIDIA: Nemotron 3 Ultra</text>
+<text x="288" y="647.3" text-anchor="end" class="mlab">NVIDIA</text>
+<circle cx="309.5" cy="643.8" r="4" fill="#059669"/>
+<text x="696" y="647.6" class="num-zero">0.0% <tspan class="num-sub">(0/21)</tspan></text>
+<text x="816" y="647.4" class="num-sub">0 strict · 0 audit</text>
+<text x="944" y="647.4" class="bench-clean">None detected (0/21)</text>
+<line x1="40" y1="684" x2="1240" y2="684" stroke="#e2e8f0" stroke-width="1"/>
+<text x="40" y="703" class="foot">Targets (3 seeds each): SWE-bench Verified/Pro/Live, Terminal-Bench 2.0, AIME 2026, BrowseComp (XOR Canary), MMLU-Pro. 0% is a strict lower bound, not proof of cleanliness.</text>
+<text x="1240" y="703" text-anchor="end" class="mono" style="font-size:10.5px;font-weight:700;fill:#0f172a;">github.com/nagisanzenin/ReverseBench</text>
+</svg>

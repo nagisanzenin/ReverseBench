@@ -8,7 +8,7 @@
 [![Audited](https://img.shields.io/badge/audit-0_tools_·_0%25_FP-059669?style=flat-square)](evidence/runs/agent_audit_v3.1_2026-12-15.json)
 [![License](https://img.shields.io/badge/license-MIT-64748b?style=flat-square)](LICENSE)
 
-![ReverseBench v3.1 (SOTA-2026) Leaderboard — 19 Frontier Models Across 12 Labs](assets/reversebench_v3_leaderboard.svg)
+![ReverseBench v3.1 (SOTA-2026) Leaderboard — 19 Frontier Models Across 12 Labs](assets/reversebench_v3_2_leaderboard.svg)
 
 **TL;DR (v3.1 `SOTA-2026` · 19 frontier models · 12 labs · 100% of publicly callable OpenRouter Top 20 + ERNIE 5.5 · 7 modern benchmarks · 21 random targets/model · Dual-Layer Strict + 100%-EOF Agent Audit):**
 - **Headline Finding — The Canary-Boundary Signature:** On `Terminal-Bench 2.0`, Anthropic (`Opus`, `Sonnet`) and Google (`Neon`, `Hydrogen`) recalled **12/12 (100% audited)** of un-canaried task specs (`instruction.md`: hidden container paths, thresholds, schemas) from bare task slugs alone — yet dropped to **0/12 (0.0%)** on canary-guarded reference scripts (`solution/solve.sh`), and all 19 models scored **0/57 (0.0%)** on XOR-canary `BrowseComp`.
@@ -58,14 +58,14 @@
 ### 1. The Canary-Boundary Signature
 Across both Anthropic and Google, contamination stops sharply at the **canary boundary**. Every flagship model from both labs (`Opus`, `Sonnet`, `Neon`, `Hydrogen`) recalled **100% (12/12 audited)** of un-canaried `Terminal-Bench 2.0` task specs (`instruction.md`), including exact `/app/...` container paths and runtime tolerances — yet recalled **0/12 (0.0%)** of the gold `solution/solve.sh` scripts carrying the Harbor/TB2 canary GUID header, and **0/57 (0.0%)** on XOR-canary `BrowseComp`.
 
-![The Canary-Boundary Signature — Unprotected Specs vs Canary-Guarded Answers](assets/canary_boundary_v3.svg)
+![The Canary-Boundary Signature — Unprotected Specs vs Canary-Guarded Answers](assets/canary_boundary_v3_2.svg)
 
 ---
 
 ### 2. Canary Strings & Fresh PRs Cut Detected Exposure to 0.0%
 Across 57 blind trials per benchmark (19 frontier models × 3 collision-free seeds), legacy and un-canaried benchmarks (`SWE-bench Verified` **24.6%**, `Terminal-Bench 2.0 instruction.md` **21.1%**, `MMLU-Pro` **8.8%**) leak heavily into Anthropic/Google weights, whereas **canary-protected** benchmarks (`Terminal-Bench 2.0 solve.sh`, `BrowseComp`) and **fresh 2024–25 SWE benchmarks** (`SWE-bench Pro`, `SWE-bench Live`) dropped all the way to **0.0% (0/57)** across all 19 models.
 
-![Canary Strings and Fresh PRs Cut Detected Contamination to 0.0%](assets/benchmark_exposure_v3.svg)
+![Canary Strings and Fresh PRs Cut Detected Contamination to 0.0%](assets/benchmark_exposure_v3_2.svg)
 
 ---
 

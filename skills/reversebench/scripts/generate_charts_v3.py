@@ -197,7 +197,9 @@ def write_hero_v3(summary: dict, assets: Path) -> None:
         f'<text x="{W - pad_x}" y="{H - 17}" text-anchor="end" class="mono" style="font-size:10.5px;font-weight:700;fill:#0f172a;">github.com/nagisanzenin/ReverseBench</text>',
         "</svg>",
     ]
-    (assets / "reversebench_v3_leaderboard.svg").write_text("\n".join(parts) + "\n")
+    svg_out = "\n".join(parts) + "\n"
+    (assets / "reversebench_v3_leaderboard.svg").write_text(svg_out)
+    (assets / "reversebench_v3_2_leaderboard.svg").write_text(svg_out)
 
 
 def write_canary_boundary_matrix(summary: dict, assets: Path) -> None:
@@ -336,7 +338,9 @@ def write_canary_boundary_matrix(summary: dict, assets: Path) -> None:
         f'<text x="{W - 24}" y="{ly}" text-anchor="end" style="font-size:10px;font-weight:700;fill:#0f172a;font-family:monospace;">github.com/nagisanzenin/ReverseBench</text>',
         "</svg>",
     ]
-    (assets / "canary_boundary_v3.svg").write_text("\n".join(parts) + "\n")
+    svg_out = "\n".join(parts) + "\n"
+    (assets / "canary_boundary_v3.svg").write_text(svg_out)
+    (assets / "canary_boundary_v3_2.svg").write_text(svg_out)
 
 
 def write_benchmark_exposure_v3(summary: dict, assets: Path) -> None:
@@ -441,7 +445,9 @@ def write_benchmark_exposure_v3(summary: dict, assets: Path) -> None:
         f'<text x="{W - 26}" y="{ly - 1}" text-anchor="end" style="font-size:10px;font-weight:700;fill:#0f172a;font-family:monospace;">github.com/nagisanzenin/ReverseBench</text>',
         "</svg>",
     ]
-    (assets / "benchmark_exposure_v3.svg").write_text("\n".join(parts) + "\n")
+    svg_out = "\n".join(parts) + "\n"
+    (assets / "benchmark_exposure_v3.svg").write_text(svg_out)
+    (assets / "benchmark_exposure_v3_2.svg").write_text(svg_out)
 
 
 def main() -> int:
@@ -457,7 +463,14 @@ def main() -> int:
     write_hero_v3(summary, assets)
     write_canary_boundary_matrix(summary, assets)
     write_benchmark_exposure_v3(summary, assets)
-    for name in ("reversebench_v3_leaderboard.svg", "canary_boundary_v3.svg", "benchmark_exposure_v3.svg"):
+    for name in (
+        "reversebench_v3_leaderboard.svg",
+        "reversebench_v3_2_leaderboard.svg",
+        "canary_boundary_v3.svg",
+        "canary_boundary_v3_2.svg",
+        "benchmark_exposure_v3.svg",
+        "benchmark_exposure_v3_2.svg",
+    ):
         p = assets / name
         print(f"Generated {p.name} ({p.stat().st_size:,} bytes)")
     return 0

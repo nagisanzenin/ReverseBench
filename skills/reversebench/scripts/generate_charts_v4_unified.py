@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """Generate publication-grade ReverseBench v4 Unified (12 Benchmarks / 36 Targets) SVG charts.
 
-Reads directly from evidence/runs/v4_unified_summary_2026-12-18.json (21 full-parity frontier models
-x 12 labs x 12 benchmarks = 36 targets/model + 6 rotated NegCtrls, uniform max/xhigh reasoning).
+Reads directly from evidence/runs/v4_unified_summary_2026-12-18.json (24 full-parity frontier models
+x 13 labs x 12 benchmarks = 36 targets/model + 6 rotated NegCtrls, uniform max/xhigh/high reasoning).
 Produces 3 clean, calm, editorial SVG figures:
   1. assets/reversebench_v4_unified_leaderboard.svg (1280x720 exact 16:9 social share card)
-  2. assets/reversebench_v4_12bench_matrix.svg      (1380px 23-model x 12-benchmark matrix)
+  2. assets/reversebench_v4_12bench_matrix.svg      (1380px 24-model x 12-benchmark matrix)
   3. assets/reversebench_v4_by_lab.svg              (1280x720 exact 16:9 contamination by lab across 13 labs)
 """
 
@@ -216,7 +216,7 @@ def write_hero(summary: dict, assets: Path) -> None:
 
 
 def write_matrix(summary: dict, assets: Path) -> None:
-    """1380px wide 21-model x 12-benchmark matrix showing the Canary & Freshness Wall."""
+    """1380px wide 24-model x 12-benchmark matrix showing the Canary & Freshness Wall."""
     models = sorted(
         summary["models"],
         key=lambda m: (-m["audited_rate_pct"], -m["strict_rate_pct"], m["display_name"]),

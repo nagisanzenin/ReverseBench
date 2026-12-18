@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Generate publication-grade ReverseBench v4 (AA Intelligence Index v5.0.2) SVG charts.
 
-Reads directly from evidence/runs/v4_summary_2026-12-18.json (22 frontier models x 12 labs x 5 public AA v5.0.2 benchmarks).
+Reads directly from evidence/runs/v4_summary_2026-12-18.json (25 frontier models x 13 labs x 5 public AA v5.0.2 benchmarks).
 Produces 2 clean, calm, editorial SVG figures:
   1. assets/reversebench_v4_leaderboard.svg  (1280x720 exact 16:9 social share card)
   2. assets/canary_boundary_v4.svg           (1220px AA Index v5.0.2 Matrix: Tier-5 Gated Canary vs Newer Canary Benchmarks)
@@ -214,7 +214,7 @@ def write_hero_v4(summary: dict, assets: Path) -> None:
 
 
 def write_matrix_v4(summary: dict, assets: Path) -> None:
-    """1220px wide AA Index v5.0.2 Matrix across all 22 models."""
+    """1220px wide AA Index v5.0.2 Matrix across all 25 models."""
     models = sorted(
         summary["models"],
         key=lambda m: (-m["audited_rate_pct"], -m["strict_rate_pct"], -m["total_surprisal_bits"], m["display_name"]),

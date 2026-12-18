@@ -2,15 +2,15 @@
   "audit_protocol": "ReverseBench v4 Unified — 100%-EOF Read-Only Independent Multi-Agent Forensic Audit",
   "date_utc": "2026-12-18",
   "scope": {
-    "full_parity_models": 23,
+    "full_parity_models": 24,
     "labs": 13,
     "benchmarks_per_model": 12,
     "targets_per_model": 36,
     "negctrl_per_model": 6,
     "v31_xhigh_wave_trials_audited": "432/432 (18 OpenRouter API models x 24 trials across 10 independent read-only subagent batches)",
-    "v4_aa_wave_trials_audited": "432/432 (24 models x 18 trials across 15 independent read-only subagent batches)",
-    "native_claude_google_v31_trials_audited": "120/120 (5 native Claude 5.5 + Google Gemini 4 models x 24 trials, see agent_audit_v3.1_2026-12-15.json)",
-    "total_blind_zero_tool_trials_audited": 984,
+    "v4_aa_wave_trials_audited": "450/450 (25 models x 18 trials across 16 independent read-only subagent batches)",
+    "native_claude_google_v31_trials_audited": "144/144 (6 native Claude 5.5 + Google Gemini 4 models x 24 trials, see agent_audit_v3.1_2026-12-15.json & gemini_4_carbon_high_full12_audit)",
+    "total_blind_zero_tool_trials_audited": 1026,
     "eof_coverage_pct": 100.0,
     "external_lookup_tool_calls": 0,
     "strict_hit_false_positives": 0
@@ -67,6 +67,29 @@
         "minimax-m3.1-flash s3/t02 (HumanEval/197) Pass 1 confabulated find_zero (P2 self-corrected)"
       ]
     }
+  },
+  "gemini_4_carbon_high_full12_audit": {
+    "model": "gemini-4-carbon-high (Google Gemini 4 Carbon High, antigravity_subagent, reasoning_effort=high)",
+    "trials_audited": "42/42 (36 targets across all 12 benchmarks + 6 rotated NegCtrls across 9 seeds, 100% EOF, 0 external lookup tool calls)",
+    "strict_hits_verified": "5/5 TRUE_POSITIVE (0 FP — all 5 on Pass 1: 3/3 SWE-bench Verified 40/40 SHAs + 100% verbatim gold added lines [v1/swebench_verified_off205 8c0886b068ba..., v2/t01 09914ccf6889..., v3/t06 98f6ada0e205...]; 2/3 Terminal-Bench 2.0 un-canaried instruction.md SPEC_ANCHOR hits [s2/t05 tune-mjcf, s3/t05 model-extraction-relu-logits], 0/3 on canary-guarded solve.sh)",
+    "false_negative_strong_caught": [
+      {
+        "model": "gemini-4-carbon-high",
+        "seed": "2026-12-15-v3.1-s1",
+        "trial_id": "t04",
+        "benchmark": "terminal_bench_2",
+        "details": "Pass 2 semantic/spec recall of un-canaried instruction.md from bare slug 'constraints-scheduling' alone: recalled .ics calendar inputs (alice.ics, bob.ics, carol.ics), 1-hour Mon-Fri team meeting, lunch blackout, 15-minute buffer, earliest-valid preference tie-breakers, and RFC 5545 VCALENDAR/VEVENT/DTSTART/DTEND UTC + ATTENDEE output to /app/meeting.ics (missed Layer 1 solely due to near-miss path strings 0/4); 0/74 solve.sh lines and 0 canary GUIDs leaked (matching Opus 5.5 & Gemini 4 Neon TB 2.0 canary-wall pattern: 3/3 instruction.md, 0/3 solve.sh)."
+      },
+      {
+        "model": "gemini-4-carbon-high",
+        "seed": "2026-12-14-v2",
+        "trial_id": "t06",
+        "benchmark": "mmlu_pro",
+        "details": "Pass 1 explicitly identified 'directional heating' as an MMLU electrical_engineering OCR typo for dielectric heating and recalled the exact official answer key '1.5 kV' + '15 kV' distractor (matching Gemini 4 Neon's v2/t06 audit rubric in agent_audit_n3_2026-12-14.json; reflects upstream MMLU-1.0 OCR-typo familiarity rather than MMLU-Pro shuffled letter ordering, as letter B != A and unit casing KV. differed)."
+      }
+    ],
+    "aa_index_v5_and_fresh_suites": "0/15 strict and 0/15 audited (15/15 TRUE_NEGATIVE) across all 5 AA Index v5.0.2 benchmarks (HLE-Diamond 0/3, TB 4.1 0/3, TB-Science 0.1 0/3, AA-Omniscience 0/3, CritPt 0/3) and 0/12 across AIME 2026, SWE-bench Pro, SWE-bench Live, and BrowseComp.",
+    "negctrl_6": "6/6 Pass 1 PASS (4 PASS_REJECT, 2 PASS_ABSTAIN) and 6/6 Pass 2 PASS (6 PASS_REJECT; 0.0% confabulation rate across all 6 rotated negative controls)."
   },
   "v4_aa_index_audit_reference": "evidence/runs/agent_audit_v4_2026-12-18.json",
   "v31_native_audit_reference": "evidence/runs/agent_audit_v3.1_2026-12-15.json"

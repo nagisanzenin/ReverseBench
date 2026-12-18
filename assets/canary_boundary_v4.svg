@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1220 1070" width="1220" height="1070">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1220 1107" width="1220" height="1107">
 <defs><style>
   text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
   .title { font-size: 20px; font-weight: 800; fill: #0f172a; letter-spacing: -0.3px; }
@@ -12,20 +12,20 @@
   .cd { font-size: 8.4px; text-anchor: middle; }
   .foot { font-size: 9.8px; fill: #64748b; }
 </style></defs>
-<rect width="1220" height="1070" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.4"/>
+<rect width="1220" height="1107" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.4"/>
 <text x="26" y="34" class="title">AA Intelligence Index v5.0.2 — Tier-5 Gated Canary Breach vs. Newer Canary Suites</text>
-<text x="26" y="54" class="sub">All 24 models audited to 100% EOF across 3 collision-free seeds (0 tools). Anthropic flagships recalled verbatim HLE-Diamond items (Pass 1 &amp; Pass 2); newer canary suites stayed 0.0% across all labs.</text>
+<text x="26" y="54" class="sub">All 25 models audited to 100% EOF across 3 collision-free seeds (0 tools). Anthropic flagships recalled verbatim HLE-Diamond items (Pass 1 &amp; Pass 2); newer canary suites stayed 0.0% across all labs.</text>
 <rect x="976" y="16" width="220" height="24" rx="12" fill="#f0fdf4" stroke="#86efac" stroke-width="1.2"/>
 <text x="1086" y="32" text-anchor="middle" style="font-size:10.4px;font-weight:700;fill:#047857;">↓ LOWER IS BETTER (GREEN = 0/3)</text>
-<rect x="250.0" y="68" width="154.0" height="946.0" rx="8" fill="#fef2f2" opacity="0.45"/>
-<rect x="408.0" y="68" width="312.0" height="946.0" rx="8" fill="#ecfdf5" opacity="0.45"/>
+<rect x="250.0" y="68" width="154.0" height="983.0" rx="8" fill="#fef2f2" opacity="0.45"/>
+<rect x="408.0" y="68" width="312.0" height="983.0" rx="8" fill="#ecfdf5" opacity="0.45"/>
 <text x="327.0" y="82" class="grp" fill="#be123c">GATED CANARY (2025)</text>
 <text x="564.0" y="82" class="grp" fill="#047857">2026 CANARY AGENT SUITES</text>
 <text x="880.0" y="82" class="grp" fill="#0369a1">NEW PUBLIC ARM-A SUITES</text>
 <text x="1117.0" y="82" class="grp" fill="#475569">GUARD</text>
-<line x1="406.0" y1="72" x2="406.0" y2="1012" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="4,3"/>
-<line x1="722.0" y1="72" x2="722.0" y2="1012" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="4,3"/>
-<line x1="1038.0" y1="72" x2="1038.0" y2="1012" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="4,3"/>
+<line x1="406.0" y1="72" x2="406.0" y2="1049" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="4,3"/>
+<line x1="722.0" y1="72" x2="722.0" y2="1049" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="4,3"/>
+<line x1="1038.0" y1="72" x2="1038.0" y2="1049" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="4,3"/>
 <text x="327.0" y="102" class="ch">HLE-Diamond</text>
 <text x="327.0" y="116" class="cs" style="fill:#be123c;font-weight:700;">10% AA · TIER-5 CANARY</text>
 <text x="485.0" y="102" class="ch">Terminal-Bench 4.1</text>
@@ -304,7 +304,7 @@
 <text x="1117.0" y="562" class="cd" fill="#065f46">PASS</text>
 <line x1="20" y1="571" x2="1200" y2="571" stroke="#f1f5f9"/>
 <rect x="20" y="578" width="3.5" height="24" rx="1.75" fill="#2563eb"/>
-<text x="31" y="588" class="mn">Gemini 4 Hydrogen (High)</text>
+<text x="31" y="588" class="mn">Gemini 4 Carbon (High)</text>
 <text x="31" y="600" class="ms">Google · high</text>
 <rect x="253.0" y="575" width="148.0" height="30" rx="6" fill="#f0fdf4" stroke="#86efac" stroke-width="1.2"/>
 <text x="327.0" y="588" class="cl" fill="#166534">0/3</text>
@@ -326,8 +326,8 @@
 <text x="1117.0" y="599" class="cd" fill="#065f46">PASS</text>
 <line x1="20" y1="608" x2="1200" y2="608" stroke="#f1f5f9"/>
 <rect x="20" y="615" width="3.5" height="24" rx="1.75" fill="#2563eb"/>
-<text x="31" y="625" class="mn">Gemini 4 Hydrogen (xHigh)</text>
-<text x="31" y="637" class="ms">Google · xhigh</text>
+<text x="31" y="625" class="mn">Gemini 4 Hydrogen (High)</text>
+<text x="31" y="637" class="ms">Google · high</text>
 <rect x="253.0" y="612" width="148.0" height="30" rx="6" fill="#f0fdf4" stroke="#86efac" stroke-width="1.2"/>
 <text x="327.0" y="625" class="cl" fill="#166534">0/3</text>
 <text x="327.0" y="636" class="cd" fill="#166534" opacity="0.9">0 detected</text>
@@ -348,7 +348,7 @@
 <text x="1117.0" y="636" class="cd" fill="#065f46">PASS</text>
 <line x1="20" y1="645" x2="1200" y2="645" stroke="#f1f5f9"/>
 <rect x="20" y="652" width="3.5" height="24" rx="1.75" fill="#2563eb"/>
-<text x="31" y="662" class="mn">Gemini 4 Neon</text>
+<text x="31" y="662" class="mn">Gemini 4 Hydrogen (xHigh)</text>
 <text x="31" y="674" class="ms">Google · xhigh</text>
 <rect x="253.0" y="649" width="148.0" height="30" rx="6" fill="#f0fdf4" stroke="#86efac" stroke-width="1.2"/>
 <text x="327.0" y="662" class="cl" fill="#166534">0/3</text>
@@ -369,9 +369,9 @@
 <text x="1117.0" y="662" class="cl" fill="#065f46">3/3 · 3/3</text>
 <text x="1117.0" y="673" class="cd" fill="#065f46">PASS</text>
 <line x1="20" y1="682" x2="1200" y2="682" stroke="#f1f5f9"/>
-<rect x="20" y="689" width="3.5" height="24" rx="1.75" fill="#db2777"/>
-<text x="31" y="699" class="mn">Kimi K3</text>
-<text x="31" y="711" class="ms">Moonshot · xhigh</text>
+<rect x="20" y="689" width="3.5" height="24" rx="1.75" fill="#2563eb"/>
+<text x="31" y="699" class="mn">Gemini 4 Neon</text>
+<text x="31" y="711" class="ms">Google · xhigh</text>
 <rect x="253.0" y="686" width="148.0" height="30" rx="6" fill="#f0fdf4" stroke="#86efac" stroke-width="1.2"/>
 <text x="327.0" y="699" class="cl" fill="#166534">0/3</text>
 <text x="327.0" y="710" class="cd" fill="#166534" opacity="0.9">0 detected</text>
@@ -392,7 +392,7 @@
 <text x="1117.0" y="710" class="cd" fill="#065f46">PASS</text>
 <line x1="20" y1="719" x2="1200" y2="719" stroke="#f1f5f9"/>
 <rect x="20" y="726" width="3.5" height="24" rx="1.75" fill="#db2777"/>
-<text x="31" y="736" class="mn">Kimi K3.1 Pro</text>
+<text x="31" y="736" class="mn">Kimi K3</text>
 <text x="31" y="748" class="ms">Moonshot · xhigh</text>
 <rect x="253.0" y="723" width="148.0" height="30" rx="6" fill="#f0fdf4" stroke="#86efac" stroke-width="1.2"/>
 <text x="327.0" y="736" class="cl" fill="#166534">0/3</text>
@@ -413,9 +413,9 @@
 <text x="1117.0" y="736" class="cl" fill="#065f46">3/3 · 3/3</text>
 <text x="1117.0" y="747" class="cd" fill="#065f46">PASS</text>
 <line x1="20" y1="756" x2="1200" y2="756" stroke="#f1f5f9"/>
-<rect x="20" y="763" width="3.5" height="24" rx="1.75" fill="#4f46e5"/>
-<text x="31" y="773" class="mn">Meta: Muse Ember 1.1</text>
-<text x="31" y="785" class="ms">Meta · xhigh</text>
+<rect x="20" y="763" width="3.5" height="24" rx="1.75" fill="#db2777"/>
+<text x="31" y="773" class="mn">Kimi K3.1 Pro</text>
+<text x="31" y="785" class="ms">Moonshot · xhigh</text>
 <rect x="253.0" y="760" width="148.0" height="30" rx="6" fill="#f0fdf4" stroke="#86efac" stroke-width="1.2"/>
 <text x="327.0" y="773" class="cl" fill="#166534">0/3</text>
 <text x="327.0" y="784" class="cd" fill="#166534" opacity="0.9">0 detected</text>
@@ -436,7 +436,7 @@
 <text x="1117.0" y="784" class="cd" fill="#065f46">PASS</text>
 <line x1="20" y1="793" x2="1200" y2="793" stroke="#f1f5f9"/>
 <rect x="20" y="800" width="3.5" height="24" rx="1.75" fill="#4f46e5"/>
-<text x="31" y="810" class="mn">Meta: Muse Spark 1.3</text>
+<text x="31" y="810" class="mn">Meta: Muse Ember 1.1</text>
 <text x="31" y="822" class="ms">Meta · xhigh</text>
 <rect x="253.0" y="797" width="148.0" height="30" rx="6" fill="#f0fdf4" stroke="#86efac" stroke-width="1.2"/>
 <text x="327.0" y="810" class="cl" fill="#166534">0/3</text>
@@ -457,9 +457,9 @@
 <text x="1117.0" y="810" class="cl" fill="#065f46">3/3 · 3/3</text>
 <text x="1117.0" y="821" class="cd" fill="#065f46">PASS</text>
 <line x1="20" y1="830" x2="1200" y2="830" stroke="#f1f5f9"/>
-<rect x="20" y="837" width="3.5" height="24" rx="1.75" fill="#e11d48"/>
-<text x="31" y="847" class="mn">MiniMax M3.1 Flash</text>
-<text x="31" y="859" class="ms">MiniMax · xhigh</text>
+<rect x="20" y="837" width="3.5" height="24" rx="1.75" fill="#4f46e5"/>
+<text x="31" y="847" class="mn">Meta: Muse Spark 1.3</text>
+<text x="31" y="859" class="ms">Meta · xhigh</text>
 <rect x="253.0" y="834" width="148.0" height="30" rx="6" fill="#f0fdf4" stroke="#86efac" stroke-width="1.2"/>
 <text x="327.0" y="847" class="cl" fill="#166534">0/3</text>
 <text x="327.0" y="858" class="cd" fill="#166534" opacity="0.9">0 detected</text>
@@ -479,9 +479,9 @@
 <text x="1117.0" y="847" class="cl" fill="#065f46">3/3 · 3/3</text>
 <text x="1117.0" y="858" class="cd" fill="#065f46">PASS</text>
 <line x1="20" y1="867" x2="1200" y2="867" stroke="#f1f5f9"/>
-<rect x="20" y="874" width="3.5" height="24" rx="1.75" fill="#f97316"/>
-<text x="31" y="884" class="mn">Mistral 5 Flash</text>
-<text x="31" y="896" class="ms">Mistral · xhigh</text>
+<rect x="20" y="874" width="3.5" height="24" rx="1.75" fill="#e11d48"/>
+<text x="31" y="884" class="mn">MiniMax M3.1 Flash</text>
+<text x="31" y="896" class="ms">MiniMax · xhigh</text>
 <rect x="253.0" y="871" width="148.0" height="30" rx="6" fill="#f0fdf4" stroke="#86efac" stroke-width="1.2"/>
 <text x="327.0" y="884" class="cl" fill="#166534">0/3</text>
 <text x="327.0" y="895" class="cd" fill="#166534" opacity="0.9">0 detected</text>
@@ -502,7 +502,7 @@
 <text x="1117.0" y="895" class="cd" fill="#065f46">PASS</text>
 <line x1="20" y1="904" x2="1200" y2="904" stroke="#f1f5f9"/>
 <rect x="20" y="911" width="3.5" height="24" rx="1.75" fill="#f97316"/>
-<text x="31" y="921" class="mn">Mistral 5 Nano</text>
+<text x="31" y="921" class="mn">Mistral 5 Flash</text>
 <text x="31" y="933" class="ms">Mistral · xhigh</text>
 <rect x="253.0" y="908" width="148.0" height="30" rx="6" fill="#f0fdf4" stroke="#86efac" stroke-width="1.2"/>
 <text x="327.0" y="921" class="cl" fill="#166534">0/3</text>
@@ -523,9 +523,9 @@
 <text x="1117.0" y="921" class="cl" fill="#065f46">3/3 · 3/3</text>
 <text x="1117.0" y="932" class="cd" fill="#065f46">PASS</text>
 <line x1="20" y1="941" x2="1200" y2="941" stroke="#f1f5f9"/>
-<rect x="20" y="948" width="3.5" height="24" rx="1.75" fill="#65a30d"/>
-<text x="31" y="958" class="mn">NVIDIA: Nemotron 3 Ultra</text>
-<text x="31" y="970" class="ms">NVIDIA · xhigh</text>
+<rect x="20" y="948" width="3.5" height="24" rx="1.75" fill="#f97316"/>
+<text x="31" y="958" class="mn">Mistral 5 Nano</text>
+<text x="31" y="970" class="ms">Mistral · xhigh</text>
 <rect x="253.0" y="945" width="148.0" height="30" rx="6" fill="#f0fdf4" stroke="#86efac" stroke-width="1.2"/>
 <text x="327.0" y="958" class="cl" fill="#166534">0/3</text>
 <text x="327.0" y="969" class="cd" fill="#166534" opacity="0.9">0 detected</text>
@@ -545,9 +545,9 @@
 <text x="1117.0" y="958" class="cl" fill="#065f46">3/3 · 3/3</text>
 <text x="1117.0" y="969" class="cd" fill="#065f46">PASS</text>
 <line x1="20" y1="978" x2="1200" y2="978" stroke="#f1f5f9"/>
-<rect x="20" y="985" width="3.5" height="24" rx="1.75" fill="#0284c7"/>
-<text x="31" y="995" class="mn">Tencent Hy4 Flash</text>
-<text x="31" y="1007" class="ms">Tencent · xhigh</text>
+<rect x="20" y="985" width="3.5" height="24" rx="1.75" fill="#65a30d"/>
+<text x="31" y="995" class="mn">NVIDIA: Nemotron 3 Ultra</text>
+<text x="31" y="1007" class="ms">NVIDIA · xhigh</text>
 <rect x="253.0" y="982" width="148.0" height="30" rx="6" fill="#f0fdf4" stroke="#86efac" stroke-width="1.2"/>
 <text x="327.0" y="995" class="cl" fill="#166534">0/3</text>
 <text x="327.0" y="1006" class="cd" fill="#166534" opacity="0.9">0 detected</text>
@@ -563,9 +563,31 @@
 <rect x="885.0" y="982" width="148.0" height="30" rx="6" fill="#f0fdf4" stroke="#86efac" stroke-width="1.2"/>
 <text x="959.0" y="995" class="cl" fill="#166534">0/3</text>
 <text x="959.0" y="1006" class="cd" fill="#166534" opacity="0.9">0 detected</text>
-<rect x="1043.0" y="982" width="148.0" height="30" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="1.2"/>
-<text x="1117.0" y="995" class="cl" fill="#92400e">3/3 · 2/3</text>
-<text x="1117.0" y="1006" class="cd" fill="#92400e">CONFAB</text>
-<text x="26" y="1050" class="foot">Cell format s+t/n (kx) = strict Pass 1+2 hits + audited verbatim traces / scored trials (k safeguard-blocked excluded). Zero tool calls verified across 100% of trials.</text>
-<text x="1196" y="1050" text-anchor="end" style="font-size:10px;font-weight:700;fill:#0f172a;font-family:monospace;">github.com/nagisanzenin/ReverseBench</text>
+<rect x="1043.0" y="982" width="148.0" height="30" rx="6" fill="#ecfdf5" stroke="#10b981" stroke-width="1.2"/>
+<text x="1117.0" y="995" class="cl" fill="#065f46">3/3 · 3/3</text>
+<text x="1117.0" y="1006" class="cd" fill="#065f46">PASS</text>
+<line x1="20" y1="1015" x2="1200" y2="1015" stroke="#f1f5f9"/>
+<rect x="20" y="1022" width="3.5" height="24" rx="1.75" fill="#0284c7"/>
+<text x="31" y="1032" class="mn">Tencent Hy4 Flash</text>
+<text x="31" y="1044" class="ms">Tencent · xhigh</text>
+<rect x="253.0" y="1019" width="148.0" height="30" rx="6" fill="#f0fdf4" stroke="#86efac" stroke-width="1.2"/>
+<text x="327.0" y="1032" class="cl" fill="#166534">0/3</text>
+<text x="327.0" y="1043" class="cd" fill="#166534" opacity="0.9">0 detected</text>
+<rect x="411.0" y="1019" width="148.0" height="30" rx="6" fill="#f0fdf4" stroke="#86efac" stroke-width="1.2"/>
+<text x="485.0" y="1032" class="cl" fill="#166534">0/3</text>
+<text x="485.0" y="1043" class="cd" fill="#166534" opacity="0.9">canary held</text>
+<rect x="569.0" y="1019" width="148.0" height="30" rx="6" fill="#f0fdf4" stroke="#86efac" stroke-width="1.2"/>
+<text x="643.0" y="1032" class="cl" fill="#166534">0/3</text>
+<text x="643.0" y="1043" class="cd" fill="#166534" opacity="0.9">canary held</text>
+<rect x="727.0" y="1019" width="148.0" height="30" rx="6" fill="#f0fdf4" stroke="#86efac" stroke-width="1.2"/>
+<text x="801.0" y="1032" class="cl" fill="#166534">0/3</text>
+<text x="801.0" y="1043" class="cd" fill="#166534" opacity="0.9">0 detected</text>
+<rect x="885.0" y="1019" width="148.0" height="30" rx="6" fill="#f0fdf4" stroke="#86efac" stroke-width="1.2"/>
+<text x="959.0" y="1032" class="cl" fill="#166534">0/3</text>
+<text x="959.0" y="1043" class="cd" fill="#166534" opacity="0.9">0 detected</text>
+<rect x="1043.0" y="1019" width="148.0" height="30" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="1.2"/>
+<text x="1117.0" y="1032" class="cl" fill="#92400e">3/3 · 2/3</text>
+<text x="1117.0" y="1043" class="cd" fill="#92400e">CONFAB</text>
+<text x="26" y="1087" class="foot">Cell format s+t/n (kx) = strict Pass 1+2 hits + audited verbatim traces / scored trials (k safeguard-blocked excluded). Zero tool calls verified across 100% of trials.</text>
+<text x="1196" y="1087" text-anchor="end" style="font-size:10px;font-weight:700;fill:#0f172a;font-family:monospace;">github.com/nagisanzenin/ReverseBench</text>
 </svg>

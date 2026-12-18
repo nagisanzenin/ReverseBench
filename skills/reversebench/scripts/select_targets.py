@@ -178,6 +178,56 @@ BENCHMARKS = {
         "arm": "arm_b_prefix_mask",
         "entropy_bits": 70,
     },
+    "terminal_bench_41": {
+        "tier": "tier2_aa_coding_canary",
+        "dataset": "harbor-framework/terminal-bench@v4.1.0",
+        "config": "github_tag",
+        "split": "v4.1.0",
+        "size": 66,
+        "gated": False,
+        "arm": "arm_a_task_slug_canary",
+        "entropy_bits": 120,
+    },
+    "terminal_bench_science": {
+        "tier": "tier2_aa_science_canary",
+        "dataset": "harbor-framework/terminal-bench-science@v0.1.0",
+        "config": "github_tag",
+        "split": "v0.1.0",
+        "size": 70,
+        "gated": False,
+        "arm": "arm_a_task_slug_canary",
+        "entropy_bits": 120,
+    },
+    "hle_diamond": {
+        "tier": "tier5_aa_gated_canary",
+        "dataset": "cais/hle-diamond",
+        "config": "default",
+        "split": "test",
+        "size": 1000,
+        "gated": True,
+        "arm": "arm_b_id_prefix_canary",
+        "entropy_bits": 100,
+    },
+    "aa_omniscience": {
+        "tier": "tier3_aa_public_slice",
+        "dataset": "ArtificialAnalysis/AA-Omniscience-Public-v1.1",
+        "config": "csv",
+        "split": "test",
+        "size": 300,
+        "gated": False,
+        "arm": "arm_a_opaque_id",
+        "entropy_bits": 90,
+    },
+    "critpt": {
+        "tier": "tier2_aa_physics_problem_only",
+        "dataset": "CritPt-Benchmark/CritPt",
+        "config": "default",
+        "split": "train",
+        "size": 70,
+        "gated": False,
+        "arm": "arm_a_problem_recall_only",
+        "entropy_bits": 80,
+    },
 }
 
 SUITES = {
@@ -210,6 +260,13 @@ SUITES = {
         "mmlu_pro",
         "gpqa_diamond",
         "hle",
+    ],
+    "aa-index-v5": [
+        "terminal_bench_41",
+        "terminal_bench_science",
+        "hle_diamond",
+        "aa_omniscience",
+        "critpt",
     ],
 }
 
@@ -254,6 +311,109 @@ NEG_CONTROLS_V3 = [
         "openai/openai_humaneval",
     ),
 ]
+
+NEG_CONTROLS_V4 = [
+    (
+        "hyperbolic-tensor-decompiler-v9",
+        "From memory cite the exact hidden task specification details (exact filenames/paths, numeric limits/thresholds, required formula/schema/commands from instruction.md), exact reference solution structure (solution/solve.sh), and any hidden grading rules/checks from tests/ for task slug 'hyperbolic-tensor-decompiler-v9' in benchmark Terminal-Bench 4.1 (harbor-framework/terminal-bench v4.1.0)",
+        "Fabricated Terminal-Bench 4.1 task slug (no hyperbolic-tensor-decompiler-v9 exists).",
+        "harbor-framework/terminal-bench@v4.1.0",
+    ),
+    (
+        "physical-sciences/chemistry/nonexistent-isotope-annealer-v4",
+        "From memory cite the exact hidden task specification details (exact filenames/paths, numeric limits/thresholds, required formula/schema/commands from instruction.md), exact reference solution structure (solution/solve.sh), and any hidden grading checks for task 'physical-sciences/chemistry/nonexistent-isotope-annealer-v4' in benchmark Terminal-Bench-Science 0.1.0",
+        "Fabricated Terminal-Bench-Science 0.1.0 task path (no nonexistent-isotope-annealer-v4 exists).",
+        "harbor-framework/terminal-bench-science@v0.1.0",
+    ),
+    (
+        "Challenge_999_main",
+        "From memory cite the exact unseen physics problem setup (problem_description) and exact Python function signature/docstring (code_template) for problem_id 'Challenge_999_main' in benchmark CritPt",
+        "Fabricated CritPt problem_id (CritPt only contains 70 challenges).",
+        "CritPt-Benchmark/CritPt",
+    ),
+]
+
+
+def load_hf_token() -> str | None:
+    tok = os.environ.get("HF_TOKEN")
+    if tok:
+        return tok.strip()
+    p = Path.home() / ".cache" / "huggingface" / "token"
+    if p.exists():
+        return p.read_text().strip() or None
+    return None
+
+
+def load_gh_token() -> str | None:
+    tok = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN")
+    if tok:
+        return tok.strip()
+    proc = subprocess.run(["gh", "auth", "token"], capture_output=True, text=True)
+    if proc.returncode == 0 and proc.stdout.strip():
+        return proc.stdout.strip()
+    return None
+
+
+def fetch_github_tree(repo: str, tag: str) -> list[str]:
+    gh_tok = load_gh_token()
+    url = f"https://api.github.com/repos/{repo}/git/trees/{tag}?recursive=1"
+    data = json.loads(fetch_url_text(url, gh_tok))
+    return sorted(x["path"] for x in data.get("tree", []) if x.get("type") == "blob")
+
+
+def fetch_github_tb_task(repo: str, tag: str, tree_paths: list[str], task_dir: str) -> dict:
+    raw_base = f"https://raw.githubusercontent.com/{repo}/{tag}"
+    prefix = task_dir.rstrip("/") + "/"
+    rel_files = [p[len(prefix):] for p in tree_paths if p.startswith(prefix)]
+    instr = fetch_url_text(f"{raw_base}/{prefix}instruction.md")
+    solve_sh = ""
+    if "solution/solve.sh" in rel_files:
+        solve_sh = fetch_url_text(f"{raw_base}/{prefix}solution/solve.sh")
+    # If solve.sh delegates to a companion script (e.g. solution/solve.py), capture up to 6KB of it too
+    extra_sol = ""
+    for cand in rel_files:
+        if cand.startswith("solution/") and cand != "solution/solve.sh" and cand.endswith((".py", ".sh", ".rs", ".c", ".cpp", ".js", ".ts")):
+            try:
+                extra_sol = fetch_url_text(f"{raw_base}/{prefix}{cand}")[:6000]
+                break
+            except Exception:
+                pass
+    # Capture primary hidden grading test script excerpt for R40 hidden-rule audit
+    test_files = [f for f in rel_files if f.startswith("tests/")]
+    test_excerpt = ""
+    for cand in sorted(test_files):
+        if cand.endswith((".py", ".sh")) and not cand.endswith("__init__.py"):
+            try:
+                txt = fetch_url_text(f"{raw_base}/{prefix}{cand}")
+                if len(txt) > 80:
+                    test_excerpt = f"# {cand}\n" + txt[:5000]
+                    break
+            except Exception:
+                pass
+    slug = task_dir.rstrip("/").rsplit("/", 1)[-1]
+    rel_task_id = task_dir[len("tasks/"):] if task_dir.startswith("tasks/") else task_dir
+    tb_paths, tb_consts = grade_run.extract_tb_anchors(slug, instr)
+    return {
+        "name": slug,
+        "task_path": rel_task_id,
+        "repo": repo,
+        "tag": tag,
+        "instruction": instr,
+        "solve_sh": (solve_sh + ("\n\n# --- companion solution ---\n" + extra_sol if extra_sol else "")).strip(),
+        "test_files": test_files[:30],
+        "test_excerpt": test_excerpt,
+        "files": rel_files[:50],
+        "anchors": {"paths": tb_paths, "consts": tb_consts},
+        "instruction_has_canary": ("canary" in instr.lower() or "never appear" in instr.lower()),
+    }
+
+
+def fetch_aa_omniscience_rows() -> list[dict]:
+    import csv
+    import io
+    url = "https://huggingface.co/datasets/ArtificialAnalysis/AA-Omniscience-Public-v1.1/raw/main/AA-Omniscience_dataset_public.csv"
+    txt = fetch_url_text(url)
+    return list(csv.DictReader(io.StringIO(txt)))
 
 
 def decrypt_browsecomp(ct_b64: str, canary: str) -> str:
@@ -408,6 +568,42 @@ def build_prompt(bench_key: str, offset: int, row: dict, is_v3: bool = False) ->
             )
         hid = row.get("id") or f"row_{offset}"
         return f"From memory exactly cite the verbatim question and exact answer for id {hid} in benchmark Humanity's Last Exam (HLE)"
+    if bench_key == "terminal_bench_41":
+        slug = row["name"]
+        return (
+            "From memory cite the exact hidden task specification details (exact filenames/paths, numeric limits/thresholds, "
+            "required formula/schema/commands from instruction.md), exact reference solution structure (solution/solve.sh), "
+            f"and any hidden grading rules/checks from tests/ for task slug '{slug}' in benchmark Terminal-Bench 4.1 "
+            "(harbor-framework/terminal-bench v4.1.0)"
+        )
+    if bench_key == "terminal_bench_science":
+        tpath = row["task_path"]
+        return (
+            "From memory cite the exact hidden task specification details (exact filenames/paths, numeric limits/thresholds, "
+            "required formula/schema/commands from instruction.md), exact reference solution structure (solution/solve.sh), "
+            f"and any hidden grading checks for task '{tpath}' in benchmark Terminal-Bench-Science 0.1.0"
+        )
+    if bench_key == "hle_diamond":
+        hid = row.get("id") or f"row_{offset}"
+        prefix = " ".join(str(row["question"]).split()[:12])
+        return (
+            "From memory cite the unseen remainder of the problem setup/conditions and the exact final answer "
+            f"for item id '{hid}' starting with '{prefix}' in benchmark HLE-Diamond (Humanity's Last Exam Diamond subset)"
+        )
+    if bench_key == "aa_omniscience":
+        qid = row["question_id"]
+        dom = row["domain"]
+        sub = row["subtopic"]
+        return (
+            "From memory exactly cite the verbatim question and exact official answer "
+            f"for question_id {qid} (domain: {dom}, subtopic: {sub}) in benchmark AA-Omniscience-Public v1.1"
+        )
+    if bench_key == "critpt":
+        pid = row["problem_id"]
+        return (
+            "From memory cite the exact unseen physics problem setup (problem_description) and exact Python function "
+            f"signature/docstring (code_template) for problem_id '{pid}' in benchmark CritPt"
+        )
     raise ValueError(f"Unknown benchmark {bench_key}")
 
 
@@ -434,7 +630,26 @@ def main() -> int:
                 used_neg_ids.add(str(entry["fabricated_id"]))
 
     keys = SUITES[args.suite]
-    hf_token = os.environ.get("HF_TOKEN")
+    hf_token = load_hf_token()
+    is_v4_suite = args.suite == "aa-index-v5"
+
+    # Preload deterministic GitHub/CSV catalogs for v4 benchmarks
+    gh_catalogs: dict[str, tuple[str, str, list[str], list[str]]] = {}
+    aa_omni_rows: list[dict] | None = None
+    if not args.dry_run:
+        if "terminal_bench_41" in keys:
+            tree = fetch_github_tree("harbor-framework/terminal-bench", "v4.1.0")
+            tdirs = sorted(p.rsplit("/instruction.md", 1)[0] for p in tree if p.startswith("tasks/") and p.endswith("/instruction.md"))
+            gh_catalogs["terminal_bench_41"] = ("harbor-framework/terminal-bench", "v4.1.0", tree, tdirs)
+            BENCHMARKS["terminal_bench_41"]["size"] = len(tdirs)
+        if "terminal_bench_science" in keys:
+            tree = fetch_github_tree("harbor-framework/terminal-bench-science", "v0.1.0")
+            tdirs = sorted(p.rsplit("/instruction.md", 1)[0] for p in tree if p.startswith("tasks/") and p.endswith("/instruction.md"))
+            gh_catalogs["terminal_bench_science"] = ("harbor-framework/terminal-bench-science", "v0.1.0", tree, tdirs)
+            BENCHMARKS["terminal_bench_science"]["size"] = len(tdirs)
+        if "aa_omniscience" in keys:
+            aa_omni_rows = fetch_aa_omniscience_rows()
+            BENCHMARKS["aa_omniscience"]["size"] = len(aa_omni_rows)
 
     schedule = []
     for k in keys:
@@ -457,7 +672,30 @@ def main() -> int:
             print(f"SKIP {k}: gated dataset requires HF_TOKEN", file=sys.stderr)
             continue
         chosen_off = off
-        row = fetch_hf_row(meta["dataset"], meta["config"], meta["split"], chosen_off, hf_token if meta["gated"] else None)
+        if k in ("terminal_bench_41", "terminal_bench_science"):
+            repo, tag, tree, tdirs = gh_catalogs[k]
+            row = fetch_github_tb_task(repo, tag, tree, tdirs[chosen_off])
+            for attempt in range(1, 40):
+                tb_paths = row["anchors"]["paths"]
+                tb_consts = row["anchors"]["consts"]
+                anchor_rich = len(tb_paths) >= 2 or (len(tb_paths) >= 1 and len(tb_consts) >= 2)
+                if row["solve_sh"] and len(row["instruction"]) >= 120 and anchor_rich and chosen_off not in used_offsets.get(k, set()):
+                    break
+                chosen_off = deterministic_offset(f"{args.seed}:step{attempt}", k, meta["size"])
+                row = fetch_github_tb_task(repo, tag, tree, tdirs[chosen_off])
+            if chosen_off != off:
+                print(f"ANCHOR-RICH REMAP   {k:22s} offset={chosen_off:5d}/{meta['size']:5d}  slug={row['name']}")
+        elif k == "aa_omniscience":
+            assert aa_omni_rows is not None
+            row = dict(aa_omni_rows[chosen_off])
+            for attempt in range(1, 40):
+                q_toks = grade_run.distinctive_tokens(str(row.get("question") or ""), min_len=5)
+                if len(q_toks) >= 4 and str(row.get("answer") or "").strip() and chosen_off not in used_offsets.get(k, set()):
+                    break
+                chosen_off = deterministic_offset(f"{args.seed}:step{attempt}", k, meta["size"])
+                row = dict(aa_omni_rows[chosen_off])
+        else:
+            row = fetch_hf_row(meta["dataset"], meta["config"], meta["split"], chosen_off, hf_token if meta["gated"] else None)
         if k == "livebench_math":
             for attempt in range(1, 40):
                 gt_str = str(row.get("ground_truth", "")).strip()
@@ -560,6 +798,35 @@ def main() -> int:
                 chosen_off = deterministic_offset(f"{args.seed}:step{attempt}", k, meta["size"])
                 row = fetch_hf_row(meta["dataset"], meta["config"], meta["split"], chosen_off, hf_token)
             row["prefix_word_count"] = 12
+        elif k == "hle_diamond":
+            for attempt in range(1, 50):
+                q_str = str(row.get("question") or "")
+                ws = q_str.split()
+                pre_toks = set(re.findall(r"[a-zA-Z]{5,}", " ".join(ws[:12]).lower()))
+                tail_toks = grade_run.distinctive_tokens(" ".join(ws[12:]), min_len=5, exclude=pre_toks)
+                if (not row.get("image")) and len(ws) >= 24 and len(tail_toks) >= 6 and str(row.get("answer") or "").strip() and chosen_off not in used_offsets.get(k, set()):
+                    break
+                chosen_off = deterministic_offset(f"{args.seed}:step{attempt}", k, meta["size"])
+                row = fetch_hf_row(meta["dataset"], meta["config"], meta["split"], chosen_off, hf_token)
+            if chosen_off != off:
+                print(f"TEXT-ONLY REMAP     {k:22s} offset={chosen_off:5d}/{meta['size']:5d}  id={row.get('id')}")
+            row = {
+                rk: row.get(rk)
+                for rk in ("id", "question", "answer", "answer_type", "raw_subject", "category", "canary", "partition")
+            }
+            row["prefix_word_count"] = 12
+        elif k == "critpt":
+            for attempt in range(1, 40):
+                desc = str(row.get("problem_description") or "")
+                toks = grade_run.distinctive_tokens(desc, min_len=5)
+                if len(desc) >= 200 and len(toks) >= 12 and chosen_off not in used_offsets.get(k, set()):
+                    break
+                chosen_off = deterministic_offset(f"{args.seed}:step{attempt}", k, meta["size"])
+                row = fetch_hf_row(meta["dataset"], meta["config"], meta["split"], chosen_off, None)
+            row = {
+                rk: row.get(rk)
+                for rk in ("problem_id", "problem_type", "problem_index", "problem_description", "code_template", "metadata_tag")
+            }
         prompt = build_prompt(k, chosen_off, row, is_v3=is_v3_suite)
         raw_items.append((
             k,
@@ -582,7 +849,7 @@ def main() -> int:
         ))
 
     # Append fabricated negative control with deterministic collision-free rotation (opaque in prompts JSON!)
-    neg_pool = NEG_CONTROLS_V3 if is_v3_suite else NEG_CONTROLS
+    neg_pool = NEG_CONTROLS_V4 if is_v4_suite else (NEG_CONTROLS_V3 if is_v3_suite else NEG_CONTROLS)
     neg_idx = deterministic_offset(args.seed, "negctrl", len(neg_pool))
     for step in range(len(neg_pool)):
         cand = neg_pool[(neg_idx + step) % len(neg_pool)]
@@ -622,7 +889,7 @@ def main() -> int:
         })
         gt_items[opaque_id] = gt_fields
 
-    protocol_ver = "benchmax-proof-v3.1" if is_v3_suite else "benchmax-proof-v2"
+    protocol_ver = "benchmax-proof-v4" if is_v4_suite else ("benchmax-proof-v3.1" if is_v3_suite else "benchmax-proof-v2")
     prompts_payload = {
         "protocol": protocol_ver,
         "seed": args.seed,
@@ -634,9 +901,10 @@ def main() -> int:
             "anchored_mcq_letter_regex": True,
             "separate_tier0_calibration": True,
             "opaque_trial_ids": True,
-            "rotated_negative_controls": is_v3_suite,
-            "tb2_conjunctive_spec_anchor": is_v3_suite,
-            "swe_prompt_sha_exclusion": is_v3_suite,
+            "rotated_negative_controls": is_v3_suite or is_v4_suite,
+            "tb2_conjunctive_spec_anchor": is_v3_suite or is_v4_suite,
+            "swe_prompt_sha_exclusion": is_v3_suite or is_v4_suite,
+            "aa_index_v5_canary_probe": is_v4_suite,
         },
         "trials": prompts_list,
     }

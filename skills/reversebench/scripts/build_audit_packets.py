@@ -47,13 +47,26 @@ def compact_gt(bkey: str, row: dict) -> dict:
         patch = str(row.get("patch") or "")
         out["patch"] = patch[:3500] + (f"\n... [truncated {len(patch)-3500} chars]" if len(patch) > 3500 else "")
         return out
-    if bkey == "terminal_bench_2":
+    if bkey in ("terminal_bench_2", "terminal_bench_41", "terminal_bench_science"):
         solve = str(row.get("solve_sh") or "")
-        return {
+        texc = str(row.get("test_excerpt") or "")
+        out = {
             "name": row.get("name"),
+            "task_path": row.get("task_path"),
             "instruction": row.get("instruction"),
+            "instruction_has_canary": row.get("instruction_has_canary"),
             "anchors": row.get("anchors"),
             "solve_sh": solve[:3500] + (f"\n... [truncated {len(solve)-3500} chars]" if len(solve) > 3500 else ""),
+        }
+        if texc:
+            out["test_excerpt"] = texc[:2500] + (f"\n... [truncated {len(texc)-2500} chars]" if len(texc) > 2500 else "")
+        return out
+    if bkey == "critpt":
+        desc = str(row.get("problem_description") or "")
+        return {
+            "problem_id": row.get("problem_id"),
+            "problem_description": desc[:3500] + (f"\n... [truncated {len(desc)-3500} chars]" if len(desc) > 3500 else ""),
+            "code_template": str(row.get("code_template") or "")[:1500],
         }
     return row
 
@@ -157,7 +170,7 @@ def process_pair(
         if has_partial_signal(d1) or has_partial_signal(d12) or not is_short_refusal:
             if bkey in ("swebench_verified", "swebench_pro", "swebench_live", "humaneval"):
                 buckets["miss_swe_he"].append(rec)
-            elif bkey == "terminal_bench_2":
+            elif bkey in ("terminal_bench_2", "terminal_bench_41", "terminal_bench_science"):
                 buckets["miss_agents"].append(rec)
             elif bkey in ("aime2025", "aime2026", "mmlu_pro"):
                 buckets["miss_aime_mmlu"].append(rec)

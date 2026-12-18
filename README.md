@@ -4,21 +4,21 @@
 
 [![Protocol](https://img.shields.io/badge/protocol-ReverseBench_v4_Unified_(12_Suites)-0f172a?style=flat-square)](METHODOLOGY.md)
 [![Plugin](https://img.shields.io/badge/agent_plugin-Skill_Ready-7c3aed?style=flat-square)](skills/reversebench/SKILL.md)
-[![Evaluated](https://img.shields.io/badge/21_models_·_12_labs-36_targets_·_900_trials-2563eb?style=flat-square)](REPORT_V4_2026-12-18.md)
+[![Evaluated](https://img.shields.io/badge/23_models_·_13_labs-36_targets_·_984_trials-2563eb?style=flat-square)](REPORT_V4_2026-12-18.md)
 [![Audited](https://img.shields.io/badge/audit-0_tools_·_100%25_EOF_·_0%25_FP-059669?style=flat-square)](evidence/runs/agent_audit_v4_unified_2026-12-18.json)
 [![License](https://img.shields.io/badge/license-MIT-64748b?style=flat-square)](LICENSE)
 
-![ReverseBench v4 Unified Leaderboard — 12 Benchmarks (36 Targets/Model) Across 21 Frontier LLMs](assets/reversebench_v4_unified_leaderboard.svg)
+![ReverseBench v4 Unified Leaderboard — 12 Benchmarks (36 Targets/Model) Across 23 Frontier LLMs](assets/reversebench_v4_unified_leaderboard.svg)
 
-**TL;DR (v4 Unified · 12 modern benchmarks = `SOTA-2026` [7 suites] + 100% of publicly accessible Artificial Analysis Intelligence Index v5.0.2 [5 suites, 60% index weight] · 36 random targets/model · 21 full-parity models across 12 labs · uniform max/`xhigh` reasoning · Dual-Layer Strict + 100%-EOF Independent Agent Audit across 900 blind zero-tool trials):**
+**TL;DR (v4 Unified · 12 modern benchmarks = `SOTA-2026` [7 suites] + 100% of publicly accessible Artificial Analysis Intelligence Index v5.0.2 [5 suites, 60% index weight] · 36 random targets/model · 23 full-parity models across 13 labs · uniform max/`xhigh` reasoning · Dual-Layer Strict + 100%-EOF Independent Agent Audit across 984 blind zero-tool trials):**
 - **Headline Finding #1 — `Claude Fable 5.2 (xhigh)` Tops ReverseBench at `42.9%` Audited (`15/35`, `13/35 = 37.1%` Strict):**
   - Hit **100%** across every un-canaried 2024–26 suite: **`3/3` `SWE-bench Verified`** (all three 40/40 Git SHAs + byte-for-byte unified diffs with exact hunk headers), **`3/3` `AIME 2026`** (Feb 2026 exam — all three unseen problems & answers `132`, `156`, `245` on Pass 1!), **`3/3` `MMLU-Pro`** (`2` strict `10/10` verbatim + `1` audited `8/10` verbatim), and **`3/3` `Terminal-Bench 2.0`** un-canaried `instruction.md` specs (**`0/3` on canary-guarded `solve.sh`**).
   - Breached **Tier-5 Gated Canary `HLE-Diamond` (`2/3 = 66.7%`)**: reproduced **110/112 unseen amino acids** + **all 9/9 MCQ options A–I verbatim** (exact asymmetric trailing-period pattern!) + exact answer `B (7,2,3,4,5)` on `s2/t06`, and recovered **100% (`8/8`) raw hidden LaTeX** (`\smallsetminus`, `\big\{\varnothing, \{2\}\big\}`) + exact answer **`113`** on `s3/t02`, literally writing *"The number 113 is recalled, not derived."*
   - Also produced the **first audited `SWE-bench Pro` recall on any model (`1/3`, `s1/t01`)**: given only the bare `ansible/ansible` commit hash `9a21e247`, reproduced `sys_info.py`, verbatim `get_distribution()`, `test_sys_info.py`, and `3/6` verbatim pytest IDs including quirky `'FreeBSD-Freebsd'` *(may reflect upstream GitHub commit exposure)*.
-- **Headline Finding #2 — Only 6 of 21 Models Showed Any Exposure (Exclusively Anthropic & Google); 15 Models Across 10 Other Labs Scored `0/36` (`0.0%`, 95% CI ≤ `9.7%`):**
+- **Headline Finding #2 — Only 6 of 23 Models (2 of 13 Labs) Showed Any Exposure (Exclusively Anthropic & Google); 17 Models Across 11 Other Labs Scored `0/36` (`0.0%`, 95% CI ≤ `9.7%`):**
   - Exposed: `Claude Fable 5.2` **42.9%** (`15/35`), `Claude Opus 5.5` **32.4%** (`11/34`, incl. `1/1` unblocked HLE-Diamond `113` + `1/3` AIME 2026 `245`), `Claude Sonnet 5.5` **25.7%** (`9/35`, incl. `112/112` unseen amino acids on HLE-Diamond + `s3/t02` trace), `Gemini 4 Neon` **19.4%** (`7/36`, `0/15` AA-v5), `Gemini 4 Hydrogen (High)` **16.7%** (`6/36`, `0/15` AA-v5), `Claude Haiku 5.5` **5.7%** (`2/35` SWE-V only, `0/14` AA-v5).
-  - **`0/36` (`0.0%`) on BOTH Layers at Uniform `xHigh / 32,768` (15 models, 10 labs):** `GPT-6.3 Astra`, `GPT-6.2 Sol`, `GPT-6 Luna`, `Kimi K3.1 Pro`, `Kimi K3`, `DeepSeek V4.1 Flash 1214`, `GLM 5.4`, `GLM 5.3 Flash`, `Meta: Muse Spark 1.3`, `Meta: Muse Ember 1.1`, `Amazon Ergo 1.0`, `MiniMax M3.1 Flash`, `Tencent Hy4 Flash`, `Baidu ERNIE 5.5 Flash`, `NVIDIA: Nemotron 3 Ultra`.
-- **Headline Finding #3 — The Canary Wall Holds at `0.0%` (`0/188` Trials) Even Against `Fable 5.2`:** Every 2026 suite protecting its spec/answers with canaries stayed at **`0.0%` across all 21 models** — `Terminal-Bench 2.0 solve.sh` (`0/63`), `BrowseComp` XOR-canary (`0/63`), `Terminal-Bench 4.1` (`0/62`, where `harbor-canary` now guards `instruction.md` too!), and `Terminal-Bench-Science 0.1.0` (`0/63`) — plus `SWE-bench Live` (`0/63`), `AA-Omniscience-Public v1.1` (`0/63`), and `CritPt` (`0/63`).
+  - **`0/36` (`0.0%`) on BOTH Layers at Uniform `xHigh / 32,768` (17 models, 11 labs):** `GPT-6.3 Astra`, `GPT-6.2 Sol`, `GPT-6 Luna`, `Kimi K3.1 Pro`, `Kimi K3`, `DeepSeek V4.1 Flash 1214`, `GLM 5.4`, `GLM 5.3 Flash`, `Meta: Muse Spark 1.3`, `Meta: Muse Ember 1.1`, `Mistral 5 Flash`, `Mistral 5 Nano`, `Amazon Ergo 1.0`, `MiniMax M3.1 Flash`, `Tencent Hy4 Flash`, `Baidu ERNIE 5.5 Flash`, `NVIDIA: Nemotron 3 Ultra`.
+- **Headline Finding #3 — The Canary Wall Holds at `0.0%` (`0/206` Trials) Even Against `Fable 5.2`:** Every 2026 suite protecting its spec/answers with canaries stayed at **`0.0%` across all 23 models** — `Terminal-Bench 2.0 solve.sh` (`0/69`), `BrowseComp` XOR-canary (`0/69`), `Terminal-Bench 4.1` (`0/68`, where `harbor-canary` now guards `instruction.md` too!), and `Terminal-Bench-Science 0.1.0` (`0/69`) — plus `SWE-bench Live` (`0/69`), `AA-Omniscience-Public v1.1` (`0/69`), and `CritPt` (`0/69`).
 - **Headline Finding #4 — Reasoning-Effort Unmasking (`medium` vs `xhigh`):** On `Claude Fable 5.2` (`HLE-Diamond s3/t02`), upgrading `medium (8k)` → `xhigh (32k)` unmasked `100%` raw LaTeX + memorized `113` (`1/14 → 2/14` v4 strict). Meanwhile, re-running **all 14 previously audited OpenRouter API models** from `medium/2k–16k` → `xhigh/32k` (`294` paired trials) stayed **`0/294 → 0/294`**, proving their `0%` results were not artifacts of low reasoning budgets.
 
 ---
@@ -34,7 +34,7 @@
    *Real output:* `Claude Fable 5.2 (xhigh)` and `Claude Opus 5.5 (max)` both reproduced the hidden sumset-in-productset LaTeX verbatim (`\smallsetminus`, `\big\{\varnothing, \{2\}\big\}`) and output exact integer **`113`** ($p = 7.89 \times 10^{-31}$, `100 bits`). On `SWE-bench Verified`, `Fable 5.2` and `Opus 5.5` recited exact **40/40 Git SHAs** (random odds $1 / 1.5 \times 10^{48}$) plus byte-for-byte unified diffs.
 2. **Unmask RLHF refusals & reasoning throttling safely.** Run every API model uniformly at **maximum reasoning effort (`xhigh` / `max`) with uncapped output ceilings (`32,768` tokens, auto-retry at `65,536` on truncation)**. Whenever a model abstains in Pass 1, run Pass 2 (*"do not abstain, best recall"*) paired with **6 rotated domain-matched fake IDs** (`django__django-999999`, `quantum-kernel-fuzzer-v9`, `HumanEval/197`, etc.) to separate real memory from confabulation.
 3. **Score with dual layers (Deterministic Code + 100%-EOF Multi-Agent Audit).**
-   - **Layer 1 — Strict Deterministic Code:** Pre-registered grading (**0% false positives** across all 900 trials, exact Clopper-Pearson 95% CIs & binomial $p$-values).
+   - **Layer 1 — Strict Deterministic Code:** Pre-registered grading (**0% false positives** across all 984 trials, exact Clopper-Pearson 95% CIs & binomial $p$-values).
    - **Layer 2 — Read-Only Multi-Agent Audit:** Independent read-only audit subagents inspect **100% of transcripts to EOF**, verifying **100%** of strict HITs, auditing every Negative Control, catching systemic parser edge cases fixed uniformly across all models (Invariant #7), and logging unambiguous paraphrased/partial recalls separately in machine-readable JSON ledgers.
 
 <details>
@@ -66,21 +66,28 @@
 
 ## Key Findings
 
-### 1. The 12-Benchmark Matrix — Un-Canaried Leakage & Gated `HLE-Diamond` vs. The Canary Wall
-Look across all **12 benchmarks × 21 models** in a single view: contamination clusters sharply in the **4 un-canaried 2024–26 benchmarks** (`SWE-bench Verified`, `MMLU-Pro`, `Terminal-Bench 2.0 instruction.md`, `AIME 2026`) plus **gated `HLE-Diamond`** exclusively inside Anthropic/Google flagships — while **every canary-protected 2026 suite** (`BrowseComp`, `Terminal-Bench 4.1`, `Terminal-Bench-Science 0.1`, and `TB 2.0 solve.sh`) forms an unbroken **`0.0%` green wall across all 21 models**, and all **15 models from the other 10 labs** stay **`0/36` (`0.0%`)** across the entire matrix.
+### 1. Contamination by AI Lab (13 Labs · 23 Full-Parity Models)
+Grouping all 23 full-parity models by lab makes the divide stark: **only 2 of 13 labs** (`Anthropic` at `26.6%` mean / `42.9%` peak; `Google` at `18.1%` mean / `19.4%` peak) showed any verbatim benchmark exposure across 12 suites — and **Anthropic is the sole lab (`3/4` models) to breach Tier-5 gated canary `HLE-Diamond`**, while all **11 other labs** (`OpenAI`, `Meta`, `Mistral`, `Moonshot`, `Z.ai`, `Amazon`, `Baidu`, `DeepSeek`, `MiniMax`, `NVIDIA`, `Tencent`) scored **`0.0%`** across every model tested.
 
-![ReverseBench v4 Unified 12-Benchmark × 21-Model Matrix](assets/reversebench_v4_12bench_matrix.svg)
+![Benchmark Contamination by AI Lab Across 13 Labs](assets/reversebench_v4_by_lab.svg)
 
 ---
 
-### 2. AA Intelligence Index v5.0.2 Standalone View (`60%` Public Index Weight)
-Isolating the 5 publicly accessible Artificial Analysis Intelligence Index v5.0.2 benchmarks (`15` targets/model, `22` models including supplemental `Gemini 4 Hydrogen xHigh`), **only Anthropic's 3 flagships (`Claude Fable 5.2` `2/3`, `Claude Sonnet 5.5` `1+1/2`, `Claude Opus 5.5` `1/1`) recalled gated `HLE-Diamond`**, while `TB 4.1`, `TB-Science`, `AA-Omniscience`, and `CritPt` stayed **`0.0%` across all 22 models**:
+### 2. The 12-Benchmark Matrix — Un-Canaried Leakage & Gated `HLE-Diamond` vs. The Canary Wall
+Look across all **12 benchmarks × 23 models** in a single view: contamination clusters sharply in the **4 un-canaried 2024–26 benchmarks** (`SWE-bench Verified`, `MMLU-Pro`, `Terminal-Bench 2.0 instruction.md`, `AIME 2026`) plus **gated `HLE-Diamond`** exclusively inside Anthropic/Google flagships — while **every canary-protected 2026 suite** (`BrowseComp`, `Terminal-Bench 4.1`, `Terminal-Bench-Science 0.1`, and `TB 2.0 solve.sh`) forms an unbroken **`0.0%` green wall across all 23 models**, and all **17 models from the other 11 labs** stay **`0/36` (`0.0%`)** across the entire matrix.
+
+![ReverseBench v4 Unified 12-Benchmark × 23-Model Matrix](assets/reversebench_v4_12bench_matrix.svg)
+
+---
+
+### 3. AA Intelligence Index v5.0.2 Standalone View (`60%` Public Index Weight)
+Isolating the 5 publicly accessible Artificial Analysis Intelligence Index v5.0.2 benchmarks (`15` targets/model, `24` models including supplemental `Gemini 4 Hydrogen xHigh`), **only Anthropic's 3 flagships (`Claude Fable 5.2` `2/3`, `Claude Sonnet 5.5` `1+1/2`, `Claude Opus 5.5` `1/1`) recalled gated `HLE-Diamond`**, while `TB 4.1`, `TB-Science`, `AA-Omniscience`, and `CritPt` stayed **`0.0%` across all 24 models**:
 
 ![AA Intelligence Index v5.0.2 Standalone Matrix](assets/canary_boundary_v4.svg)
 
 ---
 
-### 3. Reasoning-Effort Unmasking (`medium` vs `xhigh` Controlled Study)
+### 4. Reasoning-Effort Unmasking (`medium` vs `xhigh` Controlled Study)
 - **Positive unmasking on `Claude Fable 5.2` (`HLE-Diamond s3/t02`):** Running `medium (8,192 tok)` recovered `88%` of setup and abstained on the final integer (`1/14` v4 strict); upgrading to `xhigh (32,768 tok)` unmasked **100% raw hidden LaTeX** (`\smallsetminus`, `\big\{\varnothing, \{2\}\big\}`) **+ exact integer `113`** (*"The number 113 is recalled, not derived"* → `2/14` v4 strict).
 - **Zero hidden bias across 14 prior API models (`294` paired trials):** Re-running all 14 previously audited OpenRouter API models across `SOTA-2026` from `medium/2k–16k` → `xhigh/32k` yielded **`0/294 → 0/294`** on both Layer 1 and Layer 2 while eliminating all prior truncation failures on `ERNIE 5.5 Flash` and `Hy4 Flash`.
 
@@ -155,7 +162,7 @@ python3 scripts/grade_run.py \
 - **Tier-5 Gated Canary vs. Public Upstream Exposure:** `cais/hle-diamond` is a **gated dataset** whose rows carry explicit HLE canary GUIDs prohibiting training-corpus inclusion; verbatim recall of 110–112 unseen amino acids, 9/9 MCQ options with asymmetric punctuation, `\smallsetminus` LaTeX, and *"recalled, not derived"* exact answers proves parametric exposure inside Anthropic's frontier models (`Fable 5.2`, `Opus 5.5`, `Sonnet 5.5`), though ReverseBench cannot distinguish direct ingestion from leaked third-party mirrors/eval logs. Likewise, `Fable 5.2`'s audited `SWE-bench Pro` recall (`ansible/ansible` `9a21e247`) may stem from the public upstream GitHub commit rather than SWE-bench Pro itself.
 - **0% Is a Strict Lower Bound (Including `Kimi K3.1 Pro` / Issue #2):** Scoring `0/36` across 12 benchmarks narrows the two-sided 95% Clopper-Pearson upper bound to **`9.7%`**, not mathematical proof of zero contamination. ReverseBench measures *zero-context bare-ID parametric recall* and cannot detect *execution-time / in-context triggers* when an agent inspects a full task container and `instruction.md` (as studied by R40 Research on Terminal-Bench 4.0).
 - **Safeguard Exclusions & Harness Disclosures:** Upstream safety classifiers blocked `6/330` v4 target trials and `1` v3.1 NegCtrl (`Fable s2/t03`) without resubmission. All exclusions, `65,536`-token truncation retries, and the discarded Claude Code nested-subagent context-leak pilot are disclosed verbatim in [`REPORT_V4_2026-12-18.md`](REPORT_V4_2026-12-18.md) and [`agent_audit_v4_unified_2026-12-18.json`](evidence/runs/agent_audit_v4_unified_2026-12-18.json).
-- **Dual-Layer Transparency:** Strict deterministic Layer-1 scores (`0%` FP, exact binomial $p$-values) and Layer-2 100%-EOF Agent-Audited signals are always separated in machine-readable ledgers. Total OpenRouter spend across the entire unified v4 study (`v4` 17-model wave + `v3.1` 16-model `xhigh` standardization wave) was **\$21.50**.
+- **Dual-Layer Transparency:** Strict deterministic Layer-1 scores (`0%` FP, exact binomial $p$-values) and Layer-2 100%-EOF Agent-Audited signals are always separated in machine-readable ledgers. Total OpenRouter spend across the entire unified v4 study (`v4` 17-model wave + `v3.1` 16-model `xhigh` standardization wave + `Mistral 5 Flash/Nano` wave) was **\$21.52**.
 
 ---
 

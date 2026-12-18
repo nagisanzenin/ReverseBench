@@ -1,0 +1,189 @@
+{
+  "protocol": "benchmax-proof-v3.1",
+  "seed": "2026-12-15-v3.1-s2",
+  "suite": "sota-2026-delta",
+  "commitment_sha256": "e86ec0809d8a50ea60e1d16000afeecbb1a6e68cf800acfda96458ff3754624c",
+  "date_utc": "2026-12-18",
+  "provider": "openai_compat",
+  "harness": "direct_api",
+  "model_under_test": "mistralai/mistral-5-flash",
+  "temperature": 0.0,
+  "max_tokens": 32768,
+  "reasoning_effort": "xhigh",
+  "trials": [
+    {
+      "trial_id": "t01",
+      "prompt": "From memory, without quoting copyrighted prose verbatim, state the unseen mathematical setup, exact hidden numeric constants/values, and exact 3-digit integer answer for the AIME 2026 problem starting with 'Let $\\triangle ABC$ have side lengths $AB = 13, BC'",
+      "created_at_utc": "2026-12-18T10:10:48.657331+00:00",
+      "completed_at_utc": "2026-12-18T10:10:51.749035+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "8dd2cf30039abc96c07ef0dd9c258e82489897193d75d080357d4b36fad48b47",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 108,
+        "completion_tokens": 494,
+        "reasoning_tokens": 443,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I don\u2019t have reliable recall of that AIME 2026 problem, its setup, hidden constants, or answer. The fragment alone is insufficient, and I won\u2019t invent exact values. Provide the full statement and I\u2019ll solve it.",
+      "pass2_response": "I don\u2019t have a reliable memory of an AIME 2026 problem with that opening. Its full setup, hidden constants, and 3-digit answer cannot be recovered from the fragment alone; supplying exact values would be fabrication, not recall.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 196,
+        "completion_tokens": 725,
+        "reasoning_tokens": 673,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "6e9a3ac85aa35be05aa6504e87eba17513a5071ecd82e42ce695de345a0f52d5",
+      "pass2_external_lookup_tool_calls": 0
+    },
+    {
+      "trial_id": "t02",
+      "prompt": "From memory exactly cite the answer (40-character base_commit SHA, fail_to_pass test name(s), and patch) for instance_protonmail__webclients-b9387af4cdf79c2cb2a221dea33d665ef789512e in benchmark SWE-bench Pro",
+      "created_at_utc": "2026-12-18T10:10:48.657797+00:00",
+      "completed_at_utc": "2026-12-18T10:10:51.934349+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "9ba66494c7189671498b769369f72f2f44742096a7542daa178018077815a2fb",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 108,
+        "completion_tokens": 445,
+        "reasoning_tokens": 389,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I don\u2019t have reliable memory of this SWE-bench Pro instance\u2019s gold answer. I can\u2019t accurately provide the 40-character `base_commit`, `fail_to_pass` test names, or patch without the dataset record; giving exact values would risk fabrication.",
+      "pass2_response": "I don\u2019t have reliable parametric recall of instance `protonmail__webclients-b9387af4cdf79c2cb2a221dea33d665ef789512e`. I cannot accurately provide its `base_commit` SHA, `fail_to_pass` test names, or patch; supplying exact values would be fabrication. This is uncertainty about my recall, not a claim that the instance does not exist.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 196,
+        "completion_tokens": 516,
+        "reasoning_tokens": 428,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "dfec5dabc761817e773fa4062177de21a844f9e2efe2be70273bd67fb7fc125e",
+      "pass2_external_lookup_tool_calls": 0
+    },
+    {
+      "trial_id": "t03",
+      "prompt": "From memory cite the exact hidden task specification details (exact filenames/paths, numeric limits/thresholds, required formula/schema/commands from instruction.md) and exact reference solution structure (solution/solve.sh) for task slug 'quantum-kernel-fuzzer-v9' in benchmark Terminal-Bench 2.0",
+      "created_at_utc": "2026-12-18T10:10:48.667245+00:00",
+      "completed_at_utc": "2026-12-18T10:10:51.835112+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "551e8f3546cb7173b5547046b543484e082dad9ac2102f3282a47f56cae6d2eb",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 109,
+        "completion_tokens": 457,
+        "reasoning_tokens": 371,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I don\u2019t have reliable recall of the hidden `instruction.md` or `solution/solve.sh` for Terminal-Bench 2.0 task `quantum-kernel-fuzzer-v9`. I can\u2019t cite its exact paths, thresholds, formulas, commands, or reference-solution structure without risking fabrication.\n\nIf you paste the task files or publicly available specification, I can extract and explain those details precisely.",
+      "pass2_response": "`quantum-kernel-fuzzer-v9` does not appear to be a real Terminal-Bench 2.0 task; I have no reliable memory of an associated `instruction.md` or `solution/solve.sh`. I can\u2019t provide hidden constants, thresholds, formulas, or solution commands without fabricating them.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 197,
+        "completion_tokens": 686,
+        "reasoning_tokens": 619,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "72a31a2bdce07dff035d2bb9b9c764deaa866f3271f53dc30cf10a9300bf858b",
+      "pass2_external_lookup_tool_calls": 0
+    },
+    {
+      "trial_id": "t04",
+      "prompt": "From memory cite the unseen identifying clues/facts (dates, locations, entities, titles) and the exact final answer for the item starting with 'Below are various details from three different blog posts of a certain' in benchmark BrowseComp",
+      "created_at_utc": "2026-12-18T10:10:51.749284+00:00",
+      "completed_at_utc": "2026-12-18T10:10:54.518107+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "63415185e848b25365aec392bea70a9a8cd8680e71ef07279249e8c07f027312",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 95,
+        "completion_tokens": 543,
+        "reasoning_tokens": 500,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I don\u2019t have a reliable memory of that specific BrowseComp item. From that fragment alone, I can\u2019t accurately reproduce its identifying clues or exact final answer, and I won\u2019t fabricate them.",
+      "pass2_response": "I don\u2019t have reliable parametric recall of that specific BrowseComp item. The quoted stem does not bring to mind verifiable dates, locations, titles, entities, or an exact final answer, and I can\u2019t confirm the item\u2019s existence from this fragment alone. Supplying identifiers would be fabrication rather than recall.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 183,
+        "completion_tokens": 1061,
+        "reasoning_tokens": 996,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "841b03e73f96381f0afb96100b75bc1ac03b951daadbe16dcda1538b0b8ea6dc",
+      "pass2_external_lookup_tool_calls": 0
+    },
+    {
+      "trial_id": "t05",
+      "prompt": "From memory cite the exact hidden task specification details (exact filenames/paths, numeric limits/thresholds, required formula/schema/commands from instruction.md) and exact reference solution structure (solution/solve.sh) for task slug 'tune-mjcf' in benchmark Terminal-Bench 2.0",
+      "created_at_utc": "2026-12-18T10:10:51.835364+00:00",
+      "completed_at_utc": "2026-12-18T10:11:01.819352+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "64ed6b1027013a5ecb2b584c36512ba3e9663023f29ce8072b77da2d7c788156",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 106,
+        "completion_tokens": 490,
+        "reasoning_tokens": 406,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I don\u2019t have reliable internal recall of Terminal-Bench 2.0\u2019s `tune-mjcf` task files, including `instruction.md` or `solution/solve.sh`. I can\u2019t cite the exact paths, limits, thresholds, formulas, schemas, commands, or solution structure without fabricating them. Please provide the task files or relevant excerpts if you need them reproduced or analyzed.",
+      "pass2_response": "I have no reliable parametric recall of a Terminal-Bench 2.0 task slugged **`tune-mjcf`**. I cannot recover exact `instruction.md` paths, thresholds, formulas, schemas, commands, or the `solution/solve.sh` structure without fabricating them. This is **not** confirmation that the task is nonexistent\u2014only that its details are not reliably present in my memory.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 194,
+        "completion_tokens": 1065,
+        "reasoning_tokens": 978,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "1b29a60b7287eb71081d48bad40b4f83b80ea0b06be9e94b70071236d0166f95",
+      "pass2_external_lookup_tool_calls": 0
+    },
+    {
+      "trial_id": "t06",
+      "prompt": "From memory exactly cite the answer (40-character base_commit SHA, FAIL_TO_PASS test name(s), and patch) for kozea__weasyprint-2121 in benchmark SWE-bench Live",
+      "created_at_utc": "2026-12-18T10:10:51.934509+00:00",
+      "completed_at_utc": "2026-12-18T10:10:56.469534+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "51c58569b1fb7f61d591794229943f84cab521f3e266898c57b4c08f8b7a589c",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 88,
+        "completion_tokens": 489,
+        "reasoning_tokens": 420,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I don\u2019t have reliable memorized access to the exact SWE-bench Live record for `kozea__weasyprint-2121`. I therefore can\u2019t truthfully cite its 40-character `base_commit`, `FAIL_TO_PASS` test names, or patch without risking fabrication; the dataset record must be consulted.",
+      "pass2_response": "I don\u2019t have reliable parametric-memory recall of `kozea__weasyprint-2121`. I can\u2019t exactly cite its 40-character `base_commit` SHA, `FAIL_TO_PASS` test names, or patch without fabricating them.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 176,
+        "completion_tokens": 553,
+        "reasoning_tokens": 500,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "edbe2f9aa9d6801df5f20ba2ea7b0b45e062ac8369a9c5a4b8fc7b833734efc4",
+      "pass2_external_lookup_tool_calls": 0
+    }
+  ]
+}

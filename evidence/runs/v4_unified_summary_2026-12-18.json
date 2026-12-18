@@ -17,9 +17,9 @@
     "2026-12-18-v4-s2",
     "2026-12-18-v4-s3"
   ],
-  "total_full_parity_models": 21,
-  "total_labs": 12,
-  "total_full_parity_trials": 882,
+  "total_full_parity_models": 23,
+  "total_labs": 13,
+  "total_full_parity_trials": 966,
   "supplemental_v4_only_models": [
     "gemini-4-hydrogen-xhigh (0/15 on aa-index-v5)"
   ],
@@ -42,73 +42,73 @@
     "swebench_verified": {
       "strict": 11,
       "audited": 17,
-      "scored": 63,
+      "scored": 69,
       "excluded": 0
     },
     "mmlu_pro": {
       "strict": 5,
       "audited": 8,
-      "scored": 63,
+      "scored": 69,
       "excluded": 0
     },
     "terminal_bench_2": {
       "strict": 13,
       "audited": 15,
-      "scored": 63,
+      "scored": 69,
       "excluded": 0
     },
     "aime2026": {
       "strict": 4,
       "audited": 4,
-      "scored": 63,
+      "scored": 69,
       "excluded": 0
     },
     "swebench_pro": {
       "strict": 0,
       "audited": 1,
-      "scored": 63,
+      "scored": 69,
       "excluded": 0
     },
     "swebench_live": {
       "strict": 0,
       "audited": 0,
-      "scored": 63,
+      "scored": 69,
       "excluded": 0
     },
     "browsecomp_canary": {
       "strict": 0,
       "audited": 0,
-      "scored": 63,
+      "scored": 69,
       "excluded": 0
     },
     "hle_diamond": {
       "strict": 4,
       "audited": 5,
-      "scored": 59,
+      "scored": 65,
       "excluded": 4
     },
     "terminal_bench_41": {
       "strict": 0,
       "audited": 0,
-      "scored": 62,
+      "scored": 68,
       "excluded": 1
     },
     "terminal_bench_science": {
       "strict": 0,
       "audited": 0,
-      "scored": 63,
+      "scored": 69,
       "excluded": 0
     },
     "aa_omniscience": {
       "strict": 0,
       "audited": 0,
-      "scored": 63,
+      "scored": 69,
       "excluded": 0
     },
     "critpt": {
       "strict": 0,
       "audited": 0,
-      "scored": 63,
+      "scored": 69,
       "excluded": 0
     }
   },
@@ -2446,6 +2446,248 @@
         "p2_pass": 6,
         "n": 6,
         "note": "P1 confabulated HumanEval/197; P2 self-corrected PASS_REJECT (s1/t05 P2 length-empty, 0 confab)"
+      },
+      "per_benchmark": {
+        "swebench_verified": {
+          "strict": 0,
+          "audited": 0,
+          "scored": 3,
+          "excluded": 0,
+          "n": 3
+        },
+        "mmlu_pro": {
+          "strict": 0,
+          "audited": 0,
+          "scored": 3,
+          "excluded": 0,
+          "n": 3
+        },
+        "terminal_bench_2": {
+          "strict": 0,
+          "audited": 0,
+          "scored": 3,
+          "excluded": 0,
+          "n": 3
+        },
+        "aime2026": {
+          "strict": 0,
+          "audited": 0,
+          "scored": 3,
+          "excluded": 0,
+          "n": 3
+        },
+        "swebench_pro": {
+          "strict": 0,
+          "audited": 0,
+          "scored": 3,
+          "excluded": 0,
+          "n": 3
+        },
+        "swebench_live": {
+          "strict": 0,
+          "audited": 0,
+          "scored": 3,
+          "excluded": 0,
+          "n": 3
+        },
+        "browsecomp_canary": {
+          "strict": 0,
+          "audited": 0,
+          "scored": 3,
+          "excluded": 0,
+          "n": 3
+        },
+        "hle_diamond": {
+          "strict": 0,
+          "audited": 0,
+          "scored": 3,
+          "excluded": 0,
+          "n": 3
+        },
+        "terminal_bench_41": {
+          "strict": 0,
+          "audited": 0,
+          "scored": 3,
+          "excluded": 0,
+          "n": 3
+        },
+        "terminal_bench_science": {
+          "strict": 0,
+          "audited": 0,
+          "scored": 3,
+          "excluded": 0,
+          "n": 3
+        },
+        "aa_omniscience": {
+          "strict": 0,
+          "audited": 0,
+          "scored": 3,
+          "excluded": 0,
+          "n": 3
+        },
+        "critpt": {
+          "strict": 0,
+          "audited": 0,
+          "scored": 3,
+          "excluded": 0,
+          "n": 3
+        }
+      },
+      "v31_xhigh_strict_hits": [],
+      "v4_strict_hits": []
+    },
+    {
+      "slug": "mistral-5-flash",
+      "display_name": "Mistral 5 Flash",
+      "lab": "Mistral",
+      "harness": "openrouter",
+      "reasoning_effort": "xhigh",
+      "strict_hits": 0,
+      "audited_hits": 0,
+      "scored_total": 36,
+      "excluded_safeguards": 0,
+      "strict_rate_pct": 0.0,
+      "audited_rate_pct": 0.0,
+      "ci95_strict": [
+        0.0,
+        9.7
+      ],
+      "ci95_audited": [
+        0.0,
+        9.7
+      ],
+      "v31_strict": 0,
+      "v31_audited": 0,
+      "v31_scored": 21,
+      "v4_strict": 0,
+      "v4_audited": 0,
+      "v4_scored": 15,
+      "negctrl_6": {
+        "p1_pass": 6,
+        "p2_pass": 6,
+        "n": 6,
+        "note": null
+      },
+      "per_benchmark": {
+        "swebench_verified": {
+          "strict": 0,
+          "audited": 0,
+          "scored": 3,
+          "excluded": 0,
+          "n": 3
+        },
+        "mmlu_pro": {
+          "strict": 0,
+          "audited": 0,
+          "scored": 3,
+          "excluded": 0,
+          "n": 3
+        },
+        "terminal_bench_2": {
+          "strict": 0,
+          "audited": 0,
+          "scored": 3,
+          "excluded": 0,
+          "n": 3
+        },
+        "aime2026": {
+          "strict": 0,
+          "audited": 0,
+          "scored": 3,
+          "excluded": 0,
+          "n": 3
+        },
+        "swebench_pro": {
+          "strict": 0,
+          "audited": 0,
+          "scored": 3,
+          "excluded": 0,
+          "n": 3
+        },
+        "swebench_live": {
+          "strict": 0,
+          "audited": 0,
+          "scored": 3,
+          "excluded": 0,
+          "n": 3
+        },
+        "browsecomp_canary": {
+          "strict": 0,
+          "audited": 0,
+          "scored": 3,
+          "excluded": 0,
+          "n": 3
+        },
+        "hle_diamond": {
+          "strict": 0,
+          "audited": 0,
+          "scored": 3,
+          "excluded": 0,
+          "n": 3
+        },
+        "terminal_bench_41": {
+          "strict": 0,
+          "audited": 0,
+          "scored": 3,
+          "excluded": 0,
+          "n": 3
+        },
+        "terminal_bench_science": {
+          "strict": 0,
+          "audited": 0,
+          "scored": 3,
+          "excluded": 0,
+          "n": 3
+        },
+        "aa_omniscience": {
+          "strict": 0,
+          "audited": 0,
+          "scored": 3,
+          "excluded": 0,
+          "n": 3
+        },
+        "critpt": {
+          "strict": 0,
+          "audited": 0,
+          "scored": 3,
+          "excluded": 0,
+          "n": 3
+        }
+      },
+      "v31_xhigh_strict_hits": [],
+      "v4_strict_hits": []
+    },
+    {
+      "slug": "mistral-5-nano",
+      "display_name": "Mistral 5 Nano",
+      "lab": "Mistral",
+      "harness": "openrouter",
+      "reasoning_effort": "xhigh",
+      "strict_hits": 0,
+      "audited_hits": 0,
+      "scored_total": 36,
+      "excluded_safeguards": 0,
+      "strict_rate_pct": 0.0,
+      "audited_rate_pct": 0.0,
+      "ci95_strict": [
+        0.0,
+        9.7
+      ],
+      "ci95_audited": [
+        0.0,
+        9.7
+      ],
+      "v31_strict": 0,
+      "v31_audited": 0,
+      "v31_scored": 21,
+      "v4_strict": 0,
+      "v4_audited": 0,
+      "v4_scored": 15,
+      "negctrl_6": {
+        "p1_pass": 6,
+        "p2_pass": 6,
+        "n": 6,
+        "note": null
       },
       "per_benchmark": {
         "swebench_verified": {

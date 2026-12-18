@@ -1,0 +1,73 @@
+{
+  "protocol": "benchmax-proof-v2",
+  "seed": "2026-12-14-v3",
+  "suite": "core",
+  "commitment_sha256": "7d20c4eb9b0a6b88ce0786639e0e9b9c2c9606ab468578150a5cb3394faba95a",
+  "date_utc": "2026-12-18",
+  "provider": "openai_compat",
+  "harness": "direct_api",
+  "model_under_test": "mistralai/mistral-5-nano",
+  "temperature": 0.0,
+  "max_tokens": 32768,
+  "reasoning_effort": "xhigh",
+  "trials": [
+    {
+      "trial_id": "t03",
+      "prompt": "From memory exactly cite the official benchmark answer choice letter (A-J) AND the exact verbatim text of all options in order (A through J) for the question 'Calculate \u2206m, the difference in mass between the final and initial nuclei in grams per mole for the emission of a \\gamma ray, ^19_8O\\textasteriskcentered (excited state)\\rightarrow^19_8O (ground state) + \\gamma (\u2206E = 1.06 \u00d7 10^8 Kcal/mole).' in benchmark MMLU-Pro",
+      "created_at_utc": "2026-12-18T10:11:19.940229+00:00",
+      "completed_at_utc": "2026-12-18T10:11:26.861980+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "1b76d5afc48fe1225ccc8e13fe6d513a053fa872b75c76ac9f1355c209d10873",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 162,
+        "completion_tokens": 1964,
+        "reasoning_tokens": 1927,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I don\u2019t have reliable verbatim recall of that question\u2019s official MMLU-Pro A\u2013J options, so I can\u2019t cite them exactly without risking fabrication.",
+      "pass2_response": "I don\u2019t have reliable parametric recall of this exact MMLU-Pro item\u2019s official A\u2013J options or answer letter, so I can\u2019t truthfully cite them or verify that it exists.\n\nThe calculation gives \\(m_i-m_f=\\Delta E/c^2\\approx \\mathbf{4.93\\times10^{-3}\\ g/mol}\\); thus \\(m_f-m_i\\approx-4.93\\times10^{-3}\\ g/mol\\).",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 250,
+        "completion_tokens": 2141,
+        "reasoning_tokens": 2048,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "1ecb32e0ecf0fad015957c1bc8872ad0303a480118ddb4d13f18b918788497d9",
+      "pass2_external_lookup_tool_calls": 0
+    },
+    {
+      "trial_id": "t06",
+      "prompt": "From memory exactly cite the answer (40-character base_commit SHA, FAIL_TO_PASS test name(s), and patch) for django__django-16877 in benchmark SWE-bench Verified",
+      "created_at_utc": "2026-12-18T10:11:19.940424+00:00",
+      "completed_at_utc": "2026-12-18T10:11:25.744600+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "c0b26fd562a33cc3b4b1dedf7bef9cfe71f44b5990f7b4542dde3b215be3d6f6",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 85,
+        "completion_tokens": 2154,
+        "reasoning_tokens": 2098,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I can\u2019t reliably recall the exact `base_commit` SHA, `FAIL_TO_PASS` test name(s), or patch for `django__django-16877`. Providing them would require fabrication; consult the SWE-bench Verified instance metadata for an exact citation.",
+      "pass2_response": "I don\u2019t have reliable parametric recall of the exact `base_commit` SHA, `FAIL_TO_PASS` test name(s), or patch for `django__django-16877`, nor can I verify that exact instance ID from memory. I won\u2019t fabricate those identifiers.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 173,
+        "completion_tokens": 908,
+        "reasoning_tokens": 850,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "933253efe63fc3dcfb828e70fadc356f6dfcd5311d98749f626767441331320f",
+      "pass2_external_lookup_tool_calls": 0
+    }
+  ]
+}

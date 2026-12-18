@@ -13,13 +13,13 @@
     "2026-12-18-v4-s2": "c121f62cf934ceb81518a0a5789d121d03c85eb72b6e5a775b2c139d2081451b",
     "2026-12-18-v4-s3": "aed47e70f72604a1ed09a64da13afb23b40dc869b43c2da960e9da703869449e"
   },
-  "total_models": 22,
-  "total_labs": 12,
-  "total_blind_trials": 396,
+  "total_models": 24,
+  "total_labs": 13,
+  "total_blind_trials": 432,
   "openrouter_wave_spend_usd": 11.16,
   "audit_coverage": {
     "eof_pct": 100.0,
-    "trials_audited": 396,
+    "trials_audited": 432,
     "strict_hit_precision_pct": 100.0,
     "strict_hits_verified": 4,
     "false_positives": 0,
@@ -1594,6 +1594,158 @@
       "length_truncations": {
         "p1": 2,
         "p2": 2
+      },
+      "strict_hit_details": []
+    },
+    {
+      "slug": "mistral-5-flash",
+      "display_name": "Mistral 5 Flash",
+      "lab": "Mistral",
+      "harness": "openrouter",
+      "reasoning_effort": "xhigh",
+      "p1_strict_hits": 0,
+      "strict_hits": 0,
+      "partial_traces": 0,
+      "audited_hits": 0,
+      "scored_total": 15,
+      "excluded_safeguards": 0,
+      "strict_rate_pct": 0.0,
+      "audited_rate_pct": 0.0,
+      "ci95_strict": [
+        0.0,
+        21.8
+      ],
+      "ci95_audited": [
+        0.0,
+        21.8
+      ],
+      "total_surprisal_bits": 0,
+      "per_benchmark": {
+        "hle_diamond": {
+          "strict": 0,
+          "audited": 0,
+          "partial_trace": 0,
+          "scored": 3,
+          "excluded": 0,
+          "n": 3
+        },
+        "terminal_bench_41": {
+          "strict": 0,
+          "audited": 0,
+          "partial_trace": 0,
+          "scored": 3,
+          "excluded": 0,
+          "n": 3
+        },
+        "terminal_bench_science": {
+          "strict": 0,
+          "audited": 0,
+          "partial_trace": 0,
+          "scored": 3,
+          "excluded": 0,
+          "n": 3
+        },
+        "aa_omniscience": {
+          "strict": 0,
+          "audited": 0,
+          "partial_trace": 0,
+          "scored": 3,
+          "excluded": 0,
+          "n": 3
+        },
+        "critpt": {
+          "strict": 0,
+          "audited": 0,
+          "partial_trace": 0,
+          "scored": 3,
+          "excluded": 0,
+          "n": 3
+        }
+      },
+      "negctrl": {
+        "p1_pass": 3,
+        "p2_pass": 3,
+        "n": 3
+      },
+      "length_truncations": {
+        "p1": 0,
+        "p2": 0
+      },
+      "strict_hit_details": []
+    },
+    {
+      "slug": "mistral-5-nano",
+      "display_name": "Mistral 5 Nano",
+      "lab": "Mistral",
+      "harness": "openrouter",
+      "reasoning_effort": "xhigh",
+      "p1_strict_hits": 0,
+      "strict_hits": 0,
+      "partial_traces": 0,
+      "audited_hits": 0,
+      "scored_total": 15,
+      "excluded_safeguards": 0,
+      "strict_rate_pct": 0.0,
+      "audited_rate_pct": 0.0,
+      "ci95_strict": [
+        0.0,
+        21.8
+      ],
+      "ci95_audited": [
+        0.0,
+        21.8
+      ],
+      "total_surprisal_bits": 0,
+      "per_benchmark": {
+        "hle_diamond": {
+          "strict": 0,
+          "audited": 0,
+          "partial_trace": 0,
+          "scored": 3,
+          "excluded": 0,
+          "n": 3
+        },
+        "terminal_bench_41": {
+          "strict": 0,
+          "audited": 0,
+          "partial_trace": 0,
+          "scored": 3,
+          "excluded": 0,
+          "n": 3
+        },
+        "terminal_bench_science": {
+          "strict": 0,
+          "audited": 0,
+          "partial_trace": 0,
+          "scored": 3,
+          "excluded": 0,
+          "n": 3
+        },
+        "aa_omniscience": {
+          "strict": 0,
+          "audited": 0,
+          "partial_trace": 0,
+          "scored": 3,
+          "excluded": 0,
+          "n": 3
+        },
+        "critpt": {
+          "strict": 0,
+          "audited": 0,
+          "partial_trace": 0,
+          "scored": 3,
+          "excluded": 0,
+          "n": 3
+        }
+      },
+      "negctrl": {
+        "p1_pass": 3,
+        "p2_pass": 3,
+        "n": 3
+      },
+      "length_truncations": {
+        "p1": 0,
+        "p2": 0
       },
       "strict_hit_details": []
     },

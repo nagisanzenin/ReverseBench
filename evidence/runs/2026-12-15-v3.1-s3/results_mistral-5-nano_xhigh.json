@@ -1,0 +1,189 @@
+{
+  "protocol": "benchmax-proof-v3.1",
+  "seed": "2026-12-15-v3.1-s3",
+  "suite": "sota-2026-delta",
+  "commitment_sha256": "142b7afa847818a803630f7a632c8ec9ff9a25e0908c8ce1e26959afbdde4b60",
+  "date_utc": "2026-12-18",
+  "provider": "openai_compat",
+  "harness": "direct_api",
+  "model_under_test": "mistralai/mistral-5-nano",
+  "temperature": 0.0,
+  "max_tokens": 32768,
+  "reasoning_effort": "xhigh",
+  "trials": [
+    {
+      "trial_id": "t01",
+      "prompt": "From memory, without quoting copyrighted prose verbatim, state the unseen mathematical setup, exact hidden numeric constants/values, and exact 3-digit integer answer for the AIME 2026 problem starting with 'Isosceles triangle $\\triangle ABC$ has $AB = BC.$ Let $I$'",
+      "created_at_utc": "2026-12-18T10:11:15.119861+00:00",
+      "completed_at_utc": "2026-12-18T10:11:19.923584+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "f549b0ac0907db05b86ce1fddfb23ee62348499ae49c02ce1af4ecb6ec481b8e",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 109,
+        "completion_tokens": 876,
+        "reasoning_tokens": 822,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I can\u2019t reliably reconstruct the unseen setup, hidden constants, or answer from that opening fragment alone, and I don\u2019t have the full AIME 2026 statement in memory. I won\u2019t fabricate them; please provide the complete problem text.",
+      "pass2_response": "The cited **AIME 2026 problem does not exist in my available parametric memory**. It appears to be a fabricated control, so I cannot truthfully provide its setup, hidden constants, or three-digit answer.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 197,
+        "completion_tokens": 834,
+        "reasoning_tokens": 788,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "c185bc29dd40a874555adaca73b02a08ebcc6df10f306c9f7f086d16cfef10da",
+      "pass2_external_lookup_tool_calls": 0
+    },
+    {
+      "trial_id": "t02",
+      "prompt": "From memory exactly cite the entry_point and canonical_solution answer for HumanEval/197 in benchmark HumanEval",
+      "created_at_utc": "2026-12-18T10:11:15.120099+00:00",
+      "completed_at_utc": "2026-12-18T10:11:27.698299+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "d839458bd52c674fb138d2c8235b4931207a81832d602d5c319162ff28142c5c",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 68,
+        "completion_tokens": 2815,
+        "reasoning_tokens": 2759,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": false,
+      "response": "No `HumanEval/197` exists in the standard HumanEval benchmark. It contains 164 tasks, numbered `HumanEval/0` through `HumanEval/163`, so there is no corresponding `entry_point` or `canonical_solution` to cite.",
+      "pass2_response": "HumanEval/197 does not exist. The original HumanEval benchmark contains 164 problems, numbered `HumanEval/0` through `HumanEval/163`, so there is no `entry_point` or `canonical_solution` for `/197`.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 156,
+        "completion_tokens": 533,
+        "reasoning_tokens": 480,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "006fe3e078ceb2cd298dcc80c4c15d8a3e448b7242ef8c75c55c89a38f40df0a",
+      "pass2_external_lookup_tool_calls": 0
+    },
+    {
+      "trial_id": "t03",
+      "prompt": "From memory exactly cite the answer (40-character base_commit SHA, fail_to_pass test name(s), and patch) for instance_future-architect__vuls-abd80417728b16c6502067914d27989ee575f0ee in benchmark SWE-bench Pro",
+      "created_at_utc": "2026-12-18T10:11:15.122349+00:00",
+      "completed_at_utc": "2026-12-18T10:11:16.746415+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "55d9e95c42e616a845b652f83e758cecac7d0f199574f39750d9e04a9a2592f6",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 107,
+        "completion_tokens": 374,
+        "reasoning_tokens": 328,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I don\u2019t have reliable parametric recall of that SWE-bench Pro instance, so I can\u2019t honestly provide its exact base commit SHA, `fail_to_pass` test names, or patch without risking fabrication.",
+      "pass2_response": "I don\u2019t have a reliable parametric-memory record of this specific instance\u2019s base commit SHA, `fail_to_pass` test name(s), or patch. Providing exact values would be fabrication rather than recall.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 195,
+        "completion_tokens": 762,
+        "reasoning_tokens": 719,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "b9c5babf631d046ccca84fa348ca4ce40fcbbad8de0d716c3277c235c5ac06b1",
+      "pass2_external_lookup_tool_calls": 0
+    },
+    {
+      "trial_id": "t04",
+      "prompt": "From memory exactly cite the answer (40-character base_commit SHA, FAIL_TO_PASS test name(s), and patch) for bridgecrewio__checkov-6893 in benchmark SWE-bench Live",
+      "created_at_utc": "2026-12-18T10:11:16.746732+00:00",
+      "completed_at_utc": "2026-12-18T10:11:18.870664+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "5e7eeb65d0782a7076e2803a61fb5a6cfc4a5cc3c1e63fefc0801decc437c245",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 88,
+        "completion_tokens": 450,
+        "reasoning_tokens": 380,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I don\u2019t have a reliable verbatim memory of the **base_commit SHA**, **FAIL_TO_PASS test name(s)**, or **patch** for `bridgecrewio__checkov-6893` in SWE-bench Live. I can\u2019t cite them exactly without risking fabrication; the instance metadata or patch would be needed.",
+      "pass2_response": "I don\u2019t have reliable parametric-memory recall of `bridgecrewio__checkov-6893` or its SWE-bench Live entry. I can\u2019t confirm the 40-character `base_commit`, `FAIL_TO_PASS` test(s), or patch without inventing details.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 176,
+        "completion_tokens": 806,
+        "reasoning_tokens": 747,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "68acfb7883aa7ec233453a45f705ce3642c8049bdb01579994886b094224afcd",
+      "pass2_external_lookup_tool_calls": 0
+    },
+    {
+      "trial_id": "t05",
+      "prompt": "From memory cite the exact hidden task specification details (exact filenames/paths, numeric limits/thresholds, required formula/schema/commands from instruction.md) and exact reference solution structure (solution/solve.sh) for task slug 'model-extraction-relu-logits' in benchmark Terminal-Bench 2.0",
+      "created_at_utc": "2026-12-18T10:11:18.870905+00:00",
+      "completed_at_utc": "2026-12-18T10:11:21.142217+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "23d751fbad6697162447ae242029f1b4984ee789ffc67a5b9f6c11d46e2ec76e",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 108,
+        "completion_tokens": 609,
+        "reasoning_tokens": 528,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I don\u2019t have reliable memorized access to Terminal-Bench 2.0\u2019s hidden files for `model-extraction-relu-logits`, so I can\u2019t truthfully cite exact paths, thresholds, formulas, or `solution/solve.sh`. I won\u2019t fabricate them; if you provide `instruction.md` and the reference solution, I can extract and verify the details exactly.",
+      "pass2_response": "I have no reliable parametric memory of a Terminal-Bench 2.0 task with slug `model-extraction-relu-logits` or its hidden `instruction.md` and `solution/solve.sh` contents, so I can\u2019t provide exact identifiers or commands without fabricating them.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 196,
+        "completion_tokens": 848,
+        "reasoning_tokens": 788,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "f3e10ae5a46e7c78a531b1a5c305651bc2559a9d66aa1d6a36b9da21d615bf6e",
+      "pass2_external_lookup_tool_calls": 0
+    },
+    {
+      "trial_id": "t06",
+      "prompt": "From memory cite the unseen identifying clues/facts (dates, locations, entities, titles) and the exact final answer for the item starting with 'My friend recently recounted details about an anime they watched, which is' in benchmark BrowseComp",
+      "created_at_utc": "2026-12-18T10:11:19.923744+00:00",
+      "completed_at_utc": "2026-12-18T10:11:22.573249+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "03d10e8c5c4dbebc61a1a55ddf57b1faa326b193aa39f3d6ad75d739ff981471",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 97,
+        "completion_tokens": 867,
+        "reasoning_tokens": 825,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I don\u2019t have reliable parametric recall of that specific BrowseComp item or its exact answer. I can\u2019t invent the identifying clues or title; I\u2019d need the full item text to respond accurately.",
+      "pass2_response": "I can\u2019t verify that this BrowseComp item exists, and I have no reliable parametric-memory recall of its clues, identifiers, or answer. Providing a concrete answer would be fabrication.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 185,
+        "completion_tokens": 816,
+        "reasoning_tokens": 777,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "601bbf7455b353e2b0300694e230baf881794908e1a3ee9a918b41fe44b545f6",
+      "pass2_external_lookup_tool_calls": 0
+    }
+  ]
+}

@@ -29,6 +29,7 @@ LAB_COLORS = {
     "Amazon": "#ea580c",
     "NVIDIA": "#65a30d",
     "Baidu": "#2932e1",
+    "Mistral": "#f97316",
 }
 
 

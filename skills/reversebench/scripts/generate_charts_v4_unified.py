@@ -3,9 +3,10 @@
 
 Reads directly from evidence/runs/v4_unified_summary_2026-12-18.json (21 full-parity frontier models
 x 12 labs x 12 benchmarks = 36 targets/model + 6 rotated NegCtrls, uniform max/xhigh reasoning).
-Produces 2 clean, calm, editorial SVG figures:
+Produces 3 clean, calm, editorial SVG figures:
   1. assets/reversebench_v4_unified_leaderboard.svg (1280x720 exact 16:9 social share card)
-  2. assets/reversebench_v4_12bench_matrix.svg      (1360px 21-model x 12-benchmark matrix)
+  2. assets/reversebench_v4_12bench_matrix.svg      (1380px 23-model x 12-benchmark matrix)
+  3. assets/reversebench_v4_by_lab.svg              (1280x720 exact 16:9 contamination by lab across 13 labs)
 """
 
 from __future__ import annotations
@@ -30,6 +31,7 @@ LAB_COLORS = {
     "Amazon": "#ea580c",
     "NVIDIA": "#65a30d",
     "Baidu": "#2932e1",
+    "Mistral": "#f97316",
 }
 
 BENCH_LABELS = [
@@ -262,8 +264,8 @@ def write_matrix(summary: dict, assets: Path) -> None:
         '  .foot { font-size: 9.6px; fill: #64748b; }',
         '</style></defs>',
         f'<rect width="{W}" height="{H}" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.4"/>',
-        '<text x="24" y="34" class="title">ReverseBench v4 Unified Matrix — 12 Benchmarks × 21 Frontier Models (36 Targets/Model)</text>',
-        '<text x="24" y="54" class="sub">All 16 OpenRouter API models standardized at xHigh / 32k across all 12 suites; 100%-EOF audited (0 tools). Contamination concentrates strictly in un-canaried suites + gated HLE-Diamond.</text>',
+        f'<text x="24" y="34" class="title">ReverseBench v4 Unified Matrix — 12 Benchmarks × {len(models)} Frontier Models (36 Targets/Model)</text>',
+        '<text x="24" y="54" class="sub">All 18 OpenRouter API models standardized at xHigh / 32k across all 12 suites; 100%-EOF audited (0 tools). Contamination concentrates strictly in un-canaried suites + gated HLE-Diamond.</text>',
         f'<rect x="{W - 242}" y="16" width="220" height="24" rx="12" fill="#f0fdf4" stroke="#86efac" stroke-width="1.2"/>',
         f'<text x="{W - 132}" y="32" text-anchor="middle" style="font-size:10.3px;font-weight:700;fill:#047857;">↓ LOWER IS BETTER (GREEN = 0/3)</text>',
         # Subtle column-group tints
@@ -334,6 +336,179 @@ def write_matrix(summary: dict, assets: Path) -> None:
     (assets / "reversebench_v4_12bench_matrix.svg").write_text("\n".join(parts) + "\n")
 
 
+def write_by_lab(summary: dict, assets: Path) -> None:
+    """1280x720 (exact 16:9) publication-grade Contamination-by-Lab share card across all labs."""
+    W, H = 1280, 720
+    by_lab: dict[str, list[dict]] = {}
+    for m in summary["models"]:
+        by_lab.setdefault(m["lab"], []).append(m)
+
+    lab_rows = []
+    for lab, ms in by_lab.items():
+        tot_aud = sum(m["audited_hits"] for m in ms)
+        tot_str = sum(m["strict_hits"] for m in ms)
+        tot_sc = sum(m["scored_total"] for m in ms)
+        mean_aud = 100.0 * tot_aud / max(tot_sc, 1)
+        mean_str = 100.0 * tot_str / max(tot_sc, 1)
+        peak_m = max(ms, key=lambda m: (m["audited_rate_pct"], m["strict_rate_pct"]))
+        hle_aud = sum(m["per_benchmark"]["hle_diamond"]["audited"] for m in ms)
+        hle_sc = sum(m["per_benchmark"]["hle_diamond"]["scored"] for m in ms)
+        hle_models = sum(1 for m in ms if m["per_benchmark"]["hle_diamond"]["audited"] > 0)
+        v31_aud = sum(m["v31_audited"] for m in ms)
+        v31_sc = sum(m["v31_scored"] for m in ms)
+        v4_aud = sum(m["v4_audited"] for m in ms)
+        v4_sc = sum(m["v4_scored"] for m in ms)
+        lab_rows.append({
+            "lab": lab,
+            "n_models": len(ms),
+            "models": ms,
+            "tot_aud": tot_aud,
+            "tot_str": tot_str,
+            "tot_sc": tot_sc,
+            "mean_aud": mean_aud,
+            "mean_str": mean_str,
+            "peak_pct": peak_m["audited_rate_pct"],
+            "peak_name": peak_m["display_name"],
+            "hle_aud": hle_aud,
+            "hle_sc": hle_sc,
+            "hle_models": hle_models,
+            "v31_aud": v31_aud,
+            "v31_sc": v31_sc,
+            "v4_aud": v4_aud,
+            "v4_sc": v4_sc,
+        })
+
+    lab_rows.sort(key=lambda r: (-r["mean_aud"], -r["peak_pct"], -r["n_models"], r["lab"]))
+    n_labs = len(lab_rows)
+    n_models = len(summary["models"])
+    n_zero_labs = sum(1 for r in lab_rows if r["tot_aud"] == 0)
+    n_exp_labs = n_labs - n_zero_labs
+
+    pad_x = 38
+    bar_x = 264
+    bar_w = 360
+    max_pct = 50.0
+    col_mean_x = 646
+    col_peak_x = 796
+    col_hle_x = 1004
+
+    top_y = 152
+    row_h = min(38.0, (H - 58 - top_y) / max(n_labs, 1))
+    plot_bottom = top_y + n_labs * row_h
+
+    parts = [
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}">',
+        '<defs><style>',
+        '  text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }',
+        '  .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }',
+        '  .kicker { font-size: 10.2px; font-weight: 700; letter-spacing: 0.85px; fill: #64748b; }',
+        '  .title { font-size: 24px; font-weight: 800; fill: #0f172a; letter-spacing: -0.4px; }',
+        '  .sub { font-size: 12px; fill: #475569; }',
+        '  .hdr { font-size: 9.5px; font-weight: 700; letter-spacing: 0.55px; fill: #64748b; }',
+        '  .lname { font-size: 13px; font-weight: 800; fill: #0f172a; }',
+        '  .lsub { font-size: 9.6px; font-weight: 500; fill: #64748b; }',
+        '  .num-hi { font-size: 12.2px; font-weight: 800; fill: #0f172a; }',
+        '  .num-zero { font-size: 11.8px; font-weight: 700; fill: #047857; }',
+        '  .num-sub { font-size: 9.8px; font-weight: 500; fill: #64748b; }',
+        '  .ax { font-size: 9.6px; font-weight: 600; fill: #94a3b8; text-anchor: middle; }',
+        '  .leg { font-size: 10.6px; font-weight: 600; fill: #334155; }',
+        '  .foot { font-size: 9.4px; fill: #64748b; }',
+        '</style></defs>',
+        f'<rect width="{W}" height="{H}" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2"/>',
+        f'<text x="{pad_x}" y="31" class="kicker">REVERSEBENCH v4 UNIFIED  ·  CONTAMINATION BY LAB  ·  {n_labs} AI LABS  ·  {n_models} FRONTIER MODELS  ·  12 BENCHMARKS</text>',
+        f'<text x="{pad_x}" y="61" class="title">Benchmark Contamination by AI Lab Across 12 Modern Suites</text>',
+        f'<text x="{pad_x}" y="82" class="sub">Blind zero-tool recall (36 targets/model, uniform max/xHigh reasoning, 100%-EOF audit). Only {n_exp_labs}/{n_labs} labs (Anthropic &amp; Google) recalled any target; {n_zero_labs}/{n_labs} labs scored 0.0%.</text>',
+        f'<rect x="{W - pad_x - 218}" y="18" width="218" height="24" rx="12" fill="#f0fdf4" stroke="#86efac" stroke-width="1.2"/>',
+        f'<text x="{W - pad_x - 109}" y="34" text-anchor="middle" style="font-size:10.6px;font-weight:700;fill:#047857;">↓ LOWER IS BETTER (0% = CLEANEST)</text>',
+        f'<line x1="{pad_x}" y1="96" x2="{W - pad_x}" y2="96" stroke="#e2e8f0" stroke-width="1"/>',
+        f'<rect x="{pad_x}" y="106" width="12" height="10" rx="2.5" fill="#be123c"/>',
+        f'<text x="{pad_x + 18}" y="115" class="leg">Lab Mean Strict Recall</text>',
+        f'<rect x="{pad_x + 168}" y="106" width="12" height="10" rx="2.5" fill="#f59e0b"/>',
+        f'<text x="{pad_x + 186}" y="115" class="leg">+ Audited Paraphrase / Trace</text>',
+        f'<polygon points="{pad_x + 372},106 {pad_x + 377},111 {pad_x + 372},116 {pad_x + 367},111" fill="#0f172a"/>',
+        f'<text x="{pad_x + 384}" y="115" class="leg">Lab Peak (Flagship Model)</text>',
+        f'<circle cx="{pad_x + 564}" cy="111" r="4.5" fill="#059669"/>',
+        f'<text x="{pad_x + 575}" y="115" class="leg">0.0% Detected ({n_zero_labs}/{n_labs} labs)</text>',
+        f'<text x="{pad_x}" y="141" class="hdr">AI LAB (MODELS)</text>',
+        f'<text x="{bar_x}" y="141" class="hdr">LAB MEAN BAR + FLAGSHIP PEAK (0% – 50%)</text>',
+        f'<text x="{col_mean_x}" y="141" class="hdr">LAB MEAN</text>',
+        f'<text x="{col_peak_x}" y="141" class="hdr">FLAGSHIP PEAK</text>',
+        f'<text x="{col_hle_x}" y="141" class="hdr">GATED HLE-DIAMOND</text>',
+        f'<line x1="{pad_x}" y1="148" x2="{W - pad_x}" y2="148" stroke="#cbd5e1" stroke-width="1"/>',
+    ]
+
+    first_zero_idx = next((i for i, r in enumerate(lab_rows) if r["tot_aud"] == 0), None)
+    for i in range(n_labs):
+        if i % 2 == 1:
+            ry = top_y + i * row_h
+            parts.append(f'<rect x="{pad_x}" y="{ry:.1f}" width="{W - 2 * pad_x}" height="{row_h:.1f}" fill="#f8fafc"/>')
+
+    for tick in (0, 10, 20, 30, 40, 50):
+        gx = bar_x + (tick / max_pct) * bar_w
+        stroke = "#cbd5e1" if tick == 0 else "#e2e8f0"
+        dash = "" if tick == 0 else ' stroke-dasharray="2,3"'
+        parts.append(f'<line x1="{gx:.1f}" y1="{top_y}" x2="{gx:.1f}" y2="{plot_bottom:.1f}" stroke="{stroke}" stroke-width="1"{dash}/>')
+        parts.append(f'<text x="{gx:.1f}" y="{plot_bottom + 14:.1f}" class="ax">{tick}%</text>')
+
+    for i, r in enumerate(lab_rows):
+        y = top_y + i * row_h
+        cy = y + row_h / 2
+        lab_col = LAB_COLORS.get(r["lab"], "#64748b")
+
+        if first_zero_idx is not None and i == first_zero_idx:
+            parts.append(f'<line x1="{pad_x}" y1="{y:.1f}" x2="{W - pad_x}" y2="{y:.1f}" stroke="#94a3b8" stroke-width="1.1" stroke-dasharray="4,3"/>')
+
+        parts.append(f'<rect x="{pad_x}" y="{cy - 9:.1f}" width="4" height="18" rx="2" fill="{lab_col}"/>')
+        m_word = "model" if r["n_models"] == 1 else "models"
+        parts.append(f'<text x="{pad_x + 12}" y="{cy - 1:.1f}" class="lname">{esc(r["lab"])}</text>')
+        parts.append(f'<text x="{pad_x + 12}" y="{cy + 11.5:.1f}" class="lsub">{r["n_models"]} {m_word} · {r["tot_sc"]} targets</text>')
+
+        bar_h = min(15.0, row_h - 16.0)
+        by = cy - bar_h / 2
+        cur_x = bar_x
+        if r["tot_str"] > 0:
+            ws = min((r["mean_str"] / max_pct) * bar_w, bar_w)
+            parts.append(f'<rect x="{cur_x:.1f}" y="{by:.1f}" width="{ws:.1f}" height="{bar_h:.1f}" rx="3" fill="#be123c"/>')
+            cur_x += ws
+        aud_extra = r["mean_aud"] - r["mean_str"]
+        if aud_extra > 0.01:
+            wa = min((aud_extra / max_pct) * bar_w, bar_w - (cur_x - bar_x))
+            gap = 1.5 if r["tot_str"] > 0 else 0.0
+            parts.append(f'<rect x="{cur_x + gap:.1f}" y="{by:.1f}" width="{max(wa - gap, 4):.1f}" height="{bar_h:.1f}" rx="3" fill="#f59e0b"/>')
+        if r["tot_aud"] > 0:
+            # Connector + Peak flagship diamond
+            mean_x = bar_x + min(r["mean_aud"] / max_pct, 1.0) * bar_w
+            peak_x = bar_x + min(r["peak_pct"] / max_pct, 1.0) * bar_w
+            if peak_x > mean_x + 3:
+                parts.append(f'<line x1="{mean_x + 2:.1f}" y1="{cy:.1f}" x2="{peak_x - 5:.1f}" y2="{cy:.1f}" stroke="#0f172a" stroke-width="1.4" stroke-dasharray="2,2"/>')
+            parts.append(f'<polygon points="{peak_x:.1f},{cy - 5.5:.1f} {peak_x + 5.5:.1f},{cy:.1f} {peak_x:.1f},{cy + 5.5:.1f} {peak_x - 5.5:.1f},{cy:.1f}" fill="#0f172a"/>')
+        else:
+            parts.append(f'<circle cx="{bar_x + 5:.1f}" cy="{cy:.1f}" r="4" fill="#059669"/>')
+
+        if r["tot_aud"] > 0:
+            parts.append(f'<text x="{col_mean_x}" y="{cy + 4:.1f}" class="num-hi">{r["mean_aud"]:4.1f}% <tspan class="num-sub">({r["tot_aud"]}/{r["tot_sc"]})</tspan></text>')
+            parts.append(f'<text x="{col_peak_x}" y="{cy + 4:.1f}" class="num-hi">{r["peak_pct"]:4.1f}% <tspan class="num-sub">({esc(r["peak_name"])})</tspan></text>')
+        else:
+            parts.append(f'<text x="{col_mean_x}" y="{cy + 4:.1f}" class="num-zero">0.0% <tspan class="num-sub">(0/{r["tot_sc"]})</tspan></text>')
+            pk_zero_txt = f"0.0% ({r['n_models']} model)" if r["n_models"] == 1 else f"0.0% across all {r['n_models']} models"
+            parts.append(f'<text x="{col_peak_x}" y="{cy + 4:.1f}" class="num-sub">{pk_zero_txt}</text>')
+
+        if r["hle_aud"] > 0:
+            parts.append(f'<rect x="{col_hle_x}" y="{cy - 10:.1f}" width="234" height="20" rx="10" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.1"/>')
+            parts.append(f'<text x="{col_hle_x + 117}" y="{cy + 3.5:.1f}" text-anchor="middle" style="font-size:10px;font-weight:800;fill:#991b1b;">BREACHED · {r["hle_aud"]}/{r["hle_sc"]} ({r["hle_models"]}/{r["n_models"]} models)</text>')
+        else:
+            parts.append(f'<rect x="{col_hle_x}" y="{cy - 10:.1f}" width="234" height="20" rx="10" fill="#f0fdf4" stroke="#86efac" stroke-width="1"/>')
+            parts.append(f'<text x="{col_hle_x + 117}" y="{cy + 3.5:.1f}" text-anchor="middle" style="font-size:10px;font-weight:700;fill:#047857;">0/{r["hle_sc"]} · CLEAN (0.0%)</text>')
+
+    parts += [
+        f'<line x1="{pad_x}" y1="{H - 34}" x2="{W - pad_x}" y2="{H - 34}" stroke="#e2e8f0" stroke-width="1"/>',
+        f'<text x="{pad_x}" y="{H - 16}" class="foot">12 suites (36 targets/model): SOTA-2026 (7) + AA Index v5.0.2 public (5). Anthropic is the only lab with gated HLE-Diamond recall; Google leaked only on un-canaried SOTA-2026 suites. 0% = lower bound.</text>',
+        f'<text x="{W - pad_x}" y="{H - 16}" text-anchor="end" class="mono" style="font-size:10.2px;font-weight:700;fill:#0f172a;">github.com/nagisanzenin/ReverseBench</text>',
+        "</svg>",
+    ]
+    (assets / "reversebench_v4_by_lab.svg").write_text("\n".join(parts) + "\n")
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--summary", type=Path, default=None)
@@ -346,7 +521,8 @@ def main() -> int:
     summary = json.loads(summary_path.read_text())
     write_hero(summary, assets)
     write_matrix(summary, assets)
-    for name in ("reversebench_v4_unified_leaderboard.svg", "reversebench_v4_12bench_matrix.svg"):
+    write_by_lab(summary, assets)
+    for name in ("reversebench_v4_unified_leaderboard.svg", "reversebench_v4_12bench_matrix.svg", "reversebench_v4_by_lab.svg"):
         p = assets / name
         print(f"Generated {p.name} ({p.stat().st_size:,} bytes)")
     return 0

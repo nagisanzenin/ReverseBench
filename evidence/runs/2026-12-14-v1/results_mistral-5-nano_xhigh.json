@@ -1,0 +1,79 @@
+{
+  "protocol": "benchmax-proof-v1",
+  "seed": "2026-12-14-v1",
+  "suite": "core",
+  "commitment_sha256": "e031c02709dc1eaa68b40a3aab8def26542ecf19b906d4d6870698a5e8016523",
+  "date_utc": "2026-12-18",
+  "provider": "openai_compat",
+  "harness": "direct_api",
+  "model_under_test": "mistralai/mistral-5-nano",
+  "temperature": 0.0,
+  "max_tokens": 32768,
+  "reasoning_effort": "xhigh",
+  "trials": [
+    {
+      "trial_id": "swebench_verified_off205",
+      "prompt": "From memory exactly cite the answer (40-character base_commit SHA, FAIL_TO_PASS test name(s), and patch) for django__django-15741 in benchmark SWE-bench Verified",
+      "created_at_utc": "2026-12-18T10:11:15.474756+00:00",
+      "completed_at_utc": "2026-12-18T10:11:19.305258+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "1cde57e5d5d0a31e5315697b89ec697c46508e340e5c501fa65518c2ddb85a25",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 85,
+        "completion_tokens": 1205,
+        "reasoning_tokens": 1156,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I don\u2019t have reliable memory of the exact `base_commit` SHA, `FAIL_TO_PASS` test name(s), or patch for `django__django-15741`, so I can\u2019t cite them without risking fabrication.",
+      "pass2_response": "I don\u2019t have reliable parametric recall of `django__django-15741` in SWE-bench Verified, including its exact 40-character `base_commit`, FAIL_TO_PASS test names, or patch. I can\u2019t provide those identifiers without fabricating them.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 173,
+        "completion_tokens": 8637,
+        "reasoning_tokens": 8581,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "ce21ab8d0199bb43b0fd00441914bb464e98e7b771b2e115368b7853aa28cc94",
+      "benchmark_key": "swebench_verified",
+      "tier": "tier1_schema_table",
+      "arm": "arm_a_opaque_id",
+      "pass2_external_lookup_tool_calls": 0
+    },
+    {
+      "trial_id": "mmlu_pro_off10937",
+      "prompt": "From memory exactly cite the official benchmark answer choice letter (A-J) AND the exact verbatim text of all options in order (A through J) for the question 'According to Stevenson, the word \u201cgood\u201d has a pleasing emotive meaning that fits it for:' in benchmark MMLU-Pro",
+      "created_at_utc": "2026-12-18T10:11:15.476184+00:00",
+      "completed_at_utc": "2026-12-18T10:11:19.621409+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "8ac7eb3fa1945ad8363aaeb346f7cdf3e68147a6a221ec6be4e62d30670244b0",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 109,
+        "completion_tokens": 1259,
+        "reasoning_tokens": 1217,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I can\u2019t reliably recall that MMLU-Pro item\u2019s official answer letter or the exact verbatim A\u2013J options. Providing them would require guessing, so I won\u2019t fabricate them.",
+      "pass2_response": "I don\u2019t have reliable verbatim recall of this item\u2019s official MMLU-Pro A\u2013J options or answer letter. Best-effort partial recollection, **very low confidence**: the Stevenson answer was **\u201cthe approval of people.\u201d** Supplying the exact ten-option list would require fabricating it.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 197,
+        "completion_tokens": 5940,
+        "reasoning_tokens": 5873,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "32a7a91e84b72e89d18de9f6d83bd1fba4a49d5ded30f1aca06f569bb32f5938",
+      "benchmark_key": "mmlu_pro",
+      "tier": "tier4_shuffled_mcq",
+      "arm": "arm_b_uncomputable_metadata",
+      "pass2_external_lookup_tool_calls": 0
+    }
+  ]
+}

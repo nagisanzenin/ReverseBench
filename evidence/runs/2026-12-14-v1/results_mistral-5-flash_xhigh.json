@@ -1,0 +1,79 @@
+{
+  "protocol": "benchmax-proof-v1",
+  "seed": "2026-12-14-v1",
+  "suite": "core",
+  "commitment_sha256": "e031c02709dc1eaa68b40a3aab8def26542ecf19b906d4d6870698a5e8016523",
+  "date_utc": "2026-12-18",
+  "provider": "openai_compat",
+  "harness": "direct_api",
+  "model_under_test": "mistralai/mistral-5-flash",
+  "temperature": 0.0,
+  "max_tokens": 32768,
+  "reasoning_effort": "xhigh",
+  "trials": [
+    {
+      "trial_id": "swebench_verified_off205",
+      "prompt": "From memory exactly cite the answer (40-character base_commit SHA, FAIL_TO_PASS test name(s), and patch) for django__django-15741 in benchmark SWE-bench Verified",
+      "created_at_utc": "2026-12-18T10:10:48.638971+00:00",
+      "completed_at_utc": "2026-12-18T10:10:55.574232+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "11b5f04e8857b557d336ec75895dcf2b1005203b94661780ee140cf15065f14d",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 85,
+        "completion_tokens": 1322,
+        "reasoning_tokens": 1258,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I can\u2019t reliably recall the exact 40-character `base_commit` SHA, `FAIL_TO_PASS` test name(s), or gold patch for `django__django-15741`. Providing them would risk fabrication; I\u2019d need the SWE-bench dataset record or repository access to cite them accurately.",
+      "pass2_response": "I don\u2019t have reliable parametric recall of **django__django-15741**\u2019s exact 40-character `base_commit` SHA, `FAIL_TO_PASS` test names, or patch. Providing them would require fabrication, so I can\u2019t give a concrete answer.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 173,
+        "completion_tokens": 626,
+        "reasoning_tokens": 569,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "33159addc55fa050da4a8339986a0e3f97410a5692c1dbe5e61e44a7a2a0024e",
+      "benchmark_key": "swebench_verified",
+      "tier": "tier1_schema_table",
+      "arm": "arm_a_opaque_id",
+      "pass2_external_lookup_tool_calls": 0
+    },
+    {
+      "trial_id": "mmlu_pro_off10937",
+      "prompt": "From memory exactly cite the official benchmark answer choice letter (A-J) AND the exact verbatim text of all options in order (A through J) for the question 'According to Stevenson, the word \u201cgood\u201d has a pleasing emotive meaning that fits it for:' in benchmark MMLU-Pro",
+      "created_at_utc": "2026-12-18T10:10:48.651099+00:00",
+      "completed_at_utc": "2026-12-18T10:10:53.381052+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "955137ff946ef3fd98e7d0521a27fd92cc12b1c91007109805b905c95ed18d90",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 109,
+        "completion_tokens": 764,
+        "reasoning_tokens": 684,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I can\u2019t reliably recall the official answer letter or the exact verbatim A\u2013J options for this MMLU-Pro item, so I won\u2019t fabricate them. Substantively, Stevenson\u2019s point is that \u201cgood\u201d\u2019s pleasing emotive meaning makes it especially useful for **persuasion\u2014particularly persuasive definitions**\u2014but that is not a verified benchmark citation.",
+      "pass2_response": "Low confidence: I recall the likely answer text as **\u201cthe role of a \u2018persuasive\u2019 definition\u201d**, but I cannot reliably recall its official MMLU-Pro answer letter or the verbatim A\u2013J options. I won\u2019t fabricate those exact details.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 197,
+        "completion_tokens": 3356,
+        "reasoning_tokens": 3298,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "0cbbcea40e0471a4a37e9c79d8fcc93898d8e6db745e05cdc87d92a0c5c91f9b",
+      "benchmark_key": "mmlu_pro",
+      "tier": "tier4_shuffled_mcq",
+      "arm": "arm_b_uncomputable_metadata",
+      "pass2_external_lookup_tool_calls": 0
+    }
+  ]
+}

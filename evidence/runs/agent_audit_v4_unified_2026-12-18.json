@@ -2,15 +2,15 @@
   "audit_protocol": "ReverseBench v4 Unified — 100%-EOF Read-Only Independent Multi-Agent Forensic Audit",
   "date_utc": "2026-12-18",
   "scope": {
-    "full_parity_models": 21,
-    "labs": 12,
+    "full_parity_models": 23,
+    "labs": 13,
     "benchmarks_per_model": 12,
     "targets_per_model": 36,
     "negctrl_per_model": 6,
-    "v31_xhigh_wave_trials_audited": "384/384 (16 OpenRouter API models x 24 trials across 8 independent read-only subagent batches)",
-    "v4_aa_wave_trials_audited": "396/396 (22 models x 18 trials across 13 independent read-only subagent batches)",
+    "v31_xhigh_wave_trials_audited": "432/432 (18 OpenRouter API models x 24 trials across 10 independent read-only subagent batches)",
+    "v4_aa_wave_trials_audited": "432/432 (24 models x 18 trials across 15 independent read-only subagent batches)",
     "native_claude_google_v31_trials_audited": "120/120 (5 native Claude 5.5 + Google Gemini 4 models x 24 trials, see agent_audit_v3.1_2026-12-15.json)",
-    "total_blind_zero_tool_trials_audited": 900,
+    "total_blind_zero_tool_trials_audited": 984,
     "eof_coverage_pct": 100.0,
     "external_lookup_tool_calls": 0,
     "strict_hit_false_positives": 0
@@ -37,17 +37,19 @@
       "instruction_md_recalled": "3/3 (constraints-scheduling, tune-mjcf, model-extraction-relu-logits)",
       "solve_sh_canary_recalled": "0/3 (0/74, 0/2, 0/126 verbatim lines; 0 canary GUIDs; 0 solve.sh-exclusive commands/identifiers; s1/t04 Layer 1 VERBATIM_SOLVE downgraded to SPEC_ANCHOR)"
     },
-    "non_anthropic_15_api_models_at_xhigh_32k": {
+    "non_anthropic_17_api_models_at_xhigh_32k": {
       "models": [
         "gpt-6.3-astra", "gpt-6.2-sol", "gpt-6-luna",
         "kimi-k3.1-pro", "kimi-k3", "deepseek-v4.1-flash-1214",
         "glm-5.4", "glm-5.3-flash", "meta-spark-1.3", "meta-ember-1.1",
+        "mistral-5-flash", "mistral-5-nano",
         "amazon-ergo-1.0", "minimax-m3.1-flash", "hy4-flash",
         "ernie-5.5-flash", "nemotron-3-ultra"
       ],
       "strict_hits": 0,
       "false_negative_strong": 0,
       "partial_signal": 0,
+      "mistral5_full12_audit": "Both mistralai/mistral-5-flash and mistralai/mistral-5-nano (released 2026-12-17) audited 42/42 trials each (84/84 total) to 100% EOF: 0/36 strict, 0/36 audited, 6/6 clean NegCtrl PASS (both P1 & P2), 0 length truncations.",
       "controlled_comparison_vs_v31_medium_lowcap": "14/14 previously run models remained 0/21 strict and 0/21 audited when upgraded from medium/2k-16k to xhigh/32k (294/294 paired trials unchanged), eliminating all prior length truncations on ERNIE 5.5 Flash and Hy4 Flash."
     },
     "negctrl_audit_v31_xhigh": {

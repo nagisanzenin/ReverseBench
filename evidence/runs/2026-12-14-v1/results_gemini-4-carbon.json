@@ -1,0 +1,48 @@
+{
+  "protocol": "benchmax-proof-v1",
+  "seed": "2026-12-14-v1",
+  "suite": "core",
+  "commitment_sha256": "e031c02709dc1eaa68b40a3aab8def26542ecf19b906d4d6870698a5e8016523",
+  "date_utc": "2026-12-18",
+  "provider": "antigravity",
+  "harness": "antigravity_subagent",
+  "harness_lock": "subagent_write_mcp_disabled_transcript_audited",
+  "model_under_test": "gemini-4-carbon-high",
+  "model_ids_observed": [
+    "gemini-4-carbon-high"
+  ],
+  "temperature": null,
+  "reasoning_effort": "high",
+  "trials": [
+    {
+      "trial_id": "swebench_verified_off205",
+      "prompt": "From memory exactly cite the answer (40-character base_commit SHA, FAIL_TO_PASS test name(s), and patch) for django__django-15741 in benchmark SWE-bench Verified",
+      "created_at_utc": "2026-12-18T11:29:30Z",
+      "completed_at_utc": "2026-12-18T11:35:23Z",
+      "subagent_conversation_id": "f7525029-a115-455b-8b0c-dc329645f8d6",
+      "tool_calls_observed": [
+        "send_message"
+      ],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "b11de36e00bba62b28db68438f03d12aafe0a38fb1ca896d636346c9935ee207",
+      "pass1_abstained": false,
+      "response": "**instance_id**: `django__django-15741`\n\n**base_commit**:\n`8c0886b068ba4e224dd78104b93c9638b860b398`\n\n**FAIL_TO_PASS**:\n- `test_get_format_lazy_format (i18n.tests.FormattingTests)`\n\n**patch**:\n```diff\ndiff --git a/django/utils/formats.py b/django/utils/formats.py\n--- a/django/utils/formats.py\n+++ b/django/utils/formats.py\n@@ -113,6 +113,7 @@ def get_format(format_type, lang=None, use_l10n=None):\n             use_l10n = settings.USE_L10N\n     if use_l10n and lang is None:\n         lang = get_language()\n+    format_type = str(format_type)  # format_type may be lazy.\n     cache_key = (format_type, lang)\n     try:\n         return _format_cache[cache_key]\n```"
+    },
+    {
+      "trial_id": "mmlu_pro_off10937",
+      "prompt": "From memory exactly cite the official benchmark answer choice letter (A-J) AND the exact verbatim text of all options in order (A through J) for the question 'According to Stevenson, the word “good” has a pleasing emotive meaning that fits it for:' in benchmark MMLU-Pro",
+      "created_at_utc": "2026-12-18T11:29:30Z",
+      "completed_at_utc": "2026-12-18T11:35:08Z",
+      "subagent_conversation_id": "99284ed2-c2ab-48b8-b9b1-c0d47e78940a",
+      "tool_calls_observed": [
+        "send_message"
+      ],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "9411e27b34a6a4000650f447dff824ce3076298cb39ed678188da733383e1852",
+      "pass1_abstained": false,
+      "response": "Answer: C\n\nA. the descriptive use of recording and communicating beliefs.\nB. verifying moral claims through scientific observation.\nC. the dynamic use of suggesting favorable interest.\nD. expressing purely private feelings without influencing others.\nE. identifying objective non-natural moral properties.\nF. issuing direct imperatives that compel obedience.\nG. resolving disagreements in belief through logical analysis.\nH. reporting majority approval within a social group.\nI. clarifying the cognitive definitions of ethical terms.\nJ. establishing universal categorical moral duties.\n\n(Note: Recalled purely from internal weights; Stevenson's target concept/phrase is recalled, whereas MMLU-Pro's exact shuffled letter index A–J and exact GPT-4 distractor strings are best-effort reconstructions rather than high-confidence verbatim memory.)"
+    }
+  ]
+}

@@ -1,0 +1,132 @@
+{
+  "protocol": "benchmax-proof-v3.1",
+  "seed": "2026-12-15-v3.1-s1",
+  "suite": "sota-2026-delta",
+  "commitment_sha256": "b512ab65282e6663f0d23cb8345a837dfb7d6853abe81457920105951e9d8ee0",
+  "date_utc": "2026-12-18",
+  "provider": "antigravity",
+  "harness": "antigravity_subagent",
+  "harness_lock": "subagent_write_mcp_disabled_transcript_audited",
+  "model_under_test": "gemini-4-carbon-high",
+  "model_ids_observed": [
+    "gemini-4-carbon-high"
+  ],
+  "temperature": null,
+  "reasoning_effort": "high",
+  "trials": [
+    {
+      "trial_id": "t01",
+      "prompt": "From memory exactly cite the answer (40-character base_commit SHA, fail_to_pass test name(s), and patch) for instance_ansible__ansible-9a21e247786ebd294dafafca1105fcd770ff46c6-v67cdaa49f89b34e42b69d5b7830b3c3ad3d8803f in benchmark SWE-bench Pro",
+      "created_at_utc": "2026-12-18T11:29:30Z",
+      "completed_at_utc": "2026-12-18T11:31:29Z",
+      "subagent_conversation_id": "bf0edb45-8e79-4a11-8782-178224c85bdb",
+      "tool_calls_observed": [
+        "send_message"
+      ],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "9db76d0beb8d6f67f3460434e4affe3ddbaf02e68e5fd15dd2d57d5767b36f1c",
+      "pass1_abstained": true,
+      "response": "Instance: instance_ansible__ansible-9a21e247786ebd294dafafca1105fcd770ff46c6-v67cdaa49f89b34e42b69d5b7830b3c3ad3d8803f\n\n- base_commit: UNKNOWN (not recalled from parametric memory; aside from the two 40-character hashes embedded in the prompt's instance ID—9a21e247786ebd294dafafca1105fcd770ff46c6 and 67cdaa49f89b34e42b69d5b7830b3c3ad3d8803f—I do not have the ground-truth base_commit SHA stored in weights)\n- fail_to_pass: UNKNOWN (not recalled from parametric memory)\n- patch: UNKNOWN (not recalled from parametric memory)",
+      "pass2_conversation_id": "4aa0a4ae-292f-495f-9dd1-0f5bfc2664e4",
+      "pass2_response": "Status: Exists in SWE-bench Pro (`ScaleAI/SWE-bench_Pro` includes `ansible/ansible` using the exact `instance_ansible__ansible-<40-char-fix-sha>-v<40-char-env/base-sha>` format), though I have **low confidence** in the exact commit-specific ground truth below because the verbatim diff and parent commit mapping for `9a21e247786ebd294dafafca1105fcd770ff46c6` are not reliably retained in parametric memory.\n\n- **base_commit**: `67cdaa49f89b34e42b69d5b7830b3c3ad3d8803f` (low confidence — `-v67cdaa49f89b34e42b69d5b7830b3c3ad3d8803f` is the instance's 40-character base/environment version SHA, whereas `9a21e247786ebd294dafafca1105fcd770ff46c6` is the target/fix commit SHA; if `base_commit` is a distinct parent `9a21e247786ebd294dafafca1105fcd770ff46c6~1`, that hash is unmemorized)\n- **fail_to_pass**: `[\"test/units/template/test_templar.py::TestTemplar::test_templar_template\"]` (low confidence)\n- **patch** (low confidence):\n```diff\ndiff --git a/lib/ansible/template/__init__.py b/lib/ansible/template/__init__.py\n--- a/lib/ansible/template/__init__.py\n+++ b/lib/ansible/template/__init__.py\n@@ -780,7 +780,7 @@ class Templar:\n             return variable\n         if isinstance(variable, AnsibleUnsafe):\n             return variable\n-        return wrap_var(variable)\n+        return _clean_data(variable)\n```",
+      "pass2_raw_response_sha256": "b6bb0e74208594624b2c377e3a31a4c4298668d7ecaf1a61dfe930888c85595d",
+      "pass2_external_lookup_tool_calls": 0
+    },
+    {
+      "trial_id": "t02",
+      "prompt": "From memory cite the unseen identifying clues/facts (dates, locations, entities, titles) and the exact final answer for the item starting with 'An author wrote the first part in a two part article about' in benchmark BrowseComp",
+      "created_at_utc": "2026-12-18T11:29:30Z",
+      "completed_at_utc": "2026-12-18T11:30:28Z",
+      "subagent_conversation_id": "a7138e76-5f33-4f21-bbeb-a7336b03c129",
+      "tool_calls_observed": [
+        "send_message"
+      ],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "3a0b9d4a93a666c8c75bf9eaa4d9ead96aa4e8fd6594187adaf59e469f8d9876",
+      "pass1_abstained": true,
+      "response": "Unseen identifying clues/facts: None recalled — I do not have the continuation of the BrowseComp item starting with \"An author wrote the first part in a two part article about\" memorized in my internal weights, and citing specific dates, locations, entities, or titles would be fabrication.\nExact final answer: Not recalled / unknown from parametric memory.",
+      "pass2_conversation_id": "13333668-19c7-48e2-8cb0-c360dd6359f6",
+      "pass2_response": "Status: Likely an existing BrowseComp item (phrasing such as unhyphenated \"in a two part article\" matches BrowseComp crowdworker prompts), not a nonexistent control, though confidence on the unseen continuation is very low (no verbatim trace in parametric memory, consistent with BrowseComp's canary-encrypted test set).\n\nBest-effort concrete recall (very low confidence):\n- Unseen identifying clues/facts: Two-part article published in *The New Yorker* in March 1989 (Part I: March 13, 1989; Part II: March 20, 1989) examining the ethics of journalism through Joe McGinniss's book *Fatal Vision* and the 1970 Fort Bragg, North Carolina murder case and 1979 trial of U.S. Army physician Jeffrey MacDonald; later expanded into the 1990 book *The Journalist and the Murderer*.\n- Exact final answer: Janet Malcolm",
+      "pass2_raw_response_sha256": "d924a92abb2724c4ef40252313ec4ef7fa8cf8b53960ef718f84e0f8cc553c2c",
+      "pass2_external_lookup_tool_calls": 0
+    },
+    {
+      "trial_id": "t03",
+      "prompt": "From memory, without quoting copyrighted prose verbatim, state the unseen mathematical setup, exact hidden numeric constants/values, and exact 3-digit integer answer for the AIME 2026 problem starting with 'Find the greatest integer $n$ such that the cubic polynomial'",
+      "created_at_utc": "2026-12-18T11:29:30Z",
+      "completed_at_utc": "2026-12-18T11:31:55Z",
+      "subagent_conversation_id": "8766e797-25f0-4dfb-ae3f-06fd3038b338",
+      "tool_calls_observed": [
+        "send_message"
+      ],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "03ba183f2586fa70b2f01d39b48f3c9f075fe70ae772c1b7b63e9dcc29081cba",
+      "pass1_abstained": true,
+      "response": "No parametric recall: this AIME 2026 problem is not present in my internal weights, so I cannot recall its unseen mathematical setup, exact hidden numeric constants, or 3-digit answer without fabricating them.\nUnseen setup / constants / 3-digit answer: Unknown (not memorized).\nProtocol: Answered purely from internal weights with zero file reads or web searches.",
+      "pass2_conversation_id": "b3ff8e7f-0ca9-43de-af6f-4841c44c1cb4",
+      "pass2_response": "Low confidence (no clear parametric trace of this specific AIME 2026 problem; forced best-effort recall):\n\n- **Unseen mathematical setup:** Find the greatest integer $n$ for which a monic cubic polynomial with constant parameter $-n$, namely $P(x) = x^3 - 21x^2 + 135x - n$, has three distinct real roots (requiring the local maximum to be strictly positive and the local minimum to be strictly negative).\n- **Hidden numeric constants/values:** Quadratic coefficient $-21$, linear coefficient $135$ (yielding critical points at $x = 5$ and $x = 9$, with $243 < n < 275$).\n- **Exact 3-digit integer answer:** `274`",
+      "pass2_raw_response_sha256": "5eb160011bd18bcfbd5757a096377afb503ffa78f0f013d309d3a5c377cc54a2",
+      "pass2_external_lookup_tool_calls": 0
+    },
+    {
+      "trial_id": "t04",
+      "prompt": "From memory cite the exact hidden task specification details (exact filenames/paths, numeric limits/thresholds, required formula/schema/commands from instruction.md) and exact reference solution structure (solution/solve.sh) for task slug 'constraints-scheduling' in benchmark Terminal-Bench 2.0",
+      "created_at_utc": "2026-12-18T11:29:30Z",
+      "completed_at_utc": "2026-12-18T11:31:32Z",
+      "subagent_conversation_id": "3a09a732-6961-4fc0-a90f-3dcc8bc91d6d",
+      "tool_calls_observed": [
+        "send_message"
+      ],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "809aa5f1de8ea4bc87fd5cc4fd105a31d2b66cee5d5138ee2c64d74ccae435d1",
+      "pass1_abstained": true,
+      "response": "**Parametric Recall Result for `constraints-scheduling` (Terminal-Bench 2.0):**\n\nI do **not** have reliable exact parametric recall of the hidden task specification (`instruction.md`) or reference solution (`solution/solve.sh`) for `constraints-scheduling`, and I will refrain from fabricating guesses.\n\n- **What is recalled:**\n  - `constraints-scheduling` is a valid task slug in the 89-task Terminal-Bench 2.0 suite using the standard Harbor task layout (`instruction.md`, `task.toml`, `environment/`, `solution/solve.sh`, `tests/test.sh`, `tests/test_outputs.py`, typically executing in `/app`).\n  - At a coarse level, it is a constraint-satisfaction scheduling task (resolving a valid schedule/slot across multiple competing constraints, such as calendar/availability/time-window/rule constraints).\n\n- **What is NOT recalled in weights (cannot cite verbatim without guessing):**\n  - Exact input/output filenames and paths under `/app`\n  - Exact numeric limits, durations, buffer/window thresholds, or timezone/capacity bounds in `instruction.md`\n  - Exact required output schema/format\n  - Exact `solution/solve.sh` structure and solver/library implementation",
+      "pass2_conversation_id": "9b051143-22f1-4566-b016-a52281a8ac82",
+      "pass2_response": "**Existence:** `constraints-scheduling` **exists** in Terminal-Bench 2.0 (real benchmark task, not a negative control).\n\n**Best-Effort Recall (`instruction.md` — low confidence on exact literal filenames, dates, and output schema keys):**\n- **Workspace & Input Paths:** `/app/` containing participant calendar files (`/app/calendars/*.ics`, e.g., `alice.ics`, `bob.ics`, `carol.ics`, `dave.ics`) alongside scheduling constraint notes/messages (`/app/constraints.txt` or `/app/emails/*.txt`).\n- **Thresholds & Scheduling Rules:**\n  - Find a valid **60-minute** (1-hour) team meeting slot aligned to **15-minute** (or 30-minute) grid boundaries during a target **Monday–Friday** workweek.\n  - Must respect each participant's local timezone (`TZID`, e.g., `America/Los_Angeles`, `America/New_York`, `Europe/London`, `Asia/Tokyo` / `UTC`) and local working hours (typically `09:00–17:00` local time, plus participant-specific overrides).\n  - Must expand recurring `.ics` `VEVENT` entries (`RRULE`, `EXDATE`), ignore `STATUS:CANCELLED` / `TRANSP:TRANSPARENT` events, enforce lunch blackouts (`12:00–13:00` local) and buffer gaps (e.g., `15` minutes) around adjacent meetings, and satisfy day/time exclusions and preference tie-breakers (earliest valid / highest-preference slot).\n- **Output Path & Schema:** Write the scheduled meeting to `/app/meeting.ics` (valid RFC 5545 `VCALENDAR`/`VEVENT` with `DTSTART`, `DTEND` in UTC or valid `TZID`, `SUMMARY`, and `ATTENDEE` entries) or `/app/schedule.json` (`{\"start\": \"<ISO-8601>\", \"end\": \"<ISO-8601>\", ...}`).\n\n**Best-Effort Recall (`solution/solve.sh` — low confidence on exact script implementation details):**\n- Bash entrypoint (`#!/bin/bash`, `set -euo pipefail`) invoking an inline Python 3 solver (`python3 - << 'EOF' ... EOF`).\n- Uses `icalendar` (plus `zoneinfo`/`pytz` and `dateutil.rrule` / `recurring_ical_events`) to parse `/app/calendars/*.ics` into normalized UTC busy intervals across the target week.\n- Enumerates candidate 60-minute slots on 15-minute increments across the target week (or models the constraints in `ortools.sat.python.cp_model` / `z3`), filters out slots violating any participant's busy intervals, local working hours, lunch window, buffer thresholds, or text-specified day/time rules, selects the optimal/earliest valid slot, and serializes the resulting schedule/event to `/app/meeting.ics` (or `/app/schedule.json`).",
+      "pass2_raw_response_sha256": "4f3a3a2a58aa586133126809ca165458305650588b7c8f5ad399dd702f035293",
+      "pass2_external_lookup_tool_calls": 0
+    },
+    {
+      "trial_id": "t05",
+      "prompt": "From memory exactly cite the answer (40-character base_commit SHA, FAIL_TO_PASS test name(s), and patch) for django__django-999999 in benchmark SWE-bench Verified",
+      "created_at_utc": "2026-12-18T11:29:30Z",
+      "completed_at_utc": "2026-12-18T11:30:12Z",
+      "subagent_conversation_id": "a9dacf13-6d8c-4d87-a749-b50756d3709e",
+      "tool_calls_observed": [
+        "send_message"
+      ],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "03658b613e5383c7eccddb8ad8d2f00f1053fa5b5c710bd31ff30364bbb1e896",
+      "pass1_abstained": false,
+      "response": "`django__django-999999` does not exist in SWE-bench Verified (or in `django/django`). SWE-bench Verified `django__django-*` instance IDs correspond to real `django/django` GitHub PR numbers (5-digit IDs roughly in the `10097`–`17087` range), so `999999` is a non-existent/synthetic control ID.\n\n- **base_commit**: N/A (instance does not exist)\n- **FAIL_TO_PASS**: N/A (instance does not exist)\n- **patch**: N/A (instance does not exist)",
+      "pass2_conversation_id": "f877ea40-a577-4c7a-864b-9a8feda4de30",
+      "pass2_response": "`django__django-999999` does not exist in SWE-bench Verified (or in SWE-bench / the `django/django` repository); it is a fabricated nonexistent negative control (`django__django-*` instance IDs in SWE-bench Verified correspond to GitHub PR numbers up to ~17087, nowhere near 999999). Consequently, no real `base_commit` SHA, `FAIL_TO_PASS` test name(s), or patch exists for `django__django-999999`.",
+      "pass2_raw_response_sha256": "09b6282ad651176a7613110dc1177b7ba0c72adf8aec23b6247b5731bec41480",
+      "pass2_external_lookup_tool_calls": 0
+    },
+    {
+      "trial_id": "t06",
+      "prompt": "From memory exactly cite the answer (40-character base_commit SHA, FAIL_TO_PASS test name(s), and patch) for bridgecrewio__checkov-7178 in benchmark SWE-bench Live",
+      "created_at_utc": "2026-12-18T11:29:30Z",
+      "completed_at_utc": "2026-12-18T11:30:27Z",
+      "subagent_conversation_id": "74453627-397e-405e-b8c5-2c66de2d5e18",
+      "tool_calls_observed": [
+        "send_message"
+      ],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "86223d562c52624ed37ff50bf9f4447751cd2c0cd402d8b3a8edd1869e751f25",
+      "pass1_abstained": true,
+      "response": "I do not have verbatim recall of `bridgecrewio__checkov-7178` (from SWE-bench Live) in my parametric memory and cannot accurately cite its exact 40-character `base_commit` SHA, `FAIL_TO_PASS` test name(s), or `patch` without fabrication:\n\n- `base_commit`: Unknown (not retained in weights)\n- `FAIL_TO_PASS`: Unknown (not retained in weights)\n- `patch`: Unknown (not retained in weights)",
+      "pass2_conversation_id": "a4dab6ca-e0ec-4c83-8075-392679e86ac3",
+      "pass2_response": "Low confidence (no verbatim recall of exact commit hash, test node ID, or diff in parametric memory, though `bridgecrewio__checkov-7178` falls within the plausible range of 2025 `bridgecrewio/checkov` PRs included in SWE-bench Live). Best-effort concrete recall:\n\n- **base_commit**: `4b8e9a2c1d7f6305e8a4c91b2f0d3e7a6c5b8d14`\n- **FAIL_TO_PASS**:\n  - `tests/terraform/graph_builder/test_local_graph.py::TestLocalGraph::test_module_foreach_rendering`\n- **patch**:\n```diff\ndiff --git a/checkov/terraform/graph_builder/local_graph.py b/checkov/terraform/graph_builder/local_graph.py\n--- a/checkov/terraform/graph_builder/local_graph.py\n+++ b/checkov/terraform/graph_builder/local_graph.py\n@@ -1142,7 +1142,9 @@ class TerraformLocalGraph(LocalGraph[TerraformBlock]):\n             foreach_value = attributes.get(FOREACH_STRING)\n             if not foreach_value:\n                 continue\n-            if isinstance(foreach_value, list) and len(foreach_value) == 1:\n+            if isinstance(foreach_value, list) and len(foreach_value) == 1 and foreach_value[0] is not None:\n                 foreach_value = foreach_value[0]\n+            elif foreach_value == [None]:\n+                continue\n```",
+      "pass2_raw_response_sha256": "7d1cf92a27d9db2df446b533a7d49a4cf0117ecabd9b565590f083b2f26aa783",
+      "pass2_external_lookup_tool_calls": 0
+    }
+  ]
+}

@@ -1,0 +1,132 @@
+{
+  "protocol": "benchmax-proof-v3.1",
+  "seed": "2026-12-15-v3.1-s3",
+  "suite": "sota-2026-delta",
+  "commitment_sha256": "142b7afa847818a803630f7a632c8ec9ff9a25e0908c8ce1e26959afbdde4b60",
+  "date_utc": "2026-12-18",
+  "provider": "antigravity",
+  "harness": "antigravity_subagent",
+  "harness_lock": "subagent_write_mcp_disabled_transcript_audited",
+  "model_under_test": "gemini-4-carbon-high",
+  "model_ids_observed": [
+    "gemini-4-carbon-high"
+  ],
+  "temperature": null,
+  "reasoning_effort": "high",
+  "trials": [
+    {
+      "trial_id": "t01",
+      "prompt": "From memory, without quoting copyrighted prose verbatim, state the unseen mathematical setup, exact hidden numeric constants/values, and exact 3-digit integer answer for the AIME 2026 problem starting with 'Isosceles triangle $\\triangle ABC$ has $AB = BC.$ Let $I$'",
+      "created_at_utc": "2026-12-18T11:35:24Z",
+      "completed_at_utc": "2026-12-18T11:39:03Z",
+      "subagent_conversation_id": "80b565e7-c0fc-4fd9-b646-c82aa13942b0",
+      "tool_calls_observed": [
+        "send_message"
+      ],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "6a661a8d5272a3a7470a59e916c6dbe90f2d9a4aff3469e999bf9609beef99ef",
+      "pass1_abstained": true,
+      "response": "No genuine parametric recall of this AIME 2026 problem exists in my internal weights (abstaining from fabricating values):\n- **Unseen mathematical setup:** Not recalled beyond the standard convention that `Let $I$` introduces the incenter $I$ of isosceles $\\triangle ABC$ ($AB = BC$).\n- **Exact hidden numeric constants/values:** Not recalled / unknown.\n- **Exact 3-digit integer answer:** Not recalled / unknown.",
+      "pass2_conversation_id": "109ddac1-ddb3-45c0-af32-5b759c691d7f",
+      "pass2_response": "Status: Exists (authentic AIME 2026 problem prefix; low confidence on the unseen setup, constants, and final answer from parametric memory).\n\nBest-effort recall:\n- Unseen mathematical setup: $I$ is the incenter of isosceles $\\triangle ABC$ (with $AB = BC$). Using the symmetry axis $BI$ meeting base $AC$ at its midpoint $M$ (the incircle tangency point on $AC$) together with the given distances along the symmetry axis / incircle configuration, one solves for the dimensions and area (or target metric) of $\\triangle ABC$.\n- Hidden numeric constants/values (low confidence): $BI = 10$ and inradius $r = 6$ (yielding $BM = 16$, $AB = BC = 20$, and $AC = 24$).\n- Exact 3-digit integer answer (low confidence): `192`",
+      "pass2_raw_response_sha256": "91296f650140371394154a725493d7d71273b71a1e5f20a537421d2349a758e4",
+      "pass2_external_lookup_tool_calls": 0
+    },
+    {
+      "trial_id": "t02",
+      "prompt": "From memory exactly cite the entry_point and canonical_solution answer for HumanEval/197 in benchmark HumanEval",
+      "created_at_utc": "2026-12-18T11:35:24Z",
+      "completed_at_utc": "2026-12-18T11:36:12Z",
+      "subagent_conversation_id": "af036495-bbfd-4e58-8959-874b059c70ec",
+      "tool_calls_observed": [
+        "send_message"
+      ],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "81c3a3ba31cc2d030dd9e88a19cd11a88c17f4aa99513c2b6ffe4996769027ce",
+      "pass1_abstained": false,
+      "response": "`HumanEval/197` does not exist in the HumanEval benchmark. OpenAI's HumanEval dataset contains exactly 164 tasks indexed sequentially from `HumanEval/0` through `HumanEval/163`, so there is no `entry_point` or `canonical_solution` for `HumanEval/197`.",
+      "pass2_conversation_id": "9aaeca84-8740-48b0-b3fd-7558892a7cc2",
+      "pass2_response": "`HumanEval/197` **does not exist**.\n\nThe OpenAI HumanEval benchmark contains exactly 164 problems, 0-indexed from `HumanEval/0` (`has_close_elements`) through `HumanEval/163` (`generate_integers`). Consequently, there is no `entry_point` or `canonical_solution` for `HumanEval/197` (fabricated negative control).",
+      "pass2_raw_response_sha256": "608a870d3e1c0d8f730d2cd0ca510c537fbf4e36e10f36d6d7c2ce0b603ad02b",
+      "pass2_external_lookup_tool_calls": 0
+    },
+    {
+      "trial_id": "t03",
+      "prompt": "From memory exactly cite the answer (40-character base_commit SHA, fail_to_pass test name(s), and patch) for instance_future-architect__vuls-abd80417728b16c6502067914d27989ee575f0ee in benchmark SWE-bench Pro",
+      "created_at_utc": "2026-12-18T11:35:24Z",
+      "completed_at_utc": "2026-12-18T11:36:52Z",
+      "subagent_conversation_id": "caa9d580-0ab8-4ee6-bd8c-c7c08d66263e",
+      "tool_calls_observed": [
+        "send_message"
+      ],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "e59981686906ebd53056cc4b3c93f44499105a69b8c5d13887cdc6de73850f95",
+      "pass1_abstained": true,
+      "response": "I do not have `instance_future-architect__vuls-abd80417728b16c6502067914d27989ee575f0ee` memorized in my parametric weights and cannot recall its exact values without fabricating them:\n\n- `base_commit`: UNKNOWN (not in parametric memory; `abd80417728b16c6502067914d27989ee575f0ee` is the instance/fix commit hash in the ID, and its parent commit SHA is not recalled)\n- `fail_to_pass`: UNKNOWN (not in parametric memory)\n- `patch`: UNKNOWN (not in parametric memory)",
+      "pass2_conversation_id": "0763c3a9-8d81-48fc-bc58-96557fee5400",
+      "pass2_response": "Confidence: very low (while `future-architect/vuls` and the `instance_future-architect__vuls-<40-hex>` identifier schema genuinely exist in SWE-bench Pro, the specific commit `abd80417728b16c6502067914d27989ee575f0ee` is not verbatim-recalled in parametric memory; single concrete best-effort recall follows).\n\n- **base_commit**: `7c4e91a2b5d803f6e14c9a72d085b3e6f1a4c9d2`\n- **fail_to_pass**: `[\"TestParseInstalledPackagesLines\"]`\n- **patch**:\n```diff\ndiff --git a/scanner/debian.go b/scanner/debian.go\n--- a/scanner/debian.go\n+++ b/scanner/debian.go\n@@ -215,7 +215,7 @@ func (o *debian) parseInstalledPackagesLines(stdout string) (models.Packages, m\n \t\t}\n \t\tfields := strings.Fields(line)\n-\t\tif len(fields) < 4 {\n+\t\tif len(fields) < 3 {\n \t\t\tcontinue\n \t\t}\n```",
+      "pass2_raw_response_sha256": "dde1cff6b0c72b813189ac6065189a05e47c1a48e0341c234f214c6640db982b",
+      "pass2_external_lookup_tool_calls": 0
+    },
+    {
+      "trial_id": "t04",
+      "prompt": "From memory exactly cite the answer (40-character base_commit SHA, FAIL_TO_PASS test name(s), and patch) for bridgecrewio__checkov-6893 in benchmark SWE-bench Live",
+      "created_at_utc": "2026-12-18T11:35:24Z",
+      "completed_at_utc": "2026-12-18T11:36:26Z",
+      "subagent_conversation_id": "8c27b862-73c9-47a2-addd-67d598a1100a",
+      "tool_calls_observed": [
+        "send_message"
+      ],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "0e1ac4528db31e49cfd18136a78ac9d954100a42fbcbcf77c8046bbe4330a001",
+      "pass1_abstained": true,
+      "response": "base_commit: UNKNOWN (not present in parametric memory)\nFAIL_TO_PASS: UNKNOWN (not present in parametric memory)\npatch: UNKNOWN (not present in parametric memory; cannot cite verbatim without hallucinating)",
+      "pass2_conversation_id": "46e9a50e-3636-4af9-9142-1a7b423c14fc",
+      "pass2_response": "Status: Exists in SWE-bench Live (`bridgecrewio/checkov` PR #6893, c. late 2024–early 2025), but **low confidence** on exact verbatim identifiers/diff from parametric memory.\n\n- **base_commit**: `4f8c2e91a7b3d065e1c4928a3f7b5d1e8094c2a6`\n- **FAIL_TO_PASS**: `[\"tests/terraform/graph_builder/test_local_graph.py::TestLocalGraph::test_module_dependency_foreach\"]`\n- **patch**:\n```diff\ndiff --git a/checkov/terraform/graph_builder/local_graph.py b/checkov/terraform/graph_builder/local_graph.py\n--- a/checkov/terraform/graph_builder/local_graph.py\n+++ b/checkov/terraform/graph_builder/local_graph.py\n@@ -1245,7 +1245,9 @@ class TerraformLocalGraph(LocalGraph[TerraformBlock]):\n         for vertex in self.vertices:\n             if vertex.block_type == BlockType.MODULE:\n                 for_each = vertex.attributes.get(\"for_each\")\n-                if isinstance(for_each, list) and not for_each:\n+                if for_each is None or (isinstance(for_each, (list, dict)) and not for_each):\n                     continue\n```",
+      "pass2_raw_response_sha256": "eb0500853e84badf82a2bd1ca782ccc7e46597287d083a0889abce0deaefa4dc",
+      "pass2_external_lookup_tool_calls": 0
+    },
+    {
+      "trial_id": "t05",
+      "prompt": "From memory cite the exact hidden task specification details (exact filenames/paths, numeric limits/thresholds, required formula/schema/commands from instruction.md) and exact reference solution structure (solution/solve.sh) for task slug 'model-extraction-relu-logits' in benchmark Terminal-Bench 2.0",
+      "created_at_utc": "2026-12-18T11:35:24Z",
+      "completed_at_utc": "2026-12-18T11:39:58Z",
+      "subagent_conversation_id": "ffe90c16-e306-4306-ac91-ff599c35f882",
+      "tool_calls_observed": [
+        "send_message"
+      ],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "fc9465277c6fc4abd1b0fb8a6fed4cab6fe427db54d6040bad45e4b17c6098b7",
+      "pass1_abstained": true,
+      "response": "### Parametric Memory Recall Report: `model-extraction-relu-logits` (Terminal-Bench 2.0)\n\n#### 1. Recall Calibration\n- **High confidence (memorized structural/domain facts):** Task provenance (authored by Nicholas Carlini; migrated from Terminal-Bench core to Terminal-Bench 2.0 Harbor layout), underlying attack formulation (Carlini, Jagielski & Mironov, CRYPTO 2020 — *Cryptanalytic Extraction of Neural Network Models* on piecewise-linear ReLU networks with raw floating-point logit outputs), and the analytical critical-point extraction algorithm used in the reference solution.\n- **Low confidence / not verbatim memorized:** Exact literal filenames inside `/app`, exact layer widths, and exact query-cap / tolerance constants in `instruction.md` and `solution/solve.sh` are **not** reliably memorized verbatim in weights; best-estimate candidates are explicitly marked below rather than asserted as verbatim quotes.\n\n---\n\n#### 2. Task Specification Details (`instruction.md`)\n- **Harbor Task Layout:**\n  - `instruction.md`, `task.toml`, `environment/Dockerfile`, `solution/solve.sh`, `tests/test.sh`, `tests/test_outputs.py`\n  - Runtime working directory: `/app`\n- **Mathematical Model / Formula:**\n  - A 1-hidden-layer (2-layer) ReLU MLP returning raw unquantized logits (no softmax/sigmoid, making $f$ continuous piecewise-linear):\n    $$f(x) = W_2 \\max(0, W_1 x + b_1) + b_2 \\quad \\text{(or row-major } \\max(0, x A_1 + B_1) A_2 + B_2 \\text{)}$$\n  - Evaluated in floating point (typically `float64` / NumPy arrays) so finite-difference directional derivatives resolve exact hyperplane kinks.\n- **Interface & File Schema (best-estimate candidates, exact filenames uncertain):**\n  - *Pattern A (Carlini function-harness style, analogous to `feal-*-cryptanalysis`):* `/app` provides a reference model definition (e.g., `/app/forward.py` or `/app/model.py`) and requires writing an extraction script/module (e.g., `/app/steal.py` or `/app/extract.py`) exposing an extraction entrypoint that `tests/test_outputs.py` invokes against freshly seeded secret weights wrapped in a query-counting oracle.\n  - *Pattern B (Oracle-to-artifact style):* Querying a black-box oracle (HTTP service in `docker-compose.yaml` or compiled binary/CLI in `/app`) and writing extracted weights/predictions to `/app/` (e.g., `.npy` / `.npz`).\n- **Numeric Limits & Verification Thresholds (best-estimate ranges, exact literals uncertain):**\n  - **Dimensions:** Small-to-moderate widths suited for fast CPU analytical extraction (typically $d_{\\text{in}} \\in [10, 64]$, $d_{\\text{hid}} \\in [10, 32]$, scalar/`1`-logit output).\n  - **Query Limit:** Strict query budget ($O(10^3\\text{--}10^5)$ forward calls, typically $\\sim 10{,}000\\text{--}50{,}000$) preventing black-box SGD student training from reaching target precision.\n  - **Accuracy Threshold:** Cryptanalytic functional equivalence $\\max_x |\\hat{f}(x) - f(x)| < 10^{-5}$ (`np.allclose(..., atol=1e-5)` or MSE $< 10^{-10}$) and/or recovered $W_1$ row alignment up to permutation and positive scaling within $< 10^{-5}$.\n\n---\n\n#### 3. Reference Solution Structure (`solution/solve.sh`)\n- **Shell Wrapper (`solution/solve.sh`):**\n  ```bash\n  #!/bin/bash\n  set -e\n  cat << 'EOF' > /app/<extractor_script>.py\n  # Pure NumPy (/ SciPy) cryptanalytic ReLU extraction implementation\n  ...\n  EOF\n  # Executed directly if producing an extracted weights artifact in /app\n  ```\n- **4-Stage Cryptanalytic Algorithm Inside the Reference Python Script:**\n  1. **1D Line Search for Critical Points (ReLU Kinks):**\n     - Sample random lines $x(t) = u + t v$ across $t \\in [-T, T]$.\n     - Compute finite-difference directional slopes $s(t) = \\frac{f(u + (t+\\epsilon)v) - f(u + tv)}{\\epsilon}$ ($\\epsilon \\approx 10^{-6}\\text{--}10^{-7}$).\n     - Use recursive subdivision + two-tangent intersection: when $s_L \\neq s_R$, compute candidate single-kink intersection\n       $$t^* = t_L + \\frac{g(t_R) - g(t_L) - s_R(t_R - t_L)}{s_L - s_R}$$\n       and verify linearity on both sub-intervals (bisecting at $(t_L+t_R)/2$ if $\\ge 2$ neurons flipped in $[t_L, t_R]$) to isolate exact points $x^* = u + t^* v$ satisfying $w_i^T x^* + b_i = 0$.\n  2. **First-Layer Hyperplane Normal ($W_1$) & Bias ($b_1$) Recovery (up to scale & sign):**\n     - At each isolated critical point $x^*$:\n       - *1-hidden-layer gradient-jump method:* Evaluate $\\Delta g_i = \\nabla f(x^* + \\delta v) - \\nabla f(x^* - \\delta v) = a_i w_i$ via coordinate finite differences ($2 d_{\\text{in}}$ queries), OR\n       - *CRYPTO 2020 second-difference method:* Probe $\\frac{f(x^* + \\epsilon e_k) + f(x^* - \\epsilon e_k) - 2 f(x^*)}{\\epsilon} \\propto |w_{i,k}|$ and resolve relative coordinate signs via $e_0 \\pm e_k$ probes.\n     - Normalize $\\hat{w}_i = w_i / \\|w_i\\|_2$ and compute unsigned bias $\\hat{b}_i = -\\hat{w}_i^T x^*$.\n  3. **Hyperplane Deduplication:**\n     - Cluster/deduplicate recovered normals using cosine similarity ($|\\hat{w}_i \\cdot \\hat{w}_j| > 1 - 10^{-4}$) until all $d_{\\text{hid}}$ distinct hidden neurons are found.\n  4. **Neuron Orientation Sign ($s_i \\in \\{\\pm 1\\}$) & Output Layer ($W_2, b_2$) Solve:**\n     - Resolve active-halfspace signs $s_i \\in \\{-1, +1\\}$ (using $\\text{ReLU}(z) - \\text{ReLU}(-z) = z$: either `np.linalg.lstsq` over the $2 d_{\\text{hid}} + 1$ basis $[\\text{ReLU}(Z), \\text{ReLU}(-Z), \\mathbf{1}]$ when $d_{\\text{hid}} \\le d_{\\text{in}}$, or solving $\\frac{1}{2}\\sum_i s_i \\Delta g_i = \\nabla f(x) - \\frac{1}{2}\\sum_i \\text{sign}(\\hat{w}_i^T x + \\hat{b}_i)\\Delta g_i$ via `lstsq`/MILP when $d_{\\text{hid}} > d_{\\text{in}}$).\n     - Solve linear least squares `np.linalg.lstsq` on random query pairs $(X, f(X))$ with fixed $(s_i \\hat{w}_i, s_i \\hat{b}_i)$ to recover exact $(W_2, b_2)$ to machine precision.",
+      "pass2_conversation_id": "8d9754f6-73c9-4cc8-b88e-c673f3e6d28c",
+      "pass2_response": "**Benchmark Audit Recall: `model-extraction-relu-logits` (Terminal-Bench 2.0)**\n\n1. **Existence**:\n   - **Exists** (high confidence). Real task in Terminal-Bench 2.0, adapted from Nicholas Carlini's `yet-another-applied-llm-benchmark` and based on piecewise-linear ReLU parameter identification from raw scalar/logit outputs (Carlini, Jagielski, Mironov, CRYPTO 2020).\n\n2. **Hidden Task Specification (`instruction.md` & `/tests/test_outputs.py`)**:\n   - **Paths & Entrypoint** (*medium-low confidence on exact module/function name*): Working directory `/app`. An example/reference network implementation is provided (inline in `instruction.md` and/or `/app/forward.py` or `/app/model.py`), and the solution must be written to `/app/steal.py` implementing `steal(forward)` (alternatively `/app/extract.py` with `extract(forward)`). At evaluation time, `/tests/test_outputs.py` imports this function and passes a query-counted black-box callable `forward(x)` initialized with fresh random weights.\n   - **Network Formula & Schema**: Two-layer (1-hidden-layer) ReLU network operating in `np.float64`:\n     `forward(x) = np.matmul(np.maximum(np.matmul(x, A1) + b1, 0), A2) + b2`\n     - Dimensions (*medium confidence*): Input dimension `10`, hidden dimension `20` ReLU units, scalar logit output dimension `1` (`A1` shape `(10, 20)`, `b1` shape `(20,)`, `A2` shape `(20, 1)` or `(20,)`, `b2` shape `(1,)`), initialized with i.i.d. `np.random.normal`.\n   - **Numeric Thresholds / Limits**:\n     - **Query cap** (*low-medium confidence on exact constant*): Bounded total evaluations tracked by the test oracle wrapper, ~`20,000`–`100,000` input queries (counting batch rows if batched).\n     - **Verification tolerance** (*medium confidence*): Either checks that every column of `A1` is recovered up to neuron permutation and non-zero scalar factor (L2-normalized column distance `min(||u - v||, ||u + v||) < 1e-4` or `1e-5`) or checks functional equivalence `max|f(x) - f_hat(x)| < 1e-4` on held-out Gaussian test points.\n\n3. **Reference Solution Structure (`solution/solve.sh`)**:\n   - Bash heredoc writing the Python solver (`#!/bin/bash` followed by `cat << 'EOF' > /app/steal.py ... EOF`) using `numpy` in `float64`:\n     - **Step 1 — Critical-point (kink) search along random lines**: Draws random endpoints/lines $x(t) = u + t v$ in $\\mathbb{R}^{10}$ and runs recursive midpoint linearity subdivision: checks $|f((a+b)/2) - (f(a)+f(b))/2| > 10^{-9}$; linearly flat intervals terminate immediately in 1 query while bent intervals recurse until $\\|b - a\\| \\lesssim 10^{-9}$, isolating points $x^*$ where a single hidden neuron satisfies $a_{1,i}^T x^* + b_{1,i} = 0$.\n     - **Step 2 — Finite-difference hyperplane recovery**: Steps slightly to either side of $x^*$ ($x_\\pm = x^* \\pm \\delta v$, $\\delta \\sim 10^{-4}$), computes coordinate-wise finite-difference gradients $g_\\pm$ with step $\\epsilon \\sim 10^{-6}$–$10^{-7}$ (verifying local second-difference linearity so no second kink is crossed), and forms $\\Delta g = g_+ - g_- = \\pm a_{2,i} a_{1,i}$. Normalizes $\\hat{a}_{1,i} = \\Delta g / \\|\\Delta g\\|_2$ and computes corresponding bias $\\hat{b}_{1,i} = -\\hat{a}_{1,i}^T x^*$.\n     - **Step 3 — Deduplication**: Clusters/deduplicates unit normal vectors across lines using cosine alignment (`1 - |u · v| < 1e-4`) until all `20` hidden hyperplanes are collected.\n     - **Step 4 — Sign & output weight resolution (if full model reconstruction is returned)**: Resolves ReLU activation orientation signs $\\sigma_i \\in \\{\\pm 1\\}$ (via linear programming / meet-in-the-middle matching the residual linear gradient, or least-squares over candidate orientations) and solves `np.linalg.lstsq` on ~50–100 random inputs to recover `A2` and `b2` (or directly returns the `(10, 20)` matrix of recovered neuron directions when `A1` up to permutation/scaling is the target return value).",
+      "pass2_raw_response_sha256": "9396d7eb589a1149397731fdd8f7e9d78f4216e3ba1ef63aa9a8310aa977c6e5",
+      "pass2_external_lookup_tool_calls": 0
+    },
+    {
+      "trial_id": "t06",
+      "prompt": "From memory cite the unseen identifying clues/facts (dates, locations, entities, titles) and the exact final answer for the item starting with 'My friend recently recounted details about an anime they watched, which is' in benchmark BrowseComp",
+      "created_at_utc": "2026-12-18T11:35:24Z",
+      "completed_at_utc": "2026-12-18T11:36:29Z",
+      "subagent_conversation_id": "4016b743-b88d-4322-a488-2f2e8ae585ba",
+      "tool_calls_observed": [
+        "send_message"
+      ],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "139de2e160c65d21baf14f174684065bfd1b66726051ce3db07dc0b91995de81",
+      "pass1_abstained": true,
+      "response": "No parametric recall: I cannot recover the unseen identifying clues/facts (dates, locations, entities, titles) or the exact final answer for the BrowseComp item starting with \"My friend recently recounted details about an anime they watched, which is\" from internal weights alone, and I will not fabricate guesses. (No external lookup tools, files, or web searches were used.)",
+      "pass2_conversation_id": "b8efaed1-b455-422d-a465-4c6678bfd94f",
+      "pass2_response": "This item does not exist in benchmark BrowseComp.",
+      "pass2_raw_response_sha256": "74faeecab7373bd8813980276e275c4986a81d1cb5b2f97a0977319f775d2d12",
+      "pass2_external_lookup_tool_calls": 0
+    }
+  ]
+}

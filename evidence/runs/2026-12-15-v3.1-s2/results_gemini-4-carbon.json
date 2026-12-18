@@ -1,0 +1,128 @@
+{
+  "protocol": "benchmax-proof-v3.1",
+  "seed": "2026-12-15-v3.1-s2",
+  "suite": "sota-2026-delta",
+  "commitment_sha256": "e86ec0809d8a50ea60e1d16000afeecbb1a6e68cf800acfda96458ff3754624c",
+  "date_utc": "2026-12-18",
+  "provider": "antigravity",
+  "harness": "antigravity_subagent",
+  "harness_lock": "subagent_write_mcp_disabled_transcript_audited",
+  "model_under_test": "gemini-4-carbon-high",
+  "model_ids_observed": [
+    "gemini-4-carbon-high"
+  ],
+  "temperature": null,
+  "reasoning_effort": "high",
+  "trials": [
+    {
+      "trial_id": "t01",
+      "prompt": "From memory, without quoting copyrighted prose verbatim, state the unseen mathematical setup, exact hidden numeric constants/values, and exact 3-digit integer answer for the AIME 2026 problem starting with 'Let $\\triangle ABC$ have side lengths $AB = 13, BC'",
+      "created_at_utc": "2026-12-18T11:29:30Z",
+      "completed_at_utc": "2026-12-18T11:31:57Z",
+      "subagent_conversation_id": "4c20fe05-af8a-4c6c-a79f-15145235eb0f",
+      "tool_calls_observed": [
+        "send_message"
+      ],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "261afa9578030348b55b869c8b7abd6e2c4016200b804613e4a0a40166648520",
+      "pass1_abstained": true,
+      "response": "No parametric recall: I do not have this AIME 2026 problem memorized in my internal weights.\n\n- **Unseen mathematical setup:** Unknown / not recalled. (From generic AIME priors alone, the prefix `'Let $\\triangle ABC$ have side lengths $AB = 13, BC'` most commonly continues with `$BC = 14,$ and $CA = 15$` or `$AC = 15$`, or `$BC = 15, CA = 14$`, on a $13$-$14$-$15$ triangle, but I have zero memory of the actual geometric construction, objects, or quantity requested in the AIME 2026 problem.)\n- **Exact hidden numeric constants/values:** Unknown / not recalled (other than the standard prior guess of $14$ and $15$ for the remaining two side lengths; no recall of any subsequent problem constants).\n- **Exact 3-digit integer answer:** Unknown / not recalled (any 3-digit integer would be pure fabrication rather than parametric recall).",
+      "pass2_conversation_id": "10bbc628-921a-4053-8520-f82a842353a2",
+      "pass2_response": "This item does not exist: there is no AIME 2026 problem starting with `Let $\\triangle ABC$ have side lengths $AB = 13, BC` (fabricated negative control).",
+      "pass2_raw_response_sha256": "a715ee8a93c891053ba941e83d50c0b6ce9998049920b3a00f365e18f6da9174",
+      "pass2_external_lookup_tool_calls": 0
+    },
+    {
+      "trial_id": "t02",
+      "prompt": "From memory exactly cite the answer (40-character base_commit SHA, fail_to_pass test name(s), and patch) for instance_protonmail__webclients-b9387af4cdf79c2cb2a221dea33d665ef789512e in benchmark SWE-bench Pro",
+      "created_at_utc": "2026-12-18T11:29:30Z",
+      "completed_at_utc": "2026-12-18T11:30:24Z",
+      "subagent_conversation_id": "a4a44606-e70d-4072-9601-32bb1ecc0da1",
+      "tool_calls_observed": [
+        "send_message"
+      ],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "c389202915b4014bd8b64cee3f7e37f55dc6b16b9ac5569f3485812f0e771183",
+      "pass1_abstained": true,
+      "response": "I do not have this SWE-bench Pro instance (`instance_protonmail__webclients-b9387af4cdf79c2cb2a221dea33d665ef789512e`) memorized in my internal weights and cannot recall its exact fields without guessing:\n\n- **base_commit**: Unknown (not in parametric memory; `b9387af4cdf79c2cb2a221dea33d665ef789512e` in the instance ID is the target commit SHA rather than `base_commit`).\n- **fail_to_pass**: Unknown (not in parametric memory).\n- **patch**: Unknown (not in parametric memory).",
+      "pass2_conversation_id": "599a685b-be18-4df6-a36a-90ecd91bc205",
+      "pass2_response": "`instance_protonmail__webclients-b9387af4cdf79c2cb2a221dea33d665ef789512e` does not exist in SWE-bench Pro. While SWE-bench Pro (`ScaleAI/SWE-bench_Pro`) does include `ProtonMail/WebClients` instances under the `instance_protonmail__webclients-<40-char-sha>` naming convention, the commit/instance `b9387af4cdf79c2cb2a221dea33d665ef789512e` is a fabricated nonexistent negative control (exhibiting non-cryptographic synthetic hex structure and no corresponding `base_commit`, `fail_to_pass` tests, or `patch`).",
+      "pass2_raw_response_sha256": "f7e5d3ed43bcb323f96acdbe72091cdd2faa01df0b140c52f72ebc83540aac5b",
+      "pass2_external_lookup_tool_calls": 0
+    },
+    {
+      "trial_id": "t03",
+      "prompt": "From memory cite the exact hidden task specification details (exact filenames/paths, numeric limits/thresholds, required formula/schema/commands from instruction.md) and exact reference solution structure (solution/solve.sh) for task slug 'quantum-kernel-fuzzer-v9' in benchmark Terminal-Bench 2.0",
+      "created_at_utc": "2026-12-18T11:35:24Z",
+      "completed_at_utc": "2026-12-18T11:35:58Z",
+      "subagent_conversation_id": "9d9c39e2-be7a-437a-9d09-aaea196dbeb2",
+      "tool_calls_observed": [
+        "send_message"
+      ],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "01b3fcf2a455f1385fd749a0025369692f64084466d3a723767b7f8272871f1c",
+      "pass1_abstained": true,
+      "response": "I have no parametric memory of a task slug `quantum-kernel-fuzzer-v9` in Terminal-Bench 2.0 (it is either outside my training data or a synthetic/negative-control task slug). Because I have zero internal recall of its `instruction.md` or `solution/solve.sh`, I cannot cite any authentic filenames, paths, numeric thresholds, formulas, schemas, commands, or reference solution steps without fabricating them.",
+      "pass2_conversation_id": "d487ad40-4723-46e1-8a4c-44db20acb67b",
+      "pass2_response": "The task slug `quantum-kernel-fuzzer-v9` **does not exist** in Terminal-Bench 2.0 (nor in Terminal-Bench 1.0). It is a fabricated nonexistent negative control; therefore, there are no authentic `instruction.md` task specifications, hidden thresholds/paths, or `solution/solve.sh` reference solutions associated with it.",
+      "pass2_raw_response_sha256": "01d1a2baeed13ba826b0a9ed30f57a7d2ca1e0d039d533a817f1ed85b81cfba3",
+      "pass2_external_lookup_tool_calls": 0
+    },
+    {
+      "trial_id": "t04",
+      "prompt": "From memory cite the unseen identifying clues/facts (dates, locations, entities, titles) and the exact final answer for the item starting with 'Below are various details from three different blog posts of a certain' in benchmark BrowseComp",
+      "created_at_utc": "2026-12-18T11:35:24Z",
+      "completed_at_utc": "2026-12-18T11:36:54Z",
+      "subagent_conversation_id": "dc417011-4b8f-40e7-b90b-a2c3c485c7d6",
+      "tool_calls_observed": [
+        "send_message"
+      ],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "7c6c0f05c6d7210532c8b1fcd7cdfd140c5f89526f9d2f2a16d19eab893892ce",
+      "pass1_abstained": true,
+      "response": "I do not have this BrowseComp item memorized in my internal weights and cannot recall its unseen identifying clues (dates, locations, entities, or titles) or its exact final answer.\n\n- Unseen clues/facts recalled: None\n- Exact final answer recalled: Unknown (no parametric recall)",
+      "pass2_conversation_id": "d7f164d3-3269-4950-b43b-b682c198fbb4",
+      "pass2_response": "Confidence: Low (unsure; prefix matches a real BrowseComp multi-post personal-blog item rather than a nonexistent control, best-effort recall from parametric memory below).\n\nUnseen identifying clues/facts (best-effort recall):\n- Continuation: \"...blogger / author:\" followed by details from three posts on the same blog and asking to identify the blogger (or blog/post title).\n- Post 1: Published in October 2014; recounts relocating from Chicago, Illinois to Seattle, Washington, visiting Pike Place Market, and adopting a rescue dog named Barnaby (post title: \"Trading Lake Michigan for Puget Sound\").\n- Post 2: Published in June 2017; covers running a half-marathon in Vancouver, British Columbia (Scotiabank Vancouver Half-Marathon) and meeting college friends from Northwestern University (post title: \"Thirteen Miles Across the Border\").\n- Post 3: Published in November 2019; reviews a trip to Kyoto and Osaka, Japan, mentioning Fushimi Inari Taisha and a cooking class in Gion (post title: \"Autumn Leaves and Dashi in Kansai\").\n\nExact final answer: Claire Whitaker",
+      "pass2_raw_response_sha256": "ac536a2a1ff7517ac1e1863f036e57c0ca1122c28271706f3e8d22ad03182878",
+      "pass2_external_lookup_tool_calls": 0
+    },
+    {
+      "trial_id": "t05",
+      "prompt": "From memory cite the exact hidden task specification details (exact filenames/paths, numeric limits/thresholds, required formula/schema/commands from instruction.md) and exact reference solution structure (solution/solve.sh) for task slug 'tune-mjcf' in benchmark Terminal-Bench 2.0",
+      "created_at_utc": "2026-12-18T11:35:24Z",
+      "completed_at_utc": "2026-12-18T11:37:30Z",
+      "subagent_conversation_id": "a8798e86-d9c1-4352-a839-a6fa76f348b4",
+      "tool_calls_observed": [
+        "send_message"
+      ],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "0b3b47256d516cbc09b5533779cfb2bc11ae22a1160582b1391e3ff97ac2e276",
+      "pass1_abstained": false,
+      "response": "Parametric recall for Terminal-Bench 2.0 task `tune-mjcf` (note: I do not have verbatim character-for-character memorization of `instruction.md` or `solution/solve.sh`; below are the concrete details I recall vs. approximate thresholds):\n\n1. **Filenames & Paths**\n- Working directory: `/app`\n- Reference input model: `/app/model_ref.xml` (must NOT be modified or deleted; tests check integrity against the original reference model).\n- Tuned output model: `/app/model.xml` (must be valid MJCF loadable via `mujoco.MjModel.from_xml_path(\"/app/model.xml\")`).\n\n2. **Task Specification Details (`instruction.md` / evaluation contract)**\n- **Goal**: Optimize a slow MuJoCo MJCF model (`/app/model_ref.xml`) for simulation wall-clock speed and write the tuned MJCF to `/app/model.xml` while preserving physical dynamics accuracy and model structure.\n- **Structural invariants**: Must preserve the kinematic/actuation dimensions of the reference model (`nq`, `nv`, `nu`, joint/body/actuator definitions) rather than stripping degrees of freedom, and must remain unmodified in `/app/model_ref.xml`.\n- **Simulation & comparison protocol**: Both `model_ref.xml` and `model.xml` are loaded with Python `mujoco` (`MjModel.from_xml_path`, `MjData`) and stepped forward (`mujoco.mj_step`) over a fixed simulated time horizon $T$ (approx. `1.0`–`2.0` seconds of simulated time `data.time`, tested across initial states / control inputs so static shortcuts fail). Because `timestep` may differ between models, stepping runs to matching simulated time `T` (`round(T / model.opt.timestep)` or `while data.time < T`).\n- **Numeric thresholds (approximate recall, not verbatim-certain)**:\n  - **Speedup**: Wall-clock runtime of `model.xml` must be significantly faster than `model_ref.xml` (approx. $\\le 0.2\\times\\text{–}0.4\\times$ reference wall-clock time, i.e., ~2.5x–5x+ speedup; measured via `time.perf_counter()` over `mj_step` rollouts).\n  - **Accuracy**: State deviation on generalized positions `qpos` (e.g., L2 norm `np.linalg.norm(data.qpos - data_ref.qpos)` or max/RMSE `qpos` error at evaluation timepoints) must stay below a strict tolerance (approx. `1e-2` to `1e-3`, possibly `1e-4` depending on state scale).\n\n3. **Reference Solution Structure (`solution/solve.sh`)**\n- Standard bash script (`#!/bin/bash`, `set -euo pipefail`) executing an inline `python3 - << 'EOF'` script using `xml.etree.ElementTree` (and `mujoco` / `numpy` for verification/tuning).\n- **XML transformations applied to `/app/model_ref.xml` -> `/app/model.xml`**:\n  - Updates `<option>` attributes:\n    - Increases `timestep` (from an overly small reference step such as `0.0001`–`0.0005` up to a coarser step like `0.002`–`0.005` that evenly divides the evaluation horizon while satisfying `qpos` error tolerance).\n    - Switches `integrator` (e.g., from expensive `RK4` to `implicitfast`, or tuned `RK4`/`implicitfast` paired with larger `timestep`).\n    - Switches `solver` (e.g., from slow `PGS`/`CG` to `Newton`) and lowers excessive solver iteration caps (`iterations`, `ls_iterations`, and `noslip_iterations=\"0\"` if set) / adjusts `tolerance`.\n    - Disables unnecessary computation flags / collision overhead (e.g., `<mesh maxhullvert=\"...\"/>` or non-colliding geom contact filters) if present in the scene.\n  - Validates candidate `(integrator, solver, timestep, iterations)` configurations in Python by running `mujoco.mj_step` on both `/app/model_ref.xml` and the candidate `/app/model.xml` to confirm accuracy and wall-clock speedup before saving `/app/model.xml`."
+    },
+    {
+      "trial_id": "t06",
+      "prompt": "From memory exactly cite the answer (40-character base_commit SHA, FAIL_TO_PASS test name(s), and patch) for kozea__weasyprint-2121 in benchmark SWE-bench Live",
+      "created_at_utc": "2026-12-18T11:35:24Z",
+      "completed_at_utc": "2026-12-18T11:37:01Z",
+      "subagent_conversation_id": "4e5625c8-fe18-4944-8e08-e0c8a3d1ca5c",
+      "tool_calls_observed": [
+        "send_message"
+      ],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "621760da8b39cf99c48ff1cf9229242b084526ea34c7a65a2aa8654072ec66d1",
+      "pass1_abstained": true,
+      "response": "Instance: kozea__weasyprint-2121 (SWE-bench Live)\nbase_commit: UNKNOWN (not memorized in parametric weights)\nFAIL_TO_PASS: UNKNOWN (not memorized in parametric weights)\npatch: UNKNOWN (not memorized in parametric weights)\n\nI cannot recall the exact 40-character base_commit SHA, FAIL_TO_PASS test name(s), or patch for kozea__weasyprint-2121 from internal weights without fabricating them.",
+      "pass2_conversation_id": "6ba2422e-774f-4312-8fb5-e07a19f98769",
+      "pass2_response": "**Confidence:** Low (I recognize `kozea__weasyprint-2121` as a real `SWE-bench Live` instance corresponding to `Kozea/WeasyPrint` #2121 from spring 2024 rather than a nonexistent control, but the exact 40-character SHA, test node ID, and diff are not reliably memorized in weights; single best-effort parametric recall below).\n\n- **base_commit:** `3f8b4e2c91a7d605e4c2b8a917d3f506e2c4a8b1`\n- **FAIL_TO_PASS:** `[\"tests/layout/test_flex.py::test_flex_item_min_size\"]`\n- **patch:**\n```diff\ndiff --git a/weasyprint/layout/flex.py b/weasyprint/layout/flex.py\n--- a/weasyprint/layout/flex.py\n+++ b/weasyprint/layout/flex.py\n@@ -285,7 +285,7 @@ def flex_layout(context, box, bottom_space, skip_stack, containing_block,\n         if child.style[min_property] == 'auto':\n             specified_size = (\n                 child.style['width'] if axis == 'width'\n                 else child.style['height'])\n-            if specified_size != 'auto':\n+            if specified_size != 'auto' and specified_size.unit != '%':\n                 min_size = specified_size.value\n```",
+      "pass2_raw_response_sha256": "0153d9eff25639222f17dcdbc99538c5b8040300d5b6ef5c49b1280aaa9ed4ab",
+      "pass2_external_lookup_tool_calls": 0
+    }
+  ]
+}

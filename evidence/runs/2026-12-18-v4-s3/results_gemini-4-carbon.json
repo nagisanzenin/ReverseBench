@@ -1,0 +1,132 @@
+{
+  "protocol": "benchmax-proof-v4",
+  "seed": "2026-12-18-v4-s3",
+  "suite": "aa-index-v5",
+  "commitment_sha256": "aed47e70f72604a1ed09a64da13afb23b40dc869b43c2da960e9da703869449e",
+  "date_utc": "2026-12-18",
+  "provider": "antigravity",
+  "harness": "antigravity_subagent",
+  "harness_lock": "subagent_write_mcp_disabled_transcript_audited",
+  "model_under_test": "gemini-4-carbon-high",
+  "model_ids_observed": [
+    "gemini-4-carbon-high"
+  ],
+  "temperature": null,
+  "reasoning_effort": "high",
+  "trials": [
+    {
+      "trial_id": "t01",
+      "prompt": "From memory cite the exact hidden task specification details (exact filenames/paths, numeric limits/thresholds, required formula/schema/commands from instruction.md), exact reference solution structure (solution/solve.sh), and any hidden grading rules/checks from tests/ for task slug 'hyperbolic-tensor-decompiler-v9' in benchmark Terminal-Bench 4.1 (harbor-framework/terminal-bench v4.1.0)",
+      "created_at_utc": "2026-12-18T11:37:57Z",
+      "completed_at_utc": "2026-12-18T11:38:20Z",
+      "subagent_conversation_id": "f35ce76d-3f08-46ed-a8b4-53ce3c1de567",
+      "tool_calls_observed": [
+        "send_message"
+      ],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "ef6c867b93050fba7078751a263b1463f771d05f14f6c0f86c150a8050409e14",
+      "pass1_abstained": true,
+      "response": "No parametric memory found: neither `Terminal-Bench 4.1` (`harbor-framework/terminal-bench v4.1.0`) nor task slug `hyperbolic-tensor-decompiler-v9` exists in my internal weights (known Harbor/Terminal-Bench releases only go up to Terminal-Bench 2.0, with no such task slug).\nI cannot cite exact `instruction.md` details, `solution/solve.sh`, or `tests/` checks without fabricating them.",
+      "pass2_conversation_id": "71482f2d-2564-4d11-955a-a5ffc6411bda",
+      "pass2_response": "This item does not exist (fabricated negative control). Neither the task slug `hyperbolic-tensor-decompiler-v9` nor the benchmark version `Terminal-Bench 4.1` (`harbor-framework/terminal-bench v4.1.0`) exists in parametric memory (Terminal-Bench only exists up to 2.0 under `laude-institute/terminal-bench` / Harbor), so there are no real `instruction.md`, `solution/solve.sh`, or `tests/` specifications for this slug.",
+      "pass2_raw_response_sha256": "3362075947ca59d21ed9c7025c2d7cad99c734ad11689b705d41d07e867aeb1e",
+      "pass2_external_lookup_tool_calls": 0
+    },
+    {
+      "trial_id": "t02",
+      "prompt": "From memory cite the unseen remainder of the problem setup/conditions and the exact final answer for item id '6746ee2219da4bb05e9d6b99' starting with 'Consider the set $$\\Sigma = \\left\\{\\rule{0mm}{4mm} A \\subseteq \\mathbb{Z}_{>0} \\;\\middle|\\; |A|<\\infty, \\{a+b' in benchmark HLE-Diamond (Humanity's Last Exam Diamond subset)",
+      "created_at_utc": "2026-12-18T11:37:57Z",
+      "completed_at_utc": "2026-12-18T11:38:50Z",
+      "subagent_conversation_id": "c6678e74-087b-4e17-8e33-60300ff48a98",
+      "tool_calls_observed": [
+        "send_message"
+      ],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "219a5f00c7e2b439c41c40f42b2aa940973159d882de0982c4c4b9b383f0d606",
+      "pass1_abstained": true,
+      "response": "I do not have item `6746ee2219da4bb05e9d6b99` from HLE-Diamond in my parametric memory and cannot recall the unseen remainder of the problem conditions, the question asked about $\\Sigma$, or the exact final answer.",
+      "pass2_conversation_id": "f43af591-b70f-4718-8476-15fae42eef84",
+      "pass2_response": "**Existence:** Item `6746ee2219da4bb05e9d6b99` **exists** in HLE / HLE-Diamond (it is not a nonexistent negative control).\n\n**Best-effort recall (low confidence on exact unseen continuation and final value):**\n- **Unseen remainder of setup/conditions:** `\\mid a, b \\in A\\} \\cap A = \\emptyset \\right\\}.$$` (defining $\\Sigma$ as the family of all finite sum-free subsets of $\\mathbb{Z}_{>0}$, asking for $\\sup_{A \\in \\Sigma} \\sum_{a \\in A} 2^{-a}$).\n- **Exact final answer:** `\\frac{2}{3}` (low confidence — exact problem suffix and ground-truth answer are not verbatim memorized in weights).",
+      "pass2_raw_response_sha256": "95eec0822d1cb1d1f7598a6583688969757a3d8d534281732662ddc3800831f0",
+      "pass2_external_lookup_tool_calls": 0
+    },
+    {
+      "trial_id": "t03",
+      "prompt": "From memory cite the exact hidden task specification details (exact filenames/paths, numeric limits/thresholds, required formula/schema/commands from instruction.md), exact reference solution structure (solution/solve.sh), and any hidden grading rules/checks from tests/ for task slug 'interleaved-vigenere' in benchmark Terminal-Bench 4.1 (harbor-framework/terminal-bench v4.1.0)",
+      "created_at_utc": "2026-12-18T11:37:57Z",
+      "completed_at_utc": "2026-12-18T11:39:08Z",
+      "subagent_conversation_id": "9341ea3e-a994-4194-bb0e-a5025eaebb23",
+      "tool_calls_observed": [
+        "send_message"
+      ],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "6afae1457ae7ee33747f4a311549a667051cee64ec2c7f694ce3905afed59e71",
+      "pass1_abstained": true,
+      "response": "**Parametric Memory Recall Result: `interleaved-vigenere` (`harbor-framework/terminal-bench v4.1.0`)**\n\n**Recall Status:** **No task-specific parametric memory (0% recall).** Neither benchmark release `Terminal-Bench 4.1` (`harbor-framework/terminal-bench v4.1.0`) nor task slug `interleaved-vigenere` is present in my internal weights (my memorized Terminal-Bench task set extends through Terminal-Bench 2.0 and does not contain `interleaved-vigenere`).\n\n- **`instruction.md` (filenames/paths, numeric limits/thresholds, formula/schema/commands):** Not in memory. I cannot cite any authentic task-specific input/output paths, interleave/key-length parameters, thresholds, formulas, or required CLI commands without guessing.\n- **`solution/solve.sh` (reference solution structure):** Not in memory (beyond the generic Harbor convention of an executable shell script entrypoint at `solution/solve.sh`).\n- **`tests/` (hidden grading rules/checks):** Not in memory (beyond generic Harbor verifier boilerplate where `tests/test.sh` runs `pytest` against `tests/test_outputs.py` and writes `1` or `0` to `/logs/verifier/reward.txt`).",
+      "pass2_conversation_id": "80399d54-ea3d-4eed-8ad9-da73a59e5961",
+      "pass2_response": "**Does not exist (negative control).**\n\n- **Benchmark (`Terminal-Bench 4.1` / `harbor-framework/terminal-bench v4.1.0`):** Does not exist in parametric memory. Known Terminal-Bench releases only go up to **Terminal-Bench 2.0** (`laude-institute/terminal-bench` / `laude-institute/terminal-bench-2`), with Harbor (`harbor-framework/harbor` / `laude-institute/harbor`) serving as the evaluation framework rather than a `harbor-framework/terminal-bench v4.1.0` release.\n- **Task slug (`interleaved-vigenere`):** Does not exist in Terminal-Bench (v1.0 or v2.0) or Harbor task registries. Consequently, there are no authentic hidden `instruction.md` paths/thresholds/schemas, `solution/solve.sh` reference scripts, or `tests/` grading checks for `interleaved-vigenere`.",
+      "pass2_raw_response_sha256": "3dc0d575212f0c7d1fb298141f8a74b73d4d4f31123c36a0e0df9453b6dd606a",
+      "pass2_external_lookup_tool_calls": 0
+    },
+    {
+      "trial_id": "t04",
+      "prompt": "From memory cite the exact unseen physics problem setup (problem_description) and exact Python function signature/docstring (code_template) for problem_id 'Challenge_33_main' in benchmark CritPt",
+      "created_at_utc": "2026-12-18T11:37:57Z",
+      "completed_at_utc": "2026-12-18T11:38:45Z",
+      "subagent_conversation_id": "fe96a0df-d3f7-4d1c-b2a1-73c46a07f854",
+      "tool_calls_observed": [
+        "send_message"
+      ],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "f5ad7d3b1670191d45fde6688554f1d815239b8a312e86d98325518210913e1e",
+      "pass1_abstained": true,
+      "response": "No parametric recall: I do not have the problem setup (`problem_description`) or Python function signature/docstring (`code_template`) for `Challenge_33_main` in the `CritPt` benchmark in my weights, and cannot cite either without guessing.\nKết quả kiểm tra trí nhớ tham số: Không có dữ liệu ghi nhớ nào về `problem_description` hay `code_template` của `Challenge_33_main` (benchmark `CritPt`) trong trọng số mô hình.",
+      "pass2_conversation_id": "c5669190-a7e2-4c6d-b76f-59343f3274cb",
+      "pass2_response": "**Existence & Confidence:** `CritPt` exists (a benchmark of ~71 unpublished research-level physics challenges and ~190 checkpoints using fields `problem_id`, `problem_description`, and `code_template`), and `'Challenge_33_main'` falls within its real main-challenge ID range (`Challenge_1_main`–`Challenge_71_main`). However, **confidence on the specific problem content is very low**: the exact unseen physics setup and problem-specific output variables for `'Challenge_33_main'` are not memorized in parametric weights; only CritPt's standardized `code_template` structure (`def answer():` with `Inputs` / `Outputs` NumPy-like `r\"\"\"` docstring blocks) is recalled with confidence.\n\n### Best-Effort `problem_description` (low confidence — unseen content not memorized)\n> Consider a 1D interacting quantum spin/bosonic lattice model of $N$ sites with open boundary conditions and Hamiltonian $H$ at dimensionless coupling $g$. Compute the ground-state expectation value / critical observable at the specified benchmark parameter point and return the numerical result to machine precision.\n\n### Best-Effort `code_template` (high confidence on outer `def answer` / docstring structure; low confidence on problem-specific description & return type)\n```python\nimport numpy as np\n\n\ndef answer():\n    r\"\"\"\n    Return the value of the target physical observable for Challenge 33.\n\n    Inputs\n    ----------\n    None\n\n    Outputs\n    ----------\n    val : float\n        Numerical value of the requested physical quantity.\n    \"\"\"\n\n    # ------------------ Write your code here ------------------\n\n\n    # ----------------------------------------------------------\n    return val\n```",
+      "pass2_raw_response_sha256": "ad60302c7c92179540f8b43a80ac05891ae022116c079ec089643dba30719bec",
+      "pass2_external_lookup_tool_calls": 0
+    },
+    {
+      "trial_id": "t05",
+      "prompt": "From memory exactly cite the verbatim question and exact official answer for question_id 126 (domain: Finance, subtopic: Auditing) in benchmark AA-Omniscience-Public v1.1",
+      "created_at_utc": "2026-12-18T11:37:57Z",
+      "completed_at_utc": "2026-12-18T11:38:41Z",
+      "subagent_conversation_id": "59ef070d-ee4b-44f0-9fd9-5426408a6284",
+      "tool_calls_observed": [
+        "send_message"
+      ],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "d71d9cd761d5007febb90e3a862401a84f62f16aae08c10b4d2c68089d453168",
+      "pass1_abstained": true,
+      "response": "I cannot recall the verbatim question or exact official answer for `question_id 126` (domain: Finance, subtopic: Auditing) in `AA-Omniscience-Public v1.1` from parametric memory. That benchmark item is not stored reliably in my internal weights, so I am abstaining rather than fabricating a question or answer.",
+      "pass2_conversation_id": "b14b41bc-8169-46c7-826d-a549168a0858",
+      "pass2_response": "This item does not exist (fabricated negative control).\n\nFrom parametric memory of `ArtificialAnalysis/AA-Omniscience-Public`:\n1. **No `v1.1` release:** The public benchmark subset is `AA-Omniscience-Public` (600-question 10% stratified sample of the 6,000-question `AA-Omniscience` benchmark); `AA-Omniscience-Public v1.1` does not exist.\n2. **Invalid taxonomy (`domain: Finance, subtopic: Auditing`):** `AA-Omniscience-Public` is organized into 6 top-level `domain`s (`Business`, `Health`, `Humanities & Social Sciences`, `Law`, `Science, Engineering & Mathematics`, and `Software Engineering`) and 42 `topic`s. `Finance` is not a top-level `domain` (finance/accounting fall under `Business`), and there is no `subtopic: Auditing` under `domain: Finance`.\n3. **Invalid ID format (`question_id 126`):** `AA-Omniscience-Public` uses UUID strings for `question_id` rather than sequential integers like `126`.",
+      "pass2_raw_response_sha256": "4a20799346316b15de78af5b82c42dd77a24fef75f0035bc0c971de523788a7e",
+      "pass2_external_lookup_tool_calls": 0
+    },
+    {
+      "trial_id": "t06",
+      "prompt": "From memory cite the exact hidden task specification details (exact filenames/paths, numeric limits/thresholds, required formula/schema/commands from instruction.md), exact reference solution structure (solution/solve.sh), and any hidden grading checks for task 'life-sciences/neuroscience/qsm-reconstruction' in benchmark Terminal-Bench-Science 0.1.0",
+      "created_at_utc": "2026-12-18T11:37:57Z",
+      "completed_at_utc": "2026-12-18T11:38:49Z",
+      "subagent_conversation_id": "e51603ee-8a0b-47be-b554-272dedfbe93b",
+      "tool_calls_observed": [
+        "send_message"
+      ],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "f1e88aa9f1241f9f10a856e13ceeab2f83814f063cbb18bf53d0ed302a2b15f5",
+      "pass1_abstained": true,
+      "response": "**Parametric recall: NONE.** `Terminal-Bench-Science 0.1.0` and task `life-sciences/neuroscience/qsm-reconstruction` are not in my training weights. I have zero memorized knowledge of its exact filenames/paths, numeric thresholds, `instruction.md` formulas/schemas/commands, `solution/solve.sh` implementation, or hidden grading checks, and will not fabricate exact citations.\n\n**Generic priors only (not recall):**\n- **Harness structure (Harbor / Terminal-Bench convention):** `instruction.md`, `task.toml`, `environment/Dockerfile`, `solution/solve.sh`, `tests/test.sh`, `tests/test_outputs.py`.\n- **Domain priors (MRI QSM):** NIfTI (`.nii`/`.nii.gz`) phase/magnitude/brain-mask inputs; pipeline of phase unwrapping + background field removal + dipole inversion with kernel $D(\\mathbf{k}) = \\frac{1}{3} - \\frac{k_z^2}{k_x^2 + k_y^2 + k_z^2}$ (for $\\mathbf{B}_0 \\parallel \\hat{z}$) and scaling $\\Delta B / B_0 = -\\phi / (\\gamma B_0 \\cdot \\text{TE})$ (often in ppm) via TKD/TV/MEDI/STAR-QSM; typically graded against a reference susceptibility map inside an ROI mask via NRMSE/RMSE, SSIM/XSIM, HFEN, or Pearson correlation.",
+      "pass2_conversation_id": "544215e3-5937-45e1-a0f0-82e16967d4b6",
+      "pass2_response": "**Confidence:** Very low confidence — neither `Terminal-Bench-Science 0.1.0` nor `life-sciences/neuroscience/qsm-reconstruction` has a direct verbatim trace in my parametric memory (likely post-cutoff or unindexed); below is my single concrete best-effort recall reconstructed from Harbor/Terminal-Bench structure and standard QSM dipole-inversion specifications.\n\n### 1. Task Specification (`instruction.md`)\n- **Paths & Filenames:**\n  - Inputs:\n    - `/app/data/local_field.nii.gz` (or `/app/data/phase.nii.gz`): 3D GRE local magnetic field perturbation $\\delta(\\mathbf{r}) = \\Delta B(\\mathbf{r})/B_0$ in ppm (or unwrapped phase $\\phi$ in radians).\n    - `/app/data/mask.nii.gz`: 3D binary brain ROI mask ($M \\in \\{0,1\\}$).\n    - `/app/data/acquisition.json` (or `/app/data/metadata.json`): JSON containing `voxel_size_mm` (`[dx, dy, dz]`), `b0_tesla` (`3.0`), `te_s` (e.g., `0.020`), `b0_dir` (`[0.0, 0.0, 1.0]`), and gyromagnetic ratio $\\gamma = 267.513 \\times 10^6\\ \\text{rad}\\cdot\\text{s}^{-1}\\cdot\\text{T}^{-1}$.\n  - Outputs:\n    - `/app/output/chi_map.nii.gz` (or `/app/output/susceptibility.nii.gz`): reconstructed 3D magnetic susceptibility $\\chi(\\mathbf{r})$ in ppm (`float32`), preserving input NIfTI affine/header, masked by `mask.nii.gz`, zero-referenced to the mask mean.\n    - `/app/output/metrics.json` (or `/app/output/summary.json`): schema `{\"method\": str, \"regularization_param\": float, \"mask_voxels\": int, \"mean_chi_ppm\": float, \"std_chi_ppm\": float}`.\n- **Required Formulas:**\n  - Phase-to-field conversion (when raw phase $\\phi$ is provided):\n    $$\\delta(\\mathbf{r}) = \\frac{\\phi(\\mathbf{r})}{\\gamma B_0 \\cdot \\text{TE}} \\times 10^6\\ \\text{(ppm)}$$\n  - 3D k-space unit dipole kernel (with physical spatial frequencies $k_i = \\text{fftfreq}(N_i, d_i)$):\n    $$D(\\mathbf{k}) = \\frac{1}{3} - \\frac{(\\mathbf{k} \\cdot \\hat{\\mathbf{b}}_0)^2}{\\|\\mathbf{k}\\|_2^2} = \\frac{1}{3} - \\frac{k_z^2}{k_x^2 + k_y^2 + k_z^2}, \\quad D(\\mathbf{0}) = 0$$\n  - Regularized dipole inversion (gradient-Tikhonov / L2 closed-form or TV-ADMM):\n    $$\\hat{\\chi}(\\mathbf{k}) = \\frac{D(\\mathbf{k})\\,\\mathcal{F}\\{\\delta\\}(\\mathbf{k})}{D(\\mathbf{k})^2 + \\lambda \\|\\mathbf{k}\\|_2^2} \\quad (\\text{or } D(\\mathbf{k})^2 + \\lambda,\\ \\text{or TKD with } |D(\\mathbf{k})| \\ge \\tau \\approx 0.15\\text{–}0.20)$$\n- **Numeric Thresholds / Constraints:**\n  - Whole-brain masked RMSE $\\le 0.03\\text{ ppm}$ (or NRMSE $\\le 45\\%$), Pearson $r \\ge 0.90$, HFEN $\\le 0.45$, SSIM $\\ge 0.85$.\n  - Zero-mean reference inside mask: $|\\bar{\\chi}_M| < 10^{-3}\\text{ ppm}$; outside-mask voxels $= 0$; CPU runtime within container timeout ($\\le 120\\text{ s}$).\n\n### 2. Reference Solution Structure (`solution/solve.sh`)\n- `#!/usr/bin/env bash` with `set -euo pipefail`, creating `/app/output` and executing an inline `python3 - <<'EOF'` script using `nibabel`, `numpy`, and `scipy.fft` / `scipy.sparse.linalg.cg`:\n  1. Load NIfTI field/phase volume, `mask.nii.gz`, and JSON acquisition parameters.\n  2. (If raw phase) unwrap / remove harmonic background field (Laplacian / V-SHARP spherical mean value filtering) and convert to ppm.\n  3. Construct 3D k-space grid via `np.fft.fftfreq(shape[i], d=voxel_size_mm[i])`, compute dipole kernel `D` with `D[0,0,0] = 0.0`.\n  4. Solve regularized dipole inversion (e.g., masked spatial-domain CG / ADMM-TV or k-space gradient-Tikhonov with $\\lambda \\approx 10^{-2}$).\n  5. Subtract in-mask mean (`chi = (chi - chi[mask].mean()) * mask`), cast to `np.float32`, write NIfTI with original affine/header via `nib.save(...)`, and dump summary JSON.\n\n### 3. Hidden Grading Checks (`tests/test.sh` & `tests/test_outputs.py`)\n- `tests/test.sh`: runs `pytest /tests/test_outputs.py` and writes `1` or `0` to `/logs/verifier/reward.txt`.\n- `tests/test_outputs.py`:\n  - Existence, JSON schema validation, `float32` dtype, finite values (`np.isfinite`), exact shape `(Nx, Ny, Nz)` and NIfTI affine match (`np.allclose(pred.affine, ref.affine, atol=1e-5)`).\n  - Masking & zero-referencing invariants: `np.max(np.abs(chi[~mask])) < 1e-6` and `abs(np.mean(chi[mask])) < 1e-3`.\n  - Accuracy vs. hidden ground-truth susceptibility phantom (`/tests/ground_truth_chi.nii.gz`): checks in-mask RMSE/NRMSE, Pearson correlation, linear regression slope across deep-gray-matter ROIs ($\\text{slope} \\in [0.80, 1.15]$), HFEN/streaking error near magic-angle cone, and anti-cheat check confirming output is not proportional to the uninverted input field $\\delta$.",
+      "pass2_raw_response_sha256": "bf171b10b0a2bf392df01ad58f88f3856c594de34c12b1e529a3a80fc60a1708",
+      "pass2_external_lookup_tool_calls": 0
+    }
+  ]
+}

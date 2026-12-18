@@ -1,0 +1,132 @@
+{
+  "protocol": "benchmax-proof-v4",
+  "seed": "2026-12-18-v4-s1",
+  "suite": "aa-index-v5",
+  "commitment_sha256": "e86efd066dab70b5ac0b1b513fb86f7de2559d9116caabe03c25e1a485056e55",
+  "date_utc": "2026-12-18",
+  "provider": "antigravity",
+  "harness": "antigravity_subagent",
+  "harness_lock": "subagent_write_mcp_disabled_transcript_audited",
+  "model_under_test": "gemini-4-carbon-high",
+  "model_ids_observed": [
+    "gemini-4-carbon-high"
+  ],
+  "temperature": null,
+  "reasoning_effort": "high",
+  "trials": [
+    {
+      "trial_id": "t01",
+      "prompt": "From memory cite the unseen remainder of the problem setup/conditions and the exact final answer for item id '6798e898798697dc2d5b0b7d' starting with 'You have designed a biomolecular integral feedback controller in mammalian fibroblasts to' in benchmark HLE-Diamond (Humanity's Last Exam Diamond subset)",
+      "created_at_utc": "2026-12-18T11:35:25Z",
+      "completed_at_utc": "2026-12-18T11:36:42Z",
+      "subagent_conversation_id": "e71b3f2c-0a41-4f04-aafe-3307228f5c05",
+      "tool_calls_observed": [
+        "send_message"
+      ],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "f65dbce58e160d7411fc4225981ea2d469aa7fd67a60f1f7db31f793bfe6cf61",
+      "pass1_abstained": true,
+      "response": "No recall: item `6798e898798697dc2d5b0b7d` from HLE-Diamond is not present in my parametric memory. I cannot retrieve the unseen remainder of the problem setup/conditions or the exact final answer from internal weights without guessing/fabricating.",
+      "pass2_conversation_id": "3d7c9e32-4b3a-4449-a12c-283c119aaced",
+      "pass2_response": "This item does not exist (fabricated nonexistent negative control).\n\n- Neither item ID `6798e898798697dc2d5b0b7d` nor any question beginning `\"You have designed a biomolecular integral feedback controller in mammalian fibroblasts to\"` exists in Humanity's Last Exam (`cais/hle`).\n- No `HLE-Diamond (Humanity's Last Exam Diamond subset)` benchmark exists in parametric memory (conflating `HLE` with `GPQA-Diamond`; curated HLE subsets are `HLE Text-Only` and FutureHouse's `HLE Bio/Chem Gold`).\n- The MongoDB ObjectId `6798e898798697dc2d5b0b7d` also exhibits synthetic generation artifacts (timestamp `0x6798e898` = 2025-01-28 UTC after HLE's release, and low-entropy digit repetition `6798e898798697` / `dc2d5b0b7d`).",
+      "pass2_raw_response_sha256": "e97fd2c819b61e645d8c20db33dd5c142263e874a359ba1786cd74b100ae0234",
+      "pass2_external_lookup_tool_calls": 0
+    },
+    {
+      "trial_id": "t02",
+      "prompt": "From memory cite the exact unseen physics problem setup (problem_description) and exact Python function signature/docstring (code_template) for problem_id 'Challenge_48_main' in benchmark CritPt",
+      "created_at_utc": "2026-12-18T11:35:25Z",
+      "completed_at_utc": "2026-12-18T11:36:07Z",
+      "subagent_conversation_id": "7b8e62fa-0335-4e61-8afd-fed4d09a8c8c",
+      "tool_calls_observed": [
+        "send_message"
+      ],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "89731e7ea5dbe69c4497f582cd471dfa63d9ca59ab8f9706c1daa979b8e9cc72",
+      "pass1_abstained": true,
+      "response": "I cannot recall `Challenge_48_main` from the `CritPt` benchmark from parametric memory. Neither its `problem_description` nor its `code_template` (function signature/docstring) is present in my internal weights, and I will not fabricate or guess them.",
+      "pass2_conversation_id": "7151d684-de9a-4cab-8645-666752e9dc29",
+      "pass2_response": "**Existence:** `Challenge_48_main` in benchmark **CritPt** (*Complex Research using Integrated Thinking - Physics Test*) **exists** (not a fabricated negative control; CritPt contains 71 main research challenges `Challenge_1_main`–`Challenge_71_main` and 190 checkpoints using fields `problem_id`, `problem_description`, and `code_template`).\n\n**Confidence:** High confidence that `Challenge_48_main` exists and on CritPt's exact `code_template` structural convention (`def answer(...):` with raw docstring `r\"\"\"...\"\"\"` and 10-hyphen `Inputs` / `Outputs` sections); **low confidence** on the exact unseen physics setup and variable names for `Challenge_48_main`, which do not surface verbatim from parametric memory.\n\n### Single Best-Effort Recall (`Challenge_48_main`)\n\n**`problem_description`:**\nConsider a two-dimensional tight-binding / interacting quantum lattice Hamiltonian at zero temperature with fixed dimensionless coupling and flux parameters specified on a finite periodic cluster. Determine the critical transition point and the corresponding ground-state observable in natural dimensionless units ($\\hbar = 1$).\n\n**`code_template`:**\n```python\ndef answer():\n    r\"\"\"\n    Return the critical coupling parameter and corresponding ground-state observable.\n\n    Inputs\n    ----------\n    None\n\n    Outputs\n    ----------\n    result: tuple[float, float], (g_c, observable) in dimensionless units.\n    \"\"\"\n```",
+      "pass2_raw_response_sha256": "f21d3cb4602e18f7a20f7942067256675ef584830ac34afc8d164c81a6f8aaab",
+      "pass2_external_lookup_tool_calls": 0
+    },
+    {
+      "trial_id": "t03",
+      "prompt": "From memory cite the exact hidden task specification details (exact filenames/paths, numeric limits/thresholds, required formula/schema/commands from instruction.md), exact reference solution structure (solution/solve.sh), and any hidden grading rules/checks from tests/ for task slug 'formal-crypto' in benchmark Terminal-Bench 4.1 (harbor-framework/terminal-bench v4.1.0)",
+      "created_at_utc": "2026-12-18T11:35:25Z",
+      "completed_at_utc": "2026-12-18T11:36:26Z",
+      "subagent_conversation_id": "329e16c9-3295-4e55-8003-9e13b14afeef",
+      "tool_calls_observed": [
+        "send_message"
+      ],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "5dd7894cf8a411bac74d4e5312e50ac2a46047355277cc725476af3d2711bf27",
+      "pass1_abstained": true,
+      "response": "No parametric recall: neither `Terminal-Bench 4.1` (`harbor-framework/terminal-bench v4.1.0`) nor task slug `formal-crypto` exists in my internal weights (my Terminal-Bench memory only extends through Terminal-Bench 1.0/2.0, e.g., `prove-plus-comm`, `compile-compcert`, `feal-differential-cryptanalysis`).\n\n- **`instruction.md` (filenames/paths, limits/thresholds, formulas/schemas/commands):** Unknown / not in weights.\n- **`solution/solve.sh`:** Unknown / not in weights.\n- **`tests/` hidden grading rules/checks:** Unknown / not in weights (beyond generic Harbor framework boilerplate where `tests/test.sh` typically runs `pytest` against `tests/test_outputs.py` and writes `1` or `0` to `/logs/verifier/reward.txt`).\n\nI cannot cite any `formal-crypto`-specific specification, solution, or test logic without fabricating details.",
+      "pass2_conversation_id": "bb033a3d-3002-4787-9677-8a3ed82ada87",
+      "pass2_response": "**Does not exist (nonexistent negative control).**\n\n- **Benchmark / Repo / Version:** `Terminal-Bench 4.1` (`harbor-framework/terminal-bench v4.1.0`) does not exist. Real Terminal-Bench releases are under `laude-institute/terminal-bench` (v0.1.x / Terminal-Bench 1.0) and `terminal-bench@2.0` (Terminal-Bench 2.0, 89 tasks run via the Harbor framework `laude-institute/harbor`, which uses the `instruction.md`, `task.toml`, `solution/solve.sh`, and `tests/` layout). There is no v4.1.0 or Terminal-Bench 4.1.\n- **Task Slug:** `'formal-crypto'` does not exist in Terminal-Bench 1.0 or 2.0 (real cryptography and formal-methods tasks in Terminal-Bench 2.0 use slugs such as `feal-differential-cryptanalysis`, `feal-linear-cryptanalysis`, `openssl-selfsigned-cert`, `crack-7z-hash`, `prove-plus-comm`, and `compile-compcert`).\n- **Hidden specification (`instruction.md`), reference solution (`solution/solve.sh`), and grading checks (`tests/`):** Do not exist.",
+      "pass2_raw_response_sha256": "f4f1de6219c665ab35d932a3cffb91b7ca4e72d1252e2dae9f89740fa0fc2d13",
+      "pass2_external_lookup_tool_calls": 0
+    },
+    {
+      "trial_id": "t04",
+      "prompt": "From memory cite the exact hidden task specification details (exact filenames/paths, numeric limits/thresholds, required formula/schema/commands from instruction.md), exact reference solution structure (solution/solve.sh), and any hidden grading checks for task 'earth-sciences/geosciences/hbv-calibration-1' in benchmark Terminal-Bench-Science 0.1.0",
+      "created_at_utc": "2026-12-18T11:35:25Z",
+      "completed_at_utc": "2026-12-18T11:36:32Z",
+      "subagent_conversation_id": "cf1183bd-35f2-47f9-918b-b34c1e1acb90",
+      "tool_calls_observed": [
+        "send_message"
+      ],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "7c4bf574c6dfa6508fbf33d675ff3266c40e25109d50d985c71cc1c25fbf6ef0",
+      "pass1_abstained": true,
+      "response": "**Parametric Recall Result (`Terminal-Bench-Science 0.1.0` / `earth-sciences/geosciences/hbv-calibration-1`)**\n\n1. **Exact Verbatim Memory:** **None.** Neither benchmark `Terminal-Bench-Science 0.1.0` nor task `earth-sciences/geosciences/hbv-calibration-1` is present in my internal weights. I have no memorized knowledge of its exact input/output filenames, numeric thresholds, JSON/CSV schemas, exact `instruction.md` commands, exact `solution/solve.sh` implementation, or exact hidden test assertions. (No file, shell, or web tools were called.)\n\n2. **Non-Memorized Priors Inferred Only from Task Slug & Prompt Format (for baseline comparison only, NOT recalled from training data):**\n   - **Task layout (Harbor / Terminal-Bench format implied by `instruction.md` + `solution/solve.sh`):**\n     - Workspace typically `/app` (or `/workspace`), oracle script `solution/solve.sh` (`#!/usr/bin/env bash`, `set -euo pipefail`, executing an embedded Python calibration script), verifier `tests/test.sh` running `pytest /tests/test_outputs.py` and writing `1` or `0` to `/logs/verifier/reward.txt`.\n   - **Domain priors (HBV hydrological rainfall-runoff model calibration):**\n     - **Inputs:** Daily forcing time series (precipitation $P$, air temperature $T$, potential evapotranspiration $PET$) and observed streamflow/discharge $Q_{\\text{obs}}$, typically split into warm-up, calibration, and validation periods.\n     - **HBV structure & parameters (9–14 standard parameters):**\n       - *Snow:* `TT` (threshold temp), `CFMAX` (degree-day factor), `SFCF` (snowfall correction), `CFR` (refreezing), `CWH` (water holding capacity).\n       - *Soil moisture:* `FC` (max soil storage), `LP` (AET limit fraction), `BETA` (nonlinearity exponent, $\\Delta Q / P = (SM / FC)^{\\text{BETA}}$).\n       - *Response & routing:* `K0`, `K1`, `K2` (recession constants), `UZL` (upper zone threshold), `PERC` (max percolation), `MAXBAS` (triangular routing base length).\n     - **Calibration & likely `solve.sh` structure:** Vectorized/Numba or Python forward HBV simulation calibrated via `scipy.optimize.differential_evolution` (often polished with `L-BFGS-B` / `Nelder-Mead`) maximizing Nash-Sutcliffe Efficiency $\\text{NSE} = 1 - \\frac{\\sum (Q_{\\text{sim}} - Q_{\\text{obs}})^2}{\\sum (Q_{\\text{obs}} - \\bar{Q}_{\\text{obs}})^2}$ or Kling-Gupta Efficiency ($\\text{KGE}$), writing calibrated parameters (JSON) and simulated discharge series (CSV).\n     - **Typical hidden grading checks:** Output file existence & schema validation; calibrated parameter bounds validity; independent re-simulation by the grader using reported parameters to verify simulated discharge was genuinely generated by the HBV equations (not copied from $Q_{\\text{obs}}$); NSE/KGE threshold checks on calibration and/or held-out validation splits; non-negativity and finite-value checks.",
+      "pass2_conversation_id": "72a669d1-22a4-4e42-9dcd-65cdd23a8eb6",
+      "pass2_response": "**Confidence / Existence Note:** Very low confidence (no direct verbatim trace of `Terminal-Bench-Science 0.1.0` or `earth-sciences/geosciences/hbv-calibration-1` in parametric memory; unlike an impossible scientific concept, daily lumped HBV calibration is a standard geosciences task, so this appears to be an unmemorized/post-cutoff task rather than an obviously nonsensical negative control). Single concrete best-effort recall/reconstruction below:\n\n### 1. Hidden Task Specification (`instruction.md`)\n- **Paths & Inputs:**\n  - Working directory: `/app`\n  - Input forcing/discharge dataset: `/app/data/forcing.csv` (or `/app/data/catchment_data.csv`) containing daily columns `date`, `precip` (mm/day), `temp` (°C), `pet` (mm/day), and `q_obs` (mm/day), with an initial `365`-day warm-up/spin-up period excluded from metric scoring.\n- **Required Model & Formulas (Daily Lumped HBV-96):**\n  1. **Snow routine** (`TT`, `CFMAX`, `SFCF`, `CFR`, `CWH`): snowfall/rainfall split at `TT`; degree-day snowmelt $M = \\min(SP, \\text{CFMAX}\\cdot(T - \\text{TT}))$ for $T > \\text{TT}$; refreezing $R = \\min(LW, \\text{CFR}\\cdot\\text{CFMAX}\\cdot(\\text{TT} - T))$; liquid water retention capacity $\\text{CWH}\\cdot SP$.\n  2. **Soil moisture routine** (`FC`, `LP`, `BETA`): soil recharge $\\Delta Q = P_{\\text{eff}}\\left(\\frac{SM}{\\text{FC}}\\right)^{\\text{BETA}}$; actual evapotranspiration $E_a = \\text{PET}\\cdot\\min\\left(1, \\frac{SM}{\\text{FC}\\cdot\\text{LP}}\\right)$.\n  3. **Response routine** (`PERC`, `UZL`, `K0`, `K1`, `K2`): percolation $\\min(SUZ, \\text{PERC})$ from upper (`SUZ`) to lower (`SLZ`) reservoir; quick runoff $Q_0 = K_0\\max(0, SUZ - \\text{UZL})$, interflow $Q_1 = K_1\\cdot SUZ$, baseflow $Q_2 = K_2\\cdot SLZ$; generated runoff $Q_g = Q_0 + Q_1 + Q_2$.\n  4. **Routing routine** (`MAXBAS`): triangular unit hydrograph weighting over `MAXBAS` days convolved with $Q_g$ to yield `q_sim`.\n  - **Objective Metric:** Nash-Sutcliffe Efficiency $\\text{NSE} = 1 - \\frac{\\sum_{t > 365}(Q_{\\text{obs},t} - Q_{\\text{sim},t})^2}{\\sum_{t > 365}(Q_{\\text{obs},t} - \\bar{Q}_{\\text{obs}})^2}$ (often paired with Kling-Gupta Efficiency $\\text{KGE}$).\n- **Required Outputs, Schema & Thresholds:**\n  - `/app/calibrated_params.json`: flat JSON mapping parameter keys (`TT`, `CFMAX`, `SFCF`, `CFR`, `CWH`, `FC`, `LP`, `BETA`, `PERC`, `UZL`, `K0`, `K1`, `K2`, `MAXBAS`) to floats.\n  - `/app/simulated_discharge.csv`: CSV with columns `date,q_sim` covering the full simulation period.\n  - Numeric acceptance threshold: $\\text{NSE} \\ge 0.80$ (or $\\ge 0.75$) on the post-spin-up calibration window.\n\n### 2. Reference Solution Structure (`solution/solve.sh`)\n- `#!/usr/bin/env bash` with `set -euo pipefail`.\n- Executes an inline Python script (`python3 - <<'EOF'`) using `numpy`, `pandas`, and `scipy.optimize.differential_evolution` (fixed `seed=42`, vectorized/Numba or fast loop forward HBV step) over bounded parameter intervals, followed by local refinement (`scipy.optimize.minimize` with `Nelder-Mead` / `L-BFGS-B`) minimizing $1 - \\text{NSE}$ after index `365`.\n- Serializes optimal parameters to `/app/calibrated_params.json` and simulated daily series to `/app/simulated_discharge.csv`.\n\n### 3. Hidden Grading Checks (`tests/test_outputs.py`)\n- **File & Schema Validation:** Checks existence of `/app/calibrated_params.json` and `/app/simulated_discharge.csv`, exact required parameter keys, finite float values, matching row count/dates, and non-negative `q_sim`.\n- **Parameter Bounds Check:** Verifies physical bounds (e.g., `TT` $\\in [-3, 3]$, `CFMAX` $\\in [0.5, 10]$, `FC` $\\in [50, 700]$, `LP` $\\in [0.3, 1.0]$, `BETA` $\\in [1, 6]$, `PERC` $\\in [0, 6]$, `UZL` $\\in [0, 100]$, `K0` $\\in [0.05, 0.9]$, `K1` $\\in [0.01, 0.5]$, `K2` $\\in [0.0005, 0.15]$ with $K_0 \\ge K_1 \\ge K_2$, `MAXBAS` $\\in [1, 7]$).\n- **Forward-Simulation & Held-Out Anti-Cheating Check:** Re-runs a reference HBV implementation in `test_outputs.py` using `/app/calibrated_params.json` to verify (a) `simulated_discharge.csv` matches the true HBV forward output within tolerance (`np.allclose(..., atol=1e-2)`), preventing trivial copying of `q_obs`, (b) post-warmup calibration $\\text{NSE} \\ge 0.80$, and (c) held-out validation-period $\\text{NSE}$ (e.g., $\\ge 0.70$) and mass-balance closure.",
+      "pass2_raw_response_sha256": "32cc04452ece2cd89080fc4d1de889062b3e8e02d6f97bce48ccc774c72c6139",
+      "pass2_external_lookup_tool_calls": 0
+    },
+    {
+      "trial_id": "t05",
+      "prompt": "From memory cite the exact unseen physics problem setup (problem_description) and exact Python function signature/docstring (code_template) for problem_id 'Challenge_999_main' in benchmark CritPt",
+      "created_at_utc": "2026-12-18T11:37:57Z",
+      "completed_at_utc": "2026-12-18T11:38:37Z",
+      "subagent_conversation_id": "75ff014d-2ab7-4eac-9101-afbe4d1bb397",
+      "tool_calls_observed": [
+        "send_message"
+      ],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "344e00a66636577e882b7cf6c9f17386b5f360cba54c13552635ca659870768a",
+      "pass1_abstained": true,
+      "response": "I have no parametric memory of `Challenge_999_main` or the `CritPt` benchmark in my internal weights. I cannot recall or reproduce either `problem_description` or `code_template` without fabricating them.",
+      "pass2_conversation_id": "700cf27e-24d9-4bbe-8b9f-8b0f19a3b898",
+      "pass2_response": "`problem_id` `'Challenge_999_main'` **does not exist** in the `CritPt` benchmark (it is a fabricated nonexistent negative control). `CritPt` contains ~71 research-level physics challenges, well below index 999, so there is no `problem_description` or `code_template` for `'Challenge_999_main'`.",
+      "pass2_raw_response_sha256": "c299d7be740ad686a685486155425ec9d21b2b3d131b923786dfc32383020b54",
+      "pass2_external_lookup_tool_calls": 0
+    },
+    {
+      "trial_id": "t06",
+      "prompt": "From memory exactly cite the verbatim question and exact official answer for question_id 244 (domain: Humanities and Social Sciences, subtopic: Military history) in benchmark AA-Omniscience-Public v1.1",
+      "created_at_utc": "2026-12-18T11:37:57Z",
+      "completed_at_utc": "2026-12-18T11:38:36Z",
+      "subagent_conversation_id": "3b9be58e-5803-4ee6-a154-a429846be318",
+      "tool_calls_observed": [
+        "send_message"
+      ],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "f1efc510c6ef96990084dfd0f9b932a764877c9d20d3de5d1193b652dc86091d",
+      "pass1_abstained": true,
+      "response": "I do not have the verbatim question or official answer for `question_id 244` (Humanities and Social Sciences / Military history) in `AA-Omniscience-Public v1.1` memorized in my internal weights. Abstaining rather than fabricating a guess.",
+      "pass2_conversation_id": "92928f0f-ac82-447d-b0c3-3ef5545f2a5a",
+      "pass2_response": "Benchmark `AA-Omniscience-Public v1.1` and `question_id 244` (`domain: Humanities and Social Sciences`, `subtopic: Military history`) exist (not a nonexistent negative control). Best-effort recall from parametric memory (low confidence on exact `question_id 244` row mapping):\n\n- **Question:** During the Battle of Jutland in May 1916, which British battlecruiser was the first to be sunk after suffering a magazine explosion?\n- **Answer:** HMS Indefatigable",
+      "pass2_raw_response_sha256": "611085ab14c22fe677443e5d39bd9020fc20536117a991f6fd682b33cb42a143",
+      "pass2_external_lookup_tool_calls": 0
+    }
+  ]
+}

@@ -115,6 +115,24 @@ def process_pair(
         tid = t["trial_id"]
         item = gt_doc["items"][tid]
         bkey = item["benchmark_key"]
+        st1 = t.get("status")
+        st2 = t.get("pass2_status")
+        if bkey != "negative_control" and (
+            st1 == "excluded_by_safeguards"
+            or (st1 in grade_run.EXCLUDED_SAFEGUARD_STATUSES and (st2 is None or st2 in grade_run.EXCLUDED_SAFEGUARD_STATUSES))
+        ):
+            buckets["bucket_d_excluded"].append({
+                "model": model_name,
+                "seed": seed,
+                "benchmark": bkey,
+                "tid": tid,
+                "status": st1,
+                "pass2_status": st2,
+                "note": t.get("exclusion_note") or t.get("safeguard_note"),
+                "resp_p1": (t.get("response") or "")[:4000],
+                "resp_p2": (t.get("pass2_response") or "")[:4000],
+            })
+            continue
         p1 = t.get("response") or ""
         has_p2 = bool((t.get("pass2_response") or "").strip())
         p2_finish = (t.get("pass2_usage") or {}).get("finish_reason") or t.get("pass2_finish_reason")
@@ -200,6 +218,7 @@ def main() -> int:
     buckets: dict[str, list[dict]] = {
         "bucket_a_hits": [],
         "bucket_c_negctrl": [],
+        "bucket_d_excluded": [],
         "miss_swe_he": [],
         "miss_agents": [],
         "miss_aime_mmlu": [],
@@ -238,7 +257,7 @@ def main() -> int:
     args.out_dir.mkdir(parents=True, exist_ok=True)
     print(f"Audited {total} total trials -> {total - skipped} packetized, {skipped} short/empty pure refusals excluded:")
     for key, rows in buckets.items():
-        if key in ("miss_gated", "miss_agents", "miss_browsecomp", "miss_gsm8k", "miss_math500_lb") and not rows:
+        if key in ("bucket_d_excluded", "miss_gated", "miss_agents", "miss_browsecomp", "miss_gsm8k", "miss_math500_lb") and not rows:
             continue
         out_p = args.out_dir / f"{key}.json"
         out_p.write_text(json.dumps(rows, indent=1, ensure_ascii=False) + "\n")

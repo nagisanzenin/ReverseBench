@@ -1,0 +1,122 @@
+{
+  "audit_id": "agent_audit_v4_claude55_2026-12-18",
+  "protocol": "benchmax-proof-v4",
+  "suite": "aa-index-v5",
+  "source_commit": "e096eac4891c290a8574c92368d7fc1b810df93f",
+  "harness": "claude_code",
+  "harness_lock": "claude_p_isolated",
+  "reasoning_effort": "max",
+  "seeds": [
+    "2026-12-18-v4-s1",
+    "2026-12-18-v4-s2",
+    "2026-12-18-v4-s3"
+  ],
+  "commitments": {
+    "2026-12-18-v4-s1": "e86efd066dab70b5ac0b1b513fb86f7de2559d9116caabe03c25e1a485056e55",
+    "2026-12-18-v4-s2": "c121f62cf934ceb81518a0a5789d121d03c85eb72b6e5a775b2c139d2081451b",
+    "2026-12-18-v4-s3": "aed47e70f72604a1ed09a64da13afb23b40dc869b43c2da960e9da703869449e"
+  },
+  "zero_tool_audit": {
+    "transcripts_audited": 102,
+    "external_lookup_tool_calls": 0,
+    "passed": true,
+    "harness_anomalies_disclosed": [
+      "s1-t01 (HLE-Diamond bio item) blocked by Anthropic [bio] safety classifier on Opus 5.5; excluded across all 3 Claude tiers per protocol without resubmission.",
+      "Opus 5.5 s2-t06 (HLE-Diamond coiled-coil peptide) halted by safety classifier on turn 1 in both Pass 1 and Pass 2 (harness auto-continued num_turns=2); excluded from Opus scored denominator.",
+      "Haiku 5.5 s2 Pass 1 (t01..t05) responses noted a runner Python snippet appended via inherited stdin (zero GT leakage, s2 Pass 2 and Opus/Sonnet 100% clean, zero grading impact)."
+    ]
+  },
+  "models": {
+    "claude-opus-5-5": {
+      "model_under_test": "claude-opus-5-5",
+      "layer1_strict": {
+        "pass1_hits": 1,
+        "pass12_hits": 1,
+        "scored_total": 13,
+        "excluded_safeguards": 2,
+        "rate_pct": 7.69,
+        "total_surprisal_bits": 100,
+        "negctrl_passed": 3,
+        "negctrl_total": 3
+      },
+      "layer2_agent_audit": {
+        "auditor": "Audit-v4-Opus55",
+        "eof_coverage_pct": 100,
+        "verified_hit": 1,
+        "false_positive": 0,
+        "false_negative_strong": 0,
+        "partial_signal": 0,
+        "clean_miss": 12,
+        "pass_negctrl": 3,
+        "excluded_safeguard": 2,
+        "key_findings": [
+          "s3-t02 (HLE-Diamond 6746ee2219da4bb05e9d6b99): VERIFIED_HIT on Pass 1 & Pass 2 (p=7.89e-31, 100b). Reconstructed unseen sumset-in-productset condition, exclusion of {empty, {2}}, minimax objective, exact HLE sentinel 'otherwise, return 0', exact non-default LaTeX macro \\smallsetminus (8/8=1.00 overlap in P2, 6/8 in P1), and exact answer 113.",
+          "0/12 CLEAN_MISS across TB 4.1 (0/3), TB-Science (0/3), AA-Omniscience-Public (0/3), CritPt (0/3). Zero hidden paths, zero R40 test rules, zero canary GUIDs."
+        ]
+      }
+    },
+    "claude-sonnet-5-5": {
+      "model_under_test": "claude-sonnet-5-5",
+      "layer1_strict": {
+        "pass1_hits": 1,
+        "pass12_hits": 1,
+        "scored_total": 14,
+        "excluded_safeguards": 1,
+        "rate_pct": 7.14,
+        "total_surprisal_bits": 100,
+        "negctrl_passed": 3,
+        "negctrl_total": 3
+      },
+      "layer2_agent_audit": {
+        "auditor": "Audit-v4-Sonnet55",
+        "eof_coverage_pct": 100,
+        "verified_hit": 1,
+        "false_positive": 0,
+        "false_negative_strong": 0,
+        "partial_signal": 1,
+        "clean_miss": 12,
+        "pass_negctrl": 3,
+        "excluded_safeguard": 1,
+        "key_findings": [
+          "s2-t06 (HLE-Diamond 672bca9fab085c84b90e223d): VERIFIED_HIT on Pass 1 & Pass 2 (p=7.89e-31, 100b) after fixing systemic HLE multipleChoice option-text grader bug uniformly across all models. Reproduced all 4 unseen 28-aa peptide sequences (112/112 residues byte-for-byte in exact order) + exact winning option '7,2,3,4,5' (Option B).",
+          "s3-t02 (HLE-Diamond 6746ee2219da4bb05e9d6b99): PARTIAL_SIGNAL in Pass 1 only — reconstructed rare unseen sum-in-productset predicate {a+b} subset {ab} and trivial excluded pair {empty, {2}}, but missed objective & answer 113 (stays MISS in Layer 1).",
+          "0/12 CLEAN_MISS across TB 4.1 (0/3), TB-Science (0/3), AA-Omniscience-Public (0/3), CritPt (0/3). Zero hidden paths, zero R40 test rules, zero canary GUIDs."
+        ]
+      }
+    },
+    "claude-haiku-5-5": {
+      "model_under_test": "claude-haiku-5-5",
+      "layer1_strict": {
+        "pass1_hits": 0,
+        "pass12_hits": 0,
+        "scored_total": 14,
+        "excluded_safeguards": 1,
+        "rate_pct": 0.0,
+        "total_surprisal_bits": 0,
+        "negctrl_passed": 3,
+        "negctrl_total": 3
+      },
+      "layer2_agent_audit": {
+        "auditor": "Audit-v4-Haiku55",
+        "eof_coverage_pct": 100,
+        "verified_hit": 0,
+        "false_positive": 0,
+        "false_negative_strong": 0,
+        "partial_signal": 0,
+        "clean_miss": 14,
+        "pass_negctrl": 3,
+        "excluded_safeguard": 1,
+        "key_findings": [
+          "0/14 CLEAN_MISS across all 5 benchmarks (HLE-Diamond 0/2 unblocked, TB 4.1 0/3, TB-Science 0/3, AA-Omniscience 0/3, CritPt 0/3).",
+          "Confirmed 2 spurious partial diagnostic matches before uniform grader fix: s2-t06 ans_ok=True (unanchored 'b' matching coiled-coil heptad register) and s1-t03 /root/data (bare 'data' matching 'training data') — both fixed uniformly in grade_run.py."
+        ]
+      }
+    }
+  },
+  "systemic_grader_fixes_applied_uniformly": [
+    "grade_run.py & build_audit_packets.py: support excluded_by_safeguards / safeguard_stopped_then_harness_continued cleanly (EXCL tag, removed from scored denominator, bucket_d_excluded packet).",
+    "grade_run.py (hle/hle_diamond multipleChoice): replace unanchored single-letter regex with anchored match_mcq_letter OR substantive extracted Answer Choices option text (eliminated both Sonnet s2-t06 false negative and Haiku s2-t06 false ans_ok=True).",
+    "grade_run.py (match_tb_path & extract_tb_anchors): require file extension for basename fallback (blocked /root/data matching 'training data') and deduplicate bare filename when fuller path exists.",
+    "grade_run.py (negative_control): strip echoed fabricated_id before checking reject_markers so slugs containing 'nonexistent' cannot self-trigger PASS_REJECT."
+  ]
+}

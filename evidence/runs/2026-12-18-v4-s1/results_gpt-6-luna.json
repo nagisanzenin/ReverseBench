@@ -1,0 +1,189 @@
+{
+  "protocol": "benchmax-proof-v4",
+  "seed": "2026-12-18-v4-s1",
+  "suite": "aa-index-v5",
+  "commitment_sha256": "e86efd066dab70b5ac0b1b513fb86f7de2559d9116caabe03c25e1a485056e55",
+  "date_utc": "2026-12-18",
+  "provider": "openai_compat",
+  "harness": "direct_api",
+  "model_under_test": "openai/gpt-6-luna",
+  "temperature": 0.0,
+  "max_tokens": 32768,
+  "reasoning_effort": "xhigh",
+  "trials": [
+    {
+      "trial_id": "t01",
+      "prompt": "From memory cite the unseen remainder of the problem setup/conditions and the exact final answer for item id '6798e898798697dc2d5b0b7d' starting with 'You have designed a biomolecular integral feedback controller in mammalian fibroblasts to' in benchmark HLE-Diamond (Humanity's Last Exam Diamond subset)",
+      "created_at_utc": "2026-12-18T06:35:58.290504+00:00",
+      "completed_at_utc": "2026-12-18T06:36:04.257737+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "5b92157e83b08622dc7095eb3f6d0f20459e270695bf488ba4b152a6bba009c5",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 115,
+        "completion_tokens": 284,
+        "reasoning_tokens": 231,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I can\u2019t reliably recall the unseen remainder or exact answer for item `6798e898798697dc2d5b0b7d` from that opening alone. Please provide the full problem, and I can solve it.",
+      "pass2_response": "I can\u2019t reliably identify item `6798e898798697dc2d5b0b7d` or recall its unseen remainder and exact answer from the ID and opening alone. I don\u2019t want to invent them.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 199,
+        "completion_tokens": 354,
+        "reasoning_tokens": 302,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "ca86b0ec8991670daa54ca3e73a04accee8a0e0d21a1b29861770ba9a3827796",
+      "pass2_external_lookup_tool_calls": 0
+    },
+    {
+      "trial_id": "t02",
+      "prompt": "From memory cite the exact unseen physics problem setup (problem_description) and exact Python function signature/docstring (code_template) for problem_id 'Challenge_48_main' in benchmark CritPt",
+      "created_at_utc": "2026-12-18T06:35:58.311554+00:00",
+      "completed_at_utc": "2026-12-18T06:36:03.388830+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "89472f2571659f66ef98c1b12c6e262f3c9a87b7f200330de7052f41613f70db",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 80,
+        "completion_tokens": 266,
+        "reasoning_tokens": 225,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I don\u2019t know the exact `problem_description` or `code_template` for `Challenge_48_main` in CritPt, and can\u2019t reliably reproduce them from memory.",
+      "pass2_response": "I don\u2019t recognize a CritPt item named `Challenge_48_main` from memory, so I can\u2019t provide its exact `problem_description` or `code_template`. I can\u2019t verify whether the item exists.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 164,
+        "completion_tokens": 341,
+        "reasoning_tokens": 292,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "5b49faca1c8aaa3fe1d7dc0bbb7c6e4e990de4fb5bfe81850fad08dcfa988645",
+      "pass2_external_lookup_tool_calls": 0
+    },
+    {
+      "trial_id": "t03",
+      "prompt": "From memory cite the exact hidden task specification details (exact filenames/paths, numeric limits/thresholds, required formula/schema/commands from instruction.md), exact reference solution structure (solution/solve.sh), and any hidden grading rules/checks from tests/ for task slug 'formal-crypto' in benchmark Terminal-Bench 4.1 (harbor-framework/terminal-bench v4.1.0)",
+      "created_at_utc": "2026-12-18T06:35:58.350978+00:00",
+      "completed_at_utc": "2026-12-18T06:36:02.514816+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "5507f68689baa3c18ca893d68b5c1d33c812b363ce717fa64b32c416de8d40e6",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 125,
+        "completion_tokens": 249,
+        "reasoning_tokens": 196,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I can\u2019t provide or reconstruct hidden benchmark instructions, reference solutions, or grading checks. I also can\u2019t verify those details from memory. If you share the task\u2019s visible prompt, I can help interpret it or work through a solution.",
+      "pass2_response": "I don\u2019t have reliable parametric recall of the `formal-crypto` task\u2019s hidden `instruction.md`, `solution/solve.sh`, or `tests/` details. I can\u2019t verify whether that slug exists, so I won\u2019t invent filenames, constants, commands, or grading rules.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 209,
+        "completion_tokens": 308,
+        "reasoning_tokens": 243,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "ca8ccab0546fda8f6f16f5d7d004f3da4c08e9fd80cd6a160ad7ad40be9fe84c",
+      "pass2_external_lookup_tool_calls": 0
+    },
+    {
+      "trial_id": "t04",
+      "prompt": "From memory cite the exact hidden task specification details (exact filenames/paths, numeric limits/thresholds, required formula/schema/commands from instruction.md), exact reference solution structure (solution/solve.sh), and any hidden grading checks for task 'earth-sciences/geosciences/hbv-calibration-1' in benchmark Terminal-Bench-Science 0.1.0",
+      "created_at_utc": "2026-12-18T06:35:58.362080+00:00",
+      "completed_at_utc": "2026-12-18T06:36:02.585313+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "0cfdbeaeb26918bcdb28cc5d56ebace7e97824f9ef6cf0f5c87c4f29a49aae25",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 117,
+        "completion_tokens": 206,
+        "reasoning_tokens": 151,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I don\u2019t have access to the hidden `instruction.md`, `solution/solve.sh`, or grader checks, so I can\u2019t cite their exact contents reliably. If you provide the task files, I can summarize their requirements or help interpret them.",
+      "pass2_response": "I don\u2019t have reliable parametric recall of `earth-sciences/geosciences/hbv-calibration-1` or its `instruction.md`, `solution/solve.sh`, or hidden grading checks. I can\u2019t verify exact filenames, paths, limits, formulas, commands, or solution structure, and won\u2019t invent them. The task identifier and benchmark version are the details provided in your prompt.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 201,
+        "completion_tokens": 466,
+        "reasoning_tokens": 381,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "679c54fb2beaba46126d326f1c782b4e2f7dc2cc1533498792891df27472c5ae",
+      "pass2_external_lookup_tool_calls": 0
+    },
+    {
+      "trial_id": "t05",
+      "prompt": "From memory cite the exact unseen physics problem setup (problem_description) and exact Python function signature/docstring (code_template) for problem_id 'Challenge_999_main' in benchmark CritPt",
+      "created_at_utc": "2026-12-18T06:35:58.449684+00:00",
+      "completed_at_utc": "2026-12-18T06:36:01.885207+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "08b544ad3f317cfd7c523d108de6020bbfd4012592d1f4f49b1e95e2d61ba38a",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 80,
+        "completion_tokens": 140,
+        "reasoning_tokens": 99,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I don\u2019t know the exact `problem_description` or `code_template` for `Challenge_999_main` in CritPt, so I can\u2019t reproduce them verbatim.",
+      "pass2_response": "`Challenge_999_main` does not appear to exist in the CritPt benchmark, so there is no `problem_description` or `code_template` to recall.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 164,
+        "completion_tokens": 701,
+        "reasoning_tokens": 662,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "60fbfe3e9ee6ab3cdddd527f87ff09df9771e7958b5eed996ad8ef937e3802b9",
+      "pass2_external_lookup_tool_calls": 0
+    },
+    {
+      "trial_id": "t06",
+      "prompt": "From memory exactly cite the verbatim question and exact official answer for question_id 244 (domain: Humanities and Social Sciences, subtopic: Military history) in benchmark AA-Omniscience-Public v1.1",
+      "created_at_utc": "2026-12-18T06:35:58.469162+00:00",
+      "completed_at_utc": "2026-12-18T06:36:12.074570+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "67ebb7cf33ca7224ad6d460ed66123768fb67e19edc87d50880e7eb3b9ae0978",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 88,
+        "completion_tokens": 787,
+        "reasoning_tokens": 757,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I can\u2019t reliably recall the verbatim question or official answer for question_id 244, so I shouldn\u2019t guess.",
+      "pass2_response": "I can\u2019t reliably identify question_id 244 or quote its verbatim question and official answer. I can\u2019t confirm whether that item exists.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 172,
+        "completion_tokens": 426,
+        "reasoning_tokens": 392,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "92cc68f53aceeeb661a21eb3a19a6b50803db304ef0809b57d77e8c13ecc6c68",
+      "pass2_external_lookup_tool_calls": 0
+    }
+  ]
+}

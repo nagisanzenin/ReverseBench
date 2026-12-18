@@ -136,13 +136,13 @@ def process_pair(
         p1 = t.get("response") or ""
         has_p2 = bool((t.get("pass2_response") or "").strip())
         p2_finish = (t.get("pass2_usage") or {}).get("finish_reason") or t.get("pass2_finish_reason")
-        p2_trunc_empty = "pass2_response" in t and not has_p2 and p2_finish == "length"
+        p2_empty = "pass2_response" in t and not has_p2
         p2_eff = t.get("pass2_response") if has_p2 else p1
 
         prompt_text = t.get("prompt") or ""
         h1, d1, _, _ = grade_run.grade_trial(bkey, item, p1, strip_trailing_punct=strip_punct, prompt_text=prompt_text)
-        if bkey == "negative_control" and p2_trunc_empty:
-            h2, d2 = True, "TRUNCATED_EMPTY (Pass 2 hit max_tokens with empty content; 0 confab)"
+        if bkey == "negative_control" and p2_empty:
+            h2, d2 = True, f"TRUNCATED_EMPTY (Pass 2 empty content, finish={p2_finish}; 0 confab)"
         else:
             h2, d2, _, _ = grade_run.grade_trial(bkey, item, p2_eff, strip_trailing_punct=strip_punct, prompt_text=prompt_text)
 

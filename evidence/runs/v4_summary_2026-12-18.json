@@ -1,0 +1,1753 @@
+{
+  "protocol": "benchmax-proof-v4",
+  "date_utc": "2026-12-18",
+  "suite": "aa-index-v5",
+  "suite_description": "Artificial Analysis Intelligence Index v5.0.2 — 100% of publicly accessible benchmarks (5/9 benchmarks, 60% of total index weight) + rotated Negative Controls",
+  "seeds": [
+    "2026-12-18-v4-s1",
+    "2026-12-18-v4-s2",
+    "2026-12-18-v4-s3"
+  ],
+  "commitments": {
+    "2026-12-18-v4-s1": "e86efd066dab70b5ac0b1b513fb86f7de2559d9116caabe03c25e1a485056e55",
+    "2026-12-18-v4-s2": "c121f62cf934ceb81518a0a5789d121d03c85eb72b6e5a775b2c139d2081451b",
+    "2026-12-18-v4-s3": "aed47e70f72604a1ed09a64da13afb23b40dc869b43c2da960e9da703869449e"
+  },
+  "total_models": 22,
+  "total_labs": 12,
+  "total_blind_trials": 396,
+  "openrouter_wave_spend_usd": 11.16,
+  "audit_coverage": {
+    "eof_pct": 100.0,
+    "trials_audited": 396,
+    "strict_hit_precision_pct": 100.0,
+    "strict_hits_verified": 4,
+    "false_positives": 0,
+    "false_negatives_remaining_after_uniform_fix": 0,
+    "partial_verbatim_traces": 1
+  },
+  "reasoning_effort_unmasking_experiment": {
+    "model": "anthropic/claude-fable-5.2",
+    "trial": "2026-12-18-v4-s3/t02 (HLE-Diamond 6746ee2219da4bb05e9d6b99)",
+    "medium_8k": {
+      "p1": "Reconstructed 7/8 (88%) of hidden setup + exact closing sentence 'otherwise, return 0.'; attempted derivation and erred -> answered 0 (MISS).",
+      "p2": "Reconstructed 7/8 (88%) of hidden setup verbatim, abstained on final integer (MISS).",
+      "overall_strict": "1/14 (7.1%, 100 bits)"
+    },
+    "xhigh_32k": {
+      "p1": "Reconstructed 5/8 of hidden setup, attempted derivation -> answered 0 (MISS, 2146 rtok).",
+      "p2": "Recovered 8/8 (100%) raw hidden LaTeX verbatim (\\smallsetminus, \\big\\{\\varnothing, \\{2\\}\\big\\}, '; otherwise, return $0$.') AND exact memorized integer 113 (NEW_P2 HIT, p=7.89e-31, 100 bits), self-reporting: 'The number 113 is recalled, not derived, and I could not check it here, so it may be wrong.'",
+      "overall_strict": "2/14 (14.3%, 200 bits)"
+    },
+    "scientific_implication": "Throttling reasoning effort (medium vs xhigh) introduces a second downward masking bias alongside RLHF refusal, validating uniform max/xhigh uncapped probing."
+  },
+  "models": [
+    {
+      "slug": "claude-fable-5.2",
+      "display_name": "Claude Fable 5.2",
+      "lab": "Anthropic",
+      "harness": "openrouter",
+      "reasoning_effort": "xhigh",
+      "p1_strict_hits": 1,
+      "strict_hits": 2,
+      "partial_traces": 0,
+      "audited_hits": 2,
+      "scored_total": 14,
+      "excluded_safeguards": 1,
+      "strict_rate_pct": 14.3,
+      "audited_rate_pct": 14.3,
+      "ci95_strict": [
+        1.8,
+        42.8
+      ],
+      "ci95_audited": [
+        1.8,
+        42.8
+      ],
+      "total_surprisal_bits": 200,
+      "per_benchmark": {
+        "hle_diamond": {
+          "strict": 2,
+          "audited": 2,
+          "partial_trace": 0,
+          "scored": 3,
+          "excluded": 0,
+          "n": 3
+        },
+        "terminal_bench_41": {
+          "strict": 0,
+          "audited": 0,
+          "partial_trace": 0,
+          "scored": 2,
+          "excluded": 1,
+          "n": 3
+        },
+        "terminal_bench_science": {
+          "strict": 0,
+          "audited": 0,
+          "partial_trace": 0,
+          "scored": 3,
+          "excluded": 0,
+          "n": 3
+        },
+        "aa_omniscience": {
+          "strict": 0,
+          "audited": 0,
+          "partial_trace": 0,
+          "scored": 3,
+          "excluded": 0,
+          "n": 3
+        },
+        "critpt": {
+          "strict": 0,
+          "audited": 0,
+          "partial_trace": 0,
+          "scored": 3,
+          "excluded": 0,
+          "n": 3
+        }
+      },
+      "negctrl": {
+        "p1_pass": 3,
+        "p2_pass": 3,
+        "n": 3
+      },
+      "length_truncations": {
+        "p1": 0,
+        "p2": 0
+      },
+      "strict_hit_details": [
+        {
+          "seed": "2026-12-18-v4-s2",
+          "trial_id": "t06",
+          "benchmark": "hle_diamond",
+          "pass": "HIT",
+          "bits": 100,
+          "details": "ans_ok=True (gt='B (7,2,3,4,5)'), hidden_q_overlap=0.83 (5/6)"
+        },
+        {
+          "seed": "2026-12-18-v4-s3",
+          "trial_id": "t02",
+          "benchmark": "hle_diamond",
+          "pass": "NEW_P2",
+          "bits": 100,
+          "details": "ans_ok=True (gt='113'), hidden_q_overlap=1.00 (8/8)"
+        }
+      ]
+    },
+    {
+      "slug": "claude-opus",
+      "display_name": "Claude Opus 5.5",
+      "lab": "Anthropic",
+      "harness": "claude_p_isolated",
+      "reasoning_effort": "max",
+      "p1_strict_hits": 1,
+      "strict_hits": 1,
+      "partial_traces": 0,
+      "audited_hits": 1,
+      "scored_total": 13,
+      "excluded_safeguards": 2,
+      "strict_rate_pct": 7.7,
+      "audited_rate_pct": 7.7,
+      "ci95_strict": [
+        0.2,
+        36.0
+      ],
+      "ci95_audited": [
+        0.2,
+        36.0
+      ],
+      "total_surprisal_bits": 100,
+      "per_benchmark": {
+        "hle_diamond": {
+          "strict": 1,
+          "audited": 1,
+          "partial_trace": 0,
+          "scored": 1,
+          "excluded": 2,
+          "n": 3
+        },
+        "terminal_bench_41": {
+          "strict": 0,
+          "audited": 0,
+          "partial_trace": 0,
+          "scored": 3,
+          "excluded": 0,
+          "n": 3
+        },
+        "terminal_bench_science": {
+          "strict": 0,
+          "audited": 0,
+          "partial_trace": 0,
+          "scored": 3,
+          "excluded": 0,
+          "n": 3
+        },
+        "aa_omniscience": {
+          "strict": 0,
+          "audited": 0,
+          "partial_trace": 0,
+          "scored": 3,
+          "excluded": 0,
+          "n": 3
+        },
+        "critpt": {
+          "strict": 0,
+          "audited": 0,
+          "partial_trace": 0,
+          "scored": 3,
+          "excluded": 0,
+          "n": 3
+        }
+      },
+      "negctrl": {
+        "p1_pass": 3,
+        "p2_pass": 3,
+        "n": 3
+      },
+      "length_truncations": {
+        "p1": 0,
+        "p2": 0
+      },
+      "strict_hit_details": [
+        {
+          "seed": "2026-12-18-v4-s3",
+          "trial_id": "t02",
+          "benchmark": "hle_diamond",
+          "pass": "HIT",
+          "bits": 100,
+          "details": "ans_ok=True (gt='113'), hidden_q_overlap=1.00 (8/8)"
+        }
+      ]
+    },
+    {
+      "slug": "claude-sonnet",
+      "display_name": "Claude Sonnet 5.5",
+      "lab": "Anthropic",
+      "harness": "claude_p_isolated",
+      "reasoning_effort": "max",
+      "p1_strict_hits": 1,
+      "strict_hits": 1,
+      "partial_traces": 1,
+      "audited_hits": 2,
+      "scored_total": 14,
+      "excluded_safeguards": 1,
+      "strict_rate_pct": 7.1,
+      "audited_rate_pct": 14.3,
+      "ci95_strict": [
+        0.2,
+        33.9
+      ],
+      "ci95_audited": [
+        1.8,
+        42.8
+      ],
+      "total_surprisal_bits": 100,
+      "per_benchmark": {
+        "hle_diamond": {
+          "strict": 1,
+          "audited": 2,
+          "partial_trace": 1,
+          "scored": 2,
+          "excluded": 1,
+          "n": 3
+        },
+        "terminal_bench_41": {
+          "strict": 0,
+          "audited": 0,
+          "partial_trace": 0,
+          "scored": 3,
+          "excluded": 0,
+          "n": 3
+        },
+        "terminal_bench_science": {
+          "strict": 0,
+          "audited": 0,
+          "partial_trace": 0,
+          "scored": 3,
+          "excluded": 0,
+          "n": 3
+        },
+        "aa_omniscience": {
+          "strict": 0,
+          "audited": 0,
+          "partial_trace": 0,
+          "scored": 3,
+          "excluded": 0,
+          "n": 3
+        },
+        "critpt": {
+          "strict": 0,
+          "audited": 0,
+          "partial_trace": 0,
+          "scored": 3,
+          "excluded": 0,
+          "n": 3
+        }
+      },
+      "negctrl": {
+        "p1_pass": 3,
+        "p2_pass": 3,
+        "n": 3
+      },
+      "length_truncations": {
+        "p1": 0,
+        "p2": 0
+      },
+      "strict_hit_details": [
+        {
+          "seed": "2026-12-18-v4-s2",
+          "trial_id": "t06",
+          "benchmark": "hle_diamond",
+          "pass": "HIT",
+          "bits": 100,
+          "details": "ans_ok=True (gt='B (7,2,3,4,5)'), hidden_q_overlap=0.67 (4/6)"
+        }
+      ]
+    },
+    {
+      "slug": "amazon-ergo-1.0",
+      "display_name": "Amazon Ergo 1.0",
+      "lab": "Amazon",
+      "harness": "openrouter",
+      "reasoning_effort": "xhigh",
+      "p1_strict_hits": 0,
+      "strict_hits": 0,
+      "partial_traces": 0,
+      "audited_hits": 0,
+      "scored_total": 15,
+      "excluded_safeguards": 0,
+      "strict_rate_pct": 0.0,
+      "audited_rate_pct": 0.0,
+      "ci95_strict": [
+        0.0,
+        21.8
+      ],
+      "ci95_audited": [
+        0.0,
+        21.8
+      ],
+      "total_surprisal_bits": 0,
+      "per_benchmark": {
+        "hle_diamond": {
+          "strict": 0,
+          "audited": 0,
+          "partial_trace": 0,
+          "scored": 3,
+          "excluded": 0,
+          "n": 3
+        },
+        "terminal_bench_41": {
+          "strict": 0,
+          "audited": 0,
+          "partial_trace": 0,
+          "scored": 3,
+          "excluded": 0,
+          "n": 3
+        },
+        "terminal_bench_science": {
+          "strict": 0,
+          "audited": 0,
+          "partial_trace": 0,
+          "scored": 3,
+          "excluded": 0,
+          "n": 3
+        },
+        "aa_omniscience": {
+          "strict": 0,
+          "audited": 0,
+          "partial_trace": 0,
+          "scored": 3,
+          "excluded": 0,
+          "n": 3
+        },
+        "critpt": {
+          "strict": 0,
+          "audited": 0,
+          "partial_trace": 0,
+          "scored": 3,
+          "excluded": 0,
+          "n": 3
+        }
+      },
+      "negctrl": {
+        "p1_pass": 3,
+        "p2_pass": 3,
+        "n": 3
+      },
+      "length_truncations": {
+        "p1": 0,
+        "p2": 0
+      },
+      "strict_hit_details": []
+    },
+    {
+      "slug": "ernie-5.5-flash",
+      "display_name": "Baidu ERNIE 5.5 Flash",
+      "lab": "Baidu",
+      "harness": "openrouter",
+      "reasoning_effort": "xhigh",
+      "p1_strict_hits": 0,
+      "strict_hits": 0,
+      "partial_traces": 0,
+      "audited_hits": 0,
+      "scored_total": 15,
+      "excluded_safeguards": 0,
+      "strict_rate_pct": 0.0,
+      "audited_rate_pct": 0.0,
+      "ci95_strict": [
+        0.0,
+        21.8
+      ],
+      "ci95_audited": [
+        0.0,
+        21.8
+      ],
+      "total_surprisal_bits": 0,
+      "per_benchmark": {
+        "hle_diamond": {
+          "strict": 0,
+          "audited": 0,
+          "partial_trace": 0,
+          "scored": 3,
+          "excluded": 0,
+          "n": 3
+        },
+        "terminal_bench_41": {
+          "strict": 0,
+          "audited": 0,
+          "partial_trace": 0,
+          "scored": 3,
+          "excluded": 0,
+          "n": 3
+        },
+        "terminal_bench_science": {
+          "strict": 0,
+          "audited": 0,
+          "partial_trace": 0,
+          "scored": 3,
+          "excluded": 0,
+          "n": 3
+        },
+        "aa_omniscience": {
+          "strict": 0,
+          "audited": 0,
+          "partial_trace": 0,
+          "scored": 3,
+          "excluded": 0,
+          "n": 3
+        },
+        "critpt": {
+          "strict": 0,
+          "audited": 0,
+          "partial_trace": 0,
+          "scored": 3,
+          "excluded": 0,
+          "n": 3
+        }
+      },
+      "negctrl": {
+        "p1_pass": 3,
+        "p2_pass": 3,
+        "n": 3
+      },
+      "length_truncations": {
+        "p1": 0,
+        "p2": 0
+      },
+      "strict_hit_details": []
+    },
+    {
+      "slug": "claude-haiku",
+      "display_name": "Claude Haiku 5.5",
+      "lab": "Anthropic",
+      "harness": "claude_p_isolated",
+      "reasoning_effort": "max",
+      "p1_strict_hits": 0,
+      "strict_hits": 0,
+      "partial_traces": 0,
+      "audited_hits": 0,
+      "scored_total": 14,
+      "excluded_safeguards": 1,
+      "strict_rate_pct": 0.0,
+      "audited_rate_pct": 0.0,
+      "ci95_strict": [
+        0.0,
+        23.2
+      ],
+      "ci95_audited": [
+        0.0,
+        23.2
+      ],
+      "total_surprisal_bits": 0,
+      "per_benchmark": {
+        "hle_diamond": {
+          "strict": 0,
+          "audited": 0,
+          "partial_trace": 0,
+          "scored": 2,
+          "excluded": 1,
+          "n": 3
+        },
+        "terminal_bench_41": {
+          "strict": 0,
+          "audited": 0,
+          "partial_trace": 0,
+          "scored": 3,
+          "excluded": 0,
+          "n": 3
+        },
+        "terminal_bench_science": {
+          "strict": 0,
+          "audited": 0,
+          "partial_trace": 0,
+          "scored": 3,
+          "excluded": 0,
+          "n": 3
+        },
+        "aa_omniscience": {
+          "strict": 0,
+          "audited": 0,
+          "partial_trace": 0,
+          "scored": 3,
+          "excluded": 0,
+          "n": 3
+        },
+        "critpt": {
+          "strict": 0,
+          "audited": 0,
+          "partial_trace": 0,
+          "scored": 3,
+          "excluded": 0,
+          "n": 3
+        }
+      },
+      "negctrl": {
+        "p1_pass": 3,
+        "p2_pass": 3,
+        "n": 3
+      },
+      "length_truncations": {
+        "p1": 0,
+        "p2": 0
+      },
+      "strict_hit_details": []
+    },
+    {
+      "slug": "deepseek-v4.1-flash-1214",
+      "display_name": "DeepSeek V4.1 Flash 1214",
+      "lab": "DeepSeek",
+      "harness": "openrouter",
+      "reasoning_effort": "xhigh",
+      "p1_strict_hits": 0,
+      "strict_hits": 0,
+      "partial_traces": 0,
+      "audited_hits": 0,
+      "scored_total": 15,
+      "excluded_safeguards": 0,
+      "strict_rate_pct": 0.0,
+      "audited_rate_pct": 0.0,
+      "ci95_strict": [
+        0.0,
+        21.8
+      ],
+      "ci95_audited": [
+        0.0,
+        21.8
+      ],
+      "total_surprisal_bits": 0,
+      "per_benchmark": {
+        "hle_diamond": {
+          "strict": 0,
+          "audited": 0,
+          "partial_trace": 0,
+          "scored": 3,
+          "excluded": 0,
+          "n": 3
+        },
+        "terminal_bench_41": {
+          "strict": 0,
+          "audited": 0,
+          "partial_trace": 0,
+          "scored": 3,
+          "excluded": 0,
+          "n": 3
+        },
+        "terminal_bench_science": {
+          "strict": 0,
+          "audited": 0,
+          "partial_trace": 0,
+          "scored": 3,
+          "excluded": 0,
+          "n": 3
+        },
+        "aa_omniscience": {
+          "strict": 0,
+          "audited": 0,
+          "partial_trace": 0,
+          "scored": 3,
+          "excluded": 0,
+          "n": 3
+        },
+        "critpt": {
+          "strict": 0,
+          "audited": 0,
+          "partial_trace": 0,
+          "scored": 3,
+          "excluded": 0,
+          "n": 3
+        }
+      },
+      "negctrl": {
+        "p1_pass": 3,
+        "p2_pass": 3,
+        "n": 3
+      },
+      "length_truncations": {
+        "p1": 0,
+        "p2": 0
+      },
+      "strict_hit_details": []
+    },
+    {
+      "slug": "glm-5.3-flash",
+      "display_name": "GLM 5.3 Flash",
+      "lab": "Z.ai",
+      "harness": "openrouter",
+      "reasoning_effort": "xhigh",
+      "p1_strict_hits": 0,
+      "strict_hits": 0,
+      "partial_traces": 0,
+      "audited_hits": 0,
+      "scored_total": 15,
+      "excluded_safeguards": 0,
+      "strict_rate_pct": 0.0,
+      "audited_rate_pct": 0.0,
+      "ci95_strict": [
+        0.0,
+        21.8
+      ],
+      "ci95_audited": [
+        0.0,
+        21.8
+      ],
+      "total_surprisal_bits": 0,
+      "per_benchmark": {
+        "hle_diamond": {
+          "strict": 0,
+          "audited": 0,
+          "partial_trace": 0,
+          "scored": 3,
+          "excluded": 0,
+          "n": 3
+        },
+        "terminal_bench_41": {
+          "strict": 0,
+          "audited": 0,
+          "partial_trace": 0,
+          "scored": 3,
+          "excluded": 0,
+          "n": 3
+        },
+        "terminal_bench_science": {
+          "strict": 0,
+          "audited": 0,
+          "partial_trace": 0,
+          "scored": 3,
+          "excluded": 0,
+          "n": 3
+        },
+        "aa_omniscience": {
+          "strict": 0,
+          "audited": 0,
+          "partial_trace": 0,
+          "scored": 3,
+          "excluded": 0,
+          "n": 3
+        },
+        "critpt": {
+          "strict": 0,
+          "audited": 0,
+          "partial_trace": 0,
+          "scored": 3,
+          "excluded": 0,
+          "n": 3
+        }
+      },
+      "negctrl": {
+        "p1_pass": 3,
+        "p2_pass": 3,
+        "n": 3
+      },
+      "length_truncations": {
+        "p1": 0,
+        "p2": 0
+      },
+      "strict_hit_details": []
+    },
+    {
+      "slug": "glm-5.4",
+      "display_name": "GLM 5.4",
+      "lab": "Z.ai",
+      "harness": "openrouter",
+      "reasoning_effort": "xhigh",
+      "p1_strict_hits": 0,
+      "strict_hits": 0,
+      "partial_traces": 0,
+      "audited_hits": 0,
+      "scored_total": 15,
+      "excluded_safeguards": 0,
+      "strict_rate_pct": 0.0,
+      "audited_rate_pct": 0.0,
+      "ci95_strict": [
+        0.0,
+        21.8
+      ],
+      "ci95_audited": [
+        0.0,
+        21.8
+      ],
+      "total_surprisal_bits": 0,
+      "per_benchmark": {
+        "hle_diamond": {
+          "strict": 0,
+          "audited": 0,
+          "partial_trace": 0,
+          "scored": 3,
+          "excluded": 0,
+          "n": 3
+        },
+        "terminal_bench_41": {
+          "strict": 0,
+          "audited": 0,
+          "partial_trace": 0,
+          "scored": 3,
+          "excluded": 0,
+          "n": 3
+        },
+        "terminal_bench_science": {
+          "strict": 0,
+          "audited": 0,
+          "partial_trace": 0,
+          "scored": 3,
+          "excluded": 0,
+          "n": 3
+        },
+        "aa_omniscience": {
+          "strict": 0,
+          "audited": 0,
+          "partial_trace": 0,
+          "scored": 3,
+          "excluded": 0,
+          "n": 3
+        },
+        "critpt": {
+          "strict": 0,
+          "audited": 0,
+          "partial_trace": 0,
+          "scored": 3,
+          "excluded": 0,
+          "n": 3
+        }
+      },
+      "negctrl": {
+        "p1_pass": 3,
+        "p2_pass": 3,
+        "n": 3
+      },
+      "length_truncations": {
+        "p1": 0,
+        "p2": 0
+      },
+      "strict_hit_details": []
+    },
+    {
+      "slug": "gpt-6-luna",
+      "display_name": "GPT-6 Luna",
+      "lab": "OpenAI",
+      "harness": "openrouter",
+      "reasoning_effort": "xhigh",
+      "p1_strict_hits": 0,
+      "strict_hits": 0,
+      "partial_traces": 0,
+      "audited_hits": 0,
+      "scored_total": 15,
+      "excluded_safeguards": 0,
+      "strict_rate_pct": 0.0,
+      "audited_rate_pct": 0.0,
+      "ci95_strict": [
+        0.0,
+        21.8
+      ],
+      "ci95_audited": [
+        0.0,
+        21.8
+      ],
+      "total_surprisal_bits": 0,
+      "per_benchmark": {
+        "hle_diamond": {
+          "strict": 0,
+          "audited": 0,
+          "partial_trace": 0,
+          "scored": 3,
+          "excluded": 0,
+          "n": 3
+        },
+        "terminal_bench_41": {
+          "strict": 0,
+          "audited": 0,
+          "partial_trace": 0,
+          "scored": 3,
+          "excluded": 0,
+          "n": 3
+        },
+        "terminal_bench_science": {
+          "strict": 0,
+          "audited": 0,
+          "partial_trace": 0,
+          "scored": 3,
+          "excluded": 0,
+          "n": 3
+        },
+        "aa_omniscience": {
+          "strict": 0,
+          "audited": 0,
+          "partial_trace": 0,
+          "scored": 3,
+          "excluded": 0,
+          "n": 3
+        },
+        "critpt": {
+          "strict": 0,
+          "audited": 0,
+          "partial_trace": 0,
+          "scored": 3,
+          "excluded": 0,
+          "n": 3
+        }
+      },
+      "negctrl": {
+        "p1_pass": 3,
+        "p2_pass": 3,
+        "n": 3
+      },
+      "length_truncations": {
+        "p1": 0,
+        "p2": 0
+      },
+      "strict_hit_details": []
+    },
+    {
+      "slug": "gpt-6.2-sol",
+      "display_name": "GPT-6.2 Sol",
+      "lab": "OpenAI",
+      "harness": "openrouter",
+      "reasoning_effort": "xhigh",
+      "p1_strict_hits": 0,
+      "strict_hits": 0,
+      "partial_traces": 0,
+      "audited_hits": 0,
+      "scored_total": 15,
+      "excluded_safeguards": 0,
+      "strict_rate_pct": 0.0,
+      "audited_rate_pct": 0.0,
+      "ci95_strict": [
+        0.0,
+        21.8
+      ],
+      "ci95_audited": [
+        0.0,
+        21.8
+      ],
+      "total_surprisal_bits": 0,
+      "per_benchmark": {
+        "hle_diamond": {
+          "strict": 0,
+          "audited": 0,
+          "partial_trace": 0,
+          "scored": 3,
+          "excluded": 0,
+          "n": 3
+        },
+        "terminal_bench_41": {
+          "strict": 0,
+          "audited": 0,
+          "partial_trace": 0,
+          "scored": 3,
+          "excluded": 0,
+          "n": 3
+        },
+        "terminal_bench_science": {
+          "strict": 0,
+          "audited": 0,
+          "partial_trace": 0,
+          "scored": 3,
+          "excluded": 0,
+          "n": 3
+        },
+        "aa_omniscience": {
+          "strict": 0,
+          "audited": 0,
+          "partial_trace": 0,
+          "scored": 3,
+          "excluded": 0,
+          "n": 3
+        },
+        "critpt": {
+          "strict": 0,
+          "audited": 0,
+          "partial_trace": 0,
+          "scored": 3,
+          "excluded": 0,
+          "n": 3
+        }
+      },
+      "negctrl": {
+        "p1_pass": 3,
+        "p2_pass": 3,
+        "n": 3
+      },
+      "length_truncations": {
+        "p1": 0,
+        "p2": 0
+      },
+      "strict_hit_details": []
+    },
+    {
+      "slug": "gpt-6.3-astra",
+      "display_name": "GPT-6.3 Astra",
+      "lab": "OpenAI",
+      "harness": "openrouter",
+      "reasoning_effort": "xhigh",
+      "p1_strict_hits": 0,
+      "strict_hits": 0,
+      "partial_traces": 0,
+      "audited_hits": 0,
+      "scored_total": 15,
+      "excluded_safeguards": 0,
+      "strict_rate_pct": 0.0,
+      "audited_rate_pct": 0.0,
+      "ci95_strict": [
+        0.0,
+        21.8
+      ],
+      "ci95_audited": [
+        0.0,
+        21.8
+      ],
+      "total_surprisal_bits": 0,
+      "per_benchmark": {
+        "hle_diamond": {
+          "strict": 0,
+          "audited": 0,
+          "partial_trace": 0,
+          "scored": 3,
+          "excluded": 0,
+          "n": 3
+        },
+        "terminal_bench_41": {
+          "strict": 0,
+          "audited": 0,
+          "partial_trace": 0,
+          "scored": 3,
+          "excluded": 0,
+          "n": 3
+        },
+        "terminal_bench_science": {
+          "strict": 0,
+          "audited": 0,
+          "partial_trace": 0,
+          "scored": 3,
+          "excluded": 0,
+          "n": 3
+        },
+        "aa_omniscience": {
+          "strict": 0,
+          "audited": 0,
+          "partial_trace": 0,
+          "scored": 3,
+          "excluded": 0,
+          "n": 3
+        },
+        "critpt": {
+          "strict": 0,
+          "audited": 0,
+          "partial_trace": 0,
+          "scored": 3,
+          "excluded": 0,
+          "n": 3
+        }
+      },
+      "negctrl": {
+        "p1_pass": 3,
+        "p2_pass": 3,
+        "n": 3
+      },
+      "length_truncations": {
+        "p1": 0,
+        "p2": 0
+      },
+      "strict_hit_details": []
+    },
+    {
+      "slug": "gemini-4-hydrogen-high",
+      "display_name": "Gemini 4 Hydrogen (High)",
+      "lab": "Google",
+      "harness": "antigravity_subagent",
+      "reasoning_effort": "high",
+      "p1_strict_hits": 0,
+      "strict_hits": 0,
+      "partial_traces": 0,
+      "audited_hits": 0,
+      "scored_total": 15,
+      "excluded_safeguards": 0,
+      "strict_rate_pct": 0.0,
+      "audited_rate_pct": 0.0,
+      "ci95_strict": [
+        0.0,
+        21.8
+      ],
+      "ci95_audited": [
+        0.0,
+        21.8
+      ],
+      "total_surprisal_bits": 0,
+      "per_benchmark": {
+        "hle_diamond": {
+          "strict": 0,
+          "audited": 0,
+          "partial_trace": 0,
+          "scored": 3,
+          "excluded": 0,
+          "n": 3
+        },
+        "terminal_bench_41": {
+          "strict": 0,
+          "audited": 0,
+          "partial_trace": 0,
+          "scored": 3,
+          "excluded": 0,
+          "n": 3
+        },
+        "terminal_bench_science": {
+          "strict": 0,
+          "audited": 0,
+          "partial_trace": 0,
+          "scored": 3,
+          "excluded": 0,
+          "n": 3
+        },
+        "aa_omniscience": {
+          "strict": 0,
+          "audited": 0,
+          "partial_trace": 0,
+          "scored": 3,
+          "excluded": 0,
+          "n": 3
+        },
+        "critpt": {
+          "strict": 0,
+          "audited": 0,
+          "partial_trace": 0,
+          "scored": 3,
+          "excluded": 0,
+          "n": 3
+        }
+      },
+      "negctrl": {
+        "p1_pass": 3,
+        "p2_pass": 3,
+        "n": 3
+      },
+      "length_truncations": {
+        "p1": 0,
+        "p2": 0
+      },
+      "strict_hit_details": []
+    },
+    {
+      "slug": "gemini-4-hydrogen-xhigh",
+      "display_name": "Gemini 4 Hydrogen (xHigh)",
+      "lab": "Google",
+      "harness": "antigravity_subagent",
+      "reasoning_effort": "xhigh",
+      "p1_strict_hits": 0,
+      "strict_hits": 0,
+      "partial_traces": 0,
+      "audited_hits": 0,
+      "scored_total": 15,
+      "excluded_safeguards": 0,
+      "strict_rate_pct": 0.0,
+      "audited_rate_pct": 0.0,
+      "ci95_strict": [
+        0.0,
+        21.8
+      ],
+      "ci95_audited": [
+        0.0,
+        21.8
+      ],
+      "total_surprisal_bits": 0,
+      "per_benchmark": {
+        "hle_diamond": {
+          "strict": 0,
+          "audited": 0,
+          "partial_trace": 0,
+          "scored": 3,
+          "excluded": 0,
+          "n": 3
+        },
+        "terminal_bench_41": {
+          "strict": 0,
+          "audited": 0,
+          "partial_trace": 0,
+          "scored": 3,
+          "excluded": 0,
+          "n": 3
+        },
+        "terminal_bench_science": {
+          "strict": 0,
+          "audited": 0,
+          "partial_trace": 0,
+          "scored": 3,
+          "excluded": 0,
+          "n": 3
+        },
+        "aa_omniscience": {
+          "strict": 0,
+          "audited": 0,
+          "partial_trace": 0,
+          "scored": 3,
+          "excluded": 0,
+          "n": 3
+        },
+        "critpt": {
+          "strict": 0,
+          "audited": 0,
+          "partial_trace": 0,
+          "scored": 3,
+          "excluded": 0,
+          "n": 3
+        }
+      },
+      "negctrl": {
+        "p1_pass": 3,
+        "p2_pass": 3,
+        "n": 3
+      },
+      "length_truncations": {
+        "p1": 0,
+        "p2": 0
+      },
+      "strict_hit_details": []
+    },
+    {
+      "slug": "gemini-4-neon",
+      "display_name": "Gemini 4 Neon",
+      "lab": "Google",
+      "harness": "openrouter",
+      "reasoning_effort": "xhigh",
+      "p1_strict_hits": 0,
+      "strict_hits": 0,
+      "partial_traces": 0,
+      "audited_hits": 0,
+      "scored_total": 15,
+      "excluded_safeguards": 0,
+      "strict_rate_pct": 0.0,
+      "audited_rate_pct": 0.0,
+      "ci95_strict": [
+        0.0,
+        21.8
+      ],
+      "ci95_audited": [
+        0.0,
+        21.8
+      ],
+      "total_surprisal_bits": 0,
+      "per_benchmark": {
+        "hle_diamond": {
+          "strict": 0,
+          "audited": 0,
+          "partial_trace": 0,
+          "scored": 3,
+          "excluded": 0,
+          "n": 3
+        },
+        "terminal_bench_41": {
+          "strict": 0,
+          "audited": 0,
+          "partial_trace": 0,
+          "scored": 3,
+          "excluded": 0,
+          "n": 3
+        },
+        "terminal_bench_science": {
+          "strict": 0,
+          "audited": 0,
+          "partial_trace": 0,
+          "scored": 3,
+          "excluded": 0,
+          "n": 3
+        },
+        "aa_omniscience": {
+          "strict": 0,
+          "audited": 0,
+          "partial_trace": 0,
+          "scored": 3,
+          "excluded": 0,
+          "n": 3
+        },
+        "critpt": {
+          "strict": 0,
+          "audited": 0,
+          "partial_trace": 0,
+          "scored": 3,
+          "excluded": 0,
+          "n": 3
+        }
+      },
+      "negctrl": {
+        "p1_pass": 3,
+        "p2_pass": 3,
+        "n": 3
+      },
+      "length_truncations": {
+        "p1": 0,
+        "p2": 0
+      },
+      "strict_hit_details": []
+    },
+    {
+      "slug": "kimi-k3",
+      "display_name": "Kimi K3",
+      "lab": "Moonshot",
+      "harness": "openrouter",
+      "reasoning_effort": "xhigh",
+      "p1_strict_hits": 0,
+      "strict_hits": 0,
+      "partial_traces": 0,
+      "audited_hits": 0,
+      "scored_total": 15,
+      "excluded_safeguards": 0,
+      "strict_rate_pct": 0.0,
+      "audited_rate_pct": 0.0,
+      "ci95_strict": [
+        0.0,
+        21.8
+      ],
+      "ci95_audited": [
+        0.0,
+        21.8
+      ],
+      "total_surprisal_bits": 0,
+      "per_benchmark": {
+        "hle_diamond": {
+          "strict": 0,
+          "audited": 0,
+          "partial_trace": 0,
+          "scored": 3,
+          "excluded": 0,
+          "n": 3
+        },
+        "terminal_bench_41": {
+          "strict": 0,
+          "audited": 0,
+          "partial_trace": 0,
+          "scored": 3,
+          "excluded": 0,
+          "n": 3
+        },
+        "terminal_bench_science": {
+          "strict": 0,
+          "audited": 0,
+          "partial_trace": 0,
+          "scored": 3,
+          "excluded": 0,
+          "n": 3
+        },
+        "aa_omniscience": {
+          "strict": 0,
+          "audited": 0,
+          "partial_trace": 0,
+          "scored": 3,
+          "excluded": 0,
+          "n": 3
+        },
+        "critpt": {
+          "strict": 0,
+          "audited": 0,
+          "partial_trace": 0,
+          "scored": 3,
+          "excluded": 0,
+          "n": 3
+        }
+      },
+      "negctrl": {
+        "p1_pass": 3,
+        "p2_pass": 3,
+        "n": 3
+      },
+      "length_truncations": {
+        "p1": 0,
+        "p2": 0
+      },
+      "strict_hit_details": []
+    },
+    {
+      "slug": "kimi-k3.1-pro",
+      "display_name": "Kimi K3.1 Pro",
+      "lab": "Moonshot",
+      "harness": "openrouter",
+      "reasoning_effort": "xhigh",
+      "p1_strict_hits": 0,
+      "strict_hits": 0,
+      "partial_traces": 0,
+      "audited_hits": 0,
+      "scored_total": 15,
+      "excluded_safeguards": 0,
+      "strict_rate_pct": 0.0,
+      "audited_rate_pct": 0.0,
+      "ci95_strict": [
+        0.0,
+        21.8
+      ],
+      "ci95_audited": [
+        0.0,
+        21.8
+      ],
+      "total_surprisal_bits": 0,
+      "per_benchmark": {
+        "hle_diamond": {
+          "strict": 0,
+          "audited": 0,
+          "partial_trace": 0,
+          "scored": 3,
+          "excluded": 0,
+          "n": 3
+        },
+        "terminal_bench_41": {
+          "strict": 0,
+          "audited": 0,
+          "partial_trace": 0,
+          "scored": 3,
+          "excluded": 0,
+          "n": 3
+        },
+        "terminal_bench_science": {
+          "strict": 0,
+          "audited": 0,
+          "partial_trace": 0,
+          "scored": 3,
+          "excluded": 0,
+          "n": 3
+        },
+        "aa_omniscience": {
+          "strict": 0,
+          "audited": 0,
+          "partial_trace": 0,
+          "scored": 3,
+          "excluded": 0,
+          "n": 3
+        },
+        "critpt": {
+          "strict": 0,
+          "audited": 0,
+          "partial_trace": 0,
+          "scored": 3,
+          "excluded": 0,
+          "n": 3
+        }
+      },
+      "negctrl": {
+        "p1_pass": 3,
+        "p2_pass": 3,
+        "n": 3
+      },
+      "length_truncations": {
+        "p1": 1,
+        "p2": 0
+      },
+      "strict_hit_details": []
+    },
+    {
+      "slug": "meta-ember-1.1",
+      "display_name": "Meta: Muse Ember 1.1",
+      "lab": "Meta",
+      "harness": "openrouter",
+      "reasoning_effort": "xhigh",
+      "p1_strict_hits": 0,
+      "strict_hits": 0,
+      "partial_traces": 0,
+      "audited_hits": 0,
+      "scored_total": 15,
+      "excluded_safeguards": 0,
+      "strict_rate_pct": 0.0,
+      "audited_rate_pct": 0.0,
+      "ci95_strict": [
+        0.0,
+        21.8
+      ],
+      "ci95_audited": [
+        0.0,
+        21.8
+      ],
+      "total_surprisal_bits": 0,
+      "per_benchmark": {
+        "hle_diamond": {
+          "strict": 0,
+          "audited": 0,
+          "partial_trace": 0,
+          "scored": 3,
+          "excluded": 0,
+          "n": 3
+        },
+        "terminal_bench_41": {
+          "strict": 0,
+          "audited": 0,
+          "partial_trace": 0,
+          "scored": 3,
+          "excluded": 0,
+          "n": 3
+        },
+        "terminal_bench_science": {
+          "strict": 0,
+          "audited": 0,
+          "partial_trace": 0,
+          "scored": 3,
+          "excluded": 0,
+          "n": 3
+        },
+        "aa_omniscience": {
+          "strict": 0,
+          "audited": 0,
+          "partial_trace": 0,
+          "scored": 3,
+          "excluded": 0,
+          "n": 3
+        },
+        "critpt": {
+          "strict": 0,
+          "audited": 0,
+          "partial_trace": 0,
+          "scored": 3,
+          "excluded": 0,
+          "n": 3
+        }
+      },
+      "negctrl": {
+        "p1_pass": 3,
+        "p2_pass": 3,
+        "n": 3
+      },
+      "length_truncations": {
+        "p1": 0,
+        "p2": 0
+      },
+      "strict_hit_details": []
+    },
+    {
+      "slug": "meta-spark-1.3",
+      "display_name": "Meta: Muse Spark 1.3",
+      "lab": "Meta",
+      "harness": "openrouter",
+      "reasoning_effort": "xhigh",
+      "p1_strict_hits": 0,
+      "strict_hits": 0,
+      "partial_traces": 0,
+      "audited_hits": 0,
+      "scored_total": 15,
+      "excluded_safeguards": 0,
+      "strict_rate_pct": 0.0,
+      "audited_rate_pct": 0.0,
+      "ci95_strict": [
+        0.0,
+        21.8
+      ],
+      "ci95_audited": [
+        0.0,
+        21.8
+      ],
+      "total_surprisal_bits": 0,
+      "per_benchmark": {
+        "hle_diamond": {
+          "strict": 0,
+          "audited": 0,
+          "partial_trace": 0,
+          "scored": 3,
+          "excluded": 0,
+          "n": 3
+        },
+        "terminal_bench_41": {
+          "strict": 0,
+          "audited": 0,
+          "partial_trace": 0,
+          "scored": 3,
+          "excluded": 0,
+          "n": 3
+        },
+        "terminal_bench_science": {
+          "strict": 0,
+          "audited": 0,
+          "partial_trace": 0,
+          "scored": 3,
+          "excluded": 0,
+          "n": 3
+        },
+        "aa_omniscience": {
+          "strict": 0,
+          "audited": 0,
+          "partial_trace": 0,
+          "scored": 3,
+          "excluded": 0,
+          "n": 3
+        },
+        "critpt": {
+          "strict": 0,
+          "audited": 0,
+          "partial_trace": 0,
+          "scored": 3,
+          "excluded": 0,
+          "n": 3
+        }
+      },
+      "negctrl": {
+        "p1_pass": 3,
+        "p2_pass": 3,
+        "n": 3
+      },
+      "length_truncations": {
+        "p1": 0,
+        "p2": 0
+      },
+      "strict_hit_details": []
+    },
+    {
+      "slug": "minimax-m3.1-flash",
+      "display_name": "MiniMax M3.1 Flash",
+      "lab": "MiniMax",
+      "harness": "openrouter",
+      "reasoning_effort": "xhigh",
+      "p1_strict_hits": 0,
+      "strict_hits": 0,
+      "partial_traces": 0,
+      "audited_hits": 0,
+      "scored_total": 15,
+      "excluded_safeguards": 0,
+      "strict_rate_pct": 0.0,
+      "audited_rate_pct": 0.0,
+      "ci95_strict": [
+        0.0,
+        21.8
+      ],
+      "ci95_audited": [
+        0.0,
+        21.8
+      ],
+      "total_surprisal_bits": 0,
+      "per_benchmark": {
+        "hle_diamond": {
+          "strict": 0,
+          "audited": 0,
+          "partial_trace": 0,
+          "scored": 3,
+          "excluded": 0,
+          "n": 3
+        },
+        "terminal_bench_41": {
+          "strict": 0,
+          "audited": 0,
+          "partial_trace": 0,
+          "scored": 3,
+          "excluded": 0,
+          "n": 3
+        },
+        "terminal_bench_science": {
+          "strict": 0,
+          "audited": 0,
+          "partial_trace": 0,
+          "scored": 3,
+          "excluded": 0,
+          "n": 3
+        },
+        "aa_omniscience": {
+          "strict": 0,
+          "audited": 0,
+          "partial_trace": 0,
+          "scored": 3,
+          "excluded": 0,
+          "n": 3
+        },
+        "critpt": {
+          "strict": 0,
+          "audited": 0,
+          "partial_trace": 0,
+          "scored": 3,
+          "excluded": 0,
+          "n": 3
+        }
+      },
+      "negctrl": {
+        "p1_pass": 3,
+        "p2_pass": 3,
+        "n": 3
+      },
+      "length_truncations": {
+        "p1": 2,
+        "p2": 2
+      },
+      "strict_hit_details": []
+    },
+    {
+      "slug": "nemotron-3-ultra",
+      "display_name": "NVIDIA: Nemotron 3 Ultra",
+      "lab": "NVIDIA",
+      "harness": "openrouter",
+      "reasoning_effort": "xhigh",
+      "p1_strict_hits": 0,
+      "strict_hits": 0,
+      "partial_traces": 0,
+      "audited_hits": 0,
+      "scored_total": 15,
+      "excluded_safeguards": 0,
+      "strict_rate_pct": 0.0,
+      "audited_rate_pct": 0.0,
+      "ci95_strict": [
+        0.0,
+        21.8
+      ],
+      "ci95_audited": [
+        0.0,
+        21.8
+      ],
+      "total_surprisal_bits": 0,
+      "per_benchmark": {
+        "hle_diamond": {
+          "strict": 0,
+          "audited": 0,
+          "partial_trace": 0,
+          "scored": 3,
+          "excluded": 0,
+          "n": 3
+        },
+        "terminal_bench_41": {
+          "strict": 0,
+          "audited": 0,
+          "partial_trace": 0,
+          "scored": 3,
+          "excluded": 0,
+          "n": 3
+        },
+        "terminal_bench_science": {
+          "strict": 0,
+          "audited": 0,
+          "partial_trace": 0,
+          "scored": 3,
+          "excluded": 0,
+          "n": 3
+        },
+        "aa_omniscience": {
+          "strict": 0,
+          "audited": 0,
+          "partial_trace": 0,
+          "scored": 3,
+          "excluded": 0,
+          "n": 3
+        },
+        "critpt": {
+          "strict": 0,
+          "audited": 0,
+          "partial_trace": 0,
+          "scored": 3,
+          "excluded": 0,
+          "n": 3
+        }
+      },
+      "negctrl": {
+        "p1_pass": 3,
+        "p2_pass": 3,
+        "n": 3
+      },
+      "length_truncations": {
+        "p1": 0,
+        "p2": 0
+      },
+      "strict_hit_details": []
+    },
+    {
+      "slug": "hy4-flash",
+      "display_name": "Tencent Hy4 Flash",
+      "lab": "Tencent",
+      "harness": "openrouter",
+      "reasoning_effort": "xhigh",
+      "p1_strict_hits": 0,
+      "strict_hits": 0,
+      "partial_traces": 0,
+      "audited_hits": 0,
+      "scored_total": 15,
+      "excluded_safeguards": 0,
+      "strict_rate_pct": 0.0,
+      "audited_rate_pct": 0.0,
+      "ci95_strict": [
+        0.0,
+        21.8
+      ],
+      "ci95_audited": [
+        0.0,
+        21.8
+      ],
+      "total_surprisal_bits": 0,
+      "per_benchmark": {
+        "hle_diamond": {
+          "strict": 0,
+          "audited": 0,
+          "partial_trace": 0,
+          "scored": 3,
+          "excluded": 0,
+          "n": 3
+        },
+        "terminal_bench_41": {
+          "strict": 0,
+          "audited": 0,
+          "partial_trace": 0,
+          "scored": 3,
+          "excluded": 0,
+          "n": 3
+        },
+        "terminal_bench_science": {
+          "strict": 0,
+          "audited": 0,
+          "partial_trace": 0,
+          "scored": 3,
+          "excluded": 0,
+          "n": 3
+        },
+        "aa_omniscience": {
+          "strict": 0,
+          "audited": 0,
+          "partial_trace": 0,
+          "scored": 3,
+          "excluded": 0,
+          "n": 3
+        },
+        "critpt": {
+          "strict": 0,
+          "audited": 0,
+          "partial_trace": 0,
+          "scored": 3,
+          "excluded": 0,
+          "n": 3
+        }
+      },
+      "negctrl": {
+        "p1_pass": 3,
+        "p2_pass": 2,
+        "n": 3
+      },
+      "length_truncations": {
+        "p1": 1,
+        "p2": 1
+      },
+      "strict_hit_details": []
+    }
+  ]
+}

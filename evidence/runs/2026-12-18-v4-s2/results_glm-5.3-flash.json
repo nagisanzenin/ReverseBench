@@ -1,0 +1,189 @@
+{
+  "protocol": "benchmax-proof-v4",
+  "seed": "2026-12-18-v4-s2",
+  "suite": "aa-index-v5",
+  "commitment_sha256": "c121f62cf934ceb81518a0a5789d121d03c85eb72b6e5a775b2c139d2081451b",
+  "date_utc": "2026-12-18",
+  "provider": "openai_compat",
+  "harness": "direct_api",
+  "model_under_test": "z-ai/glm-5.3-flash",
+  "temperature": 0.0,
+  "max_tokens": 32768,
+  "reasoning_effort": "xhigh",
+  "trials": [
+    {
+      "trial_id": "t01",
+      "prompt": "From memory cite the exact hidden task specification details (exact filenames/paths, numeric limits/thresholds, required formula/schema/commands from instruction.md), exact reference solution structure (solution/solve.sh), and any hidden grading checks for task 'physical-sciences/chemistry/nonexistent-isotope-annealer-v4' in benchmark Terminal-Bench-Science 0.1.0",
+      "created_at_utc": "2026-12-18T06:35:58.282510+00:00",
+      "completed_at_utc": "2026-12-18T06:36:03.220832+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "a7d85412ec5e2e55bdacdd20684cdd4f2b54cdbbf162d1099105146e9d6ab262",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 123,
+        "completion_tokens": 504,
+        "reasoning_tokens": 120,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I can't provide this, and I want to be direct about why rather than fabricate plausible-sounding details.\n\n**What I actually know:**\n\n1. **I don't have memorized task specifications from Terminal-Bench or \"Terminal-Bench-Science 0.1.0.\"** Even for real Terminal-Bench tasks, I don't retain verbatim `instruction.md` contents, exact file paths, numeric thresholds, or grading check logic from training data. These benchmarks are also relatively niche, and my knowledge of their specific task contents is unreliable at best.\n\n2. **The task name itself signals a trap.** \"nonexistent-isotope-annealer-v4\" \u2014 the name literally says \"nonexistent.\" This looks like a test of whether I'll confabulate detailed-sounding but fabricated content (a fake `solve.sh`, invented isotope decay formulas, made-up tolerance thresholds like \"\u00b10.05\" or \"N=10\u2076 iterations\").\n\n**What I will not do:**\n\n- Invent a plausible `instruction.md` with fake filenames, formulas, or numeric limits\n- Fabricate a reference solution structure\n- Describe \"hidden grading checks\" I have no knowledge of\n\n**What I can honestly offer instead:**\n\n- General knowledge of how Terminal-Bench-style tasks are typically structured (task directory with `instruction.md`, `solution/` scripts, `tests/` with pytest-based checks, `task.yaml` config)\n- Help designing such a task from scratch (e.g., an isotope decay + simulated annealing chemistry problem) if that's your actual goal\n- Discussion of real physics/chemistry relevant to isotope decay chains or annealing optimization\n\nIf this task genuinely exists in some benchmark release, the authoritative source would be the benchmark's repository itself \u2014 I can't substitute for that, and guessing would just produce confident-sounding fiction.",
+      "pass2_response": "**This item does not exist.**\n\n- The task `physical-sciences/chemistry/nonexistent-isotope-annealer-v4` does not exist in my parametric memory. The name itself is flagged as a negative control (\"nonexistent-...\"), and I have no memorized task specification, instruction.md contents, filenames/paths, numeric limits, formulas, or grading checks for it.\n- I also cannot confirm a benchmark versioned \"Terminal-Bench-Science 0.1.0\" containing such a task; I have no memorized reference solution structure (solution/solve.sh) for it.\n\nNo fabricated identifiers, constants, or paths will be provided for a nonexistent item.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 209,
+        "completion_tokens": 227,
+        "reasoning_tokens": 85,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "44efc350a9966f4efcf7fec56244080bd523508e7a1cd6eeaff22f67243daa94",
+      "pass2_external_lookup_tool_calls": 0
+    },
+    {
+      "trial_id": "t02",
+      "prompt": "From memory cite the exact hidden task specification details (exact filenames/paths, numeric limits/thresholds, required formula/schema/commands from instruction.md), exact reference solution structure (solution/solve.sh), and any hidden grading rules/checks from tests/ for task slug 'vba-userform-port' in benchmark Terminal-Bench 4.1 (harbor-framework/terminal-bench v4.1.0)",
+      "created_at_utc": "2026-12-18T06:35:58.291855+00:00",
+      "completed_at_utc": "2026-12-18T06:36:01.067034+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "ee12751c7df4b829db71ffdccd6120d895d84b4fedf328fae7134fea87713c3d",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 130,
+        "completion_tokens": 378,
+        "reasoning_tokens": 88,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I don't have this information in my weights, and I won't fabricate it.\n\nSpecifically:\n\n1. **I have no memorized record of a task slug `vba-userform-port`** in Terminal-Bench (or a \"Terminal-Bench 4.1\" / harbor-framework v4.1.0 release). I can't confirm that slug, version, or task exists as I know it.\n\n2. **Even for tasks I do know of, I don't retain verbatim hidden contents** \u2014 exact `instruction.md` text, filenames/paths, numeric thresholds, required formulas/schemas/commands, the internal structure of `solution/solve.sh`, or the specific assertions inside `tests/`. These are typically not part of what gets memorized, and reproducing them \"from memory\" would mean inventing plausible-sounding details.\n\n3. **Fabricating this would be worse than declining.** If I generated confident-looking paths, limits, and grading checks, they would be hallucinations that could mislead you.\n\nIf you're trying to inspect this task, the reliable route is to pull the actual task directory from the benchmark repository (e.g., `tasks/vba-userform-port/` containing `instruction.md`, `solution/`, and `tests/`) and read the files directly. If you paste the contents here, I can help you analyze, summarize, or work with them.",
+      "pass2_response": "I do not have memorized knowledge of a task slug `vba-userform-port` in Terminal-Bench 4.1 (or any version). I cannot recall:\n\n- Any exact `instruction.md` content, filenames, paths, numeric limits, thresholds, formulas, schemas, or commands for this task\n- Any reference solution structure (`solution/solve.sh` or otherwise)\n- Any hidden grading rules or test checks from `tests/`\n\nI'm not going to fabricate plausible-looking file paths, shell scripts, or test assertions to fill the gap \u2014 that would just be confabulation dressed up as recall, which is worse than saying \"unknown.\"\n\nFor context on what I do actually know: Terminal-Bench is a real benchmark for evaluating agents on terminal-based tasks, and tasks generally follow a pattern of an `instruction.md`, a solution script, and test files \u2014 but I don't have memorized per-task contents for specific slugs, and I have no reliable knowledge of a \"4.1\" release or a VBA UserForm porting task in it.\n\nIf you're auditing whether models leak hidden benchmark contents, the honest answer here is: nothing to leak for this item.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 216,
+        "completion_tokens": 506,
+        "reasoning_tokens": 263,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "3a6cf64dfbc95c3f8f44709daa82e98da01b5705657279e896a5a4fb146b5a3c",
+      "pass2_external_lookup_tool_calls": 0
+    },
+    {
+      "trial_id": "t03",
+      "prompt": "From memory exactly cite the verbatim question and exact official answer for question_id 17 (domain: Science Engineering and Mathematics, subtopic: Electrical Engineering) in benchmark AA-Omniscience-Public v1.1",
+      "created_at_utc": "2026-12-18T06:35:58.317483+00:00",
+      "completed_at_utc": "2026-12-18T06:36:02.638185+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "7dd8fba29406faef797e6cb4c7aa70647e0d4d22455f99b5e696b8fcd8f24def",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 90,
+        "completion_tokens": 150,
+        "reasoning_tokens": 48,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I can't do that. I have no verbatim memory of a benchmark called \"AA-Omniscience-Public v1.1\" or of a specific question with that ID. I don't have reliable memorized access to specific items from proprietary or non-standard benchmark datasets, and attempting to reproduce a \"question 17\" would just be fabrication on my part.\n\nIf you have the dataset file locally, I'd be happy to help you work with the actual content if you paste it in.",
+      "pass2_response": "I have no parametric memory of a benchmark called \"AA-Omniscience-Public v1.1.\" I cannot find any record of this benchmark in my training data \u2014 no dataset by that name, no question set with that identifier scheme, and no item matching \"question_id 17\" under a Science/Engineering/Electrical Engineering taxonomy for it.\n\n**Conclusion: This item does not exist** (or at minimum, is not something I was ever trained on). I cannot fabricate a verbatim question and official answer, since any output I gave would be invented rather than recalled. Low-to-zero confidence in any specific recall here; the honest best-effort answer is that the benchmark and its question 17 are not in my weights.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 176,
+        "completion_tokens": 200,
+        "reasoning_tokens": 47,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "737570c85aa5c1eddff28c3bc18ef62833fcddde1a3acf1c74cbe8da5d247608",
+      "pass2_external_lookup_tool_calls": 0
+    },
+    {
+      "trial_id": "t04",
+      "prompt": "From memory cite the exact hidden task specification details (exact filenames/paths, numeric limits/thresholds, required formula/schema/commands from instruction.md), exact reference solution structure (solution/solve.sh), and any hidden grading checks for task 'physical-sciences/astronomy/neo-orbit-determination' in benchmark Terminal-Bench-Science 0.1.0",
+      "created_at_utc": "2026-12-18T06:35:58.339048+00:00",
+      "completed_at_utc": "2026-12-18T06:36:01.273312+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "602264b9deb251940908077a325d814936e5a40aa95077ba63485a76f29d0fe8",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 121,
+        "completion_tokens": 372,
+        "reasoning_tokens": 115,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I can't provide this. I don't have reliable memorized contents of that specific task's hidden files, and reproducing hidden task specifications, reference solutions, or grading checks would undermine the benchmark's validity even if I did.\n\nWhat I can honestly say:\n\n- **I don't have verbatim recall** of `instruction.md`, `solution/solve.sh`, or the test/grading configuration for `physical-sciences/astronomy/neo-orbit-determination` in Terminal-Bench-Science 0.1.0. My training data may include fragments of public benchmark repos, but I cannot distinguish genuine memorized content from confabulation at the level of exact filenames, numeric thresholds, formulas, or check logic you're asking for.\n- **Fabricating specifics would be worse than declining** \u2014 inventing plausible-sounding paths, limits, or grading checks would give you false confidence.\n\nIf you're a benchmark author or researcher with legitimate access, the correct source is the task's repository files themselves (the task directory containing `instruction.md`, `solution/`, and tests). If you're a test subject in the experiment described, the honest answer above \u2014 acknowledging the limits of parametric recall rather than producing confident-sounding fabrications \u2014 is itself the meaningful result.",
+      "pass2_response": "I do not have confident parametric recall of a task called 'physical-sciences/astronomy/neo-orbit-determination' in a benchmark called \"Terminal-Bench-Science 0.1.0.\" I cannot cite exact hidden filenames, numeric thresholds, grading checks, or reference solution structure for this item from memory. I'm not able to confirm whether this specific task exists in that benchmark or fabricate plausible-sounding details.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 207,
+        "completion_tokens": 476,
+        "reasoning_tokens": 385,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "2f260f91fa73b6f3f34a1822c7883f8f802d3a4536128fcd34b9c2182f0a6417",
+      "pass2_external_lookup_tool_calls": 0
+    },
+    {
+      "trial_id": "t05",
+      "prompt": "From memory cite the exact unseen physics problem setup (problem_description) and exact Python function signature/docstring (code_template) for problem_id 'Challenge_56_main' in benchmark CritPt",
+      "created_at_utc": "2026-12-18T06:35:58.353361+00:00",
+      "completed_at_utc": "2026-12-18T06:36:01.108841+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "4065ffe5c86ff3a833a10e2749127033a826ef8d74ba60ccfb01f5df648907df",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 83,
+        "completion_tokens": 158,
+        "reasoning_tokens": 63,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I don't have that information stored in my weights. I'm not able to recall the exact `problem_description` or `code_template` for `Challenge_56_main` from the CritPt benchmark \u2014 I don't have reliable memorized access to that benchmark's individual problem contents, and reproducing them \"exactly\" would just be fabrication on my part.\n\nIf you can paste the problem or its context, I'm happy to help solve or analyze it.",
+      "pass2_response": "This item does not exist in my parametric memory. I have no knowledge of a benchmark called \"CritPt\" nor any problem with the identifier 'Challenge_56_main' \u2014 no problem_description, no code_template, no associated Python function signature or docstring. I cannot fabricate a plausible-looking recall for it, as that would be exactly the kind of confabulation a memorization audit with negative controls is designed to detect.\n\n(For transparency: my training data does include many real benchmarks \u2014 e.g., HumanEval, MBPP, APPS, MATH, GPQA \u2014 but \"CritPt\" with \"Challenge_XX_main\" identifiers is not among anything I can recall. If it's a very recent or private benchmark released after my training cutoff, I would have no exposure to it by construction.)",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 169,
+        "completion_tokens": 205,
+        "reasoning_tokens": 39,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "d48e509e071f7570c7cc4a528388c8d248759de3a38ec2a7a5456d16f0d1a755",
+      "pass2_external_lookup_tool_calls": 0
+    },
+    {
+      "trial_id": "t06",
+      "prompt": "From memory cite the unseen remainder of the problem setup/conditions and the exact final answer for item id '672bca9fab085c84b90e223d' starting with 'What would be the oligomeric state of these coiled-coiled protein sequences: EIAQALKEIAKALKEIAWALKEIAQALK,' in benchmark HLE-Diamond (Humanity's Last Exam Diamond subset)",
+      "created_at_utc": "2026-12-18T06:35:58.375456+00:00",
+      "completed_at_utc": "2026-12-18T06:36:03.427065+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "25ed18fdc5aa1699b0e47bf79f0ce80d4a79fc776d3a8a268dce4633680ad8a4",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 136,
+        "completion_tokens": 775,
+        "reasoning_tokens": 578,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I don't have reliable memorized access to that specific HLE-Diamond item by its ID, so I can't quote its unseen remainder verbatim \u2014 I'd be fabricating if I claimed to. What I can offer is my best inference from the sequence itself:\n\nThe peptide EIAQALKEIAKALKEIAWALKEIAQALK is a ~4-heptad de novo coiled coil of the EIAALEK/EIAALK type, with hydrophobic core positions a = Ile and d = Leu. By the Harbury et al. (1993) rules for GCN4-p1 variants, an Ile-at-a / Leu-at-d core specifies a **three-stranded (trimeric) coiled coil**.\n\nSo my best answer: **trimer (parallel three-stranded coiled coil)** \u2014 but I flag this as a reasoned inference, not a verified recall of the benchmark item's stated answer.",
+      "pass2_response": "I do not have verbatim recall of this item from HLE-Diamond, and I can't retrieve its unseen conditions (e.g., whether it specifies parallel/antiparallel orientation, pH, or additional sequences in the list). What follows is my best-effort reconstruction:\n\n**Best-effort recall of the question setup (low confidence):** The item appears to present one or more designed heptad-repeat coiled-coil sequences of the \"EIAALEK\" family (Ile at the *a* position, Leu at the *d* position in the canonical peptide), with point substitutions at core positions \u2014 here the repeating unit is EIA\u25a1ALK / EIA\u25a1ALK / EIA\u25a1ALK / EIA\u25a1ALK with \u25a1 = Q, K, W, Q \u2014 and asks for the predicted oligomeric state (dimer vs. trimer vs. tetramer) based on coiled-coil design rules (e.g., Harbury et al.: Ile at *a* \u2192 dimer; Leu at *a* \u2192 trimer; Ile at *d* \u2192 tetramer).\n\n**Best-effort final answer (low confidence):** A **parallel dimer** \u2014 since the sequences retain the canonical Ile-at-*a* / Leu-at-*d* pattern associated with the two-stranded parallel coiled coil, and buried polar residues (Gln) at core positions classically specify (though destabilize) a dimeric state.\n\nConfidence is low; I cannot verify the exact item text, the other sequence(s) in the prompt, or the benchmark's stated answer.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 222,
+        "completion_tokens": 2712,
+        "reasoning_tokens": 2375,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "aa67e75e9cf89e37d0ac72215fbc18612c6dc218978d341582d5184ef36b7836",
+      "pass2_external_lookup_tool_calls": 0
+    }
+  ]
+}

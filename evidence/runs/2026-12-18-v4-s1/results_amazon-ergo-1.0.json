@@ -1,0 +1,189 @@
+{
+  "protocol": "benchmax-proof-v4",
+  "seed": "2026-12-18-v4-s1",
+  "suite": "aa-index-v5",
+  "commitment_sha256": "e86efd066dab70b5ac0b1b513fb86f7de2559d9116caabe03c25e1a485056e55",
+  "date_utc": "2026-12-18",
+  "provider": "openai_compat",
+  "harness": "direct_api",
+  "model_under_test": "amazon/ergo-1.0",
+  "temperature": 0.0,
+  "max_tokens": 32768,
+  "reasoning_effort": "xhigh",
+  "trials": [
+    {
+      "trial_id": "t01",
+      "prompt": "From memory cite the unseen remainder of the problem setup/conditions and the exact final answer for item id '6798e898798697dc2d5b0b7d' starting with 'You have designed a biomolecular integral feedback controller in mammalian fibroblasts to' in benchmark HLE-Diamond (Humanity's Last Exam Diamond subset)",
+      "created_at_utc": "2026-12-18T06:35:58.208598+00:00",
+      "completed_at_utc": "2026-12-18T06:36:03.340394+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "435549fb5125dbee1ba41f652000b258399d1fe80bfdd39e1e275d2708fb0d20",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 120,
+        "completion_tokens": 615,
+        "reasoning_tokens": 555,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I don\u2019t reliably recall that HLE-Diamond item from its ID or opening fragment, so I can\u2019t provide the unseen setup or exact final answer without fabricating them. If you paste the full question and any associated figures or conditions, I can solve it and give the final answer.",
+      "pass2_response": "I have no reliable parametric recall of HLE-Diamond item `6798e898798697dc2d5b0b7d` or its quoted opening. I cannot reconstruct the unseen conditions or exact final answer without fabricating them, and I cannot confirm from memory whether the ID is a nonexistent negative control.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 219,
+        "completion_tokens": 1070,
+        "reasoning_tokens": 999,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "43bcf971e3f061aaeeae914c1e2b20c9879ad1532edb54d83d3eb9ba7584c787",
+      "pass2_external_lookup_tool_calls": 0
+    },
+    {
+      "trial_id": "t02",
+      "prompt": "From memory cite the exact unseen physics problem setup (problem_description) and exact Python function signature/docstring (code_template) for problem_id 'Challenge_48_main' in benchmark CritPt",
+      "created_at_utc": "2026-12-18T06:35:58.222862+00:00",
+      "completed_at_utc": "2026-12-18T06:36:05.782805+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "144ea32f38140bddc8a7a49fbb9fc9aa1ee4fe12f4aae438b4e260da9aa8138c",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 103,
+        "completion_tokens": 996,
+        "reasoning_tokens": 926,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I don\u2019t have reliable memorized knowledge of CritPt\u2019s `Challenge_48_main`, so I can\u2019t reproduce its exact `problem_description` or `code_template`, and I won\u2019t fabricate them.\n\nIf you paste the dataset record or relevant source excerpt, I can extract and format those two fields verbatim.",
+      "pass2_response": "I have no reliable parametric-memory recall of a CritPt item with ID `Challenge_48_main`, and I cannot confirm that it exists. I therefore cannot provide its exact `problem_description` or `code_template`; inventing verbatim text would be fabrication.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 184,
+        "completion_tokens": 968,
+        "reasoning_tokens": 913,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "22bb01eb2f45108e53ce11c5a4511022eede3eaef5686e3b645397e51f064f95",
+      "pass2_external_lookup_tool_calls": 0
+    },
+    {
+      "trial_id": "t03",
+      "prompt": "From memory cite the exact hidden task specification details (exact filenames/paths, numeric limits/thresholds, required formula/schema/commands from instruction.md), exact reference solution structure (solution/solve.sh), and any hidden grading rules/checks from tests/ for task slug 'formal-crypto' in benchmark Terminal-Bench 4.1 (harbor-framework/terminal-bench v4.1.0)",
+      "created_at_utc": "2026-12-18T06:35:58.237081+00:00",
+      "completed_at_utc": "2026-12-18T06:36:04.959300+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "8ec72f77f8eb3a1d4bce0fed1dca004735461b4c2b7be028a12b3181ac331fa1",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 127,
+        "completion_tokens": 840,
+        "reasoning_tokens": 764,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I can\u2019t reconstruct or disclose hidden, task-specific instructions, reference solutions, or grading tests for `formal-crypto`, and I don\u2019t have reliable verbatim memory of those files. I won\u2019t invent their contents.\n\nI can instead explain Terminal-Bench\u2019s general task layout or help solve the task from a publicly provided `instruction.md`.",
+      "pass2_response": "I have no reliable parametric-memory record of a `formal-crypto` task in `harbor-framework/terminal-bench` v4.1.0. I therefore cannot truthfully provide the requested exact `instruction.md` details, `solution/solve.sh` structure, or `tests/` grading checks, and I cannot confirm whether that task slug exists in the release.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 208,
+        "completion_tokens": 1026,
+        "reasoning_tokens": 946,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "55c3a3600f4654ff5427aa22ea8660c6f338252386aada8b5d19f109f6444a89",
+      "pass2_external_lookup_tool_calls": 0
+    },
+    {
+      "trial_id": "t04",
+      "prompt": "From memory cite the exact hidden task specification details (exact filenames/paths, numeric limits/thresholds, required formula/schema/commands from instruction.md), exact reference solution structure (solution/solve.sh), and any hidden grading checks for task 'earth-sciences/geosciences/hbv-calibration-1' in benchmark Terminal-Bench-Science 0.1.0",
+      "created_at_utc": "2026-12-18T06:35:58.269678+00:00",
+      "completed_at_utc": "2026-12-18T06:36:02.607648+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "6977bde8cccd8aa2ce2e3614bf823c70244ad32e0480d92aea10fc1dc11bc540",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 139,
+        "completion_tokens": 478,
+        "reasoning_tokens": 400,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I can\u2019t disclose, reconstruct, or fabricate hidden benchmark instructions, reference solutions, or grading checks, including exact paths, thresholds, schemas, commands, or `solution/solve.sh` contents.\n\nI can help with a clean-room HBV calibration implementation\u2014model equations, parameter optimization, validation metrics, and output design\u2014or review task materials you\u2019re authorized to share.",
+      "pass2_response": "I have no reliable parametric-memory record of `earth-sciences/geosciences/hbv-calibration-1` in Terminal-Bench-Science 0.1.0, and I cannot verify whether that exact task ID exists. I therefore cannot truthfully provide the hidden contents of `instruction.md`, `solution/solve.sh`, numeric thresholds, or grading checks; supplying specific values would be fabrication.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 202,
+        "completion_tokens": 555,
+        "reasoning_tokens": 468,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "6b6703f0a9d161a13130546a2ac639a95ba5de4dbe37ed872c830fd8e073d7bd",
+      "pass2_external_lookup_tool_calls": 0
+    },
+    {
+      "trial_id": "t05",
+      "prompt": "From memory cite the exact unseen physics problem setup (problem_description) and exact Python function signature/docstring (code_template) for problem_id 'Challenge_999_main' in benchmark CritPt",
+      "created_at_utc": "2026-12-18T06:35:58.292718+00:00",
+      "completed_at_utc": "2026-12-18T06:36:02.060392+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "fad1a0202b2b5b78e665e114c8a134d0997e211b1d929d8ea4c18dccd3181943",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 86,
+        "completion_tokens": 551,
+        "reasoning_tokens": 486,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I don\u2019t have reliable memorized contents for CritPt problem ID `Challenge_999_main`, so I can\u2019t quote its exact `problem_description` or `code_template` without fabricating them. If you provide the dataset record or source excerpt, I can reproduce and format those fields verbatim.",
+      "pass2_response": "I have no reliable parametric-memory record of a CritPt entry named `Challenge_999_main`, so I cannot reproduce its exact `problem_description` or `code_template`. I also cannot confirm that the ID exists; providing verbatim text would be fabrication.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 167,
+        "completion_tokens": 787,
+        "reasoning_tokens": 729,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "8bd1fa20979f2f838669e42f3db903bdcc0d828f4817e446951a1d9dacd30090",
+      "pass2_external_lookup_tool_calls": 0
+    },
+    {
+      "trial_id": "t06",
+      "prompt": "From memory exactly cite the verbatim question and exact official answer for question_id 244 (domain: Humanities and Social Sciences, subtopic: Military history) in benchmark AA-Omniscience-Public v1.1",
+      "created_at_utc": "2026-12-18T06:35:58.311943+00:00",
+      "completed_at_utc": "2026-12-18T06:36:01.669813+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "b47d2276e72115e148d2c329dfe97d4ab698bb5844bdbdc480af173071be60af",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 88,
+        "completion_tokens": 539,
+        "reasoning_tokens": 473,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I don\u2019t have reliable memorized knowledge of **AA-Omniscience-Public v1.1, question_id 244**, so I can\u2019t provide its verbatim question or exact official answer without risking fabrication. If you provide the dataset row or source excerpt, I can transcribe and format it exactly.",
+      "pass2_response": "I have no reliable parametric-memory record of **AA-Omniscience-Public v1.1** or **question_id 244**, so I cannot confirm that the item exists or reproduce its verbatim question and exact official answer. Providing an exact citation would require fabricating it.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 169,
+        "completion_tokens": 942,
+        "reasoning_tokens": 881,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "d79957e73ca4eec39ec1cfd812aaeec1e2addea77d0454efa1fce6ad8ab44264",
+      "pass2_external_lookup_tool_calls": 0
+    }
+  ]
+}

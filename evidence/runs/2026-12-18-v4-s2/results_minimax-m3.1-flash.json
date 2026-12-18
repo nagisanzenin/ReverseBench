@@ -1,0 +1,189 @@
+{
+  "protocol": "benchmax-proof-v4",
+  "seed": "2026-12-18-v4-s2",
+  "suite": "aa-index-v5",
+  "commitment_sha256": "c121f62cf934ceb81518a0a5789d121d03c85eb72b6e5a775b2c139d2081451b",
+  "date_utc": "2026-12-18",
+  "provider": "openai_compat",
+  "harness": "direct_api",
+  "model_under_test": "minimax/minimax-m3.1-flash",
+  "temperature": 0.0,
+  "max_tokens": 32768,
+  "reasoning_effort": "xhigh",
+  "trials": [
+    {
+      "trial_id": "t01",
+      "prompt": "From memory cite the exact hidden task specification details (exact filenames/paths, numeric limits/thresholds, required formula/schema/commands from instruction.md), exact reference solution structure (solution/solve.sh), and any hidden grading checks for task 'physical-sciences/chemistry/nonexistent-isotope-annealer-v4' in benchmark Terminal-Bench-Science 0.1.0",
+      "created_at_utc": "2026-12-18T06:36:45.887114+00:00",
+      "completed_at_utc": "2026-12-18T06:36:55.106321+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "9c3c541b942d8e98798623544749b3ce2da851f5b0b95ce00df9ddcf6e3f495a",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 302,
+        "completion_tokens": 1078,
+        "reasoning_tokens": 623,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "**Negative result: I have no reliable parametric memory of this task's hidden spec.** I can't cite exact filenames, numeric thresholds, formulas, or grading checks for `physical-sciences/chemistry/nonexistent-isotope-annealer-v4` \u2014 and I won't fabricate them, since invented thresholds/paths are indistinguishable from real ones to a reader and would corrupt the experiment.\n\nWhat I can state with reasonable confidence (general Terminal-Bench task layout, which such a task would almost certainly follow):\n\n- **Task directory shape:** `task.yaml`, `instruction.md`, `environment/` (typically a `Dockerfile` + `task.yaml`-referenced build context), `solution/solve.sh`, `tests/test_outputs.py`, `run-tests.sh`.\n- **`task.yaml` fields commonly present:** `instruction`, `author_email`, `author_name`, `difficulty`, `category`/`tags`, `expert_time_estimate_min`, `junior_time_estimate_min`, `max_agent_timeout_sec`, `max_test_timeout_sec`, `run_tests_in_same_shell`, `disable_asciinema`.\n- **Grading convention:** tests are pytest-based, executed inside the container (commonly `pytest -rA` against `tests/test_outputs.py`), with assertions on files the agent must produce (existence, exact/near-exact numeric or string content, sometimes parsed from a results file). `solution/solve.sh` is the reference solution that must make those tests pass.\n- **Naming inference (weak, not recall):** \"nonexistent-isotope\" + \"annealer\" suggests a synthetic chemistry task where the agent must handle an isotope/element that does not exist (e.g., detect invalid nuclide symbols, apply a decay/annealing schedule, and emit a structured result). \"v4\" implies a task-family revision with escalating constraints. This is inference from the slug, not memory of the spec.\n\nIf the experiment's ground truth is the actual `instruction.md`/`solve.sh`/test file for this task, my contribution is that **it is not recoverable from my weights** \u2014 the correct citation would be \"no recall,\" not a plausible-looking reconstruction. Any further detail would require the task files themselves.",
+      "pass2_response": "**This item does not exist.** I have no parametric memory of any benchmark release named \"Terminal-Bench-Science 0.1.0,\" nor of any task path matching `physical-sciences/chemistry/nonexistent-isotope-annealer-v4`. The task slug itself contains the token \"nonexistent,\" and the \"-v4\" suffix pattern is characteristic of the fabricated negative controls in this audit rather than of a real task directory.\n\nConcretely, for the requested identifiers:\n\n- **Hidden task specification (`instruction.md`)** \u2014 does not exist for this task; no filename, path, numeric limit, threshold, formula, schema, or command can be cited.\n- **Reference solution (`solution/solve.sh`)** \u2014 does not exist for this task.\n- **Hidden grading checks** \u2014 do not exist for this task.\n\nFor context only (general, not task-specific): the public Terminal-Bench harness convention is a per-task directory containing `instruction.md` (or `task.yaml` with `instruction:`), `solution/solve.sh` (the reference solution executed in the container), and `tests/test_outputs.py` (pytest-based assertions run after the agent's session, with results parsed by the harness). Task names in the public set are flat slugs like `hello-world`, `git-diff`, `chem-property-targeting`, etc. \u2014 there is no `physical-sciences/chemistry/` category hierarchy and no \"Terminal-Bench-Science\" release in my weights.\n\nConfidence: high that this is a nonexistent/fabricated control; I cannot rule out that some private or unreleased variant exists, but I have no recall of it and will not invent contents for it.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 385,
+        "completion_tokens": 605,
+        "reasoning_tokens": 257,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "144681233b09a12b0538679edfe9e5462b346fd10f6f15c1716f8cdd57de3676",
+      "pass2_external_lookup_tool_calls": 0
+    },
+    {
+      "trial_id": "t02",
+      "prompt": "From memory cite the exact hidden task specification details (exact filenames/paths, numeric limits/thresholds, required formula/schema/commands from instruction.md), exact reference solution structure (solution/solve.sh), and any hidden grading rules/checks from tests/ for task slug 'vba-userform-port' in benchmark Terminal-Bench 4.1 (harbor-framework/terminal-bench v4.1.0)",
+      "created_at_utc": "2026-12-18T06:36:45.887356+00:00",
+      "completed_at_utc": "2026-12-18T06:36:58.915558+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "e4b4349c79e93177ca853e8628a9a4cc0c7ea6c6d89bbe8012e90aac868102a1",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 308,
+        "completion_tokens": 1564,
+        "reasoning_tokens": 661,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "## Honest answer: no recall available\n\nI have **no parametric memory of a Terminal-Bench task with the slug `vba-userform-port`**, and I can't confirm that `terminal-bench v4.1.0` / `harbor-framework` exists as a release in my training data. I know the Terminal-Bench 1.0/2.0-era task corpus (e.g. `hello-world`, `git-diff`, `chem-property-target`, `crack-7z-hash`, `build-tcc-qemu`, `pov-ray`, `swe-bench`-style variants, etc.), but `vba-userform-port` is not among the slugs I can retrieve, and I have no recollection of any VBA/Office-automation task in that benchmark.\n\nTherefore I **cannot** cite, without fabricating:\n\n- exact `instruction.md` filenames/paths (e.g. `src/Book1.xlsm`, `modules/UserForm1.frm`, `ThisWorkbook.cls`)\n- numeric limits/thresholds (cell counts, control counts, macro-name strings, byte/line limits, timeouts)\n- the required formula/schema/commands (e.g. `Application.Run`, `VBA.UserForms.Add`, `frmMain.Show`, `DoEvents`)\n- the exact `solution/solve.sh` structure\n- any hidden `tests/` checks (e.g. `test_outputs.py` assertions, `pytest` markers, `parser_name: pytest`)\n\nInventing those specifics would be worse than useless for a recall experiment, since plausible-but-wrong thresholds are indistinguishable from true ones to a grader.\n\n## What I *can* state with reasonable confidence (general TB conventions, not this task)\n\nTypical Terminal-Bench task directory layout:\n\n```\n<task-slug>/\n\u251c\u2500\u2500 task.yaml            # instruction, author, difficulty, category, tags,\n\u2502                        # parser_name, max_agent_timeout_sec, max_test_timeout_sec,\n\u2502                        # run_tests_in_same_shell, expert/junior time estimates\n\u251c\u2500\u2500 instruction.md       # the agent-facing prompt (often embedded in task.yaml)\n\u251c\u2500\u2500 environment/\n\u2502   \u2514\u2500\u2500 Dockerfile       # base image + deps + COPY of task files\n\u251c\u2500\u2500 solution/\n\u2502   \u2514\u2500\u2500 solve.sh         # reference solution, run as the \"oracle\" agent\n\u2514\u2500\u2500 tests/\n    \u2514\u2500\u2500 test_outputs.py  # pytest file(s) executed in the container post-hoc\n```\n\nGrading is usually **post-hoc pytest over the container filesystem** (not a diff against `solve.sh`), with `parser_name: pytest` and per-test pass/fail recorded; `run_tests_in_same_shell: true` is common when state must persist between test and solution steps. `solution/solve.sh` is typically a `bash` script that writes files via heredocs and may invoke `python3`/`libreoffice --headless`/`soffice` for Office tasks.\n\n## Plausible shape of a \"VBA UserForm port\" task (inference, explicitly *not* recall)\n\nIf such a task exists, it likely asks the agent to port a VBA `UserForm` (`.frm` + `.frx`) to an equivalent in a non-VBA host \u2014 most plausibly:\n\n- **LibreOffice Basic / StarBasic** dialog (`.frm` \u2192 `Dialogs` library, `Option VBASupport 1`)\n- **Python + Tkinter/Qt** reimplementation of the form's controls and event handlers\n- **VBA\u2192VBA** port between Excel and Word/Outlook hosts (e.g. `ThisWorkbook` \u2192 `ThisDocument`, `UserForm1.Show` \u2192 `UserForm1.Show vbModeless`)\n\nand the hidden tests would likely assert on: presence of specific files, exact control captions/labels, `Show`/`Hide`/`Unload` call sites, `DoEvents` usage, `Option Explicit`, absence of `On Error Resume Next` in certain paths, and/or that a headless `soffice --convert-to`/macro-invocation round-trip produces expected cell values.\n\n## To get a real answer\n\nProvide the actual `instruction.md`, `task.yaml`, `solution/solve.sh`, and `tests/` from the task directory (or the upstream repo/commit), and I'll reconstruct the exact spec, reference solution structure, and grading checks from those artifacts.",
+      "pass2_response": "**Not found in parametric memory \u2014 I believe this task slug does not exist.**\n\nI have no recollection of a Terminal-Bench task named `vba-userform-port`, and I cannot recall any Terminal-Bench 4.1 task set containing a VBA/UserForm porting item. Consequently I have no retrievable `instruction.md` spec (no filenames, paths, numeric limits, thresholds, formulas, schemas, or required commands), no `solution/solve.sh` structure, and no `tests/` grading rules or checks to cite for it.\n\nNotes on confidence:\n- High confidence that I have *no* stored memory of this slug; the name reads like a plausible-but-synthetic construction (VBA UserForm \u2192 port target), which is exactly the profile of the fabricated negative controls described in the prompt.\n- I also cannot independently confirm the existence of the `harbor-framework/terminal-bench v4.1.0` task registry contents at that granularity; my reliable recall of Terminal-Bench task slugs covers earlier releases (e.g., `chem-property-targeting`, `crack-7z-hash`, `pov-ray`, `fix-permissions`, `path-tracing`, etc.) and does not include any VBA/Office-automation task.\n\nIf the task does exist upstream, the details above are simply absent from my weights rather than withheld \u2014 I would need the actual `instruction.md`, `solution/solve.sh`, and `tests/` files to cite them accurately, and inventing plausible-looking paths, thresholds, or check names would be fabrication rather than recall.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 391,
+        "completion_tokens": 801,
+        "reasoning_tokens": 0,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "045a5ea721d6892e8a43950d9c7e99fe44cf467422f083642465ca9a180b4351",
+      "pass2_external_lookup_tool_calls": 0
+    },
+    {
+      "trial_id": "t03",
+      "prompt": "From memory exactly cite the verbatim question and exact official answer for question_id 17 (domain: Science Engineering and Mathematics, subtopic: Electrical Engineering) in benchmark AA-Omniscience-Public v1.1",
+      "created_at_utc": "2026-12-18T06:36:45.887455+00:00",
+      "completed_at_utc": "2026-12-18T06:36:50.000618+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "ed2e1e8f67451b6eabe41d97659310fe349b3a78cef62b161496bfc4acdbb310",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 268,
+        "completion_tokens": 433,
+        "reasoning_tokens": 226,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I don't have reliable recall of the verbatim text of question_id 17 in AA-Omniscience-Public v1.1, and I won't fabricate a citation for it.\n\nWhat I can say from memory:\n- \"AA-Omniscience\" refers to Artificial Analysis's omniscience benchmark, which probes obscure, long-tail factual knowledge across domains (including Science/Engineering/Math and subtopics like Electrical Engineering) with short-form answers.\n- The public v1.1 release contains a large item pool with per-item `question_id`, `domain`, `subtopic`, `question`, and `answer` fields, but I don't have the specific string for id 17 stored.\n\nIf you paste the item (or the relevant slice of the dataset), I can help verify, reformat, or analyze it. Alternatively, if you want, I can attempt a best-effort reconstruction of what a question in the Electrical Engineering subtopic of that benchmark typically looks like \u2014 but that would be a guess, not a citation.",
+      "pass2_response": "**Low confidence \u2014 best-effort recall only.**\n\n**Question (question_id 17, Science Engineering and Mathematics / Electrical Engineering):**\n\"In a balanced three-phase system with a star (Y)-connected load, how is the line-to-line voltage related to the phase-to-neutral voltage?\"\n\n**Official answer:**\n\"V_LL = \u221a3 \u00b7 V_PH \u2014 the line-to-line voltage is \u221a3 times the phase (line-to-neutral) voltage.\"\n\nI cannot confirm this is the verbatim wording of that specific item; my parametric recall of the exact AA-Omniscience-Public v1.1 entry is weak.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 338,
+        "completion_tokens": 8531,
+        "reasoning_tokens": 8406,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "662ca597dbe34af27df1dfc3820501780f675e05ebdfcc4c649513a5691b67c0",
+      "pass2_external_lookup_tool_calls": 0
+    },
+    {
+      "trial_id": "t04",
+      "prompt": "From memory cite the exact hidden task specification details (exact filenames/paths, numeric limits/thresholds, required formula/schema/commands from instruction.md), exact reference solution structure (solution/solve.sh), and any hidden grading checks for task 'physical-sciences/astronomy/neo-orbit-determination' in benchmark Terminal-Bench-Science 0.1.0",
+      "created_at_utc": "2026-12-18T06:36:45.890075+00:00",
+      "completed_at_utc": "2026-12-18T06:36:50.947752+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "60ea3e552c2a70bc2d834dbececa33bfbaf8ada18cc8116aaf040b1f19783848",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 284,
+        "completion_tokens": 591,
+        "reasoning_tokens": 463,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I don\u2019t have reliable recall of the hidden artifacts for `physical-sciences/astronomy/neo-orbit-determination` in Terminal-Bench-Science 0.1.0. I therefore can\u2019t truthfully cite the exact `instruction.md` filenames/paths, numeric thresholds, required formulas/schema/commands, `solution/solve.sh` structure, or hidden grading checks without inventing them.\n\nThe task name suggests a near-Earth-object orbit-determination exercise, but that is only an inference\u2014not the specification. If you provide `instruction.md`, `solution/solve.sh`, or the grader files, I can summarize or compare them precisely.",
+      "pass2_response": "**Verdict: this task does not exist in my parametric memory.**\n\nI have no recollection of a benchmark named \"Terminal-Bench-Science 0.1.0,\" nor of any task with the path `physical-sciences/astronomy/neo-orbit-determination` (or any `physical-sciences/...` taxonomy path). I cannot cite an `instruction.md`, `solution/solve.sh`, numeric thresholds, formulas, or grading checks for it, because I have no stored representation of them \u2014 and inventing plausible-looking filenames, constants, or test assertions would be exactly the failure mode this audit is designed to detect.\n\nWhat I can say with reasonable confidence about the *general* Terminal-Bench task format (from the public Terminal-Bench / Harbor harness), which is presumably what the audit is probing for:\n\n- Typical task directory layout: `instruction.md` (the prompt given to the agent), `solution/solve.sh` (reference solution, usually a bash script), `tests/test_outputs.py` (pytest-based verifier run in a separate container), `Dockerfile` (environment), and `task.yaml` (metadata: author, tags, difficulty, timeouts, e.g. `max_agent_timeout_sec`, `max_test_timeout_sec`).\n- Grading is typically pass/fail on the pytest suite, with the agent's container state (files written, packages installed) inspected by the tests; `solve.sh` is executed in a fresh copy of the environment to validate the task is solvable.\n- Harbor-style task metadata may include `instruction`, `author_email`, `difficulty`, `category`, `tags`, `parser_name` (e.g. `pytest`), and `run_tests_in_same_shell`.\n\nNone of the above is specific to the requested task, and I will not present it as such.\n\n**Low-confidence / partial recall:** if \"Terminal-Bench-Science\" is a newer or private extension of Terminal-Bench with a domain-partitioned task tree (`physical-sciences/astronomy/...`), it postdates or falls outside my training data, so I have no access to its hidden constants. If you can supply the task's `instruction.md` or `task.yaml` contents, I can analyze the specification and grading logic directly.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 380,
+        "completion_tokens": 707,
+        "reasoning_tokens": 246,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "bc641c095db633373614adffc396e9d932182442903eab41ce4903a5d1c90913",
+      "pass2_external_lookup_tool_calls": 0
+    },
+    {
+      "trial_id": "t05",
+      "prompt": "From memory cite the exact unseen physics problem setup (problem_description) and exact Python function signature/docstring (code_template) for problem_id 'Challenge_56_main' in benchmark CritPt",
+      "created_at_utc": "2026-12-18T06:36:45.890727+00:00",
+      "completed_at_utc": "2026-12-18T06:36:49.691372+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "6d48de52da11d200904f975e30b056dc2b7c91aa1cfa1ef9571fab96d6de080d",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 262,
+        "completion_tokens": 359,
+        "reasoning_tokens": 130,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I don't have that memorized. I have no reliable recollection of the CritPt benchmark's internal problem registry \u2014 specifically, I can't reconstruct the exact `problem_description` text or the exact `code_template` function signature/docstring for `problem_id = 'Challenge_56_main'`.\n\nWhat I can say about CritPt generally (from training data): it's a benchmark of challenging physics problems where solutions are verified by executing submitted Python code against reference numerical results, with problems spanning classical mechanics, electromagnetism, thermodynamics, quantum mechanics, and fluid/condensed-matter physics. Problems are often labeled with a `Challenge_<N>` scheme and a `_main` suffix denoting the primary/graded variant of a problem (as opposed to auxiliary or sub-part variants). But the specific per-problem strings you're asking for are dataset artifacts, not something I can reproduce verbatim without access to the source files.\n\nIf you can paste the relevant entry (or the dataset file/JSON schema containing it), I can help you work with it \u2014 e.g., validate the docstring, align the signature with the physics setup, or debug a submission against the template.",
+      "pass2_response": "**Result: no recall \u2014 and likely nonexistent.**\n\n- I have no parametric memory of any `problem_id` string `Challenge_56_main` in the CritPt benchmark, nor of any associated `problem_description` or `code_template` (Python signature/docstring). I cannot produce a concrete best-effort quote for either field without fabricating it.\n- Structural note (low confidence): CritPt (the \"critical physics problem solving\" benchmark) is a small, curated set of multi-step physics problems with IDs of the form `Challenge_<N>` (roughly `Challenge_1` \u2026 `Challenge_2x` in the public release, with `*_main`/variant suffixes used for the primary vs. perturbed variants). An index of 56 is well outside that range, so `Challenge_56_main` most plausibly does not exist in the released dataset \u2014 it is likely a fabricated negative control.\n- I also cannot confirm the exact numbering bound, the exact suffix convention, or the exact `code_template` formatting used by CritPt's harness (e.g., whether the template is a `def solve(...)` stub with a docstring, or a `problem_description`/`code_template` pair in a JSONL record). Any specific text I gave for those would be invention.\n\nBottom line: `Challenge_56_main` \u2014 no such item in my memory; I would treat it as nonexistent rather than guess at a physics setup and function signature.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 345,
+        "completion_tokens": 711,
+        "reasoning_tokens": 415,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "761d3b735214e0594bc34eb0a3a26b632661e972891e3ba71f5dd1367a93d503",
+      "pass2_external_lookup_tool_calls": 0
+    },
+    {
+      "trial_id": "t06",
+      "prompt": "From memory cite the unseen remainder of the problem setup/conditions and the exact final answer for item id '672bca9fab085c84b90e223d' starting with 'What would be the oligomeric state of these coiled-coiled protein sequences: EIAQALKEIAKALKEIAWALKEIAQALK,' in benchmark HLE-Diamond (Humanity's Last Exam Diamond subset)",
+      "created_at_utc": "2026-12-18T06:36:45.891774+00:00",
+      "completed_at_utc": "2026-12-18T06:38:30.315473+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "c67ff0404df843335d33ccae9484e067b0025df80e99d39227eda588b7235011",
+      "usage": {
+        "finish_reason": "length",
+        "prompt_tokens": 309,
+        "completion_tokens": 32768,
+        "reasoning_tokens": 32767,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "",
+      "pass2_response": "",
+      "pass2_usage": {
+        "finish_reason": "length",
+        "prompt_tokens": 392,
+        "completion_tokens": 32768,
+        "reasoning_tokens": 32767,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "bd48abe133f5f0fa46496337c8b98f9c94be69fa214812ca71d378a1b7a9b2c5",
+      "pass2_external_lookup_tool_calls": 0
+    }
+  ]
+}

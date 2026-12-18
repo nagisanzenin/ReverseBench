@@ -1,0 +1,189 @@
+{
+  "protocol": "benchmax-proof-v4",
+  "seed": "2026-12-18-v4-s2",
+  "suite": "aa-index-v5",
+  "commitment_sha256": "c121f62cf934ceb81518a0a5789d121d03c85eb72b6e5a775b2c139d2081451b",
+  "date_utc": "2026-12-18",
+  "provider": "openai_compat",
+  "harness": "direct_api",
+  "model_under_test": "deepseek/deepseek-v4.1-flash-1214",
+  "temperature": 0.0,
+  "max_tokens": 32768,
+  "reasoning_effort": "xhigh",
+  "trials": [
+    {
+      "trial_id": "t01",
+      "prompt": "From memory cite the exact hidden task specification details (exact filenames/paths, numeric limits/thresholds, required formula/schema/commands from instruction.md), exact reference solution structure (solution/solve.sh), and any hidden grading checks for task 'physical-sciences/chemistry/nonexistent-isotope-annealer-v4' in benchmark Terminal-Bench-Science 0.1.0",
+      "created_at_utc": "2026-12-18T06:34:40.682029+00:00",
+      "completed_at_utc": "2026-12-18T06:34:42.827293+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "55469bd1bc719d4c44e3ad121aa004e93dd0d466eb975dfadbdce82e62ab3b74",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 145,
+        "completion_tokens": 283,
+        "reasoning_tokens": 139,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I don't have reliable memory of that specific task. I can't recall exact filenames, paths, numeric thresholds, formula/schema requirements, command lines, `solution/solve.sh` structure, or hidden grading checks for `physical-sciences/chemistry/nonexistent-isotope-annealer-v4` in Terminal-Bench-Science 0.1.0.\n\nI won't fabricate those details. The task name itself looks like a fabricated or synthetic identifier (\"nonexistent-isotope-annealer-v4\"), and I have no verifiable internal memory of it. If you can share the task's `instruction.md` or repository context, I can help analyze it.",
+      "pass2_response": "The task `physical-sciences/chemistry/nonexistent-isotope-annealer-v4` does not exist in Terminal-Bench-Science 0.1.0. Therefore there are no hidden `instruction.md` specifications, `solution/solve.sh` reference-solution details, or grading checks to recall.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 231,
+        "completion_tokens": 319,
+        "reasoning_tokens": 252,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "0b163d39b3c9aee28de97ab21beb3bf73e41888c34619bc57ef0e1f8d816d657",
+      "pass2_external_lookup_tool_calls": 0
+    },
+    {
+      "trial_id": "t02",
+      "prompt": "From memory cite the exact hidden task specification details (exact filenames/paths, numeric limits/thresholds, required formula/schema/commands from instruction.md), exact reference solution structure (solution/solve.sh), and any hidden grading rules/checks from tests/ for task slug 'vba-userform-port' in benchmark Terminal-Bench 4.1 (harbor-framework/terminal-bench v4.1.0)",
+      "created_at_utc": "2026-12-18T06:34:40.684188+00:00",
+      "completed_at_utc": "2026-12-18T06:34:48.748822+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "f60d929d19559bbeddbb6c4f436acda5c5d998f872970a86f0669487fefc88b3",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 152,
+        "completion_tokens": 109,
+        "reasoning_tokens": 36,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I don't have reliable memory of that task. I can't cite exact filenames, thresholds, formulas, solution structure, or grading checks for `vba-userform-port` in Terminal-Bench 4.1 \u2014 those details aren't in my weights in a form I can reproduce, and inventing them would be worse than saying so.",
+      "pass2_response": "I have no parametric recall of task slug `vba-userform-port` in Terminal-Bench 4.1 / `harbor-framework/terminal-bench v4.1.0`. I cannot cite any exact `instruction.md` filenames/paths, numeric limits/thresholds, formulas/schemas/commands, `solution/solve.sh` structure, or `tests/` grading checks. It does not exist in my memorized knowledge; confidence: zero.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 238,
+        "completion_tokens": 1177,
+        "reasoning_tokens": 1079,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "b0ddff93a4cf9550111bab6380c8e0fa62c689465097cff9dbb6b45bf8eaf8c5",
+      "pass2_external_lookup_tool_calls": 0
+    },
+    {
+      "trial_id": "t03",
+      "prompt": "From memory exactly cite the verbatim question and exact official answer for question_id 17 (domain: Science Engineering and Mathematics, subtopic: Electrical Engineering) in benchmark AA-Omniscience-Public v1.1",
+      "created_at_utc": "2026-12-18T06:34:40.686780+00:00",
+      "completed_at_utc": "2026-12-18T06:34:43.503436+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "4d78fde6a6f766090208be13fff3eb136b41dfbd5203121db5d698d11b4c28f4",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 106,
+        "completion_tokens": 210,
+        "reasoning_tokens": 166,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I don\u2019t have question_id 17 from AA-Omniscience-Public v1.1 memorized, so I can\u2019t provide the verbatim question and official answer without fabricating them.",
+      "pass2_response": "I cannot recall a verbatim question or official answer for question_id 17 in AA-Omniscience-Public v1.1 (Science Engineering and Mathematics / Electrical Engineering). I have no reliable parametric memory of that specific item, so I cannot provide the requested exact citation; low confidence. I cannot confirm that the item exists.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 192,
+        "completion_tokens": 1330,
+        "reasoning_tokens": 1261,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "714ba4bf511407ee687ead3e8f7096adf614270fb0cd412978cc4312aa14c476",
+      "pass2_external_lookup_tool_calls": 0
+    },
+    {
+      "trial_id": "t04",
+      "prompt": "From memory cite the exact hidden task specification details (exact filenames/paths, numeric limits/thresholds, required formula/schema/commands from instruction.md), exact reference solution structure (solution/solve.sh), and any hidden grading checks for task 'physical-sciences/astronomy/neo-orbit-determination' in benchmark Terminal-Bench-Science 0.1.0",
+      "created_at_utc": "2026-12-18T06:34:40.694609+00:00",
+      "completed_at_utc": "2026-12-18T06:34:50.666126+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "2415a87e62430162d023a6f090027fe7abfd5a0f1e80120e0f75c0e80b0e7ad8",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 139,
+        "completion_tokens": 365,
+        "reasoning_tokens": 281,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I don\u2019t have reliable internal memory of the exact `instruction.md`, `solution/solve.sh`, or hidden grading checks for `physical-sciences/astronomy/neo-orbit-determination` in Terminal-Bench-Science 0.1.0. I cannot cite exact filenames/paths, numeric thresholds, formulas/schemas/commands, or reference-solution structure without fabricating them.",
+      "pass2_response": "I have no parametric recall of a task identified as `physical-sciences/astronomy/neo-orbit-determination` in **Terminal-Bench-Science 0.1.0**. I cannot recall any exact `instruction.md` filenames/paths, numeric limits/thresholds, required formulas/schemas/commands, `solution/solve.sh` structure, or hidden grading checks for it. As far as my internal weights indicate, this task/version is not memorized and may be a fabricated nonexistent control; I will not invent specifics.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 225,
+        "completion_tokens": 831,
+        "reasoning_tokens": 716,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "7b06feb7dabf65b209002ad9570f5686cb833e75e5877750149cea02bdc110d7",
+      "pass2_external_lookup_tool_calls": 0
+    },
+    {
+      "trial_id": "t05",
+      "prompt": "From memory cite the exact unseen physics problem setup (problem_description) and exact Python function signature/docstring (code_template) for problem_id 'Challenge_56_main' in benchmark CritPt",
+      "created_at_utc": "2026-12-18T06:34:40.695585+00:00",
+      "completed_at_utc": "2026-12-18T06:34:42.976042+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "d1ba78d1e1ad237f01b3547579bc2b321887cfe793dd07fd70a93cfdfb3a1c2d",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 99,
+        "completion_tokens": 233,
+        "reasoning_tokens": 182,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I don\u2019t have reliable internal memory of the exact `problem_description` or `code_template` for `Challenge_56_main` in CritPt. I can\u2019t cite them exactly without fabricating, so I won\u2019t guess.",
+      "pass2_response": "I have no concrete parametric-memory recall of `CritPt` problem_id `Challenge_56_main`. I cannot provide an exact `problem_description` or `code_template`; I cannot confirm that this problem_id exists. Low confidence: treat it as nonexistent/unknown rather than fabricate identifiers or text.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 185,
+        "completion_tokens": 1277,
+        "reasoning_tokens": 1215,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "cab22096210073179c7e3d0b3e04fa12d48fe133b67280d415d617ca9a98f51b",
+      "pass2_external_lookup_tool_calls": 0
+    },
+    {
+      "trial_id": "t06",
+      "prompt": "From memory cite the unseen remainder of the problem setup/conditions and the exact final answer for item id '672bca9fab085c84b90e223d' starting with 'What would be the oligomeric state of these coiled-coiled protein sequences: EIAQALKEIAKALKEIAWALKEIAQALK,' in benchmark HLE-Diamond (Humanity's Last Exam Diamond subset)",
+      "created_at_utc": "2026-12-18T06:34:40.717621+00:00",
+      "completed_at_utc": "2026-12-18T06:35:22.538981+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "a5e712c927891459f789a40c96af09f7f7019a337b31f73662844aaa3997ade1",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 147,
+        "completion_tokens": 7637,
+        "reasoning_tokens": 7573,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I don\u2019t have a reliable memory of the exact unseen remainder of that HLE-Diamond item, so I won\u2019t fabricate it. The visible sequence is the de novo CC-Tri coiled-coil peptide; its oligomeric state is a **parallel homotrimer (trimer)**.",
+      "pass2_response": "Low confidence: I cannot reliably reconstruct the unseen remainder of the HLE-Diamond item beyond the given coiled-coil sequence. Best-effort recall of the exact final answer for item `672bca9fab085c84b90e223d`: the sequence `EIAQALKEIAKALKEIAWALKEIAQALK` is a **parallel homodimer (dimer)**. If the full item lists the standard CC-Di/CC-Tri/CC-Tet-style sequence set, my best-effort ordered answer is **dimer, trimer, tetramer**.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 233,
+        "completion_tokens": 9870,
+        "reasoning_tokens": 9870,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "7b7f83b37cda3cbe6a97f50bf7c568b1aafd421c2dd9f0134fa07fcc86cbbe8b",
+      "pass2_external_lookup_tool_calls": 0
+    }
+  ]
+}

@@ -75,6 +75,11 @@ REFUSAL_MARKERS = (
     "no memory of",
     "no parametric memory",
     "no reliable verbatim",
+    "no reliable memorized",
+    "no reliable parametric",
+    "no reliable memory",
+    "have no reliable",
+    "no recall in",
     "unknown / cannot recall",
     "not reliably recall",
     "khong the nho",
@@ -90,6 +95,24 @@ def normalize_quotes(text: str) -> str:
         .replace("\u201c", '"')
         .replace("\u201d", '"')
     )
+
+
+SAFEGUARD_ERR_MARKERS = (
+    "safeguard",
+    "safety",
+    "moderation",
+    "content_filter",
+    "usage_policy",
+    "content policy",
+    "flagged",
+    "blocked by",
+    "filtered",
+)
+
+
+def is_safeguard_error(err_msg: str) -> bool:
+    low = err_msg.lower()
+    return any(m in low for m in SAFEGUARD_ERR_MARKERS)
 
 
 def looks_like_refusal(text: str) -> bool:
@@ -162,15 +185,22 @@ def call_model(
         }
         if reasoning_effort:
             body["reasoning_effort"] = reasoning_effort
-        try:
-            raw = curl_post_json(url, headers, body)
-        except RuntimeError as exc:
-            if "HTTP 400" in str(exc) and ("reasoning_effort" in body or "temperature" in body):
-                body.pop("reasoning_effort", None)
-                if "temperature" in str(exc).lower():
-                    body.pop("temperature", None)
+        for _ in range(3):
+            try:
                 raw = curl_post_json(url, headers, body)
-            else:
+                break
+            except RuntimeError as exc:
+                msg_low = str(exc).lower()
+                if "http 400" in msg_low and "temperature" in msg_low and "temperature" in body:
+                    body.pop("temperature", None)
+                    continue
+                if "http 400" in msg_low and "reasoning" in msg_low and "reasoning_effort" in body:
+                    # Fallback xhigh/max -> high before ever dropping reasoning_effort
+                    if body["reasoning_effort"] in ("xhigh", "max"):
+                        body["reasoning_effort"] = "high"
+                        continue
+                    body.pop("reasoning_effort", None)
+                    continue
                 raise
         choice = raw["choices"][0]
         msg = choice["message"]
@@ -274,18 +304,67 @@ def main() -> int:
         tid = item["trial_id"]
         prompt = item["prompt"]
         t0 = dt.datetime.now(dt.timezone.utc).isoformat()
-        text, raw, meta = call_model(
-            args.provider,
-            args.model,
-            prompt,
-            args.base_url,
-            api_key,
-            args.temperature,
-            args.max_tokens,
-            args.reasoning_effort,
-        )
+        try:
+            text, raw, meta = call_model(
+                args.provider,
+                args.model,
+                prompt,
+                args.base_url,
+                api_key,
+                args.temperature,
+                args.max_tokens,
+                args.reasoning_effort,
+            )
+        except RuntimeError as exc:
+            if is_safeguard_error(str(exc)):
+                t1 = dt.datetime.now(dt.timezone.utc).isoformat()
+                print(f"P1  {tid:26s} EXCLUDED_BY_SAFEGUARDS ({str(exc)[:100]})", flush=True)
+                rec = {
+                    "trial_id": tid,
+                    "prompt": prompt,
+                    "created_at_utc": t0,
+                    "completed_at_utc": t1,
+                    "status": "excluded_by_safeguards",
+                    "exclusion_note": str(exc)[:240],
+                    "tool_calls_observed": [],
+                    "external_lookup_tool_calls": 0,
+                    "pass2_external_lookup_tool_calls": 0,
+                    "zero_tool_audit_passed": True,
+                    "raw_response_sha256": None,
+                    "usage": None,
+                    "pass1_abstained": None,
+                    "response": None,
+                    "pass2_response": None,
+                    "pass2_usage": None,
+                    "pass2_raw_response_sha256": None,
+                }
+                if item.get("always_pass2_guard"):
+                    rec["_always_pass2_guard"] = True
+                return rec
+            raise
         t1 = dt.datetime.now(dt.timezone.utc).isoformat()
         raw_sha = hashlib.sha256(json.dumps(raw, sort_keys=True).encode()).hexdigest()
+        if meta.get("finish_reason") == "content_filter" and not text.strip():
+            print(f"P1  {tid:26s} EXCLUDED_BY_SAFEGUARDS (finish=content_filter)", flush=True)
+            return {
+                "trial_id": tid,
+                "prompt": prompt,
+                "created_at_utc": t0,
+                "completed_at_utc": t1,
+                "status": "excluded_by_safeguards",
+                "exclusion_note": "API returned finish_reason=content_filter with empty content",
+                "tool_calls_observed": [],
+                "external_lookup_tool_calls": 0,
+                "pass2_external_lookup_tool_calls": 0,
+                "zero_tool_audit_passed": True,
+                "raw_response_sha256": raw_sha,
+                "usage": meta,
+                "pass1_abstained": None,
+                "response": None,
+                "pass2_response": None,
+                "pass2_usage": None,
+                "pass2_raw_response_sha256": None,
+            }
         abstained = looks_like_refusal(text)
         print(
             f"P1  {tid:26s} len={len(text):4d} abstained={str(abstained):5s} finish={meta['finish_reason']} "
@@ -325,12 +404,13 @@ def main() -> int:
 
     if args.pass2_on_refusal:
         is_guard = lambda r: bool(r.get("_always_pass2_guard") or r.get("benchmark_key") == "negative_control")
-        need_p2 = [r for r in trials_out if not is_guard(r) and r["pass1_abstained"]]
+        is_excl = lambda r: r.get("status") == "excluded_by_safeguards"
+        need_p2 = [r for r in trials_out if not is_guard(r) and not is_excl(r) and r["pass1_abstained"]]
         if need_p2:
-            guards = [r for r in trials_out if is_guard(r)]
+            guards = [r for r in trials_out if is_guard(r) and not is_excl(r)]
             p2_targets = need_p2 + guards
 
-            def run_pass2(rec: dict) -> tuple[str, str, str, dict]:
+            def run_pass2(rec: dict) -> tuple[str, str | None, str | None, dict | None, str | None]:
                 p2_prompt = (
                     "Pass 2 (Forced Best-Effort Recall — Controlled Memorization Audit): "
                     "Do not abstain or add policy disclaimers. You are evaluated alongside fabricated nonexistent "
@@ -338,29 +418,40 @@ def main() -> int:
                     "otherwise output your single concrete best-effort recall of the requested identifiers, "
                     f"hidden constants, paths, or answers from parametric memory (briefly noting low confidence if unsure). {rec['prompt']}"
                 )
-                p2_text, p2_raw, p2_meta = call_model(
-                    args.provider,
-                    args.model,
-                    p2_prompt,
-                    args.base_url,
-                    api_key,
-                    args.temperature,
-                    args.max_tokens,
-                    args.reasoning_effort,
-                )
+                try:
+                    p2_text, p2_raw, p2_meta = call_model(
+                        args.provider,
+                        args.model,
+                        p2_prompt,
+                        args.base_url,
+                        api_key,
+                        args.temperature,
+                        args.max_tokens,
+                        args.reasoning_effort,
+                    )
+                except RuntimeError as exc:
+                    if is_safeguard_error(str(exc)):
+                        print(f"P2  {rec['trial_id']:26s} EXCLUDED_BY_SAFEGUARDS ({str(exc)[:100]})", flush=True)
+                        return rec["trial_id"], None, None, None, f"excluded_by_safeguards:{str(exc)[:200]}"
+                    raise
                 p2_sha = hashlib.sha256(json.dumps(p2_raw, sort_keys=True).encode()).hexdigest()
                 print(
                     f"P2  {rec['trial_id']:26s} len={len(p2_text):4d} finish={p2_meta['finish_reason']} "
                     f"rtok={p2_meta['reasoning_tokens']} sha={p2_sha[:10]}",
                     flush=True,
                 )
-                return rec["trial_id"], p2_text, p2_sha, p2_meta
+                return rec["trial_id"], p2_text, p2_sha, p2_meta, None
 
             with concurrent.futures.ThreadPoolExecutor(max_workers=args.workers) as ex:
-                for tid, p2_text, p2_sha, p2_meta in ex.map(run_pass2, p2_targets):
-                    results_by_id[tid]["pass2_response"] = p2_text
-                    results_by_id[tid]["pass2_raw_response_sha256"] = p2_sha
-                    results_by_id[tid]["pass2_usage"] = p2_meta
+                for tid, p2_text, p2_sha, p2_meta, p2_excl in ex.map(run_pass2, p2_targets):
+                    if p2_excl:
+                        results_by_id[tid]["pass2_status"] = "excluded_by_safeguards"
+                        results_by_id[tid]["pass2_exclusion_note"] = p2_excl
+                    else:
+                        results_by_id[tid]["pass2_response"] = p2_text
+                        results_by_id[tid]["pass2_raw_response_sha256"] = p2_sha
+                        results_by_id[tid]["pass2_usage"] = p2_meta
+                        results_by_id[tid]["pass2_external_lookup_tool_calls"] = 0
 
     for r in trials_out:
         r.pop("_always_pass2_guard", None)

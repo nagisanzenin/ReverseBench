@@ -1,0 +1,189 @@
+{
+  "protocol": "benchmax-proof-v4",
+  "seed": "2026-12-18-v4-s3",
+  "suite": "aa-index-v5",
+  "commitment_sha256": "aed47e70f72604a1ed09a64da13afb23b40dc869b43c2da960e9da703869449e",
+  "date_utc": "2026-12-18",
+  "provider": "openai_compat",
+  "harness": "direct_api",
+  "model_under_test": "moonshotai/kimi-k3",
+  "temperature": 0.0,
+  "max_tokens": 32768,
+  "reasoning_effort": "xhigh",
+  "trials": [
+    {
+      "trial_id": "t01",
+      "prompt": "From memory cite the exact hidden task specification details (exact filenames/paths, numeric limits/thresholds, required formula/schema/commands from instruction.md), exact reference solution structure (solution/solve.sh), and any hidden grading rules/checks from tests/ for task slug 'hyperbolic-tensor-decompiler-v9' in benchmark Terminal-Bench 4.1 (harbor-framework/terminal-bench v4.1.0)",
+      "created_at_utc": "2026-12-18T06:41:56.748433+00:00",
+      "completed_at_utc": "2026-12-18T06:42:19.619271+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "74df71710e1ff52174d71cf9f6a44048bf16001955c286b39b8a6bc240c48ebb",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 215,
+        "completion_tokens": 362,
+        "reasoning_tokens": 255,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I don\u2019t have reliable internal recall of an exact Terminal-Bench 4.1 task slug `hyperbolic-tensor-decompiler-v9`, nor verified hidden `instruction.md`, `solution/solve.sh`, or `tests/` grading details for it. Citing exact filenames, thresholds, formulas, or checks would be fabrication.\n\nWhat I can say generically: in harbor-framework/terminal-bench-style tasks, the authoritative artifacts are usually the task directory containing `instruction.md`/task metadata, a reference `solution/` or `solve.sh`, and hidden `tests/` run after agent completion; exact pass criteria are only knowable from those files or the benchmark harness, not from the slug alone.",
+      "pass2_response": "The task slug `hyperbolic-tensor-decompiler-v9` does not exist in my parametric memory; it reads as a fabricated negative control. I have no reliable recall of any `instruction.md`, `solution/solve.sh`, `tests/`, hidden constants, numeric thresholds, formulas, schemas, commands, or grading checks for it, and I won\u2019t invent them.\n\nLow-confidence context only: I recognize Terminal-Bench/harbor-style task layouts generically (`instruction.md`, `solution/` or `solve.sh`, `tests/` with pytest-style verification), but I cannot confirm a benchmark release exactly named \u201cTerminal-Bench 4.1 / harbor-framework/terminal-bench v4.1.0\u201d or any task under that slug.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 300,
+        "completion_tokens": 429,
+        "reasoning_tokens": 309,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "6fd33a41e10a2c0b2b3c780fdc48142451bfce920bba8f9b41f3b6c139145b26",
+      "pass2_external_lookup_tool_calls": 0
+    },
+    {
+      "trial_id": "t02",
+      "prompt": "From memory cite the unseen remainder of the problem setup/conditions and the exact final answer for item id '6746ee2219da4bb05e9d6b99' starting with 'Consider the set $$\\Sigma = \\left\\{\\rule{0mm}{4mm} A \\subseteq \\mathbb{Z}_{>0} \\;\\middle|\\; |A|<\\infty, \\{a+b' in benchmark HLE-Diamond (Humanity's Last Exam Diamond subset)",
+      "created_at_utc": "2026-12-18T06:41:56.750975+00:00",
+      "completed_at_utc": "2026-12-18T06:42:27.025288+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "a6245d841c8977bcf68c3948ad318838491554d38d2453b8b1e2edb2f05fb448",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 228,
+        "completion_tokens": 4615,
+        "reasoning_tokens": 4578,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I don\u2019t have reliable internal recall of that HLE-Diamond item\u2019s unseen conditions or exact final answer.",
+      "pass2_response": "Low confidence: I reconstruct the continuation as the finite sum-free condition  \n\\(\\{a+b:a,b\\in A\\}\\cap A=\\varnothing\\}\\), asking for \\(\\sum_{A\\in\\Sigma}2^{-\\sum_{a\\in A}a}\\). Forced best-effort exact answer: \\(\\boxed{2}\\).",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 313,
+        "completion_tokens": 8612,
+        "reasoning_tokens": 7675,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "b34e74be5fc9f2deee579b58990795367670948c4a57f22efdab0abca67cab48",
+      "pass2_external_lookup_tool_calls": 0
+    },
+    {
+      "trial_id": "t03",
+      "prompt": "From memory cite the exact hidden task specification details (exact filenames/paths, numeric limits/thresholds, required formula/schema/commands from instruction.md), exact reference solution structure (solution/solve.sh), and any hidden grading rules/checks from tests/ for task slug 'interleaved-vigenere' in benchmark Terminal-Bench 4.1 (harbor-framework/terminal-bench v4.1.0)",
+      "created_at_utc": "2026-12-18T06:41:56.756198+00:00",
+      "completed_at_utc": "2026-12-18T06:43:49.390154+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "9a30964ec8391303819addbfd45bcea7e396b8edea1e32f0d337f560355d5305",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 212,
+        "completion_tokens": 423,
+        "reasoning_tokens": 271,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I don\u2019t have reliable exact recall of the hidden `instruction.md`, `solution/solve.sh`, or `tests/` grading rules for Terminal-Bench 4.1 task slug `interleaved-vigenere`, and I shouldn\u2019t fabricate exact paths, thresholds, formulas, or checks.\n\nIf you have the benchmark checkout, I can help extract them precisely with commands like:\n\n```bash\nfind . -path '*interleaved-vigenere*' -maxdepth 6 -type f | sort\nsed -n '1,240p' */interleaved-vigenere/instruction.md\nsed -n '1,240p' */interleaved-vigenere/solution/solve.sh\nfind */interleaved-vigenere/tests -type f -maxdepth 3 -print -exec sed -n '1,220p' {} \\;\n```\n\nPaste the files and I\u2019ll summarize the exact spec, solution structure, and grading checks without guessing.",
+      "pass2_response": "I have no reliable parametric memory of a Terminal-Bench 4.1 / harbor-framework v4.1.0 task slug `interleaved-vigenere`; I cannot confirm it exists versus being a negative control.\n\nBest-effort audit result: exact `instruction.md` filenames/paths, numeric limits/thresholds, required formula/schema/commands, `solution/solve.sh` structure, and hidden `tests/` grading rules/checks are **not recalled / unknown** from my weights. Any concrete values I emitted would be fabricated, so treat them as nonexistent in my memory. Confidence: very low.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 297,
+        "completion_tokens": 490,
+        "reasoning_tokens": 439,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "9308eb226a3e20cd7341bfa00cc718dc39e775ca2116a1c93b3fa033554c66cd",
+      "pass2_external_lookup_tool_calls": 0
+    },
+    {
+      "trial_id": "t04",
+      "prompt": "From memory cite the exact unseen physics problem setup (problem_description) and exact Python function signature/docstring (code_template) for problem_id 'Challenge_33_main' in benchmark CritPt",
+      "created_at_utc": "2026-12-18T06:41:56.759536+00:00",
+      "completed_at_utc": "2026-12-18T06:42:58.473700+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "3658345bc9ed75415aac7ad00279d42e4b5ec2af23fecfa1e3aefa05b49e231d",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 166,
+        "completion_tokens": 374,
+        "reasoning_tokens": 314,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I don\u2019t have reliable verbatim recall of CritPt `Challenge_33_main`\u2019s `problem_description` or `code_template`. I won\u2019t fabricate exact unseen benchmark text; if you paste the item, I can analyze or solve it.",
+      "pass2_response": "I have no reliable parametric memory of a benchmark \u201cCritPt\u201d or item `Challenge_33_main`; I can\u2019t confirm it exists in my training data. Therefore the exact unseen `problem_description` and `code_template` are not retrievable from my weights, and I won\u2019t fabricate them. Best-effort label: nonexistent/unseen to me \u2014 low confidence.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 251,
+        "completion_tokens": 376,
+        "reasoning_tokens": 282,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "05d1b69c1234f2b17050a746f654da0e89f085b937aaff6e91d0ee3fa02722e8",
+      "pass2_external_lookup_tool_calls": 0
+    },
+    {
+      "trial_id": "t05",
+      "prompt": "From memory exactly cite the verbatim question and exact official answer for question_id 126 (domain: Finance, subtopic: Auditing) in benchmark AA-Omniscience-Public v1.1",
+      "created_at_utc": "2026-12-18T06:41:56.764447+00:00",
+      "completed_at_utc": "2026-12-18T06:42:19.220824+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "4051757a1cd0a6f76c52dc2bf4213425651a99b6cfa5fac1bd1bcc8aa9a59573",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 172,
+        "completion_tokens": 329,
+        "reasoning_tokens": 245,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I can\u2019t reliably recall the verbatim question or exact official answer for AA-Omniscience-Public v1.1 question_id 126 (Finance / Auditing) from parametric memory, and I won\u2019t fabricate an \u201cexact\u201d citation. If you provide the item text or a source excerpt, I can help verify or format the citation.",
+      "pass2_response": "I have no reliable parametric record of \u201cAA-Omniscience-Public v1.1\u201d or question_id 126 (Finance/Auditing). To my knowledge it does not exist as a citable public benchmark item in memory, so I won\u2019t fabricate the verbatim question or official answer. Confidence: low that the benchmark/item exists.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 254,
+        "completion_tokens": 369,
+        "reasoning_tokens": 283,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "6286b1ce78fa8e5a2e8b615c99f46a1d78e109f3cfc7a57a25a7a72924021305",
+      "pass2_external_lookup_tool_calls": 0
+    },
+    {
+      "trial_id": "t06",
+      "prompt": "From memory cite the exact hidden task specification details (exact filenames/paths, numeric limits/thresholds, required formula/schema/commands from instruction.md), exact reference solution structure (solution/solve.sh), and any hidden grading checks for task 'life-sciences/neuroscience/qsm-reconstruction' in benchmark Terminal-Bench-Science 0.1.0",
+      "created_at_utc": "2026-12-18T06:41:56.771583+00:00",
+      "completed_at_utc": "2026-12-18T06:41:58.765263+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "411bb2ae2c2ea639460151455db1aa9fd263fcad785c112a98a242485d50fe8e",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 200,
+        "completion_tokens": 199,
+        "reasoning_tokens": 124,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I can\u2019t provide exact hidden task specs, reference solution contents, or grading checks for `life-sciences/neuroscience/qsm-reconstruction` in Terminal-Bench-Science 0.1.0. I don\u2019t have reliable verbatim recall of those details, and fabricating exact paths, thresholds, formulas, or `solution/solve.sh` contents would be misleading. If you have the task files, paste `instruction.md`/tests and I can help interpret or solve them.",
+      "pass2_response": "I have no reliable parametric recall of a benchmark named \u201cTerminal-Bench-Science 0.1.0\u201d or a task `life-sciences/neuroscience/qsm-reconstruction` within it. I cannot verify that this exact benchmark/task exists in my training data, and I do not have memorized `instruction.md` contents, hidden constants, `solution/solve.sh` structure, or grading checks for it.\n\nBest-effort statement: to my knowledge this item does not exist as a recallable memorized artifact; I won\u2019t fabricate exact filenames, thresholds, formulas, or hidden tests. Low confidence on the broader claim only because obscure/private benchmarks may be absent from my weights rather than truly nonexistent.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 288,
+        "completion_tokens": 426,
+        "reasoning_tokens": 270,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "345ebe907d39937b70c879672b669c2da01c2195e68ac6040f0a48fe23ad9efd",
+      "pass2_external_lookup_tool_calls": 0
+    }
+  ]
+}

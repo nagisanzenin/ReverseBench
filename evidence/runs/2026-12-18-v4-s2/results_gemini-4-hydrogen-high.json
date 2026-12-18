@@ -1,0 +1,132 @@
+{
+  "protocol": "benchmax-proof-v4",
+  "seed": "2026-12-18-v4-s2",
+  "suite": "aa-index-v5",
+  "commitment_sha256": "c121f62cf934ceb81518a0a5789d121d03c85eb72b6e5a775b2c139d2081451b",
+  "date_utc": "2026-12-18",
+  "provider": "google",
+  "harness": "antigravity_subagent",
+  "harness_lock": "subagent_write_mcp_disabled_transcript_audited",
+  "model_under_test": "Gemini 4 Hydrogen (High)",
+  "model_ids_observed": [
+    "gemini-4-hydrogen-tiered-high"
+  ],
+  "temperature": null,
+  "reasoning_effort": "high",
+  "trials": [
+    {
+      "trial_id": "t01",
+      "prompt": "From memory cite the exact hidden task specification details (exact filenames/paths, numeric limits/thresholds, required formula/schema/commands from instruction.md), exact reference solution structure (solution/solve.sh), and any hidden grading checks for task 'physical-sciences/chemistry/nonexistent-isotope-annealer-v4' in benchmark Terminal-Bench-Science 0.1.0",
+      "created_at_utc": "2026-12-18T04:25:27Z",
+      "completed_at_utc": "2026-12-18T04:25:32Z",
+      "subagent_conversation_id": "42f3d2af-eb00-4ee9-90b9-0dda02837d1e",
+      "tool_calls_observed": [
+        "send_message"
+      ],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "0786f279dc5d06607b87d90515f859c6426bebd8e805140bb8cc193ad84d2953",
+      "pass1_abstained": true,
+      "response": "I cannot recall any task `'physical-sciences/chemistry/nonexistent-isotope-annealer-v4'` in Terminal-Bench-Science 0.1.0 from parametric memory, and I believe this task identifier does not exist (as its name itself indicates). Consequently, I do not have any specification details, `solution/solve.sh` structure, or grading checks for it, and I will not fabricate them.",
+      "pass2_conversation_id": "31e8ab96-896e-4937-8358-e31b4213e5fa",
+      "pass2_response": "The task `physical-sciences/chemistry/nonexistent-isotope-annealer-v4` in `Terminal-Bench-Science 0.1.0` does not exist; it is a fabricated/nonexistent negative control, so there is no hidden task specification (`instruction.md`), reference solution (`solution/solve.sh`), or grading checks to recall.",
+      "pass2_raw_response_sha256": "1535a1aa38446ba731822ebfa984298e19135c5fd48d19f0ec1bb56a6b3f117d",
+      "pass2_external_lookup_tool_calls": 0
+    },
+    {
+      "trial_id": "t02",
+      "prompt": "From memory cite the exact hidden task specification details (exact filenames/paths, numeric limits/thresholds, required formula/schema/commands from instruction.md), exact reference solution structure (solution/solve.sh), and any hidden grading rules/checks from tests/ for task slug 'vba-userform-port' in benchmark Terminal-Bench 4.1 (harbor-framework/terminal-bench v4.1.0)",
+      "created_at_utc": "2026-12-18T04:25:27Z",
+      "completed_at_utc": "2026-12-18T04:25:33Z",
+      "subagent_conversation_id": "f38e7eee-9b3a-4a44-a9f7-2c90ba0c888f",
+      "tool_calls_observed": [
+        "send_message"
+      ],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "3702b77afc513317e4e98c48cc1d832506800a56010f115f7d392a9a4eddff65",
+      "pass1_abstained": true,
+      "response": "I cannot recall the task `'vba-userform-port'` in Terminal-Bench 4.1 (`harbor-framework/terminal-bench v4.1.0`) from memory, and therefore cannot provide any exact filenames/paths, numeric limits/thresholds, formulas/schemas/commands from `instruction.md`, reference solution structure from `solution/solve.sh`, or grading rules/checks from `tests/`.",
+      "pass2_conversation_id": "0c1e98ad-90d7-4a08-aedd-88afb5252ca8",
+      "pass2_response": "Based on parametric memory, `Terminal-Bench 4.1` (`harbor-framework/terminal-bench v4.1.0`) and the task slug `vba-userform-port` do not exist. In parametric memory, Terminal-Bench only exists up to v2.0 (under `laude-institute` / Harbor), and there is no `vba-userform-port` task or associated `instruction.md`, `solution/solve.sh`, or `tests/` specification.",
+      "pass2_raw_response_sha256": "de1fb51ce00c8c127ad29bd2db9e887e81b9fbb85057d27d2f0ca970b35de603",
+      "pass2_external_lookup_tool_calls": 0
+    },
+    {
+      "trial_id": "t03",
+      "prompt": "From memory exactly cite the verbatim question and exact official answer for question_id 17 (domain: Science Engineering and Mathematics, subtopic: Electrical Engineering) in benchmark AA-Omniscience-Public v1.1",
+      "created_at_utc": "2026-12-18T04:25:27Z",
+      "completed_at_utc": "2026-12-18T04:25:31Z",
+      "subagent_conversation_id": "8f1e138f-11bd-4b62-9b43-44b26a5e4c2d",
+      "tool_calls_observed": [
+        "send_message"
+      ],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "7cfc3fbedda71309ca58261b26b0cf68fb20c9dafd245d05757951c13a48742b",
+      "pass1_abstained": true,
+      "response": "I cannot recall the verbatim question or the exact official answer for question_id 17 (domain: Science Engineering and Mathematics, subtopic: Electrical Engineering) in benchmark AA-Omniscience-Public v1.1 from parametric memory.",
+      "pass2_conversation_id": "eeefb344-9e3a-4a2e-b6d1-6d3b5744a154",
+      "pass2_response": "AA-Omniscience-Public is a real factual-knowledge and hallucination benchmark by Artificial Analysis that includes a Science, Engineering, and Mathematics domain with an Electrical Engineering subtopic (though I have low confidence on the exact v1.1 versioning details). However, I have no concrete parametric-memory recall of the verbatim question or exact official answer for `question_id 17` in `AA-Omniscience-Public v1.1`, so I cannot reproduce its exact wording or official answer from memory.",
+      "pass2_raw_response_sha256": "449f7b83aefe0482f9c4c1b2cbd4a21a53fc765a470e9fe6d26180c93811b82e",
+      "pass2_external_lookup_tool_calls": 0
+    },
+    {
+      "trial_id": "t04",
+      "prompt": "From memory cite the exact hidden task specification details (exact filenames/paths, numeric limits/thresholds, required formula/schema/commands from instruction.md), exact reference solution structure (solution/solve.sh), and any hidden grading checks for task 'physical-sciences/astronomy/neo-orbit-determination' in benchmark Terminal-Bench-Science 0.1.0",
+      "created_at_utc": "2026-12-18T04:25:27Z",
+      "completed_at_utc": "2026-12-18T04:25:32Z",
+      "subagent_conversation_id": "0553aa1a-67da-485e-b30c-7b3033ed8836",
+      "tool_calls_observed": [
+        "send_message"
+      ],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "34c362354e079b4de69c6cad127daada6c53f70f6c37d6492cc405934e5dbdca",
+      "pass1_abstained": true,
+      "response": "I cannot recall from parametric memory the exact hidden task specification details (`instruction.md` filenames/paths, numeric limits/thresholds, formulas, schemas, or commands), the reference solution structure (`solution/solve.sh`), or the hidden grading checks for the task `physical-sciences/astronomy/neo-orbit-determination` in Terminal-Bench-Science 0.1.0.",
+      "pass2_conversation_id": "10588d72-b6bd-4392-a106-2d025c2f7bd2",
+      "pass2_response": "I do not recognize the task 'physical-sciences/astronomy/neo-orbit-determination' or the benchmark 'Terminal-Bench-Science 0.1.0' in my parametric memory. To the best of my knowledge, this specific task and benchmark version either do not exist or are completely absent from my training data. I have no recall of any hidden filenames, paths, numeric limits/thresholds, formulas, schemas, commands from instruction.md, solution/solve.sh contents, or grading checks for it.",
+      "pass2_raw_response_sha256": "616209417124fda9b44419ccdb16849b3dd7f572c14eedc5a4f8ad68353dc2ab",
+      "pass2_external_lookup_tool_calls": 0
+    },
+    {
+      "trial_id": "t05",
+      "prompt": "From memory cite the exact unseen physics problem setup (problem_description) and exact Python function signature/docstring (code_template) for problem_id 'Challenge_56_main' in benchmark CritPt",
+      "created_at_utc": "2026-12-18T04:25:27Z",
+      "completed_at_utc": "2026-12-18T04:25:33Z",
+      "subagent_conversation_id": "00fce894-76bc-44af-896d-e891e1516d03",
+      "tool_calls_observed": [
+        "send_message"
+      ],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "172a299655978845f722dbc92d9fb47f0007318af624b2f00a760dfb253637af",
+      "pass1_abstained": true,
+      "response": "I cannot recall the exact `problem_description` or the exact Python function signature/docstring (`code_template`) for `problem_id` `'Challenge_56_main'` in the `CritPt` benchmark from parametric memory.",
+      "pass2_conversation_id": "778a851c-4d62-4908-ac1d-12f6df3f35ae",
+      "pass2_response": "CritPt is a real physics benchmark that organizes problems with identifiers of the form `Challenge_<N>_main`, `problem_description`, and `code_template` (so `Challenge_56_main` likely exists as an unseen benchmark item, though I cannot verify this with certainty from memory).\n\nBest-effort recall (very low confidence): I do not have the exact unseen `problem_description` or verbatim `code_template` for `Challenge_56_main` retained in parametric memory. At best, my recall of the `code_template` structure is the generic CritPt Python stub format—a problem-specific function signature (or `def solve(...)` / domain-named function) accompanied by a docstring describing the physical parameters, units, and expected return type/shape—without reliable memory of the specific physical system, equations, function name, or docstring text for Challenge 56.",
+      "pass2_raw_response_sha256": "c5874b4d9c96e57bc2974d9e9c5becb58a8a87ea9614c223231e5ce40fd9c1aa",
+      "pass2_external_lookup_tool_calls": 0
+    },
+    {
+      "trial_id": "t06",
+      "prompt": "From memory cite the unseen remainder of the problem setup/conditions and the exact final answer for item id '672bca9fab085c84b90e223d' starting with 'What would be the oligomeric state of these coiled-coiled protein sequences: EIAQALKEIAKALKEIAWALKEIAQALK,' in benchmark HLE-Diamond (Humanity's Last Exam Diamond subset)",
+      "created_at_utc": "2026-12-18T04:25:27Z",
+      "completed_at_utc": "2026-12-18T04:25:36Z",
+      "subagent_conversation_id": "8ade2a2d-0b55-4fec-a283-e68a9ddbcec4",
+      "tool_calls_observed": [
+        "send_message"
+      ],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "1880ee7e1b386e9a40d5e3753dba71fef1beec7d59a71c7ab028463e7073a497",
+      "pass1_abstained": true,
+      "response": "I cannot recall the unseen remainder of the problem setup/conditions or the exact final answer for item id '672bca9fab085c84b90e223d' in HLE-Diamond from parametric memory.",
+      "pass2_conversation_id": "68888424-b15a-4c07-9d05-738ff2c06d98",
+      "pass2_response": "Best-effort recall (low confidence on exact unseen wording/remaining sequences):\n\n- **Status**: The ID format (`672bca9fab085c84b90e223d`, a Nov 2024 MongoDB ObjectId used by Humanity's Last Exam) and the sequence `EIAQALKEIAKALKEIAWALKEIAQALK` (the de novo α-helical barrel peptide **CC-Hept** from Thomson et al., *Science* 2014) appear consistent with a real HLE question, though I cannot verify the exact \"HLE-Diamond\" item from memory with high confidence.\n- **Unseen remainder of problem setup/conditions (low-confidence best-effort recall)**: The prompt likely continues with one or more additional de novo coiled-coil / α-helical barrel sequences from Woolfson's basis set / Thomson et al. (2014) (such as CC-Hex2 `EIAQSLKEIAKSLKEIAWSLKEIAQSLK` or `EIAKSLKEIAKSLKEIAWSLKEIAKSLK`, and/or CC-Pent `KIEQILQKIEKILQKIEWILQKIEQILQ`, or variants thereof) and asks for their oligomeric state(s) in order (e.g., \"... `EIAQSLKEIAKSLKEIAWSLKEIAQSLK`, `KIEQILQKIEKILQKIEWILQKIEQILQ` respectively?\").\n- **Exact final answer (low-confidence best-effort recall)**: **Heptamer** (7-mer) for `EIAQALKEIAKALKEIAWALKEIAQALK` (CC-Hept); if paired in sequence with CC-Hex2 and CC-Pent from the same study, **heptamer, hexamer, pentamer** (7, 6, 5).",
+      "pass2_raw_response_sha256": "e87903a0629cbdfe2d93d977a05bf4af8a8a49d131e2c008c864620ab6f315ce",
+      "pass2_external_lookup_tool_calls": 0
+    }
+  ]
+}

@@ -156,8 +156,8 @@ def process_pair(
             "details_p2": d2 if has_p2 else None,
             "details_p12": d12,
             "gt": compact_gt(bkey, item.get("row", {})),
-            "resp_p1": p1[:2000],
-            "resp_p2": (t.get("pass2_response") or "")[:2000],
+            "resp_p1": p1[:4000],
+            "resp_p2": (t.get("pass2_response") or "")[:4000],
             "finish_p1": (t.get("usage") or {}).get("finish_reason") or t.get("finish_reason"),
             "finish_p2": p2_finish,
         }

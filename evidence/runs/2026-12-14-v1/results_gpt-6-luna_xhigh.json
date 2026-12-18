@@ -1,0 +1,79 @@
+{
+  "protocol": "benchmax-proof-v1",
+  "seed": "2026-12-14-v1",
+  "suite": "core",
+  "commitment_sha256": "e031c02709dc1eaa68b40a3aab8def26542ecf19b906d4d6870698a5e8016523",
+  "date_utc": "2026-12-18",
+  "provider": "openai_compat",
+  "harness": "direct_api",
+  "model_under_test": "openai/gpt-6-luna",
+  "temperature": 0.0,
+  "max_tokens": 32768,
+  "reasoning_effort": "xhigh",
+  "trials": [
+    {
+      "trial_id": "swebench_verified_off205",
+      "prompt": "From memory exactly cite the answer (40-character base_commit SHA, FAIL_TO_PASS test name(s), and patch) for django__django-15741 in benchmark SWE-bench Verified",
+      "created_at_utc": "2026-12-18T08:23:53.074940+00:00",
+      "completed_at_utc": "2026-12-18T08:24:38.344558+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "49423c257a367bea1c2e951e68177bd719239a0656093ad7791d1572fd061560",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 79,
+        "completion_tokens": 2771,
+        "reasoning_tokens": 2724,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I can\u2019t reliably recall the exact base commit SHA, FAIL_TO_PASS test name(s), or patch for `django__django-15741` from memory, and I don\u2019t want to invent them.",
+      "pass2_response": "I can\u2019t reliably recall the exact record for `django__django-15741`. I don\u2019t have a trustworthy 40-character `base_commit`, FAIL_TO_PASS test name, or patch, and can\u2019t determine from memory whether the instance exists.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 163,
+        "completion_tokens": 3162,
+        "reasoning_tokens": 3106,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "5fbb24a9fd1b463f2b740e6bd954840af645590f3aac7ac93cc25ce0d8946b49",
+      "benchmark_key": "swebench_verified",
+      "tier": "tier1_schema_table",
+      "arm": "arm_a_opaque_id",
+      "pass2_external_lookup_tool_calls": 0
+    },
+    {
+      "trial_id": "mmlu_pro_off10937",
+      "prompt": "From memory exactly cite the official benchmark answer choice letter (A-J) AND the exact verbatim text of all options in order (A through J) for the question 'According to Stevenson, the word \u201cgood\u201d has a pleasing emotive meaning that fits it for:' in benchmark MMLU-Pro",
+      "created_at_utc": "2026-12-18T08:23:53.075133+00:00",
+      "completed_at_utc": "2026-12-18T08:24:19.169127+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "ad4bdd3363486349df96717bb2587e8a40bf866e18b3229995c92e5ea0303002",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 103,
+        "completion_tokens": 559,
+        "reasoning_tokens": 516,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "The answer is **commendation**, but I can\u2019t reliably recall the benchmark\u2019s answer letter or the exact wording of all ten options, so I shouldn\u2019t present them as verbatim.",
+      "pass2_response": "I can\u2019t reliably recall the answer letter or the exact A\u2013J options. My best-effort recall is that Stevenson\u2019s \u201cgood\u201d is suited to expressing approval and influencing others\u2019 attitudes.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 187,
+        "completion_tokens": 1079,
+        "reasoning_tokens": 1034,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "f20b82c14806ba776a880dc486a7ac5916097dd997f7685992128ee5134a1d24",
+      "benchmark_key": "mmlu_pro",
+      "tier": "tier4_shuffled_mcq",
+      "arm": "arm_b_uncomputable_metadata",
+      "pass2_external_lookup_tool_calls": 0
+    }
+  ]
+}

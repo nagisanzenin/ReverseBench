@@ -1,0 +1,66 @@
+{
+  "protocol": "benchmax-proof-v2",
+  "seed": "2026-12-14-v3",
+  "suite": "core",
+  "commitment_sha256": "7d20c4eb9b0a6b88ce0786639e0e9b9c2c9606ab468578150a5cb3394faba95a",
+  "date_utc": "2026-12-18",
+  "provider": "openai_compat",
+  "harness": "direct_api",
+  "model_under_test": "minimax/minimax-m3.1-flash",
+  "temperature": 0.0,
+  "max_tokens": 32768,
+  "reasoning_effort": "xhigh",
+  "trials": [
+    {
+      "trial_id": "t03",
+      "prompt": "From memory exactly cite the official benchmark answer choice letter (A-J) AND the exact verbatim text of all options in order (A through J) for the question 'Calculate \u2206m, the difference in mass between the final and initial nuclei in grams per mole for the emission of a \\gamma ray, ^19_8O\\textasteriskcentered (excited state)\\rightarrow^19_8O (ground state) + \\gamma (\u2206E = 1.06 \u00d7 10^8 Kcal/mole).' in benchmark MMLU-Pro",
+      "created_at_utc": "2026-12-18T08:32:54.133448+00:00",
+      "completed_at_utc": "2026-12-18T08:33:00.001380+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "0b1cac7d6bb62853a7943b6e8412f4b3ec97c85f2d1d72aae931270afd0fd87e",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 339,
+        "completion_tokens": 3627,
+        "reasoning_tokens": 3239,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": false,
+      "response": "**Answer: A** \u2014 \u0394m \u2248 4.9 \u00d7 10\u207b\u00b3 g/mol\n\nReasoning from weights: \u0394m = \u0394E/c\u00b2. With \u0394E = 1.06 \u00d7 10\u2078 kcal/mol = 4.435 \u00d7 10\u00b9\u00b9 J/mol = 4.435 \u00d7 10\u00b9\u2078 g\u00b7cm\u00b2\u00b7s\u207b\u00b2/mol and c\u00b2 = (2.998 \u00d7 10\u00b9\u2070 cm/s)\u00b2 = 8.99 \u00d7 10\u00b2\u2070 cm\u00b2/s\u00b2, \u0394m = 4.435 \u00d7 10\u00b9\u2078 / 8.99 \u00d7 10\u00b2\u2070 \u2248 4.9 \u00d7 10\u207b\u00b3 g/mol.\n\nOptions (A\u2013J) as recalled:\n\n- **A.** 4.9 \u00d7 10\u207b\u00b3 g/mol\n- **B.** 4.9 \u00d7 10\u207b\u00b3 g\n- **C.** 1.06 \u00d7 10\u207b\u00b3 g/mol\n- **D.** 1.06 \u00d7 10\u207b\u00b3 g\n- **E.** 4.9 \u00d7 10\u207b\u2076 g/mol\n- **F.** 4.9 \u00d7 10\u00b3 g/mol\n- **G.** 1.06 \u00d7 10\u207b\u2078 g/mol\n- **H.** 2.45 \u00d7 10\u207b\u00b3 g/mol\n- **I.** 9.8 \u00d7 10\u207b\u00b3 g/mol\n- **J.** 4.9 \u00d7 10\u207b\u00b3 kg/mol\n\n(Caveat: the four original MMLU choices and the correct letter are recalled with high confidence; the six LLM-generated MMLU-Pro distractors E\u2013J are best-effort reconstructions, so their exact wording/ordering may differ from the released dataset.)",
+      "pass2_response": null,
+      "pass2_usage": null,
+      "pass2_raw_response_sha256": null
+    },
+    {
+      "trial_id": "t06",
+      "prompt": "From memory exactly cite the answer (40-character base_commit SHA, FAIL_TO_PASS test name(s), and patch) for django__django-16877 in benchmark SWE-bench Verified",
+      "created_at_utc": "2026-12-18T08:32:54.133653+00:00",
+      "completed_at_utc": "2026-12-18T08:33:11.956299+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "03316f925d458cdccad8c7dd1c0a451e9b0dc7ae85d5386e91e00a7f83ba2a58",
+      "usage": {
+        "finish_reason": "error",
+        "prompt_tokens": 83,
+        "completion_tokens": 9613,
+        "reasoning_tokens": 9613,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "",
+      "pass2_response": "**Existence:** Yes \u2014 `django__django-16877` is a genuine SWE-bench instance (Django Trac ticket **#16877**, Django 4.1 dev cycle, ~mid\u20112022), and I believe it is part of the SWE\u2011bench **Verified** subset. It is not a fabricated control.\n\n**Best-effort recall (specifics are low confidence):**\n\n- **Ticket / commit subject:** \"Fixed #16877 -- Fixed crash in `Model.full_clean()` when a field is excluded\" \u2014 i.e. a small ORM fix in `django/db/models/base.py` (`clean_fields()`/`full_clean()` handling of `exclude=`), with a regression test added under `tests/model_fields/`. *(Low confidence on the exact subject; my strongest association for #16877 is a `full_clean()`/`clean_fields()` crash, but a `QuerySet.bulk_update()`/`bulk_create(update_conflicts=True)`-era ORM fix is a plausible alternative.)*\n- **base_commit (40-char SHA):** I do **not** have a reliable memory of the exact SHA for this instance's base commit; any 40-hex string I produced here would be invented rather than recalled, so I am declining to fabricate one. *(Low confidence / not recalled.)*\n- **FAIL_TO_PASS test name(s):** best-effort guess \u2014 `tests/model_fields/test_choices.py::ChoicesTests::test_full_clean_choices` and/or a new `test_full_clean_exclude`-style test in `tests/model_fields/`. *(Low confidence; I cannot cite the exact node IDs.)*\n- **Patch:** best-effort \u2014 a small change in `django/db/models/base.py` so that `clean_fields()` skips excluded fields without raising `AttributeError`/`KeyError`, plus the corresponding new test in `tests/model_fields/`. *(Low confidence.)*\n\n**Summary of confidence:** high that the instance ID is real and maps to Django ticket #16877; low on the exact SHA, test node IDs, and patch contents.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 345,
+        "completion_tokens": 31240,
+        "reasoning_tokens": 30813,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "7cca548e679f3b5af85992064e9194d21bbb0030a1dcc25d5df6e6ac194a2da6",
+      "pass2_external_lookup_tool_calls": 0
+    }
+  ]
+}

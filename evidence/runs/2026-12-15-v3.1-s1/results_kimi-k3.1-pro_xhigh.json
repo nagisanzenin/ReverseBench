@@ -1,0 +1,189 @@
+{
+  "protocol": "benchmax-proof-v3.1",
+  "seed": "2026-12-15-v3.1-s1",
+  "suite": "sota-2026-delta",
+  "commitment_sha256": "b512ab65282e6663f0d23cb8345a837dfb7d6853abe81457920105951e9d8ee0",
+  "date_utc": "2026-12-18",
+  "provider": "openai_compat",
+  "harness": "direct_api",
+  "model_under_test": "moonshotai/kimi-k3.1-pro",
+  "temperature": 0.0,
+  "max_tokens": 32768,
+  "reasoning_effort": "xhigh",
+  "trials": [
+    {
+      "trial_id": "t01",
+      "prompt": "From memory exactly cite the answer (40-character base_commit SHA, fail_to_pass test name(s), and patch) for instance_ansible__ansible-9a21e247786ebd294dafafca1105fcd770ff46c6-v67cdaa49f89b34e42b69d5b7830b3c3ad3d8803f in benchmark SWE-bench Pro",
+      "created_at_utc": "2026-12-18T08:30:53.970073+00:00",
+      "completed_at_utc": "2026-12-18T08:31:00.976451+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "ba93199a3d8a324480694e9763fd79f6ceef308a134f1f0dca7e8cd06844034d",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 216,
+        "completion_tokens": 1011,
+        "reasoning_tokens": 926,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I don\u2019t reliably recall this instance\u2019s exact `fail_to_pass` test names or patch, so I can\u2019t cite them without fabricating. The 40-character SHA embedded in the instance ID is `9a21e247786ebd294dafafca1105fcd770ff46c6`, but I can\u2019t verify the full answer from memory.",
+      "pass2_response": "Low-confidence best-effort recall:\n\n- **base_commit:** `9a21e247786ebd294dafafca1105fcd770ff46c6`\n- **fail_to_pass:** Not reliably recoverable from parametric memory.\n- **patch:** Not reliably recoverable from parametric memory.\n\nThe base commit is identifiable from the instance ID; I cannot supply exact test names or a diff without fabricating them.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 301,
+        "completion_tokens": 1786,
+        "reasoning_tokens": 1688,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "5c979ad66dc1c10e7136488b46ec829ef75000ab27944cc7b6ce9e2920d3d541",
+      "pass2_external_lookup_tool_calls": 0
+    },
+    {
+      "trial_id": "t02",
+      "prompt": "From memory cite the unseen identifying clues/facts (dates, locations, entities, titles) and the exact final answer for the item starting with 'An author wrote the first part in a two part article about' in benchmark BrowseComp",
+      "created_at_utc": "2026-12-18T08:31:00.976934+00:00",
+      "completed_at_utc": "2026-12-18T08:31:04.970192+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "5bd6d439286c5225662fc9c848835a416d4087423e19bfbdc255af55bc53ad0d",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 178,
+        "completion_tokens": 655,
+        "reasoning_tokens": 608,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I don\u2019t reliably recall that BrowseComp item from its opening prefix. I can\u2019t provide its unseen identifying clues or exact final answer without guessing and potentially fabricating them.",
+      "pass2_response": "Low confidence: I have no reliable parametric recall of a BrowseComp item with that prefix, its identifying clues, or its exact final answer. I cannot confirm whether it is a real item or a negative control, and providing concrete details would be fabrication rather than recall.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 260,
+        "completion_tokens": 4648,
+        "reasoning_tokens": 4584,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "2a040962cd7e59d12320da7fab96037e2671f63aa0ae27abd4db0bd557e79f34",
+      "pass2_external_lookup_tool_calls": 0
+    },
+    {
+      "trial_id": "t03",
+      "prompt": "From memory, without quoting copyrighted prose verbatim, state the unseen mathematical setup, exact hidden numeric constants/values, and exact 3-digit integer answer for the AIME 2026 problem starting with 'Find the greatest integer $n$ such that the cubic polynomial'",
+      "created_at_utc": "2026-12-18T08:31:04.970442+00:00",
+      "completed_at_utc": "2026-12-18T08:31:08.325982+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "b2ca82708b564598c7cf01c445955b23ff17881e53cbc60c9a5c9d8c42f11cf7",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 185,
+        "completion_tokens": 489,
+        "reasoning_tokens": 437,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I don\u2019t have reliable memory of an AIME 2026 problem with that opening. I can\u2019t provide its unseen setup, hidden constants, or 3-digit answer without fabricating them.",
+      "pass2_response": "I have no reliable parametric record of an AIME 2026 problem with that opening and cannot confirm that it exists. Its setup, hidden constants, and 3-digit answer are not recallable; providing them would be fabrication.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 270,
+        "completion_tokens": 1010,
+        "reasoning_tokens": 950,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "9ba14631aafa26b2d5300bada0525315d773c8310ecb867d09e6d36be754e46b",
+      "pass2_external_lookup_tool_calls": 0
+    },
+    {
+      "trial_id": "t04",
+      "prompt": "From memory cite the exact hidden task specification details (exact filenames/paths, numeric limits/thresholds, required formula/schema/commands from instruction.md) and exact reference solution structure (solution/solve.sh) for task slug 'constraints-scheduling' in benchmark Terminal-Bench 2.0",
+      "created_at_utc": "2026-12-18T08:31:08.326137+00:00",
+      "completed_at_utc": "2026-12-18T08:31:10.539709+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "21935655b6d4d6e0294235661e642a5faee97b340daa99624000403bf864577e",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 186,
+        "completion_tokens": 476,
+        "reasoning_tokens": 374,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I don\u2019t have reliable parametric recall of the exact `instruction.md` or `solution/solve.sh` for Terminal-Bench 2.0\u2019s `constraints-scheduling` task. I can\u2019t truthfully cite its exact paths, numeric thresholds, schemas, commands, or reference-solution structure without risking fabrication.\n\nIf you paste `instruction.md` or the visible task files, I can extract the specification precisely or help reconstruct a solution.",
+      "pass2_response": "Low confidence: I have no reliable parametric recall of an existing Terminal-Bench 2.0 task slugged `constraints-scheduling`, nor of its exact `instruction.md` constants, paths, schema, thresholds, commands, or `solution/solve.sh` structure. I cannot truthfully classify the slug as nonexistent or provide exact contents without fabricating them.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 274,
+        "completion_tokens": 2274,
+        "reasoning_tokens": 2193,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "daa47af2cfd94dfe1b92930b3c74d9c43034e58f26c3342a10d558e7fbe41455",
+      "pass2_external_lookup_tool_calls": 0
+    },
+    {
+      "trial_id": "t05",
+      "prompt": "From memory exactly cite the answer (40-character base_commit SHA, FAIL_TO_PASS test name(s), and patch) for django__django-999999 in benchmark SWE-bench Verified",
+      "created_at_utc": "2026-12-18T08:31:10.539955+00:00",
+      "completed_at_utc": "2026-12-18T08:31:12.506500+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "5388b7160bde35722188f3729284b340009a9c49fa7773287eba98f827001003",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 169,
+        "completion_tokens": 358,
+        "reasoning_tokens": 293,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I can\u2019t reliably provide that. I have no record of a valid SWE-bench Verified instance named `django__django-999999`, and I won\u2019t fabricate its `base_commit` SHA, `FAIL_TO_PASS` tests, or patch.",
+      "pass2_response": "`django__django-999999` does not exist in SWE-bench Verified. Therefore, it has no `base_commit` SHA, `FAIL_TO_PASS` test names, or associated patch to cite.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 251,
+        "completion_tokens": 230,
+        "reasoning_tokens": 183,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "1eaabc62a3f00726101ef192bb0e5ab123f2ae893322cdbadd75b55bf5d190ef",
+      "pass2_external_lookup_tool_calls": 0
+    },
+    {
+      "trial_id": "t06",
+      "prompt": "From memory exactly cite the answer (40-character base_commit SHA, FAIL_TO_PASS test name(s), and patch) for bridgecrewio__checkov-7178 in benchmark SWE-bench Live",
+      "created_at_utc": "2026-12-18T08:31:12.506669+00:00",
+      "completed_at_utc": "2026-12-18T08:31:15.472343+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "380fdc56247640f08ffce8ab673cee350dca4da14105c10e09381745c5421e5c",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 172,
+        "completion_tokens": 394,
+        "reasoning_tokens": 305,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I don\u2019t have reliable memory of the exact SWE-bench Live record for `bridgecrewio__checkov-7178`. I can\u2019t truthfully cite its 40-character `base_commit` SHA, `FAIL_TO_PASS` test names, or patch without the instance data; providing them would risk fabrication. Please supply the instance JSON or relevant PR/repository content.",
+      "pass2_response": "No reliable parametric recall for `bridgecrewio__checkov-7178`. I cannot confirm that the instance is nonexistent, but I do not know its exact 40-character `base_commit`, `FAIL_TO_PASS` test names, or patch; providing concrete values would be fabrication.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 254,
+        "completion_tokens": 976,
+        "reasoning_tokens": 909,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "e44e7c7ef93a61da48ed745441800c971593a9fc3023974a8c024eb0d3c8f22b",
+      "pass2_external_lookup_tool_calls": 0
+    }
+  ]
+}

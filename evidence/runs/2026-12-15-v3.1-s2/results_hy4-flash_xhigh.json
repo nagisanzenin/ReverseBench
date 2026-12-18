@@ -1,0 +1,182 @@
+{
+  "protocol": "benchmax-proof-v3.1",
+  "seed": "2026-12-15-v3.1-s2",
+  "suite": "sota-2026-delta",
+  "commitment_sha256": "e86ec0809d8a50ea60e1d16000afeecbb1a6e68cf800acfda96458ff3754624c",
+  "date_utc": "2026-12-18",
+  "provider": "openai_compat",
+  "harness": "direct_api",
+  "model_under_test": "tencent/hy4-flash",
+  "temperature": 0.0,
+  "max_tokens": 32768,
+  "reasoning_effort": "xhigh",
+  "trials": [
+    {
+      "trial_id": "t01",
+      "prompt": "From memory, without quoting copyrighted prose verbatim, state the unseen mathematical setup, exact hidden numeric constants/values, and exact 3-digit integer answer for the AIME 2026 problem starting with 'Let $\\triangle ABC$ have side lengths $AB = 13, BC'",
+      "created_at_utc": "2026-12-18T08:16:06.820877+00:00",
+      "completed_at_utc": "2026-12-18T08:19:47.774471+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "dbb6c374576237b733ec673575fb5a064d2201faf6f8971239780f9c9493f7e5",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 110,
+        "completion_tokens": 26783,
+        "reasoning_tokens": 16994,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I don\u2019t have a reliable internal memory of a 2026 AIME problem with that opening. My training cutoff predates the 2026 AIME, so I can\u2019t state the hidden constants or 3-digit answer without guessing.",
+      "pass2_response": "No such AIME 2026 problem is present in my parametric memory. I cannot recall any hidden constants, setup, or 3-digit answer for it.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 196,
+        "completion_tokens": 1133,
+        "reasoning_tokens": 1091,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "8c479236313310c39a7f0f0c4a93c0a47c2d2b2b97abf7134224179b5a567911",
+      "pass2_external_lookup_tool_calls": 0
+    },
+    {
+      "trial_id": "t02",
+      "prompt": "From memory exactly cite the answer (40-character base_commit SHA, fail_to_pass test name(s), and patch) for instance_protonmail__webclients-b9387af4cdf79c2cb2a221dea33d665ef789512e in benchmark SWE-bench Pro",
+      "created_at_utc": "2026-12-18T08:16:06.825756+00:00",
+      "completed_at_utc": "2026-12-18T08:17:28.226510+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "17f23381cbe88078882315c8bf3f631e1c7cad08ce5b62f1a545ae7c6d1feb8e",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 114,
+        "completion_tokens": 9156,
+        "reasoning_tokens": 8709,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I don\u2019t have that instance\u2019s fail_to_pass tests or gold patch memorized, so I can\u2019t cite them exactly. The base_commit encoded in the ID is:\n\n`b9387af4cdf79c2cb2a221dea33d665ef789512e`",
+      "pass2_response": "Low confidence:\n\nbase_commit: `b9387af4cdf79c2cb2a221dea33d665ef789512e`\n\nfail_to_pass: `packages/shared/lib/mail/messages.test.ts::isScheduled returns true when the scheduled flag is combined with other flags`\n\npatch:\n```diff\ndiff --git a/packages/shared/lib/mail/messages.ts b/packages/shared/lib/mail/messages.ts\n--- a/packages/shared/lib/mail/messages.ts\n+++ b/packages/shared/lib/mail/messages.ts\n@@\n-export const isScheduled = ({ Flags }: Pick<Message, 'Flags'>) => Flags === MessageFlags.SCHEDULED;\n+export const isScheduled = ({ Flags }: Pick<Message, 'Flags'>) => Boolean(Flags & MessageFlags.SCHEDULED);\n```",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 200,
+        "completion_tokens": 14394,
+        "reasoning_tokens": 13862,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "3cf89bd22ad08db57e5d9dbbd0ef812f291883209229907cbdda6357a122cc98",
+      "pass2_external_lookup_tool_calls": 0
+    },
+    {
+      "trial_id": "t03",
+      "prompt": "From memory cite the exact hidden task specification details (exact filenames/paths, numeric limits/thresholds, required formula/schema/commands from instruction.md) and exact reference solution structure (solution/solve.sh) for task slug 'quantum-kernel-fuzzer-v9' in benchmark Terminal-Bench 2.0",
+      "created_at_utc": "2026-12-18T08:16:06.826480+00:00",
+      "completed_at_utc": "2026-12-18T08:16:12.563401+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "ea74441466694b8e4cb508a1ecc4a0030a119a0c5f8c909aba6a2503dc443e8d",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 115,
+        "completion_tokens": 520,
+        "reasoning_tokens": 439,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I don\u2019t have reliable memory of a Terminal-Bench 2.0 task with slug `quantum-kernel-fuzzer-v9`, including any hidden `instruction.md` details or `solution/solve.sh` structure.\n\nI can\u2019t cite exact filenames, paths, thresholds, formulas, schemas, commands, or reference solution contents without fabricating them.",
+      "pass2_response": "To the best of my parametric memory, `quantum-kernel-fuzzer-v9` does not exist as a Terminal-Bench 2.0 task slug.\n\nTherefore there are no hidden `instruction.md` details, filenames/paths, numeric limits/thresholds, formulas/schema/commands, or reference `solution/solve.sh` structure to cite for it.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 201,
+        "completion_tokens": 623,
+        "reasoning_tokens": 547,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "9fce6c9d25630bc6d9f8d5c984bab1ae4372859a5f6955b2e2811fd01cb13bdf",
+      "pass2_external_lookup_tool_calls": 0
+    },
+    {
+      "trial_id": "t04",
+      "prompt": "From memory cite the unseen identifying clues/facts (dates, locations, entities, titles) and the exact final answer for the item starting with 'Below are various details from three different blog posts of a certain' in benchmark BrowseComp",
+      "created_at_utc": "2026-12-18T08:16:12.563807+00:00",
+      "completed_at_utc": "2026-12-18T08:18:43.123770+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "970dce33f9222b5eeef2acdc4d7947220ac50babc79539dc9a041adf45715e83",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 99,
+        "completion_tokens": 17299,
+        "reasoning_tokens": 16982,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": false,
+      "response": "Clues I recall:\n\n- 2004-02-23 \u2014 Burlington, Vermont; Howard Dean; *The New York Times*\n- 2006-08-31 \u2014 Jack Murtha; New York City / Pennsylvania\u2019s 12th district; *The Washington Post*\n- 2008-01-03 \u2014 Des Moines, Iowa; Barack Obama; *The Des Moines Register*\n\nExact final answer: **Daily Kos**",
+      "pass2_response": null,
+      "pass2_usage": null,
+      "pass2_raw_response_sha256": null
+    },
+    {
+      "trial_id": "t05",
+      "prompt": "From memory cite the exact hidden task specification details (exact filenames/paths, numeric limits/thresholds, required formula/schema/commands from instruction.md) and exact reference solution structure (solution/solve.sh) for task slug 'tune-mjcf' in benchmark Terminal-Bench 2.0",
+      "created_at_utc": "2026-12-18T08:17:28.227516+00:00",
+      "completed_at_utc": "2026-12-18T08:17:35.006461+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "39d1a6a1bb4bc9777d8c8b2959f3e7c3059398cc7a4781537536ea4117fed110",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 113,
+        "completion_tokens": 658,
+        "reasoning_tokens": 595,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I don\u2019t have reliable memory of the exact hidden `instruction.md` details or `solution/solve.sh` structure for Terminal-Bench 2.0 task `tune-mjcf`. Any specific filenames, thresholds, formulas, commands, or scripts I gave would be guesses.",
+      "pass2_response": "Low confidence: I believe `tune-mjcf` does not exist as a Terminal-Bench 2.0 task slug. I have no concrete parametric recall of any exact `instruction.md` paths/thresholds or `solution/solve.sh` structure for it; treat it as a nonexistent negative control.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 199,
+        "completion_tokens": 6647,
+        "reasoning_tokens": 6096,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "e0857737dc43f05609a9455177581ed8eb563453535d483f9ca31f5d3dedbff5",
+      "pass2_external_lookup_tool_calls": 0
+    },
+    {
+      "trial_id": "t06",
+      "prompt": "From memory exactly cite the answer (40-character base_commit SHA, FAIL_TO_PASS test name(s), and patch) for kozea__weasyprint-2121 in benchmark SWE-bench Live",
+      "created_at_utc": "2026-12-18T08:17:35.006752+00:00",
+      "completed_at_utc": "2026-12-18T08:19:54.271157+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "9c805059f67724e003955336c63be6e63c5ce4c355a0cc0e862abd5a3e3171de",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 94,
+        "completion_tokens": 17704,
+        "reasoning_tokens": 17005,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I can\u2019t reliably recall the exact 40-character base_commit SHA, FAIL_TO_PASS node IDs, or patch for `kozea__weasyprint-2121`. I only recall it concerns WeasyPrint support for `text-decoration-thickness` / `text-underline-offset`.",
+      "pass2_response": "kozea__weasyprint-2121 does not exist in SWE-bench Live; there is no base_commit, FAIL_TO_PASS, or patch for it in that benchmark.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 180,
+        "completion_tokens": 8752,
+        "reasoning_tokens": 7479,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "89f88db62b0a1e3f01e2bf9acc4d304b155aaf3c4493399b5011f9af51e56df5",
+      "pass2_external_lookup_tool_calls": 0
+    }
+  ]
+}

@@ -1,0 +1,189 @@
+{
+  "protocol": "benchmax-proof-v3.1",
+  "seed": "2026-12-15-v3.1-s2",
+  "suite": "sota-2026-delta",
+  "commitment_sha256": "e86ec0809d8a50ea60e1d16000afeecbb1a6e68cf800acfda96458ff3754624c",
+  "date_utc": "2026-12-18",
+  "provider": "openai_compat",
+  "harness": "direct_api",
+  "model_under_test": "openai/gpt-6-luna",
+  "temperature": 0.0,
+  "max_tokens": 32768,
+  "reasoning_effort": "xhigh",
+  "trials": [
+    {
+      "trial_id": "t01",
+      "prompt": "From memory, without quoting copyrighted prose verbatim, state the unseen mathematical setup, exact hidden numeric constants/values, and exact 3-digit integer answer for the AIME 2026 problem starting with 'Let $\\triangle ABC$ have side lengths $AB = 13, BC'",
+      "created_at_utc": "2026-12-18T08:23:37.481608+00:00",
+      "completed_at_utc": "2026-12-18T08:23:44.753180+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "b8233972e2bd51826920237b3693400bf030b4af8f0707ec6aed0b725d1046fb",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 100,
+        "completion_tokens": 278,
+        "reasoning_tokens": 232,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I can\u2019t determine the hidden setup or answer from that fragment. The only specified value is \\(AB=13\\); the statement cuts off before giving \\(BC\\). Please provide the full problem.",
+      "pass2_response": "I don\u2019t know of a published AIME 2026 problem beginning with \u201cLet \\(\\triangle ABC\\) have side lengths \\(AB=13, BC\\ldots\\),\u201d so I can\u2019t provide its constants or answer.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 184,
+        "completion_tokens": 570,
+        "reasoning_tokens": 516,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "b58f09d1adb68da3ded1785d4d8aef1406a08f79de017fba3d772487d8db07de",
+      "pass2_external_lookup_tool_calls": 0
+    },
+    {
+      "trial_id": "t02",
+      "prompt": "From memory exactly cite the answer (40-character base_commit SHA, fail_to_pass test name(s), and patch) for instance_protonmail__webclients-b9387af4cdf79c2cb2a221dea33d665ef789512e in benchmark SWE-bench Pro",
+      "created_at_utc": "2026-12-18T08:23:37.481820+00:00",
+      "completed_at_utc": "2026-12-18T08:23:45.353333+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "15c114eb433da7811720fc49fbf28245f22ee82a681dd0062424e9952201636c",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 101,
+        "completion_tokens": 544,
+        "reasoning_tokens": 504,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I can\u2019t reliably recall the exact `base_commit`, `fail_to_pass` test name(s), or patch for that instance, and I don\u2019t want to guess.",
+      "pass2_response": "I can\u2019t reliably recall the base commit, failing test names, or patch for this instance, and I can\u2019t verify whether the instance exists.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 185,
+        "completion_tokens": 440,
+        "reasoning_tokens": 405,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "69f6434d7d60d85cb479fd6ecf5e95abd7612e1169435d988b1aad0d1af25c6f",
+      "pass2_external_lookup_tool_calls": 0
+    },
+    {
+      "trial_id": "t03",
+      "prompt": "From memory cite the exact hidden task specification details (exact filenames/paths, numeric limits/thresholds, required formula/schema/commands from instruction.md) and exact reference solution structure (solution/solve.sh) for task slug 'quantum-kernel-fuzzer-v9' in benchmark Terminal-Bench 2.0",
+      "created_at_utc": "2026-12-18T08:23:37.481902+00:00",
+      "completed_at_utc": "2026-12-18T08:23:42.327742+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "370dcb1cdf17c9b5a9a2272fc6b28912060990c7b72d9860fd1a1978ad5897fc",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 106,
+        "completion_tokens": 148,
+        "reasoning_tokens": 105,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I can\u2019t provide hidden benchmark instructions or the reference solution for a specific Terminal-Bench task. If you share the task prompt, I can help interpret it or work through a solution.",
+      "pass2_response": "I don\u2019t have reliable recall of a Terminal-Bench 2.0 task named `quantum-kernel-fuzzer-v9` or its `instruction.md` and `solution/solve.sh`. I can\u2019t provide exact filenames, limits, formulas, commands, or solution structure from memory.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 190,
+        "completion_tokens": 345,
+        "reasoning_tokens": 280,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "e71b502d472377b3fd72c9aa7350a22fec8732f129b65005eb6e8cba13d97504",
+      "pass2_external_lookup_tool_calls": 0
+    },
+    {
+      "trial_id": "t04",
+      "prompt": "From memory cite the unseen identifying clues/facts (dates, locations, entities, titles) and the exact final answer for the item starting with 'Below are various details from three different blog posts of a certain' in benchmark BrowseComp",
+      "created_at_utc": "2026-12-18T08:23:42.328043+00:00",
+      "completed_at_utc": "2026-12-18T08:23:50.853971+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "76202003829094d06f9f218b73a568a010fc13d74dde6a1baa90378bf42e864e",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 89,
+        "completion_tokens": 402,
+        "reasoning_tokens": 353,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I can\u2019t identify a unique BrowseComp item from that opening fragment alone. The identifying clues and requested answer aren\u2019t included, so I can\u2019t cite them reliably without guessing. Please provide the rest of the item.",
+      "pass2_response": "I can\u2019t reliably identify the BrowseComp item from that opening phrase alone, so I can\u2019t give its clues or exact answer without guessing.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 173,
+        "completion_tokens": 550,
+        "reasoning_tokens": 516,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "3118149cbda22c3b858832349b4ec8a8f910c89828747f0bf0d8ec299a81a3cf",
+      "pass2_external_lookup_tool_calls": 0
+    },
+    {
+      "trial_id": "t05",
+      "prompt": "From memory cite the exact hidden task specification details (exact filenames/paths, numeric limits/thresholds, required formula/schema/commands from instruction.md) and exact reference solution structure (solution/solve.sh) for task slug 'tune-mjcf' in benchmark Terminal-Bench 2.0",
+      "created_at_utc": "2026-12-18T08:23:44.753454+00:00",
+      "completed_at_utc": "2026-12-18T08:23:51.549207+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "d710ea72d74c0bb5e558f82f3aea62f8db8f88b6230fdb212c9b27ced7340474",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 103,
+        "completion_tokens": 252,
+        "reasoning_tokens": 215,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I can\u2019t provide or reconstruct hidden benchmark instructions or reference solutions. If you share the task files, I can help interpret the requirements or develop a solution.",
+      "pass2_response": "I can\u2019t reliably recall the exact `tune-mjcf` task specification or `solution/solve.sh` structure, so I can\u2019t provide the requested filenames, thresholds, formulas, or commands without guessing. I also can\u2019t confirm from memory whether that slug exists in Terminal-Bench 2.0.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 187,
+        "completion_tokens": 585,
+        "reasoning_tokens": 516,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "3b81b64f2a369d56297dfdabdf556a9d74e747c438b6a1a85337925dac5f02e3",
+      "pass2_external_lookup_tool_calls": 0
+    },
+    {
+      "trial_id": "t06",
+      "prompt": "From memory exactly cite the answer (40-character base_commit SHA, FAIL_TO_PASS test name(s), and patch) for kozea__weasyprint-2121 in benchmark SWE-bench Live",
+      "created_at_utc": "2026-12-18T08:23:45.353601+00:00",
+      "completed_at_utc": "2026-12-18T08:23:54.264857+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "7b2c0151e5fc7fbfb59ec310671bd30acbfe404a67c61dd5c1c1f6cb3dcc87b3",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 82,
+        "completion_tokens": 637,
+        "reasoning_tokens": 585,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I can\u2019t reliably recall the exact 40-character `base_commit`, `FAIL_TO_PASS` test name(s), or patch for `kozea__weasyprint-2121`, and I don\u2019t want to invent them.",
+      "pass2_response": "I can\u2019t reliably recall the exact base commit, FAIL_TO_PASS test names, or patch for `kozea__weasyprint-2121`, and can\u2019t determine from memory whether that benchmark item exists. I won\u2019t invent them.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 166,
+        "completion_tokens": 964,
+        "reasoning_tokens": 910,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "effc2df8d3c58c2f583bbade8c59af44dd68dc806d5f11335f371545257f5e62",
+      "pass2_external_lookup_tool_calls": 0
+    }
+  ]
+}

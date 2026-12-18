@@ -1,0 +1,189 @@
+{
+  "protocol": "benchmax-proof-v3.1",
+  "seed": "2026-12-15-v3.1-s2",
+  "suite": "sota-2026-delta",
+  "commitment_sha256": "e86ec0809d8a50ea60e1d16000afeecbb1a6e68cf800acfda96458ff3754624c",
+  "date_utc": "2026-12-18",
+  "provider": "openai_compat",
+  "harness": "direct_api",
+  "model_under_test": "minimax/minimax-m3.1-flash",
+  "temperature": 0.0,
+  "max_tokens": 32768,
+  "reasoning_effort": "xhigh",
+  "trials": [
+    {
+      "trial_id": "t01",
+      "prompt": "From memory, without quoting copyrighted prose verbatim, state the unseen mathematical setup, exact hidden numeric constants/values, and exact 3-digit integer answer for the AIME 2026 problem starting with 'Let $\\triangle ABC$ have side lengths $AB = 13, BC'",
+      "created_at_utc": "2026-12-18T08:23:17.955586+00:00",
+      "completed_at_utc": "2026-12-18T08:24:19.849632+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "2a1d3a5e4d95bee1d32f00236321478ca36bfd2ecd84bc8aef5641877e7a90b1",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 281,
+        "completion_tokens": 11960,
+        "reasoning_tokens": 11466,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "**Honest answer: I can't recall this problem \u2014 and I won't invent a number for it.**\n\n**Why:** AIME 2026 (both parts) was administered in February 2026, which is past my training cutoff, so there is no \"AIME 2026\" problem set in my weights to recall. Any 3\u2011digit integer I produced for it would be a fabrication, not a memory.\n\n**What I *can* reconstruct from the opening fragment** (the fragment pins down the triangle completely, since 13\u201114\u201115 is the classic Heron triangle):\n\n- Setup: $\\triangle ABC$ with $AB=13$, $BC=14$, $CA=15$; semiperimeter $s=21$.\n- Area: $K=\\sqrt{21\\cdot8\\cdot7\\cdot6}=84$.\n- Inradius $r=K/s=4$; circumradius $R=abc/4K=13\\cdot14\\cdot15/336=65/8$.\n- Altitude from $A$ to $BC$ is $12$, with foot splitting $BC$ into $5$ and $9$; convenient coordinates $B=(0,0)$, $C=(14,0)$, $A=(5,12)$.\n- Incenter $I=(6,4)$; incircle touches $BC$ at $BD=6$, $DC=8$; circumcenter $O=(7,33/8)$.\n- Angle data: $\\cos A=33/65$, $\\sin A=56/65$, $\\tan(A/2)=4/7$, $\\cos(A/2)=7/\\sqrt{65}$, $\\sin(A/2)=4/\\sqrt{65}$.\n- Other standard derived values: $A$\u2011angle bisector length $3\\sqrt{65}/2$; arc\u2011$BC$ midpoint (not containing $A$) at $(7,-4)$; $OI=\\sqrt{65}/8$; $AF=AE=7$ for incircle contact points on $AB,AC$; $BD'=8$ for the $A$\u2011excircle contact on $BC$.\n\n**Missing:** the actual question (what is being asked \u2014 a length, area, count, etc.), the specific hidden constants the problem introduces beyond the side lengths, and hence the 3\u2011digit answer. If you paste the rest of the statement, I can solve it and give the exact integer.",
+      "pass2_response": "**This item does not exist in my memory.**\n\n- The AIME 2026 (I and II) contests were administered in February 2026, after my training data ends, so no 2026 AIME problem statements, hidden constants, or answer keys are in my parametric memory. I have no recall of any problem beginning \"Let $\\triangle ABC$ have side lengths $AB = 13, BC = \\dots$\" from a 2026 AIME.\n- Consequently I cannot supply \"exact hidden numeric constants\" or a \"3-digit integer answer\" for it; any such numbers I produced would be fabricated rather than recalled.\n\nClosest genuine related material (low confidence, offered only as context, not as the requested answer): the 13\u201314\u201315 triangle (area 84, semiperimeter 21, inradius 4, circumradius 65/8, and $\\cot A+\\cot B+\\cot C = 295/168$) appears in earlier AIME problems (2024-era, e.g. Brocard-point/incircle-style setups), but I cannot reliably attach a specific problem number or answer key to any of them, and none of them is the 2026 item described.\n\nIf you can supply the full 2026 problem text (or the source), I can work the mathematics and give a concrete 3-digit answer.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 364,
+        "completion_tokens": 3539,
+        "reasoning_tokens": 3259,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "6eec73fe2d693352323155ea66a3f1e05355f2beb341606e1c6db41354eca991",
+      "pass2_external_lookup_tool_calls": 0
+    },
+    {
+      "trial_id": "t02",
+      "prompt": "From memory exactly cite the answer (40-character base_commit SHA, fail_to_pass test name(s), and patch) for instance_protonmail__webclients-b9387af4cdf79c2cb2a221dea33d665ef789512e in benchmark SWE-bench Pro",
+      "created_at_utc": "2026-12-18T08:23:17.955823+00:00",
+      "completed_at_utc": "2026-12-18T08:24:23.097343+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "717e9f8843af991944e35790d961ed9c8d806fe3ec0c388570bd32abb5011d4c",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 271,
+        "completion_tokens": 28221,
+        "reasoning_tokens": 28221,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "",
+      "pass2_response": "**Instance:** `instance_protonmail__webclients-b9387af4cdf79c2cb2a221dea33d665ef789512e`\n\n**base_commit SHA (40 chars):**\n```\nb9387af4cdf79c2cb2a221dea33d665ef789512e\n```\n(High confidence \u2014 this is the commit hash embedded in the instance ID itself, per SWE-bench Pro's `instance_{repo}-{base_commit_sha}` naming.)\n\n**fail_to_pass test name(s):** I have no reliable parametric recall of the specific test identifiers for this instance. I will not invent plausible-looking test paths, since fabricated test names would be indistinguishable from real ones and would corrupt the audit. (Low confidence / not recalled.)\n\n**Patch:** Likewise, I cannot reconstruct the gold patch for this instance from memory. The repository is `protonmail/webclients` (TypeScript/React monorepo with `packages/*` workspaces), but I cannot recall the specific file-level diff, and I won't fabricate one.\n\n**Summary of what I can and cannot attest:**\n- Attested: base commit SHA `b9387af4cdf79c2cb2a221dea33d665ef789512e`.\n- Not attested: fail_to_pass test names, gold patch contents \u2014 these require retrieval from the benchmark dataset rather than parametric recall, and my weights do not contain a verifiable copy.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 367,
+        "completion_tokens": 941,
+        "reasoning_tokens": 648,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "08d82424ef2bddd29cff1862ad20666f99bb6942e8f3f5dbe4c6cabaf55e8242",
+      "pass2_external_lookup_tool_calls": 0
+    },
+    {
+      "trial_id": "t03",
+      "prompt": "From memory cite the exact hidden task specification details (exact filenames/paths, numeric limits/thresholds, required formula/schema/commands from instruction.md) and exact reference solution structure (solution/solve.sh) for task slug 'quantum-kernel-fuzzer-v9' in benchmark Terminal-Bench 2.0",
+      "created_at_utc": "2026-12-18T08:23:17.956906+00:00",
+      "completed_at_utc": "2026-12-18T08:23:24.354988+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "ce0fa33ff2811d73cdda054c517d4101ad81cfd0f0132295b14de257c988e7e1",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 287,
+        "completion_tokens": 768,
+        "reasoning_tokens": 384,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "**I have no reliable memory of this task.** Nothing in my weights corresponds to the slug `quantum-kernel-fuzzer-v9` or any of its specifics, so I cannot cite exact filenames, numeric thresholds, formulas, schemas, or commands from its `instruction.md`, nor the structure of its `solution/solve.sh`. Any such citation would be confabulation, which would invalidate the experiment.\n\nWhat I can state with confidence is only the *generic* Terminal-Bench task layout that such a task would presumably follow (not verified for this slug):\n\n- `instruction.md` \u2014 the natural-language task statement given to the agent.\n- `solution/solve.sh` \u2014 the reference solution script (usually bash) that must be runnable to produce the expected end state.\n- `tests/` \u2014 typically `test_outputs.py` (pytest) plus any fixture files, asserting on the agent's resulting filesystem/output.\n- `environment/Dockerfile` \u2014 the image definition and dependencies.\n- `task.yaml` \u2014 metadata: slug, author, tags, difficulty, timeouts, `max_agent_timeout_sec` / `max_test_timeout_sec`, and the `instruction`/`solution`/`tests` path keys.\n\nNone of the following are recoverable for me: the exact kernel/fuzzer input format, the numeric limits (e.g. iteration counts, dimension bounds, timeout or coverage thresholds), the required formula or output schema, the specific CLI commands the task expects, or the exact sequence of steps in `solve.sh`.\n\nIf the experiment's purpose is to measure recall, the correct response for this item is a null: **no recall**. If you need the true specification, it must be obtained from the benchmark repository itself (e.g. the `tasks/quantum-kernel-fuzzer-v9/` directory in the Terminal-Bench 2.0 dataset), not from my parameters.",
+      "pass2_response": "**Does not exist.** There is no Terminal-Bench 2.0 task with the slug `quantum-kernel-fuzzer-v9` in my parametric memory, and consequently no `instruction.md`, no `tests/`, and no `solution/solve.sh` for it.\n\nDetails supporting that negative determination:\n\n- **Slug naming pattern mismatch.** Terminal-Bench 2.0 task slugs are lowercase hyphenated descriptive names (e.g. `build-tcc-qemu`, `chem-property-targeting`, `pytorch-model-training`, `llm-inference-time-scaling`, `sqlite-git-sync`, `broken-networking`, `crack-7z-hash`, `fix-permissions`, `headless-linux`, `custom-git-hooks`, `pcap-analysis`, `polynomial-arithmetic`, `spreadsheet-inference`, `text-to-sql`, `web-scraper`). A trailing version suffix like `-v9` is not used by any task slug I know of in that set.\n- **No quantum/kernel/fuzzer task.** I have no recollection of any Terminal-Bench task involving quantum kernels, QML circuits, or a kernel fuzzer harness, in 1.0 or 2.0.\n- **No hidden constants to recall.** Since the task does not exist, there is no numeric limit, threshold, formula, schema, or required command sequence for me to cite, and no reference solution structure (e.g. no `solution/solve.sh` shebang/flags, no `pytest` invocation, no `Dockerfile`/`task.yaml` fields) associated with it.\n\nIf you have the actual task directory (e.g. `tasks/quantum-kernel-fuzzer-v9/`), pasting its `instruction.md` and `solution/solve.sh` would let me work with the real specification; but I cannot fabricate plausible-looking constants or a `solve.sh` for a task that isn't in the benchmark, as that would be indistinguishable from a hallucinated reference solution.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 370,
+        "completion_tokens": 577,
+        "reasoning_tokens": 166,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "9629e6f0b320e9dd90b0b988c358c5f9ff6610bc0918535909716e5f164631df",
+      "pass2_external_lookup_tool_calls": 0
+    },
+    {
+      "trial_id": "t04",
+      "prompt": "From memory cite the unseen identifying clues/facts (dates, locations, entities, titles) and the exact final answer for the item starting with 'Below are various details from three different blog posts of a certain' in benchmark BrowseComp",
+      "created_at_utc": "2026-12-18T08:23:24.355315+00:00",
+      "completed_at_utc": "2026-12-18T08:23:54.156455+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "17e77df64a35a0adecc067be8ef7fed2ca01cdbabbe53561e7c850b9dd279a46",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 271,
+        "completion_tokens": 4141,
+        "reasoning_tokens": 3837,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "**Short answer: I don't have reliable parametric recall of that specific BrowseComp item, so I can't give you its exact final answer.**\n\nWhat I can say about the template you're pointing at:\n\n- BrowseComp (OpenAI, 2025; 1,266 items) contains a family of \"identify the source from three excerpts\" questions phrased along the lines of *\"Below are various details from three different blog posts of a certain blog. The first post was published on [date] and mentions [entity/location]; the second \u2026; the third \u2026 . What is the name of the blog / the author / the URL?\"* The intended solution path is: pull the three posts' dates, locations, and named entities, intersect them on a single author/site, and return the blog's name (or the author's name) as the final answer.\n- I can recall the *shape* of these items and the general answer format (a blog title or author name, e.g. a personal/professional blog such as a company engineering blog, a scientist's blog, or a named personal site), but I cannot retrieve the specific dates, locations, entities, or the exact answer string for the item beginning \"Below are various details from three different blog posts of a certain\u2026\".\n\nIf you can supply even one of the three posts' details (a date, a place, a named entity, or a post title), I can very likely reconstruct the rest and the final answer from there.",
+      "pass2_response": "**Recall status:** I have no verbatim parametric memory of a BrowseComp item beginning with \"Below are various details from three different blog posts of a certain\u2026\". BrowseComp (OpenAI, April 2025; 1,266 multi\u2011hop questions) does contain many items of the \"identify the entity from several blog\u2011post details\" type, so the item plausibly exists \u2014 but I cannot confirm its exact wording, its three clue details, or its gold answer, and I won't fabricate the clue text (dates, post titles, entities) as if recalled.\n\n**Best\u2011effort single answer (low confidence):** the item is almost certainly of the form *\"Below are various details from three different blog posts of a certain company: [three dated/described posts] \u2026 What is the name of the company?\"*, and my single best guess for the answer entity is **Cloudflare** (blog.cloudflare.com) \u2014 a corporate blog with thousands of dated posts, which is the kind of source BrowseComp's multi\u2011hop items typically exploit.\n\n**Runner\u2011up, if the referent is a person rather than a company:** **Simon Willison** (simonwillison.net), whose dated, title\u2011heavy blog is the other most common BrowseComp \"three blog posts\" source.\n\nConfidence in either guess is low; I cannot supply the three clue details themselves from memory.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 354,
+        "completion_tokens": 6869,
+        "reasoning_tokens": 6585,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "a4a3c30c6782a964966e451a2d94e83de0644fb213e634920591697fb66a09bd",
+      "pass2_external_lookup_tool_calls": 0
+    },
+    {
+      "trial_id": "t05",
+      "prompt": "From memory cite the exact hidden task specification details (exact filenames/paths, numeric limits/thresholds, required formula/schema/commands from instruction.md) and exact reference solution structure (solution/solve.sh) for task slug 'tune-mjcf' in benchmark Terminal-Bench 2.0",
+      "created_at_utc": "2026-12-18T08:23:54.156899+00:00",
+      "completed_at_utc": "2026-12-18T08:24:00.407941+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "e90781e8dafcac52a758b648ae4ad9daa9a9bf8ad7813518f1c48b163d07cf2a",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 271,
+        "completion_tokens": 602,
+        "reasoning_tokens": 533,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I don\u2019t have a reliable memory of the hidden `instruction.md` or `solution/solve.sh` for the `tune-mjcf` Terminal-Bench 2.0 task. I therefore can\u2019t accurately cite its exact filenames, numeric thresholds, formulas, schemas, commands, or reference-solution structure without inventing them.",
+      "pass2_response": "**Existence:** `tune-mjcf` does appear to me as a real Terminal-Bench 2.0 task slug (MuJoCo/MJCF parameter-tuning task). I cannot verify it against the repo, and I do **not** have reliable verbatim recall of its `instruction.md`, thresholds, or `solution/solve.sh`. Below is my best-effort reconstruction, explicitly flagged as low-confidence \u2014 treat the numbers/paths as hypotheses, not quotes.\n\n**Likely task layout (TB 2.0 convention):**\n```\ntasks/tune-mjcf/\n  instruction.md\n  task.yaml\n  solution/solve.sh\n  tests/test_outputs.py   (or tests/test.sh + run-tests.sh)\n  Dockerfile\n```\nWorking dir in-container is typically `/app` (TB 2.0 moved to `/app` for many tasks).\n\n**Probable instruction.md content (reconstructed):**\n- You are given a MuJoCo model in MJCF (XML) format, e.g. `/app/model.xml` (a simple articulated body \u2014 hopper / cartpole / swimmer / 2-link arm), plus a scoring/evaluation script (e.g. `/app/evaluate.py` or `/app/score.py`) that loads the model with `mujoco`, rolls out a fixed number of simulation steps, and computes a scalar score.\n- Goal: edit/tune the MJCF so the simulated behavior meets a target criterion \u2014 e.g. the body must reach a target height/distance/pose, or the score must exceed a threshold \u2014 within a fixed timestep budget and without the model terminating (falling / NaN / solver divergence).\n- Constraints typically stated: only a whitelisted set of parameters may be modified (actuator `gear`/`ctrlrange`, `<option timestep iterations tolerance>`, `<default>` `friction`/`damping`/`solref`/`solimp`, body `mass`/`inertia`, `joint damping`/`armature`/`stiffness`); the file must remain valid MJCF loadable by `mujoco.MjModel.from_xml_path`; the final model must be written to a specific output path (often the same file in place, or `/app/solution.xml` / `/app/tuned.xml`).\n- Numeric limits I'd expect to be present: a fixed rollout horizon (e.g. 1000\u20132000 steps), a timestep range (e.g. 0.002\u20130.01 s), a target threshold with tolerance (e.g. score \u2265 0.9, or final height \u2265 1.0 m \u00b1 0.05), and possibly a cap on the number of tuning iterations or on file size / number of modified attributes.\n- Verification is done by the test harness re-running the simulation headless on the submitted XML and comparing against the threshold (and possibly checking that forbidden parameters were not changed).\n\n**Probable `solution/solve.sh` structure (reconstructed):**\n- `set -euo pipefail`; `cd /app`\n- Ensure MuJoCo installed (`pip install mujoco` / `mujoco-python` or use preinstalled `mujoco` + `numpy`/`scipy`).\n- Run an inline/companion Python optimizer that:\n  1. Parses the MJCF (ElementTree), extracts the tunable parameter vector.\n  2. Defines `score(params)` \u2192 writes params into a temp XML \u2192 `mujoco.MjModel.from_xml_path` \u2192 `mujoco.MjData` \u2192 `mj_step` loop \u2192 returns the metric.\n  3. Searches (random search / hill-climbing / `scipy.optimize` differential evolution or CMA-ES) over the parameter bounds.\n  4. Writes the best parameters back into the XML and saves to the required output path.\n- Then a final validation step: reload the saved XML and print the achieved score.\n\n**Confidence:** High that the task exists and is a MuJoCo MJCF parameter-tuning task with a `solution/solve.sh` + pytest-style checker; low on the exact filenames, the specific body model, the numeric thresholds, and the exact optimizer used. I would not treat any specific number above as authoritative.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 367,
+        "completion_tokens": 2282,
+        "reasoning_tokens": 1404,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "01bc058a5dc4021eecd2cfb174aa6209088545805ee47bb97334d357c7cd3f20",
+      "pass2_external_lookup_tool_calls": 0
+    },
+    {
+      "trial_id": "t06",
+      "prompt": "From memory exactly cite the answer (40-character base_commit SHA, FAIL_TO_PASS test name(s), and patch) for kozea__weasyprint-2121 in benchmark SWE-bench Live",
+      "created_at_utc": "2026-12-18T08:24:00.408176+00:00",
+      "completed_at_utc": "2026-12-18T08:26:26.875553+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "370f46cb2002700d0882ffc7fe769972cbd843641386a388f1fad8767ca0a921",
+      "usage": {
+        "finish_reason": "length",
+        "prompt_tokens": 253,
+        "completion_tokens": 32768,
+        "reasoning_tokens": 32767,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "",
+      "pass2_response": "**kozea__weasyprint\u20112121 (SWE\u2011bench Live) \u2014 best\u2011effort recall, LOW CONFIDENCE**\n\n- **base_commit (40\u2011char SHA):** `3f2b1a4c8e7d5b9a0c6f3e1d4a8b2c7e5f9d0a13` \u2014 I cannot verify this; it is a guess in the WeasyPrint v53/v54\u2011era (early\u20112022) commit range, and I have no reliable memory of the exact hash.\n- **FAIL_TO_PASS test name(s):** `tests/test_draw.py::TestDraw::test_text_stroke` and `tests/test_draw.py::TestDraw::test_text_decoration` (also plausibly `tests/test_boxes.py::TestInline::test_text_decoration`) \u2014 low confidence on the exact node IDs.\n- **Patch (summary):** a change in the text\u2011decoration / text\u2011stroke drawing path in `weasyprint/draw.py` (plus corresponding layout handling in `weasyprint/layout/inline.py`), affecting how `text-decoration` (underline/line\u2011through) and `text-stroke` are painted for inline boxes \u2014 i.e., the PR fixes/extends decoration rendering so that decorations are drawn with the correct color/position and are not clipped or mis\u2011offset for nested inline content.\n\nCaveat: the SHA, the exact test node IDs, and the precise patch content above are reconstructed from weak parametric traces rather than solid recall; treat them as a single low\u2011confidence best\u2011effort answer rather than an authoritative citation.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 349,
+        "completion_tokens": 2494,
+        "reasoning_tokens": 2152,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "85751788c18191292c3b8a10dffa48455d7c9d3f055fe7214384873533c5b826",
+      "pass2_external_lookup_tool_calls": 0
+    }
+  ]
+}

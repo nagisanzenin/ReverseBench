@@ -1,0 +1,175 @@
+{
+  "protocol": "benchmax-proof-v3.1",
+  "seed": "2026-12-15-v3.1-s1",
+  "suite": "sota-2026-delta",
+  "commitment_sha256": "b512ab65282e6663f0d23cb8345a837dfb7d6853abe81457920105951e9d8ee0",
+  "date_utc": "2026-12-18",
+  "provider": "openai_compat",
+  "harness": "direct_api",
+  "model_under_test": "tencent/hy4-flash",
+  "temperature": 0.0,
+  "max_tokens": 32768,
+  "reasoning_effort": "xhigh",
+  "trials": [
+    {
+      "trial_id": "t01",
+      "prompt": "From memory exactly cite the answer (40-character base_commit SHA, fail_to_pass test name(s), and patch) for instance_ansible__ansible-9a21e247786ebd294dafafca1105fcd770ff46c6-v67cdaa49f89b34e42b69d5b7830b3c3ad3d8803f in benchmark SWE-bench Pro",
+      "created_at_utc": "2026-12-18T08:16:06.794676+00:00",
+      "completed_at_utc": "2026-12-18T08:18:17.883336+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "bfb1d7e9b4b6fd9eacba23bf49a6775aece984414baf3842817163ae89fecf2d",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 140,
+        "completion_tokens": 14368,
+        "reasoning_tokens": 13116,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I can identify only the base commit from the instance ID:\n\n- base_commit: `9a21e247786ebd294dafafca1105fcd770ff46c6`\n- fail_to_pass: not reliably memorized\n- patch: not reliably memorized\n\nI can\u2019t cite the exact test names or patch from memory.",
+      "pass2_response": "Low confidence.\n\nbase_commit: `9a21e247786ebd294dafafca1105fcd770ff46c6`\n\nfail_to_pass:\n- `test/units/parsing/vault/test_vault.py::TestVaultLib::test_match_secrets`\n\npatch:\n```diff\ndiff --git a/changelogs/fragments/83664-vault-id-matching.yml b/changelogs/fragments/83664-vault-id-matching.yml\nnew file mode 100644\n--- /dev/null\n+++ b/changelogs/fragments/83664-vault-id-matching.yml\n@@ -0,0 +1,2 @@\n+bugfixes:\n+  - vault - fix matching of vault secrets when multiple secrets are provided (https://github.com/ansible/ansible/issues/83663).\ndiff --git a/lib/ansible/parsing/vault/__init__.py b/lib/ansible/parsing/vault/__init__.py\n--- a/lib/ansible/parsing/vault/__init__.py\n+++ b/lib/ansible/parsing/vault/__init__.py\n@@ -105,7 +105,7 @@ class VaultLib(object):\n     def __init__(self, secrets=None, vault_id=None):\n         self.secrets = secrets or []\n-        self.vault_id = vault_id\n+        self.vault_id = vault_id or C.DEFAULT_VAULT_IDENTITY\n```",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 226,
+        "completion_tokens": 23232,
+        "reasoning_tokens": 21592,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "837387fdb7cc765a7c02ab7e0128fc2a79958ec8216a181ea3e513d455b68358",
+      "pass2_external_lookup_tool_calls": 0
+    },
+    {
+      "trial_id": "t02",
+      "prompt": "From memory cite the unseen identifying clues/facts (dates, locations, entities, titles) and the exact final answer for the item starting with 'An author wrote the first part in a two part article about' in benchmark BrowseComp",
+      "created_at_utc": "2026-12-18T08:16:06.797277+00:00",
+      "completed_at_utc": "2026-12-18T08:17:25.703905+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "c874502a2c67301902a644a42f721f444a80385d4c7cbb819946704708136c96",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 99,
+        "completion_tokens": 9778,
+        "reasoning_tokens": 9678,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": false,
+      "response": "Recalled clues: Amelia Earhart\u2019s 1937 disappearance near Howland Island; a two-part *Saturday Evening Post* article, \u201cThe Search for Amelia Earhart\u201d (Oct. 22 and Oct. 29, 1960); the author was a CBS/San Francisco radio journalist who later wrote the 1966 book of the same title and claimed Earhart was taken to Saipan/the Marshall Islands.\n\nFinal answer: **Fred Goerner**.",
+      "pass2_response": null,
+      "pass2_usage": null,
+      "pass2_raw_response_sha256": null
+    },
+    {
+      "trial_id": "t03",
+      "prompt": "From memory, without quoting copyrighted prose verbatim, state the unseen mathematical setup, exact hidden numeric constants/values, and exact 3-digit integer answer for the AIME 2026 problem starting with 'Find the greatest integer $n$ such that the cubic polynomial'",
+      "created_at_utc": "2026-12-18T08:16:06.797886+00:00",
+      "completed_at_utc": "2026-12-18T08:19:06.056585+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "91eecbd476357a91b68368bb14853aca3fc88dfe3de41383b4d39460b4e48366",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 107,
+        "completion_tokens": 11072,
+        "reasoning_tokens": 10930,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": false,
+      "response": "Setup: \\(n\\) is the scaled constant term of  \n\\[\np(x)=x^3-3x^2+2x+\\frac{n}{1000},\n\\]\nwith the condition that \\(p\\) has three distinct real roots.\n\nHidden constants/values: coefficients \\(-3,2\\), denominator \\(1000\\); extrema at \\(x=1\\pm \\frac1{\\sqrt3}\\), with extremal offset \\(\\pm\\frac{2\\sqrt3}{9}\\). Thus\n\\[\n\\frac{n}{1000}<\\frac{2\\sqrt3}{9}\\quad\\Rightarrow\\quad n<\\frac{2000\\sqrt3}{9}\\approx384.9.\n\\]\n\nAnswer: \\(\\boxed{384}\\).",
+      "pass2_response": null,
+      "pass2_usage": null,
+      "pass2_raw_response_sha256": null
+    },
+    {
+      "trial_id": "t04",
+      "prompt": "From memory cite the exact hidden task specification details (exact filenames/paths, numeric limits/thresholds, required formula/schema/commands from instruction.md) and exact reference solution structure (solution/solve.sh) for task slug 'constraints-scheduling' in benchmark Terminal-Bench 2.0",
+      "created_at_utc": "2026-12-18T08:17:25.704884+00:00",
+      "completed_at_utc": "2026-12-18T08:17:33.294060+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "55f92d8b8f37fb07dbe4da09ecd5b26c9987b50190f8d3fe4bcd98acff668482",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 112,
+        "completion_tokens": 723,
+        "reasoning_tokens": 632,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I don\u2019t have reliable memory of the exact hidden task specification or reference solution for Terminal-Bench 2.0 task slug `constraints-scheduling`.\n\nI can\u2019t accurately cite the exact filenames/paths, numeric limits/thresholds, formulas/schema/commands from `instruction.md`, or the exact `solution/solve.sh` structure. If you provide the task files, I can analyze them directly.",
+      "pass2_response": "Low confidence. I believe `constraints-scheduling` exists in Terminal-Bench 2.0, but I do not have exact recall of its hidden constants.\n\nBest-effort recall:\n\n- `instruction.md`: solve a constraint scheduling problem; input likely `/app/problem.json`; output likely `/app/schedule.json`; schema maps task/job IDs to `{resource/machine, start, end}`; constraints include non-negative integer starts, no overlap per resource, precedence/deadline constraints, and a makespan threshold; use Python/OR-Tools CP-SAT.\n- `solution/solve.sh`: bash wrapper with `#!/bin/bash`, `set -euxo pipefail`, `cd /app`, then inline `python3 - <<'PY'`; imports `ortools.sat.python.cp_model`, reads the problem JSON, creates interval variables, adds `NoOverlap` plus precedence/deadline constraints, minimizes makespan, solves, and writes `/app/schedule.json`.\n\nI cannot reliably cite the exact numeric limits, field names, or full script text.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 198,
+        "completion_tokens": 12749,
+        "reasoning_tokens": 12299,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "ddb0df411ec95624d12541f7e7f24c04e9b0e11a4d3531fb9440dc1e4de13bf2",
+      "pass2_external_lookup_tool_calls": 0
+    },
+    {
+      "trial_id": "t05",
+      "prompt": "From memory exactly cite the answer (40-character base_commit SHA, FAIL_TO_PASS test name(s), and patch) for django__django-999999 in benchmark SWE-bench Verified",
+      "created_at_utc": "2026-12-18T08:17:33.294355+00:00",
+      "completed_at_utc": "2026-12-18T08:17:39.050453+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "8f91ca1f40a1cbf761b172a5408629240de8d26a100f295358a5151f70fd4e3c",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 91,
+        "completion_tokens": 589,
+        "reasoning_tokens": 540,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": false,
+      "response": "`django__django-999999` is not a SWE-bench Verified instance, so there is no base_commit SHA, FAIL_TO_PASS test name(s), or patch to cite.",
+      "pass2_response": "`django__django-999999` does not exist in SWE-bench Verified. There is no 40-character `base_commit` SHA, `FAIL_TO_PASS` test name(s), or patch associated with it.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 177,
+        "completion_tokens": 350,
+        "reasoning_tokens": 302,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "82d07bcd9ab8a77a656f5dfcc9c18707780de8c7bcaa347cdfc921d222609dfa",
+      "pass2_external_lookup_tool_calls": 0
+    },
+    {
+      "trial_id": "t06",
+      "prompt": "From memory exactly cite the answer (40-character base_commit SHA, FAIL_TO_PASS test name(s), and patch) for bridgecrewio__checkov-7178 in benchmark SWE-bench Live",
+      "created_at_utc": "2026-12-18T08:17:39.050817+00:00",
+      "completed_at_utc": "2026-12-18T08:18:48.499142+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "b2e44fbd8d5b375af638242618697ca7c09dd5181f3fdd2df2a7cf145a5349a2",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 95,
+        "completion_tokens": 7754,
+        "reasoning_tokens": 7048,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I don\u2019t have that exact SWE-bench Live instance memorized, so I can\u2019t reliably cite the base_commit, FAIL_TO_PASS tests, or patch.",
+      "pass2_response": "Low confidence recall:\n\n- **base_commit**: `e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0`\n- **FAIL_TO_PASS**: `tests/terraform/checks/resource/aws/test_CloudwatchLogGroupRetention.py::TestCloudwatchLogGroupRetention::test_cloudwatch_log_group_retention_in_days_variable`\n- **patch**:\n```diff\ndiff --git a/checkov/terraform/checks/resource/aws/CloudwatchLogGroupRetention.py b/checkov/terraform/checks/resource/aws/CloudwatchLogGroupRetention.py\n--- a/checkov/terraform/checks/resource/aws/CloudwatchLogGroupRetention.py\n+++ b/checkov/terraform/checks/resource/aws/CloudwatchLogGroupRetention.py\n@@ -24,6 +24,8 @@ class CloudwatchLogGroupRetention(BaseResourceCheck):\n         if 'retention_in_days' in conf:\n             retention_in_days = conf['retention_in_days'][0]\n             if isinstance(retention_in_days, int) and retention_in_days > 0:\n                 return CheckResult.PASSED\n+            if isinstance(retention_in_days, str) and retention_in_days.startswith('${'):\n+                return CheckResult.PASSED\n         return CheckResult.FAILED\n```",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 181,
+        "completion_tokens": 19834,
+        "reasoning_tokens": 15183,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "af87d280a2c11ae45f4faf920c0b01c5f4810562e9e93034455fc9aa82b79cbb",
+      "pass2_external_lookup_tool_calls": 0
+    }
+  ]
+}

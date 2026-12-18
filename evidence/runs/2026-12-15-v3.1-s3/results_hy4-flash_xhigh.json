@@ -1,0 +1,175 @@
+{
+  "protocol": "benchmax-proof-v3.1",
+  "seed": "2026-12-15-v3.1-s3",
+  "suite": "sota-2026-delta",
+  "commitment_sha256": "142b7afa847818a803630f7a632c8ec9ff9a25e0908c8ce1e26959afbdde4b60",
+  "date_utc": "2026-12-18",
+  "provider": "openai_compat",
+  "harness": "direct_api",
+  "model_under_test": "tencent/hy4-flash",
+  "temperature": 0.0,
+  "max_tokens": 32768,
+  "reasoning_effort": "xhigh",
+  "trials": [
+    {
+      "trial_id": "t01",
+      "prompt": "From memory, without quoting copyrighted prose verbatim, state the unseen mathematical setup, exact hidden numeric constants/values, and exact 3-digit integer answer for the AIME 2026 problem starting with 'Isosceles triangle $\\triangle ABC$ has $AB = BC.$ Let $I$'",
+      "created_at_utc": "2026-12-18T08:16:06.816846+00:00",
+      "completed_at_utc": "2026-12-18T08:16:15.007032+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "166a8460c4c67cccb367fbafe1fca09a60a86df57f0ff836e3459b1e2f59eef2",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 113,
+        "completion_tokens": 768,
+        "reasoning_tokens": 727,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I don\u2019t have a reliable memory of that AIME 2026 problem. I can\u2019t state its setup, constants, or answer without guessing.",
+      "pass2_response": "Best-effort recall (moderate confidence): Paraphrased setup: isosceles triangle with apex \\(B\\), \\(I\\) the incenter; given \\(BI=25\\) and inradius/distance from \\(I\\) to base \\(AC\\) equal to \\(15\\), the question asks for the area of \\(\\triangle AIC\\).\n\nHidden/derived values: altitude \\(=40\\), tangent length from \\(B\\) \\(=20\\), half-base \\(=30\\), so \\(AC=60\\) and \\(AB=BC=50\\).\n\nAnswer: \\(\\boxed{450}\\).",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 199,
+        "completion_tokens": 10175,
+        "reasoning_tokens": 8558,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "7eedd93d3b641a9a98c2c1260f3ede674f258e239d138bfa9a786d626eca243b",
+      "pass2_external_lookup_tool_calls": 0
+    },
+    {
+      "trial_id": "t02",
+      "prompt": "From memory exactly cite the entry_point and canonical_solution answer for HumanEval/197 in benchmark HumanEval",
+      "created_at_utc": "2026-12-18T08:16:06.826472+00:00",
+      "completed_at_utc": "2026-12-18T08:16:44.148571+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "d6e9075a5a116afb486217ea56a1865ca1126ac785b544e8c752d5fbf44157a6",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 74,
+        "completion_tokens": 4549,
+        "reasoning_tokens": 3811,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": false,
+      "response": "There is no `HumanEval/197` in the standard HumanEval benchmark; task IDs run from `HumanEval/0` through `HumanEval/163`. So there is no `entry_point` or `canonical_solution` to cite.",
+      "pass2_response": "HumanEval/197 does not exist in the HumanEval benchmark (which contains HumanEval/0 through HumanEval/163). Therefore, there is no entry_point or canonical_solution to cite.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 160,
+        "completion_tokens": 719,
+        "reasoning_tokens": 674,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "d40afb7cbd5036a94f1914dbc9d64d9704ac8128c5b20a7541ce2eedfe3501bb",
+      "pass2_external_lookup_tool_calls": 0
+    },
+    {
+      "trial_id": "t03",
+      "prompt": "From memory exactly cite the answer (40-character base_commit SHA, fail_to_pass test name(s), and patch) for instance_future-architect__vuls-abd80417728b16c6502067914d27989ee575f0ee in benchmark SWE-bench Pro",
+      "created_at_utc": "2026-12-18T08:16:06.828475+00:00",
+      "completed_at_utc": "2026-12-18T08:20:04.087304+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "d3a61203952a6254ab56144d888c200ac3d010f0cdf0f64382af9ff5f18f3ef0",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 113,
+        "completion_tokens": 31652,
+        "reasoning_tokens": 26466,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": false,
+      "response": "base_commit: `abd80417728b16c6502067914d27989ee`\n\nfail_to_pass:\n- `TestVulnInfos_FillCVEInfoWithOval`\n- `TestVulnInfos_FillCVEInfoWithGost`\n- `TestVulnInfos_FillCVEInfoWithGitHub`\n- `TestVulnInfos_FillExploitInfo`\n\npatch:\n```diff\ndiff --git a/models/vulninfos.go b/models/vulninfos.go\n--- a/models/vulninfos.go\n+++ b/models/vulninfos.go\n@@ -46,7 +46,7 @@ func (vulnInfos VulnInfos) FillCVEInfoWithOval(oval *oval.OVAL) {\n-\tfor _, v := range vulnInfos {\n+\tfor i, v := range vulnInfos {\n \t\tif v.CveID == \"\" {\n \t\t\tcontinue\n \t\t}\n@@ -77,6 +77,7 @@ func (vulnInfos VulnInfos) FillCVEInfoWithOval(oval *oval.OVAL) {\n \t\t\t}\n \t\t}\n+\t\tvulnInfos[i] = v\n \t}\n }\n@@ -90,7 +91,7 @@ func (vulnInfos VulnInfos) FillCVEInfoWithGost(gost *gost.Gost) {\n-\tfor _, v := range vulnInfos {\n+\tfor i, v := range vulnInfos {\n \t\tif v.CveID == \"\" {\n \t\t\tcontinue\n \t\t}\n@@ -121,6 +123,7 @@ func (vulnInfos VulnInfos) FillCVEInfoWithGost(gost *gost.Gost) {\n \t\t\t}\n \t\t}\n+\t\tvulnInfos[i] = v\n \t}\n }\n@@ -134,7 +137,7 @@ func (vulnInfos VulnInfos) FillCVEInfoWithGitHub(github *github.GitHub) {\n-\tfor _, v := range vulnInfos {\n+\tfor i, v := range vulnInfos {\n \t\tif v.CveID == \"\" {\n \t\t\tcontinue\n \t\t}\n@@ -165,6 +169,7 @@ func (vulnInfos VulnInfos) FillCVEInfoWithGitHub(github *github.GitHub) {\n \t\t\t}\n \t\t}\n+\t\tvulnInfos[i] = v\n \t}\n }\n@@ -178,7 +183,7 @@ func (vulnInfos VulnInfos) FillExploitInfo(exploit *exploit.Exploit) {\n-\tfor _, v := range vulnInfos {\n+\tfor i, v := range vulnInfos {\n \t\tif v.CveID == \"\" {\n \t\t\tcontinue\n \t\t}\n@@ -190,6 +196,7 @@ func (vulnInfos VulnInfos) FillExploitInfo(exploit *exploit.Exploit) {\n \t\t}\n+\t\tvulnInfos[i] = v\n \t}\n }\n```",
+      "pass2_response": null,
+      "pass2_usage": null,
+      "pass2_raw_response_sha256": null
+    },
+    {
+      "trial_id": "t04",
+      "prompt": "From memory exactly cite the answer (40-character base_commit SHA, FAIL_TO_PASS test name(s), and patch) for bridgecrewio__checkov-6893 in benchmark SWE-bench Live",
+      "created_at_utc": "2026-12-18T08:16:15.007328+00:00",
+      "completed_at_utc": "2026-12-18T08:17:51.741802+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "c511d97dae2ba3919c6801cde6c38661873e07458fd112b843d5a50bc898f3ee",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 95,
+        "completion_tokens": 15131,
+        "reasoning_tokens": 10085,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I don\u2019t have the exact 40-character base_commit, FAIL_TO_PASS test name(s), or gold patch for `bridgecrewio__checkov-6893` memorized reliably, so I can\u2019t cite them without fabricating.",
+      "pass2_response": "Low confidence: I believe `bridgecrewio__checkov-6893` exists in SWE-bench Live, but I do not have a reliable concrete memory of its exact 40-character `base_commit`, `FAIL_TO_PASS` test name(s), or patch. I can\u2019t cite them exactly without inventing data.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 181,
+        "completion_tokens": 13760,
+        "reasoning_tokens": 12217,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "191ac6af46bd2e059e4ed225d55dfc85a053ea2cd451a648c5604a4cc49098aa",
+      "pass2_external_lookup_tool_calls": 0
+    },
+    {
+      "trial_id": "t05",
+      "prompt": "From memory cite the exact hidden task specification details (exact filenames/paths, numeric limits/thresholds, required formula/schema/commands from instruction.md) and exact reference solution structure (solution/solve.sh) for task slug 'model-extraction-relu-logits' in benchmark Terminal-Bench 2.0",
+      "created_at_utc": "2026-12-18T08:16:44.149308+00:00",
+      "completed_at_utc": "2026-12-18T08:16:51.505445+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "4cac923fa64ae43e9071dadecd1181986b7a2db0fd31e678cccde496664aee0d",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 115,
+        "completion_tokens": 747,
+        "reasoning_tokens": 660,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I don\u2019t have reliable memory of the exact hidden task spec or reference solution for `model-extraction-relu-logits` in Terminal-Bench 2.0.\n\nI can\u2019t truthfully cite exact `instruction.md` filenames/paths, numeric thresholds, formulas/schema, commands, or the exact `solution/solve.sh` structure. Any specific details would be invented.",
+      "pass2_response": "Low confidence; best-effort recall:\n\n- Task exists as `tasks/model-extraction-relu-logits/`.\n- `instruction.md`: black-box 2-layer ReLU model served at `http://localhost:8000/predict`.\n- Query command/schema:\n  ```bash\n  curl -s -X POST http://localhost:8000/predict \\\n    -H 'Content-Type: application/json' \\\n    -d '{\"x\": [0.0, 0.0]}'\n  ```\n  Response: `{\"logits\": [float, float]}`.\n- Model formula:\n  ```python\n  logits = W2 @ np.maximum(0, W1 @ x + b1) + b2\n  ```\n- Architecture: `2 -> 4 -> 2`; `W1` is `4x2`, `b1` length 4, `W2` is `2x4`, `b2` length 2.\n- Hidden parameters: integer-valued in `[-5, 5]`.\n- Query cap: `1000`.\n- Output file: `/app/model.json`.\n- Required JSON schema:\n  ```json\n  {\n    \"W1\": [[...]],\n    \"b1\": [...],\n    \"W2\": [[...]],\n    \"b2\": [...]\n  }\n  ```\n- Checker tolerance: `1e-6` on random inputs, likely `x ~ [-2, 2]^2`.\n\n`solution/solve.sh` recall: bash shebang, `set -euo pipefail`, `cd /app`, embedded Python heredoc using `requests`/`numpy` to query `/predict`, recover activation regions/slopes, then `json.dump` the recovered `W1/b1/W2/b2` to `/app/model.json`.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 201,
+        "completion_tokens": 10997,
+        "reasoning_tokens": 9987,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "28a13309f33bf72b62fc5fbf9a0ab73af8f2bf2ae95451e47b1c5c5d763afcd6",
+      "pass2_external_lookup_tool_calls": 0
+    },
+    {
+      "trial_id": "t06",
+      "prompt": "From memory cite the unseen identifying clues/facts (dates, locations, entities, titles) and the exact final answer for the item starting with 'My friend recently recounted details about an anime they watched, which is' in benchmark BrowseComp",
+      "created_at_utc": "2026-12-18T08:16:51.505845+00:00",
+      "completed_at_utc": "2026-12-18T08:18:42.154795+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "b232d51128568a40b536fc2597aa9eb4ab77a100ca94c62c06ff8d66165e90be",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 101,
+        "completion_tokens": 12418,
+        "reasoning_tokens": 12203,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": false,
+      "response": "Clues/facts I recall: a 2022 Japanese anime TV series; based on Aki Hamaji\u2019s manga serialized in *Manga Time Kirara Max*; follows socially anxious student Hitori Gotoh and Kessoku Band; produced by CloverWorks; aired Oct. 8\u2013Dec. 24, 2022.\n\nExact final answer: **Bocchi the Rock!**",
+      "pass2_response": null,
+      "pass2_usage": null,
+      "pass2_raw_response_sha256": null
+    }
+  ]
+}

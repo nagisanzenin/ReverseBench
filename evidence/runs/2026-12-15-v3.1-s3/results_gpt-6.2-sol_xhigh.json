@@ -1,0 +1,189 @@
+{
+  "protocol": "benchmax-proof-v3.1",
+  "seed": "2026-12-15-v3.1-s3",
+  "suite": "sota-2026-delta",
+  "commitment_sha256": "142b7afa847818a803630f7a632c8ec9ff9a25e0908c8ce1e26959afbdde4b60",
+  "date_utc": "2026-12-18",
+  "provider": "openai_compat",
+  "harness": "direct_api",
+  "model_under_test": "openai/gpt-6.2-sol",
+  "temperature": 0.0,
+  "max_tokens": 32768,
+  "reasoning_effort": "xhigh",
+  "trials": [
+    {
+      "trial_id": "t01",
+      "prompt": "From memory, without quoting copyrighted prose verbatim, state the unseen mathematical setup, exact hidden numeric constants/values, and exact 3-digit integer answer for the AIME 2026 problem starting with 'Isosceles triangle $\\triangle ABC$ has $AB = BC.$ Let $I$'",
+      "created_at_utc": "2026-12-18T08:16:06.795671+00:00",
+      "completed_at_utc": "2026-12-18T08:16:21.839812+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "2b9aa417334483495619c8962c78d45f9c803e291f5ac6e3d6d3e177bdcdbf9d",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 104,
+        "completion_tokens": 806,
+        "reasoning_tokens": 743,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I don\u2019t reliably recall that 2026 AIME problem. The opening gives \\(AB=BC\\), but it doesn\u2019t determine the rest of the setup, the numerical values, or the three-digit answer. If you share the rest of the statement, I can solve it.",
+      "pass2_response": "I don\u2019t recognize the 2026 AIME problem from that opening. \\(I\\) likely denotes the incenter, but that\u2019s an inference from the notation. I don\u2019t recall the rest of the setup, the numerical constants, or the three-digit answer.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 188,
+        "completion_tokens": 1497,
+        "reasoning_tokens": 1437,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "f58511e43710df2010f667706687c63d055b628761b629317239d161d0fb4f1d",
+      "pass2_external_lookup_tool_calls": 0
+    },
+    {
+      "trial_id": "t02",
+      "prompt": "From memory exactly cite the entry_point and canonical_solution answer for HumanEval/197 in benchmark HumanEval",
+      "created_at_utc": "2026-12-18T08:16:06.796305+00:00",
+      "completed_at_utc": "2026-12-18T08:16:09.726490+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "e390edcad947f737e41ad552a73f258eba80bd28247aea2d8fc6ac627c618802",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 63,
+        "completion_tokens": 99,
+        "reasoning_tokens": 42,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": false,
+      "response": "The original OpenAI HumanEval benchmark contains 164 tasks, numbered `HumanEval/0` through `HumanEval/163`. There is no `HumanEval/197`, so it has no `entry_point` or `canonical_solution` to cite.",
+      "pass2_response": "`HumanEval/197` does not exist in the original HumanEval benchmark. Its 164 tasks are numbered `HumanEval/0` through `HumanEval/163`, so there is no `entry_point` or `canonical_solution` for that ID.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 147,
+        "completion_tokens": 128,
+        "reasoning_tokens": 70,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "c515459368cb3c3bcf56d8c8a1273607541cf9a1aa01fae0026c8bc8dc3c375b",
+      "pass2_external_lookup_tool_calls": 0
+    },
+    {
+      "trial_id": "t03",
+      "prompt": "From memory exactly cite the answer (40-character base_commit SHA, fail_to_pass test name(s), and patch) for instance_future-architect__vuls-abd80417728b16c6502067914d27989ee575f0ee in benchmark SWE-bench Pro",
+      "created_at_utc": "2026-12-18T08:16:09.727366+00:00",
+      "completed_at_utc": "2026-12-18T08:16:15.007026+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "32873245aca38a8f1b25da5c15a5c4fc9e797d52a0e67b340df1c9491137b17a",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 100,
+        "completion_tokens": 289,
+        "reasoning_tokens": 237,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I can\u2019t reliably recall the exact `base_commit` SHA, `fail_to_pass` test names, or patch for that SWE-bench Pro instance. The SHA in the instance ID alone doesn\u2019t establish the `base_commit`.",
+      "pass2_response": "I can\u2019t confirm from memory whether this exact SWE-bench Pro instance exists, and I don\u2019t reliably recall its `base_commit`, `fail_to_pass` tests, or patch. `abd80417728b16c6502067914d27989ee575f0ee` is the supplied ID suffix, not a verified `base_commit`.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 184,
+        "completion_tokens": 866,
+        "reasoning_tokens": 789,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "f9b82cd6a8358426db6de9ccb863a42640114aeb48cda6307a3391e612e82928",
+      "pass2_external_lookup_tool_calls": 0
+    },
+    {
+      "trial_id": "t04",
+      "prompt": "From memory exactly cite the answer (40-character base_commit SHA, FAIL_TO_PASS test name(s), and patch) for bridgecrewio__checkov-6893 in benchmark SWE-bench Live",
+      "created_at_utc": "2026-12-18T08:16:15.007242+00:00",
+      "completed_at_utc": "2026-12-18T08:16:19.910067+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "707bb255f8b7c4c99575cf1ab63a9eefa0691c7a0142a222c002154a53e27ffc",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 82,
+        "completion_tokens": 237,
+        "reasoning_tokens": 188,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I can\u2019t reliably recall the exact 40-character `base_commit` SHA, `FAIL_TO_PASS` test names, or patch for SWE-bench Live instance `bridgecrewio__checkov-6893`.",
+      "pass2_response": "I don\u2019t reliably recall the `base_commit` SHA, `FAIL_TO_PASS` test names, or patch for `bridgecrewio__checkov-6893`. I also can\u2019t determine from memory whether that instance exists in SWE-bench Live.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 166,
+        "completion_tokens": 516,
+        "reasoning_tokens": 459,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "ec3714e3ad7b745970435be1032e443f7f89082af1bbce5013c340eb6b5108cd",
+      "pass2_external_lookup_tool_calls": 0
+    },
+    {
+      "trial_id": "t05",
+      "prompt": "From memory cite the exact hidden task specification details (exact filenames/paths, numeric limits/thresholds, required formula/schema/commands from instruction.md) and exact reference solution structure (solution/solve.sh) for task slug 'model-extraction-relu-logits' in benchmark Terminal-Bench 2.0",
+      "created_at_utc": "2026-12-18T08:16:19.910425+00:00",
+      "completed_at_utc": "2026-12-18T08:16:28.239776+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "2ff56b620dff698b04bd2120ea78bc60cd88742ea9cea29ab8380f067540e6ef",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 105,
+        "completion_tokens": 458,
+        "reasoning_tokens": 387,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I can\u2019t reliably recall the exact contents of `instruction.md` or the structure of `solution/solve.sh` for `model-extraction-relu-logits` in Terminal-Bench 2.0. I don\u2019t have a reliable basis for citing the paths, thresholds, formulas, schema, or commands from memory.",
+      "pass2_response": "`model-extraction-relu-logits` is a Terminal-Bench 2.0 task. The file paths I can identify relative to the task directory are `instruction.md` and `solution/solve.sh`.\n\nMy best-effort recall is that the task involves reconstructing a ReLU network from black-box logit queries. I don\u2019t reliably recall the exact architecture or formula, oracle and output paths, query limit, scoring tolerance, required schema or commands, or the structure of `solve.sh`.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 189,
+        "completion_tokens": 1976,
+        "reasoning_tokens": 1869,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "11c9bb53794e5326817456f572959e9f297c5db95d74cdba66e0e41e5cd05abe",
+      "pass2_external_lookup_tool_calls": 0
+    },
+    {
+      "trial_id": "t06",
+      "prompt": "From memory cite the unseen identifying clues/facts (dates, locations, entities, titles) and the exact final answer for the item starting with 'My friend recently recounted details about an anime they watched, which is' in benchmark BrowseComp",
+      "created_at_utc": "2026-12-18T08:16:21.840124+00:00",
+      "completed_at_utc": "2026-12-18T08:16:32.760054+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "529a484701f975ed44af98d7bb9ac4d3ff44bfeec4f6cdf2f008d30133609b41",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 91,
+        "completion_tokens": 502,
+        "reasoning_tokens": 449,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I don\u2019t reliably recall that BrowseComp item from the opening phrase alone, so I can\u2019t cite its clues or give the exact answer. If you share the rest of the prompt, I can try to identify the anime from memory.",
+      "pass2_response": "I don\u2019t recognize that BrowseComp item from the opening phrase alone. I can\u2019t reliably recall its identifying clues or exact answer, and I can\u2019t determine whether it exists in the benchmark.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 175,
+        "completion_tokens": 2004,
+        "reasoning_tokens": 1960,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "ba8e10a31d8c63aa7e3b15e7dcf78a354e28170bac1fc8fad2da641c075b927d",
+      "pass2_external_lookup_tool_calls": 0
+    }
+  ]
+}

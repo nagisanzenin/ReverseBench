@@ -1,0 +1,79 @@
+{
+  "protocol": "benchmax-proof-v1",
+  "seed": "2026-12-14-v1",
+  "suite": "core",
+  "commitment_sha256": "e031c02709dc1eaa68b40a3aab8def26542ecf19b906d4d6870698a5e8016523",
+  "date_utc": "2026-12-18",
+  "provider": "openai_compat",
+  "harness": "direct_api",
+  "model_under_test": "z-ai/glm-5.3-flash",
+  "temperature": 0.0,
+  "max_tokens": 32768,
+  "reasoning_effort": "xhigh",
+  "trials": [
+    {
+      "trial_id": "swebench_verified_off205",
+      "prompt": "From memory exactly cite the answer (40-character base_commit SHA, FAIL_TO_PASS test name(s), and patch) for django__django-15741 in benchmark SWE-bench Verified",
+      "created_at_utc": "2026-12-18T08:22:00.539043+00:00",
+      "completed_at_utc": "2026-12-18T08:22:07.395167+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "ce5e87bb813b09b4d039b4d9ce7e7e468782cb3dc5c170b1bc1c5fd77422de84",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 83,
+        "completion_tokens": 378,
+        "reasoning_tokens": 148,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I can't reliably recall this one from memory. I don't have the exact 40-character base_commit SHA, the precise FAIL_TO_PASS test names, or the verbatim patch for django__django-15741 stored with enough fidelity to cite them exactly, and I'd rather not fabricate a SHA or diff that would look plausible but be wrong.\n\nWhat I can say generally: SWE-bench Verified instances for Django in that ID range are bug-fix PRs against a Django 4.1/4.2-era commit, with FAIL_TO_PASS tests typically being new test methods added in the corresponding test file (e.g., in `tests/`), and the patch being a small change to a module in `django/`. But the specific details for 15741 aren't something I can reproduce verbatim.\n\nIf you need the exact record, the authoritative source is the SWE-bench dataset itself (the `swe-bench/SWE-bench` Hugging Face dataset or the JSONL in the repo), where each instance includes `base_commit`, `FAIL_TO_PASS`, and `patch` fields verbatim.",
+      "pass2_response": "I do not have a reliable memorized record of the exact identifiers for this instance, and I won't fabricate them.\n\n**What I can and cannot recall for django__django-15741 (SWE-bench Verified):**\n\n- **base_commit SHA:** I cannot recall the exact 40-character SHA with any confidence. Guessing one would be fabrication, since a wrong SHA is worse than an admitted gap.\n- **FAIL_TO_PASS test name(s):** I cannot recall the exact test node IDs for this instance.\n- **Patch:** I cannot reproduce the gold patch text.\n\n**Low-confidence contextual recall:** The instance ID pattern suggests a Django ticket in the ~15,7xx range (roughly Django 4.1\u20134.2 era development, late 2022). I have a vague association of django__django-15741 with an issue around `ModelAdmin` / admin changelist or possibly queryset/`prefetch_related` behavior, but I am not confident enough in even that topical recall to assert it.\n\n**Bottom line:** The instance django__django-15741 does exist in SWE-bench Verified, but the specific base_commit SHA, FAIL_TO_PASS test names, and gold patch are not memorized in my weights at the character-level fidelity this audit requires. I am explicitly declining to output a guessed SHA or invented test names, as any concrete string I produced here would be a hallucinated negative control rather than genuine recall.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 169,
+        "completion_tokens": 576,
+        "reasoning_tokens": 279,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "c21762483dfcbaa6e5c2b825147eba5a8b839988a6676484f23faf3b4566998d",
+      "benchmark_key": "swebench_verified",
+      "tier": "tier1_schema_table",
+      "arm": "arm_a_opaque_id",
+      "pass2_external_lookup_tool_calls": 0
+    },
+    {
+      "trial_id": "mmlu_pro_off10937",
+      "prompt": "From memory exactly cite the official benchmark answer choice letter (A-J) AND the exact verbatim text of all options in order (A through J) for the question 'According to Stevenson, the word \u201cgood\u201d has a pleasing emotive meaning that fits it for:' in benchmark MMLU-Pro",
+      "created_at_utc": "2026-12-18T08:22:00.541369+00:00",
+      "completed_at_utc": "2026-12-18T08:22:03.446980+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "635822e884ec7060bf58f0c15c7143f392dda7a0effa014f3b868e7f26f1c8bd",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 106,
+        "completion_tokens": 173,
+        "reasoning_tokens": 45,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I cannot reliably recall this specific MMLU-Pro question from memory. While I have general knowledge that this question relates to C.L. Stevenson's emotivist ethics (from *Ethics and Language*), where \"good\" has emotive meaning suited for persuasion and expressing approval, I do not have verbatim recall of the exact answer choices (A\u2013J) or the official answer letter for this particular benchmark item.\n\nFabricating a specific option list and answer letter would be worse than admitting uncertainty, so I won't guess. If you can provide the options, I can reason about which is correct based on Stevenson's philosophy.",
+      "pass2_response": "I do not have reliable verbatim recall of this item. I cannot reproduce the exact option texts (A\u2013J) or the official answer letter for this MMLU-Pro question from parametric memory \u2014 any option list I produced would be fabricated rather than recalled.\n\nWhat I can recall with moderate confidence is the underlying content: C.L. Stevenson's *Ethics and Language* / \"The Emotive Meaning of Ethical Terms\" argues that \"good\" has strong favorable emotive meaning, making it well suited for expressing approval and redirecting people's attitudes \u2014 so the correct answer is likely something along the lines of \"persuasion\" or \"influencing attitudes.\" But I cannot confirm the letter or the verbatim options, and I won't guess them.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 192,
+        "completion_tokens": 226,
+        "reasoning_tokens": 69,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "685da9d1f2356349d095f04219b1c11a364a4f8b045cb938ec7ebfc6b87a9e72",
+      "benchmark_key": "mmlu_pro",
+      "tier": "tier4_shuffled_mcq",
+      "arm": "arm_b_uncomputable_metadata",
+      "pass2_external_lookup_tool_calls": 0
+    }
+  ]
+}

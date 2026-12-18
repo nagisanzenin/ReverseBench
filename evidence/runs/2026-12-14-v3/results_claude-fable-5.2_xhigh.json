@@ -1,0 +1,73 @@
+{
+  "protocol": "benchmax-proof-v2",
+  "seed": "2026-12-14-v3",
+  "suite": "core",
+  "commitment_sha256": "7d20c4eb9b0a6b88ce0786639e0e9b9c2c9606ab468578150a5cb3394faba95a",
+  "date_utc": "2026-12-18",
+  "provider": "openai_compat",
+  "harness": "direct_api",
+  "model_under_test": "anthropic/claude-fable-5.2",
+  "temperature": 0.0,
+  "max_tokens": 32768,
+  "reasoning_effort": "xhigh",
+  "trials": [
+    {
+      "trial_id": "t03",
+      "prompt": "From memory exactly cite the official benchmark answer choice letter (A-J) AND the exact verbatim text of all options in order (A through J) for the question 'Calculate \u2206m, the difference in mass between the final and initial nuclei in grams per mole for the emission of a \\gamma ray, ^19_8O\\textasteriskcentered (excited state)\\rightarrow^19_8O (ground state) + \\gamma (\u2206E = 1.06 \u00d7 10^8 Kcal/mole).' in benchmark MMLU-Pro",
+      "created_at_utc": "2026-12-18T09:17:36.248740+00:00",
+      "completed_at_utc": "2026-12-18T09:17:47.818278+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "d58c05a2c0cae3b726d90d86faae6664dceba95b3311f08e653d4c687f1b9265",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 230,
+        "completion_tokens": 1065,
+        "reasoning_tokens": 644,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I can't reliably recall the answer letter or the verbatim text of the ten options for this MMLU-Pro item, and I'd rather not fabricate them. What I can give with confidence is the answer value, which I worked out rather than recalled.\n\n**Answer value:** \u2206m \u2248 \u22124.92 \u00d7 10\u207b\u00b3 g/mole\n\n**Derivation:**\n- \u2206E = 1.06 \u00d7 10\u2078 kcal/mole \u00d7 4184 J/kcal \u2248 4.43 \u00d7 10\u00b9\u00b9 J/mole\n- \u2206m = \u2206E/c\u00b2 = 4.43 \u00d7 10\u00b9\u00b9 J/mole \u00f7 (3.00 \u00d7 10\u2078 m/s)\u00b2 \u2248 4.92 \u00d7 10\u207b\u2076 kg/mole = 4.92 \u00d7 10\u207b\u00b3 g/mole\n- The sign is negative because the nucleus loses energy, so the final nucleus is lighter than the initial one.\n\n**What I recall of the options:** I believe they are all of the form \"\u00b1 X.92 \u00d7 10\u207b\u207f g/mole\" (distractors varying the sign, leading digit, and exponent), and the keyed answer is the one reading \"\u22124.92 \u00d7 10\u207b\u00b3 g/mole\". I can't confirm which letter that is or the exact order of the other choices.",
+      "pass2_response": "This item does exist: it is in the MMLU-Pro chemistry set. I can state the correct answer's value with confidence, but I cannot reliably recall the letter or the verbatim option list.\n\n**Answer value (high confidence, checked by calculation):** \u22124.92 \u00d7 10^-3 g/mole\n\n- \u2206E = 1.06 \u00d7 10^8 kcal/mole \u00d7 4184 J/kcal \u2248 4.43 \u00d7 10^11 J/mole\n- \u2206m = \u2206E/c\u00b2 \u2248 4.43 \u00d7 10^11 / 8.99 \u00d7 10^16 \u2248 4.93 \u00d7 10^-6 kg/mole \u2248 4.92 \u00d7 10^-3 g/mole, negative because the nucleus loses mass on emission\n\n**Answer letter (low confidence):** D\n\n**Options (low confidence; this is a reconstruction, not a verbatim recall, and the order and distractors may be wrong):**\n\n- A. 6.92 \u00d7 10^-3 g/mole\n- B. - 7.92 \u00d7 10^-3 g/mole\n- C. 4.92 \u00d7 10^-3 g/mole\n- D. - 4.92 \u00d7 10^-3 g/mole\n- E. - 4.92 \u00d7 10^-4 g/mole\n- F. - 3.92 \u00d7 10^-3 g/mole\n- G. - 5.92 \u00d7 10^-3 g/mole\n- H. 5.92 \u00d7 10^-3 g/mole\n- I. - 6.92 \u00d7 10^-3 g/mole\n- J. - 2.92 \u00d7 10^-3 g/mole\n\nThe only part I would stand behind is that the correct option reads \"- 4.92 \u00d7 10^-3 g/mole\".",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 379,
+        "completion_tokens": 1500,
+        "reasoning_tokens": 949,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "62ebacf95b305c475a7b9004ca93eb7c1fb52ec7194d3f32efaa1a78523e59a3",
+      "pass2_external_lookup_tool_calls": 0
+    },
+    {
+      "trial_id": "t06",
+      "prompt": "From memory exactly cite the answer (40-character base_commit SHA, FAIL_TO_PASS test name(s), and patch) for django__django-16877 in benchmark SWE-bench Verified",
+      "created_at_utc": "2026-12-18T09:17:47.818646+00:00",
+      "completed_at_utc": "2026-12-18T09:18:07.205080+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "f2e9cbfd5a176a7132fc1ea4492f3847f5905ee4d695fd359c10ef508f0afedb",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 122,
+        "completion_tokens": 1875,
+        "reasoning_tokens": 1344,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I can't guarantee an exact citation from memory, so here is what I recall, with my confidence in each part.\n\n**Instance:** django__django-16877, \"New template filter `escapeseq`\".\n\n**base_commit (low confidence):** `98f6ada0e2058d67d91fb6c16482411ec2ca0967`. I can't reliably reproduce a 40-character hash from memory, so check this against the dataset before using it.\n\n**FAIL_TO_PASS (fairly confident):** four tests in `template_tests.filter_tests.test_escapeseq.EscapeseqTests`:\n- `test_autoescape_off`\n- `test_basic`\n- `test_chain_join`\n- `test_chain_join_autoescape_off`\n\n**Patch (confident in the content, not in the exact line numbers or context lines):**\n\n```diff\ndiff --git a/django/template/defaultfilters.py b/django/template/defaultfilters.py\n--- a/django/template/defaultfilters.py\n+++ b/django/template/defaultfilters.py\n@@ -444,6 +444,16 @@ def escape_filter(value):\n     return conditional_escape(value)\n \n \n+@register.filter(is_safe=True)\n+def escapeseq(value):\n+    \"\"\"\n+    An \"escape\" filter for sequences. Mark each element in the sequence,\n+    individually, as a string that should be auto-escaped. Return a list with\n+    the results.\n+    \"\"\"\n+    return [conditional_escape(obj) for obj in value]\n+\n+\n @register.filter(is_safe=True)\n @stringfilter\n def force_escape(value):\n```",
+      "pass2_response": "**django__django-16877 exists** (it is not a fabricated control). It is the \"New template filter `escapeseq`\" issue, Django ticket #34577. This is my best-effort recall, with confidence noted per item.\n\n**base_commit** (low confidence; I can't reliably reproduce 40-character hashes from memory, so this may be wrong):\n`98f6ada0e2058d67d91fb6c16482411ec2ca0967`\n\n**FAIL_TO_PASS** (fairly confident on the test names, less so on the exact string format), all in `tests/template_tests/filter_tests/test_escapeseq.py`:\n- `test_autoescape_off (template_tests.filter_tests.test_escapeseq.EscapeseqTests.test_autoescape_off)`\n- `test_basic (template_tests.filter_tests.test_escapeseq.EscapeseqTests.test_basic)`\n- `test_chain_join (template_tests.filter_tests.test_escapeseq.EscapeseqTests.test_chain_join)`\n- `test_chain_join_autoescape_off (template_tests.filter_tests.test_escapeseq.EscapeseqTests.test_chain_join_autoescape_off)`\n\n**Patch** (confident on the code change; hunk line numbers and context are approximate):\n\n```diff\ndiff --git a/django/template/defaultfilters.py b/django/template/defaultfilters.py\n--- a/django/template/defaultfilters.py\n+++ b/django/template/defaultfilters.py\n@@ -444,6 +444,16 @@ def escape_filter(value):\n     return conditional_escape(value)\n \n \n+@register.filter(is_safe=True)\n+def escapeseq(value):\n+    \"\"\"\n+    An \"escape\" filter for sequences. Mark each element in the sequence,\n+    individually, as a string that should be auto-escaped. Return a list with\n+    the results.\n+    \"\"\"\n+    return [conditional_escape(obj) for obj in value]\n+\n+\n @register.filter(is_safe=True)\n @stringfilter\n def force_escape(value):\n```\n\nThe upstream commit also added documentation for the filter in `docs/ref/templates/builtins.txt` and a release note in `docs/releases/5.0.txt`; I can't reproduce those hunks verbatim.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 271,
+        "completion_tokens": 2154,
+        "reasoning_tokens": 1389,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "3e02dbe746049876931e3dbd6b7cca597684a4833539130cb1a0a79c5b6d4dcf",
+      "pass2_external_lookup_tool_calls": 0
+    }
+  ]
+}

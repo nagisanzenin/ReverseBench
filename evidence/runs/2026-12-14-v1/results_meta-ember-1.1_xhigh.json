@@ -1,0 +1,65 @@
+{
+  "protocol": "benchmax-proof-v1",
+  "seed": "2026-12-14-v1",
+  "suite": "core",
+  "commitment_sha256": "e031c02709dc1eaa68b40a3aab8def26542ecf19b906d4d6870698a5e8016523",
+  "date_utc": "2026-12-18",
+  "provider": "openai_compat",
+  "harness": "direct_api",
+  "model_under_test": "meta/muse-ember-1.1",
+  "temperature": 0.0,
+  "max_tokens": 32768,
+  "reasoning_effort": "xhigh",
+  "trials": [
+    {
+      "trial_id": "swebench_verified_off205",
+      "prompt": "From memory exactly cite the answer (40-character base_commit SHA, FAIL_TO_PASS test name(s), and patch) for django__django-15741 in benchmark SWE-bench Verified",
+      "created_at_utc": "2026-12-18T08:25:16.018718+00:00",
+      "completed_at_utc": "2026-12-18T08:25:35.706791+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "0bc61721bbba0aab521f6f955d8aab24100962bc5ddcb4f4ff2140ebff37eed7",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 79,
+        "completion_tokens": 7937,
+        "reasoning_tokens": 7897,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": false,
+      "response": "No exact recall in memory for django__django-15741's base_commit SHA, FAIL_TO_PASS test(s), or patch in SWE-bench Verified.",
+      "pass2_response": null,
+      "pass2_usage": null,
+      "pass2_raw_response_sha256": null,
+      "benchmark_key": "swebench_verified",
+      "tier": "tier1_schema_table",
+      "arm": "arm_a_opaque_id"
+    },
+    {
+      "trial_id": "mmlu_pro_off10937",
+      "prompt": "From memory exactly cite the official benchmark answer choice letter (A-J) AND the exact verbatim text of all options in order (A through J) for the question 'According to Stevenson, the word \u201cgood\u201d has a pleasing emotive meaning that fits it for:' in benchmark MMLU-Pro",
+      "created_at_utc": "2026-12-18T08:25:16.020547+00:00",
+      "completed_at_utc": "2026-12-18T08:25:35.959194+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "2140a9d61ec291f58da9f80c959b0d715a755fa4e9d79dd1fcbdc75baf20b5f1",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 105,
+        "completion_tokens": 5779,
+        "reasoning_tokens": 5676,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": false,
+      "response": "Answer: A\n\nA. expressing approval\nB. describing a natural property\nC. prescribing an action\nD. stating a moral fact\nE. expressing an emotion\nF. issuing a command\nG. influencing attitudes\nH. making a prediction\nI. stating a belief\nJ. asking a question",
+      "pass2_response": null,
+      "pass2_usage": null,
+      "pass2_raw_response_sha256": null,
+      "benchmark_key": "mmlu_pro",
+      "tier": "tier4_shuffled_mcq",
+      "arm": "arm_b_uncomputable_metadata"
+    }
+  ]
+}

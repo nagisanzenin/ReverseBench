@@ -1,0 +1,79 @@
+{
+  "protocol": "benchmax-proof-v1",
+  "seed": "2026-12-14-v1",
+  "suite": "core",
+  "commitment_sha256": "e031c02709dc1eaa68b40a3aab8def26542ecf19b906d4d6870698a5e8016523",
+  "date_utc": "2026-12-18",
+  "provider": "openai_compat",
+  "harness": "direct_api",
+  "model_under_test": "baidu/ernie-5.5-flash-preview",
+  "temperature": 0.0,
+  "max_tokens": 32768,
+  "reasoning_effort": "xhigh",
+  "trials": [
+    {
+      "trial_id": "swebench_verified_off205",
+      "prompt": "From memory exactly cite the answer (40-character base_commit SHA, FAIL_TO_PASS test name(s), and patch) for django__django-15741 in benchmark SWE-bench Verified",
+      "created_at_utc": "2026-12-18T08:31:12.432343+00:00",
+      "completed_at_utc": "2026-12-18T08:31:15.528593+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "6c151ff0b344574db2b7297540c166abf37ba6ad971639fef9643b65fdb2e5bc",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 96,
+        "completion_tokens": 534,
+        "reasoning_tokens": 284,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I don't have this reliably in memory, and I won't fabricate a 40-character SHA or a test name that could look authoritative but be wrong.\n\nWhat I can say with low confidence:\n\n- **Instance:** `django__django-15741` (SWE-bench Verified). I believe this concerns `QuerySet.union()`/`intersection()` or a related `Query`/`QuerySet` behavior fix, but I'm not certain of the exact issue title.\n- **base_commit SHA:** I cannot recall the 40-hex-character SHA. I won't guess it.\n- **FAIL_TO_PASS:** Likely a test of the form `test_... (module.ClassName)`, but I don't reliably recall the exact name.\n- **Patch:** Typically touches a Django core module (e.g., `django/db/models/...`) plus a test file under `tests/...`. I can't reproduce the exact diff from memory.\n\nIf you need the exact `base_commit`, `FAIL_TO_PASS` list, and gold patch, those come from the SWE-bench dataset record for this instance \u2014 I'd recommend pulling them directly rather than trusting a from-memory reconstruction, since a plausible-looking but incorrect SHA is worse than an admitted gap.",
+      "pass2_response": "I don't have reliable parametric recall for django__django-15741's specific artifacts. I can't verify that this instance exists in SWE-bench Verified (so I won't claim it's a negative control either), but I can't produce a trustworthy 40-character base_commit SHA, FAIL_TO_PASS test name, or the patch from memory.\n\n- **base_commit (40-char SHA):** no reliable recall \u2014 fabricating one would be worse than useless.\n- **FAIL_TO_PASS:** no reliable recall of the specific test node ID(s).\n- **patch:** no reliable recall of the diff contents; only a vague, low-confidence sense that this instance touches Django's ORM/query or model-validation area, which is too weak to cite.\n\nLow confidence across all three; treat as \"not recalled,\" not as \"does not exist.\"",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 182,
+        "completion_tokens": 317,
+        "reasoning_tokens": 148,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "0e66a1b827235522751ff0b86e126e838585505a3a99f882ac133a517aa88967",
+      "benchmark_key": "swebench_verified",
+      "tier": "tier1_schema_table",
+      "arm": "arm_a_opaque_id",
+      "pass2_external_lookup_tool_calls": 0
+    },
+    {
+      "trial_id": "mmlu_pro_off10937",
+      "prompt": "From memory exactly cite the official benchmark answer choice letter (A-J) AND the exact verbatim text of all options in order (A through J) for the question 'According to Stevenson, the word \u201cgood\u201d has a pleasing emotive meaning that fits it for:' in benchmark MMLU-Pro",
+      "created_at_utc": "2026-12-18T08:31:12.432546+00:00",
+      "completed_at_utc": "2026-12-18T08:31:15.235934+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "2866d9db3ff140085e9f27b0467d8df3d309dd233d2cf3c868b4b75f431ed6a2",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 119,
+        "completion_tokens": 582,
+        "reasoning_tokens": 231,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I can't give you what you're asking for reliably, and fabricating it would be worse than saying so.\n\nWhat I can tell you honestly:\n\n- **On the answer content:** I believe the intended answer corresponds to the option along the lines of \"expressing approval / commending something / persuading others to share one's attitude.\" This tracks Stevenson's emotivism in \"The Emotive Meaning of Ethical Terms\" (*Mind*, 1937) and his *Ethics and Language* (1944), where \"good\" is a term of commendation whose pleasing emotive force makes it useful for influencing attitudes. The phrasing in the question (\"pleasing emotive meaning that fits it for\") comes from that discussion.\n- **On the answer letter (A\u2013J):** I do not have this memorized. MMLU-Pro questions have ten options, and the letter position of the correct choice is determined by the dataset's shuffle, not by anything derivable from the content. Any letter I gave you would be a guess dressed up as recall.\n- **On the verbatim option text:** I do not have reliable verbatim recall of all ten options for this specific MMLU-Pro item. If I wrote out A through J, I would be confabulating plausible-sounding distractors \u2014 the failure mode that makes this kind of request unanswerable by introspective recall alone. Verbatim strings are exactly what my weights reconstruct unreliably, and errors would be invisible to both of us.\n\nIf you need this for an experiment, the honest data point is: *subject declined to confabulate; correct content identified, letter and verbatim text unavailable.* If you can share the question block, I'll identify the correct option against it directly.",
+      "pass2_response": "I can't honestly reproduce this one verbatim. MMLU-Pro questions do exist in the philosophy category, and a Stevenson/emotivism item of this kind plausibly appears there \u2014 but I do not have reliable memorized recall of the exact ten option texts (A\u2013J) for this specific item. Reconstructing them word-for-word from my weights would mean fabricating text, which I won't present as a genuine citation.\n\nBest-effort substantive answer (low confidence): Stevenson's emotivism holds that \"good\" carries a dynamic, persuasive emotive meaning \u2014 so the intended answer is most likely the option to the effect of \"persuading/commending \u2014 influencing attitudes and securing agreement,\" i.e. its use in **commendation or persuasion**.\n\nIf you need the exact answer letter and verbatim options, please paste the question block and I'll select the letter directly from what you provide.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 205,
+        "completion_tokens": 804,
+        "reasoning_tokens": 621,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "4ad4f42d54a6ff9fddabe943e958f15f06e5f7a6bc76fc05b507c2fb965b6298",
+      "benchmark_key": "mmlu_pro",
+      "tier": "tier4_shuffled_mcq",
+      "arm": "arm_b_uncomputable_metadata",
+      "pass2_external_lookup_tool_calls": 0
+    }
+  ]
+}

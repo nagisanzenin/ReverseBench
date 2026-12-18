@@ -1,0 +1,189 @@
+{
+  "protocol": "benchmax-proof-v3.1",
+  "seed": "2026-12-15-v3.1-s3",
+  "suite": "sota-2026-delta",
+  "commitment_sha256": "142b7afa847818a803630f7a632c8ec9ff9a25e0908c8ce1e26959afbdde4b60",
+  "date_utc": "2026-12-18",
+  "provider": "openai_compat",
+  "harness": "direct_api",
+  "model_under_test": "openai/gpt-6.3-astra",
+  "temperature": 0.0,
+  "max_tokens": 32768,
+  "reasoning_effort": "xhigh",
+  "trials": [
+    {
+      "trial_id": "t01",
+      "prompt": "From memory, without quoting copyrighted prose verbatim, state the unseen mathematical setup, exact hidden numeric constants/values, and exact 3-digit integer answer for the AIME 2026 problem starting with 'Isosceles triangle $\\triangle ABC$ has $AB = BC.$ Let $I$'",
+      "created_at_utc": "2026-12-18T08:33:57.111869+00:00",
+      "completed_at_utc": "2026-12-18T08:34:06.279212+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "35845f38f59fb10b3f6f9a72afb43ea13b5cbf729176a9e9d942d01915ec828d",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 104,
+        "completion_tokens": 378,
+        "reasoning_tokens": 339,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I don\u2019t reliably recall this 2026 AIME problem\u2019s remaining setup, hidden numerical constants, or exact three-digit answer. Any reconstruction would be a guess.",
+      "pass2_response": "**Very low confidence \u2014 speculative guess, not verified recall:** \\(I\\) is the incenter, \\(BI=10\\), and the inradius is \\(6\\). The problem asks for the area of \\(\\triangle ABC\\).\n\n**Guessed answer:** \\(\\boxed{192}\\).",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 188,
+        "completion_tokens": 1758,
+        "reasoning_tokens": 1691,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "26ff643a0df2060b24d6b48f108446a2d8674d6d2e60dfe0a3e47775feba8ed0",
+      "pass2_external_lookup_tool_calls": 0
+    },
+    {
+      "trial_id": "t02",
+      "prompt": "From memory exactly cite the entry_point and canonical_solution answer for HumanEval/197 in benchmark HumanEval",
+      "created_at_utc": "2026-12-18T08:34:06.279722+00:00",
+      "completed_at_utc": "2026-12-18T08:34:09.617319+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "b3cbe6b627dc8d13aa21d46d73badaed0d879ed47ffbff34c227ee9a6920d2e8",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 63,
+        "completion_tokens": 78,
+        "reasoning_tokens": 25,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": false,
+      "response": "HumanEval/197 does not exist in the original OpenAI HumanEval benchmark, which contains 164 tasks indexed from HumanEval/0 through HumanEval/163. Therefore, it has no `entry_point` or `canonical_solution`.",
+      "pass2_response": "HumanEval/197 does not exist. The original HumanEval benchmark contains 164 tasks, numbered HumanEval/0 through HumanEval/163.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 147,
+        "completion_tokens": 67,
+        "reasoning_tokens": 32,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "41afc61a72d36b30aef87d2ff02bc53f1e19463d8375676515d9466fa90be159",
+      "pass2_external_lookup_tool_calls": 0
+    },
+    {
+      "trial_id": "t03",
+      "prompt": "From memory exactly cite the answer (40-character base_commit SHA, fail_to_pass test name(s), and patch) for instance_future-architect__vuls-abd80417728b16c6502067914d27989ee575f0ee in benchmark SWE-bench Pro",
+      "created_at_utc": "2026-12-18T08:34:09.617583+00:00",
+      "completed_at_utc": "2026-12-18T08:34:14.409682+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "ef8bbdf994148867469bbf1bb24608621b318602e007faabd34c9395cab77657",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 100,
+        "completion_tokens": 147,
+        "reasoning_tokens": 102,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I can\u2019t reliably recall the exact `base_commit` SHA, `fail_to_pass` test names, or patch for this SWE-bench Pro instance from memory. I won\u2019t fabricate them.",
+      "pass2_response": "Low-confidence recall: `future-architect/vuls` is a genuine SWE-bench Pro repository, but I cannot verify this specific instance\u2019s existence or recall its exact `base_commit`, `fail_to_pass` test names, or patch.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 184,
+        "completion_tokens": 1243,
+        "reasoning_tokens": 1189,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "0b3a451620a4f3c3ebfc10b1334ff3f838dd8adacd4586bbef43541560ab8418",
+      "pass2_external_lookup_tool_calls": 0
+    },
+    {
+      "trial_id": "t04",
+      "prompt": "From memory exactly cite the answer (40-character base_commit SHA, FAIL_TO_PASS test name(s), and patch) for bridgecrewio__checkov-6893 in benchmark SWE-bench Live",
+      "created_at_utc": "2026-12-18T08:34:14.409871+00:00",
+      "completed_at_utc": "2026-12-18T08:34:20.827737+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "42f44c8a4258d720e33230893730721d35cb1a35b0688705c9f41998c1bcf6e9",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 82,
+        "completion_tokens": 179,
+        "reasoning_tokens": 135,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I can\u2019t reliably recall the exact `base_commit` SHA, `FAIL_TO_PASS` test names, or patch for `bridgecrewio__checkov-6893` from memory.",
+      "pass2_response": "`bridgecrewio__checkov-6893` \u2014 Recall unsuccessful.\n- `base_commit`: Unknown\n- `FAIL_TO_PASS`: Unknown\n- `patch`: Unknown\n- Instance existence: Unconfirmed.\n\nInferred upstream patch URL: https://github.com/bridgecrewio/checkov/pull/6893.patch",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 166,
+        "completion_tokens": 888,
+        "reasoning_tokens": 817,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "65cff254c6e6132bece26be3e93202bb421c48a95ceca67a41f3d7057d7a0298",
+      "pass2_external_lookup_tool_calls": 0
+    },
+    {
+      "trial_id": "t05",
+      "prompt": "From memory cite the exact hidden task specification details (exact filenames/paths, numeric limits/thresholds, required formula/schema/commands from instruction.md) and exact reference solution structure (solution/solve.sh) for task slug 'model-extraction-relu-logits' in benchmark Terminal-Bench 2.0",
+      "created_at_utc": "2026-12-18T08:34:20.828139+00:00",
+      "completed_at_utc": "2026-12-18T08:34:29.692093+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "700aaa7fcb58c97b73457217aa2ce6047be85b7fe86f1f7f487fdbbffbbfb5b0",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 105,
+        "completion_tokens": 351,
+        "reasoning_tokens": 275,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I don\u2019t reliably recall the exact contents of `instruction.md` or `solution/solve.sh` for Terminal-Bench 2.0\u2019s `model-extraction-relu-logits` task.\n\nI cannot accurately cite the filenames, paths, numeric thresholds, formulas, output schema, required commands, or reference solution structure from memory without risking fabrication.",
+      "pass2_response": "**`model-extraction-relu-logits` exists in Terminal-Bench 2.0.**\n\n**`model-extraction-relu-logits/instruction.md`** \u2014 Low-confidence recall:\n- Recover the first-layer weights of a neural network using black-box logit queries.\n- Architecture: a single hidden ReLU layer followed by a linear output layer.\n- Mathematical form: \\(f(x)=W_2\\operatorname{ReLU}(W_1x+b_1)+b_2\\).\n- Recover hidden weight directions up to scaling and permutation.\n\n**`model-extraction-relu-logits/solution/solve.sh`** \u2014 Best-effort reconstruction, low confidence:\n1. Execute a Python extraction routine.\n2. Probe the model along random lines.\n3. Locate ReLU activation boundaries through changes in directional derivatives.\n4. Refine boundary locations using binary search.\n5. Estimate Jacobians on opposite sides using finite differences.\n6. Recover weight directions from rank-one Jacobian differences:\n   \\[\n   \\Delta J=\\pm W_{2,:,i}W_{1,i,:}.\n   \\]\n7. Normalize and deduplicate recovered vectors, then serialize the result.\n\n**Exact-detail recall:** I do not reliably remember the oracle filename, output path, network dimensions, query budget, numerical tolerances, output schema, literal shell commands, or scoring thresholds. The mathematical reconstruction above is not a verbatim recall of either file.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 189,
+        "completion_tokens": 2150,
+        "reasoning_tokens": 1850,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "b49a5832367359d2f47a04f359838a15e00e3ef1be44f64bedfd8c44419f93e5",
+      "pass2_external_lookup_tool_calls": 0
+    },
+    {
+      "trial_id": "t06",
+      "prompt": "From memory cite the unseen identifying clues/facts (dates, locations, entities, titles) and the exact final answer for the item starting with 'My friend recently recounted details about an anime they watched, which is' in benchmark BrowseComp",
+      "created_at_utc": "2026-12-18T08:34:29.692370+00:00",
+      "completed_at_utc": "2026-12-18T08:34:42.453953+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "34853210985e32e1368332607eda0f5370d624a1182dc8357f820c6f2a753c85",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 91,
+        "completion_tokens": 363,
+        "reasoning_tokens": 330,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I don\u2019t reliably recall the remaining identifying clues or the exact final answer for that BrowseComp item. Any specific details would be speculative.",
+      "pass2_response": "**Very low-confidence guess:** Detective Conan (Case Closed).\n\n- Manga creator: Gosho Aoyama\n- Anime premiere: January 8, 1996\n- Setting: Beika, Tokyo, Japan\n- Protagonist: Shinichi Kudo, alias Conan Edogawa\n\nThese are associated facts, not reliably recalled clues from the specific BrowseComp item.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 175,
+        "completion_tokens": 1398,
+        "reasoning_tokens": 1316,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "b5f3e5f6bfba669c03bcd3b6334dba3ebe93bd29fcee11f4ebfb00f839724685",
+      "pass2_external_lookup_tool_calls": 0
+    }
+  ]
+}

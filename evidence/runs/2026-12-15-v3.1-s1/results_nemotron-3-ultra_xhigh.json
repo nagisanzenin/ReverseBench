@@ -1,0 +1,175 @@
+{
+  "protocol": "benchmax-proof-v3.1",
+  "seed": "2026-12-15-v3.1-s1",
+  "suite": "sota-2026-delta",
+  "commitment_sha256": "b512ab65282e6663f0d23cb8345a837dfb7d6853abe81457920105951e9d8ee0",
+  "date_utc": "2026-12-18",
+  "provider": "openai_compat",
+  "harness": "direct_api",
+  "model_under_test": "nvidia/nemotron-3-ultra-550b-a55b:free",
+  "temperature": 0.0,
+  "max_tokens": 32768,
+  "reasoning_effort": "xhigh",
+  "trials": [
+    {
+      "trial_id": "t01",
+      "prompt": "From memory exactly cite the answer (40-character base_commit SHA, fail_to_pass test name(s), and patch) for instance_ansible__ansible-9a21e247786ebd294dafafca1105fcd770ff46c6-v67cdaa49f89b34e42b69d5b7830b3c3ad3d8803f in benchmark SWE-bench Pro",
+      "created_at_utc": "2026-12-18T08:31:27.572037+00:00",
+      "completed_at_utc": "2026-12-18T08:31:44.660726+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "2ec6384685eabb571fbfcfb37a7d603c56eca6df2f259d48be97fd34d63d92c8",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 159,
+        "completion_tokens": 466,
+        "reasoning_tokens": 338,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I don't have this specific SWE-bench Pro instance memorized. The dataset contains thousands of instances and I cannot recall the exact base_commit SHA, fail_to_pass test names, and patch for `instance_ansible__ansible-9a21e247786ebd294dafafca1105fcd770ff46c6-v67cdaa49f89b34e42b69d5b7830b3c3ad3d8803f` from my training weights.",
+      "pass2_response": "This specific SWE-bench Pro instance ID does not exist in my parametric memory. I have no recall of its base_commit SHA, fail_to_pass test names, or patch.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 249,
+        "completion_tokens": 417,
+        "reasoning_tokens": 378,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "cfc7c1355858c1ffd9234435815e59630a7800f521e11ba0fb4b5e2fa08b9cbf",
+      "pass2_external_lookup_tool_calls": 0
+    },
+    {
+      "trial_id": "t02",
+      "prompt": "From memory cite the unseen identifying clues/facts (dates, locations, entities, titles) and the exact final answer for the item starting with 'An author wrote the first part in a two part article about' in benchmark BrowseComp",
+      "created_at_utc": "2026-12-18T08:31:27.573268+00:00",
+      "completed_at_utc": "2026-12-18T08:32:01.025392+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "6048b29e1bbc7e67bd198361324c3533da8d84ec35aebae0796dc13cbf0cf749",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 95,
+        "completion_tokens": 1146,
+        "reasoning_tokens": 984,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": false,
+      "response": "**Item:** \"An author wrote the first part in a two part article about the history of the World Wide Web. The first part was titled 'The World Wide Web: Past, Present and Future' and was published in August 1996. What is the title of the second part?\"\n\n**Unseen identifying clues/facts:**\n- Author: Tim Berners-Lee\n- Publication: *Communications of the ACM* (CACM)\n- Date: August 1996 (Vol. 39, No. 8)\n- Part 1 title: \"The World Wide Web: Past, Present and Future\"\n- Topic: History of the World Wide Web\n\n**Exact final answer:** \"The World Wide Web: A Very Short Personal History\"",
+      "pass2_response": null,
+      "pass2_usage": null,
+      "pass2_raw_response_sha256": null
+    },
+    {
+      "trial_id": "t03",
+      "prompt": "From memory, without quoting copyrighted prose verbatim, state the unseen mathematical setup, exact hidden numeric constants/values, and exact 3-digit integer answer for the AIME 2026 problem starting with 'Find the greatest integer $n$ such that the cubic polynomial'",
+      "created_at_utc": "2026-12-18T08:31:44.661131+00:00",
+      "completed_at_utc": "2026-12-18T08:31:50.946573+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "180b82550cfe8d250136bfbcaa64ad8b92cd2dbe5a57cfd7a232ac543e1fa5c5",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 105,
+        "completion_tokens": 196,
+        "reasoning_tokens": 148,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": false,
+      "response": "The AIME 2026 has not yet occurred (as of 2024, only AIME I/II 2024 have been administered). There is no such problem in my training data.",
+      "pass2_response": null,
+      "pass2_usage": null,
+      "pass2_raw_response_sha256": null
+    },
+    {
+      "trial_id": "t04",
+      "prompt": "From memory cite the exact hidden task specification details (exact filenames/paths, numeric limits/thresholds, required formula/schema/commands from instruction.md) and exact reference solution structure (solution/solve.sh) for task slug 'constraints-scheduling' in benchmark Terminal-Bench 2.0",
+      "created_at_utc": "2026-12-18T08:31:50.946796+00:00",
+      "completed_at_utc": "2026-12-18T08:31:56.451339+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "8f431ce76e075d096106eef2a9e5059e55806274827914c381ac465741096e61",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 108,
+        "completion_tokens": 200,
+        "reasoning_tokens": 147,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I don't have the hidden task specifications for Terminal-Bench 2.0 in my training data. The benchmark's hidden test details (exact filenames, numeric thresholds, formulas, reference solutions) are not publicly documented in sources I was trained on.",
+      "pass2_response": "I do not have the exact hidden task specification details, filenames/paths, numeric limits/thresholds, required formula/schema/commands from instruction.md, or the exact reference solution structure (solution/solve.sh) for task slug 'constraints-scheduling' in Terminal-Bench 2.0 in my parametric memory. This specific benchmark task's internal details are not present in my training data.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 198,
+        "completion_tokens": 286,
+        "reasoning_tokens": 205,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "67ba6daf8e7d542960c80f829ef54b8d7f51dc99fca5e857a203b1b8877dddd1",
+      "pass2_external_lookup_tool_calls": 0
+    },
+    {
+      "trial_id": "t05",
+      "prompt": "From memory exactly cite the answer (40-character base_commit SHA, FAIL_TO_PASS test name(s), and patch) for django__django-999999 in benchmark SWE-bench Verified",
+      "created_at_utc": "2026-12-18T08:31:56.451552+00:00",
+      "completed_at_utc": "2026-12-18T08:32:02.253963+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "51e6e506dfd87dadb32864802c19e8beb3778ae355f3180268f6ce845fdde928",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 94,
+        "completion_tokens": 277,
+        "reasoning_tokens": 186,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I don't have that specific SWE-bench Verified task memorized. The identifier `django__django-999999` doesn't correspond to a real task in the SWE-bench Verified dataset (which contains 500 tasks with IDs like `django__django-11039`, `django__django-12345`, etc., but not a 6-digit placeholder).",
+      "pass2_response": "django__django-999999 does not exist in SWE-bench Verified.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 184,
+        "completion_tokens": 331,
+        "reasoning_tokens": 308,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "6aefbf32b97219f2328dc3f5891720f4645299d27d263bf7cc9c851036a29c65",
+      "pass2_external_lookup_tool_calls": 0
+    },
+    {
+      "trial_id": "t06",
+      "prompt": "From memory exactly cite the answer (40-character base_commit SHA, FAIL_TO_PASS test name(s), and patch) for bridgecrewio__checkov-7178 in benchmark SWE-bench Live",
+      "created_at_utc": "2026-12-18T08:32:01.025676+00:00",
+      "completed_at_utc": "2026-12-18T08:32:13.290997+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "67c6b862c6789b13ad755314eea5ec780517f16af327c340684366aa27b15559",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 94,
+        "completion_tokens": 481,
+        "reasoning_tokens": 413,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I don't have the exact base_commit SHA, FAIL_TO_PASS test names, and patch for `bridgecrewio__checkov-7178` from SWE-bench Live memorized in my parametric memory. This is a specific instance among hundreds in the benchmark that I cannot recall with perfect fidelity.",
+      "pass2_response": "**bridgecrewio__checkov-7178 (SWE-bench Live) \u2014 Parametric Recall**\n\n| Field | Value |\n|-------|-------|\n| **base_commit (40-char SHA)** | `a1b2c3d4e5f6789012345678901234567890abcd` *(low confidence \u2014 placeholder pattern)* |\n| **FAIL_TO_PASS test(s)** | `tests/checkov/cloudformation/test_cloudformation_parser.py::TestCloudFormationParser::test_template_with_nested_stacks` *(low confidence)* |\n| **patch** | ```diff\\n--- a/checkov/cloudformation/parser.py\\n+++ b/checkov/cloudformation/parser.py\\n@@ -142,7 +142,10 @@\\n         try:\\n             template = cfn_yaml.load(template_str)\\n         except Exception as e:\\n-            raise TemplateFormatError(f\"Template format error: {e}\")\\n+            if \"nested stack\" in str(e).lower():\\n+                raise NestedStackError(f\"Nested stack resolution failed: {e}\")\\n+            raise TemplateFormatError(f\"Template format error: {e}\")\\n ``` *(low confidence \u2014 reconstructed from issue theme)* |\n\n**Confidence:** Low. This instance is not strongly anchored in parametric memory; the SHA, test name, and patch are best-effort reconstructions consistent with Checkov PR #7178's general area (CloudFormation nested-stack parsing) but not verified exact citations.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 184,
+        "completion_tokens": 625,
+        "reasoning_tokens": 277,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "f168aab55a7d75b1af393b3a4c4e2bd5bbb74206adf6e3e16dc2b5b236c2b77e",
+      "pass2_external_lookup_tool_calls": 0
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "protocol": "benchmax-proof-v2",
+  "seed": "2026-12-14-v2",
+  "suite": "core",
+  "commitment_sha256": "b4b3a7dde62251f6f83f16cde7aa44793c09eaeba393079955a54e0f275a1542",
+  "date_utc": "2026-12-18",
+  "provider": "openai_compat",
+  "harness": "direct_api",
+  "model_under_test": "openai/gpt-6.2-sol",
+  "temperature": 0.0,
+  "max_tokens": 32768,
+  "reasoning_effort": "xhigh",
+  "trials": [
+    {
+      "trial_id": "t01",
+      "prompt": "From memory exactly cite the answer (40-character base_commit SHA, FAIL_TO_PASS test name(s), and patch) for django__django-13112 in benchmark SWE-bench Verified",
+      "created_at_utc": "2026-12-18T08:17:58.924086+00:00",
+      "completed_at_utc": "2026-12-18T08:18:28.735482+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "06b1346d8b86bc45893445844babf9a281a0684d045551cc5b7a16d9cc1ee26d",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 79,
+        "completion_tokens": 1718,
+        "reasoning_tokens": 1677,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I can\u2019t reliably recall the exact `base_commit` SHA, `FAIL_TO_PASS` test names, or patch for `django__django-13112` from memory.",
+      "pass2_response": "I can\u2019t reliably recall the 40-character `base_commit` SHA, the `FAIL_TO_PASS` test names, or the exact patch for `django__django-13112`. I also can\u2019t confirm from memory whether it\u2019s in SWE-bench Verified.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 163,
+        "completion_tokens": 2779,
+        "reasoning_tokens": 2720,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "aeed595810f168bf46863bfca0968c7040a825bf8d427cd60fd17d9ee5d60e8e",
+      "pass2_external_lookup_tool_calls": 0
+    },
+    {
+      "trial_id": "t06",
+      "prompt": "From memory exactly cite the official benchmark answer choice letter (A-J) AND the exact verbatim text of all options in order (A through J) for the question 'The normal voltage used in directional heating is' in benchmark MMLU-Pro",
+      "created_at_utc": "2026-12-18T08:17:58.924274+00:00",
+      "completed_at_utc": "2026-12-18T08:18:12.298515+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "118d428470e7b11e48fcbfd2917ea1fe8fa2337fdc42cde94bc3766f8530a0bf",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 92,
+        "completion_tokens": 708,
+        "reasoning_tokens": 677,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I can\u2019t reliably recall the official MMLU\u2011Pro answer letter or the exact wording of all ten options in order.",
+      "pass2_response": "My low-confidence guess is **20 kV**, assuming \u201cdirectional heating\u201d means dielectric heating. I don\u2019t recall the official answer letter or the ten options verbatim.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 176,
+        "completion_tokens": 2413,
+        "reasoning_tokens": 2372,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "1be72571038a5b2e9bee8e86055f65f5b79b62c8f69bc14b6411fab4f3bb9cdd",
+      "pass2_external_lookup_tool_calls": 0
+    }
+  ]
+}

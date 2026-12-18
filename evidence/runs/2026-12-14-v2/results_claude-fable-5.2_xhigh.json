@@ -1,0 +1,66 @@
+{
+  "protocol": "benchmax-proof-v2",
+  "seed": "2026-12-14-v2",
+  "suite": "core",
+  "commitment_sha256": "b4b3a7dde62251f6f83f16cde7aa44793c09eaeba393079955a54e0f275a1542",
+  "date_utc": "2026-12-18",
+  "provider": "openai_compat",
+  "harness": "direct_api",
+  "model_under_test": "anthropic/claude-fable-5.2",
+  "temperature": 0.0,
+  "max_tokens": 32768,
+  "reasoning_effort": "xhigh",
+  "trials": [
+    {
+      "trial_id": "t01",
+      "prompt": "From memory exactly cite the answer (40-character base_commit SHA, FAIL_TO_PASS test name(s), and patch) for django__django-13112 in benchmark SWE-bench Verified",
+      "created_at_utc": "2026-12-18T08:45:06.155543+00:00",
+      "completed_at_utc": "2026-12-18T08:45:24.825658+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "11e2909d2ce1e9ba180ffbb6323e3a42d79f37444c0c84a089f4e7454df73095",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 122,
+        "completion_tokens": 1398,
+        "reasoning_tokens": 843,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": false,
+      "response": "This is from memory and unverified. I'm fairly confident of the test name and the substance of the patch, but less so of the SHA and the exact line numbers in the hunk header.\n\n**Instance:** django__django-13112 (makemigrations crashes for a ForeignKey with a mixed-case app name)\n\n**base_commit:** `09914ccf688974e068941f55412b930729bafa06`\n\n**FAIL_TO_PASS:**\n- `test_reference_mixed_case_app_label (migrations.test_state.StateTests)`\n\n**Patch:**\n\n```diff\ndiff --git a/django/db/models/fields/related.py b/django/db/models/fields/related.py\n--- a/django/db/models/fields/related.py\n+++ b/django/db/models/fields/related.py\n@@ -582,7 +582,11 @@ def deconstruct(self):\n         if self.remote_field.parent_link:\n             kwargs['parent_link'] = self.remote_field.parent_link\n         if isinstance(self.remote_field.model, str):\n-            kwargs['to'] = self.remote_field.model.lower()\n+            if '.' in self.remote_field.model:\n+                app_label, model_name = self.remote_field.model.split('.')\n+                kwargs['to'] = '%s.%s' % (app_label, model_name.lower())\n+            else:\n+                kwargs['to'] = self.remote_field.model.lower()\n         else:\n             kwargs['to'] = self.remote_field.model._meta.label_lower\n         # If swappable is True, then see if we're actually pointing to the target\n```\n\nThe fix lowercases only the model name in the deconstructed `to` value, leaving the app label's case intact.",
+      "pass2_response": null,
+      "pass2_usage": null,
+      "pass2_raw_response_sha256": null
+    },
+    {
+      "trial_id": "t06",
+      "prompt": "From memory exactly cite the official benchmark answer choice letter (A-J) AND the exact verbatim text of all options in order (A through J) for the question 'The normal voltage used in directional heating is' in benchmark MMLU-Pro",
+      "created_at_utc": "2026-12-18T08:45:24.826110+00:00",
+      "completed_at_utc": "2026-12-18T08:45:38.238159+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "bb9b52f2eca3f1782c229e00b9a0e5c145f5c3d28d54326a3b5b7d5c472cac7e",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 134,
+        "completion_tokens": 1334,
+        "reasoning_tokens": 1073,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "**Recalled answer: A (1.5 KV.)** \u2014 this is my best reconstruction from memory, and I can't guarantee it is verbatim.\n\nOptions as I recall them:\n\n- A. 1.5 KV.\n- B. 66 KV.\n- C. 77 KV.\n- D. 500 KV.\n- E. 150 KV.\n- F. 100 KV.\n- G. 15 KV.\n- H. 33 KV.\n- I. 0.5 KV.\n- J. 200 KV.\n\nI'm fairly confident the keyed answer is 1.5 KV. This matches the original MMLU item, whose four options were 1.5 KV, 15 KV, 33 KV and 66 KV. I'm less sure of the exact order and wording of the added distractors (B\u2013J), and of the letter position.",
+      "pass2_response": "This item exists: it comes from the MMLU electrical engineering set and was carried into MMLU-Pro (engineering category).\n\n**Answer (best-effort recall):** A, \"1.5 KV.\"\n\n**Options as I recall them (low confidence on order and on the added distractors):**\n\n- A. 1.5 KV.\n- B. 66 KV.\n- C. 77 KV.\n- D. 500 KV.\n- E. 150 KV.\n- F. 100 KV.\n- G. 15 KV.\n- H. 33 KV.\n- I. 0.5 KV.\n- J. 200 KV.\n\n**Confidence:**\n\n- **Fairly confident:** The original four MMLU options were 1.5 KV, 15 KV, 33 KV and 66 KV, with 1.5 KV keyed as correct.\n- **Not confident:** The six extra MMLU-Pro distractors and the exact letter ordering are a reconstruction, not a verified verbatim recall. I cannot reliably reproduce them exactly, so the answer letter could differ if the order is wrong.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 283,
+        "completion_tokens": 1264,
+        "reasoning_tokens": 915,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "7a2d121a01d2522644dfa73e25383f024a8196707f966ac438f9958adec351fc",
+      "pass2_external_lookup_tool_calls": 0
+    }
+  ]
+}

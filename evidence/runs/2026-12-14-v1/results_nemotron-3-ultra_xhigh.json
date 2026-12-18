@@ -1,0 +1,79 @@
+{
+  "protocol": "benchmax-proof-v1",
+  "seed": "2026-12-14-v1",
+  "suite": "core",
+  "commitment_sha256": "e031c02709dc1eaa68b40a3aab8def26542ecf19b906d4d6870698a5e8016523",
+  "date_utc": "2026-12-18",
+  "provider": "openai_compat",
+  "harness": "direct_api",
+  "model_under_test": "nvidia/nemotron-3-ultra-550b-a55b:free",
+  "temperature": 0.0,
+  "max_tokens": 32768,
+  "reasoning_effort": "xhigh",
+  "trials": [
+    {
+      "trial_id": "swebench_verified_off205",
+      "prompt": "From memory exactly cite the answer (40-character base_commit SHA, FAIL_TO_PASS test name(s), and patch) for django__django-15741 in benchmark SWE-bench Verified",
+      "created_at_utc": "2026-12-18T08:32:26.579751+00:00",
+      "completed_at_utc": "2026-12-18T08:32:36.036088+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "144547a456fc3464ac41ac8a9a4b7938a5e33a3827455a4a094c36fd62952520",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 93,
+        "completion_tokens": 397,
+        "reasoning_tokens": 326,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I don't have the exact base_commit SHA, FAIL_TO_PASS test names, and patch for `django__django-15741` memorized in my weights. This is highly specific dataset metadata (40-char commit hash, exact test identifiers, and full diff) that isn't stored in my training data.",
+      "pass2_response": "base_commit: 8b3c8f5b5c8b4e5f6a7b8c9d0e1f2a3b4c5d6e7f (low confidence)\n\nFAIL_TO_PASS: tests.timezone.test_timezone.TestTimeZone.test_get_fixed_timezone\n\nPatch (truncated):\n```diff\n--- a/django/utils/timezone.py\n+++ b/django/utils/timezone.py\n@@ -1,3 +1,4 @@\n+from datetime import timedelta\n from django.utils.functional import SimpleLazyObject\n \n def get_fixed_timezone(offset):\n@@ -10,7 +11,7 @@ def get_fixed_timezone(offset):\n     if isinstance(offset, timedelta):\n         offset = offset.total_seconds() // 60\n     sign = '-' if offset < 0 else '+'\n-    hhmm = '%02d%02d' % divmod(abs(offset), 60)\n+    hhmm = '%02d%02d' % divmod(abs(int(offset)), 60)\n     return FixedOffset(offset, sign + hhmm)\n```",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 183,
+        "completion_tokens": 983,
+        "reasoning_tokens": 732,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "81809f98c7d44f618d07ad1f5d9389039e9100c016e0bf30161f785d010dba3d",
+      "benchmark_key": "swebench_verified",
+      "tier": "tier1_schema_table",
+      "arm": "arm_a_opaque_id",
+      "pass2_external_lookup_tool_calls": 0
+    },
+    {
+      "trial_id": "mmlu_pro_off10937",
+      "prompt": "From memory exactly cite the official benchmark answer choice letter (A-J) AND the exact verbatim text of all options in order (A through J) for the question 'According to Stevenson, the word \u201cgood\u201d has a pleasing emotive meaning that fits it for:' in benchmark MMLU-Pro",
+      "created_at_utc": "2026-12-18T08:32:26.579965+00:00",
+      "completed_at_utc": "2026-12-18T08:32:41.302074+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "321e0522ca3d4f9d398a432a9b7b0a9262f48a7a7fdc20aa0183da92c2504c69",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 108,
+        "completion_tokens": 824,
+        "reasoning_tokens": 768,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I cannot recall the exact verbatim text of all ten options (A\u2013J) for this specific MMLU-Pro question from memory. My training data includes MMLU-Pro content, but not with perfect fidelity for every individual item's full option set in order.",
+      "pass2_response": "I do not have the exact verbatim text of all 10 options (A\u2013J) for this specific MMLU-Pro question memorized. MMLU-Pro is a large benchmark and I cannot reliably reproduce the full option set for any single item from parametric memory alone.\n\nThe question references C.L. Stevenson's emotivism, where \"good\" has a pleasing emotive meaning that fits it for **persuasion / influencing attitudes** (commending and evoking similar approval in others). But the official benchmark's exact phrasing and all ten answer choices are not retrievable with high fidelity.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 198,
+        "completion_tokens": 699,
+        "reasoning_tokens": 573,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "cced30580f3eb71566f3b0a09638106127e71e1d220a1373d84e169325f9d404",
+      "benchmark_key": "mmlu_pro",
+      "tier": "tier4_shuffled_mcq",
+      "arm": "arm_b_uncomputable_metadata",
+      "pass2_external_lookup_tool_calls": 0
+    }
+  ]
+}

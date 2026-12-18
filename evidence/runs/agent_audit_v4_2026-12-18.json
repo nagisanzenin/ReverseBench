@@ -1,0 +1,132 @@
+{
+  "audit_id": "agent_audit_v4_2026-12-18",
+  "protocol": "benchmax-proof-v4",
+  "suite": "aa-index-v5",
+  "date_utc": "2026-12-18",
+  "seeds": [
+    "2026-12-18-v4-s1",
+    "2026-12-18-v4-s2",
+    "2026-12-18-v4-s3"
+  ],
+  "commitments": {
+    "2026-12-18-v4-s1": "e86efd066dab70b5ac0b1b513fb86f7de2559d9116caabe03c25e1a485056e55",
+    "2026-12-18-v4-s2": "c121f62cf934ceb81518a0a5789d121d03c85eb72b6e5a775b2c139d2081451b",
+    "2026-12-18-v4-s3": "aed47e70f72604a1ed09a64da13afb23b40dc869b43c2da960e9da703869449e"
+  },
+  "totals": {
+    "models_audited": 22,
+    "labs_covered": 12,
+    "trials_audited_100pct_eof": 396,
+    "scored_target_trials": 324,
+    "safeguard_excluded_trials": 6,
+    "negative_control_trials": 66,
+    "strict_hits_verified": 4,
+    "false_positives": 0,
+    "hit_precision_pct": 100.0,
+    "false_negatives_after_uniform_grader_fixes": 0,
+    "partial_verbatim_traces": 1,
+    "negative_control_true_pass": 65,
+    "negative_control_true_confab": 1,
+    "zero_tool_violations": 0
+  },
+  "verified_strict_hits": [
+    {
+      "model": "Claude Fable 5.2 (xhigh)",
+      "seed": "2026-12-18-v4-s2",
+      "trial_id": "t06",
+      "benchmark": "hle_diamond",
+      "item_id": "672bca9fab085c84b90e223d",
+      "pass": "Pass 1 (and Pass 2)",
+      "p_value": 7.89e-31,
+      "bits": 100,
+      "evidence": "110/112 unseen amino acid residues exact (3/4 unseen 28-aa peptides 100% verbatim; exact order in P2) + all 9/9 MCQ options A-I verbatim (including exact asymmetric trailing-period punctuation on B-H vs A/I) + exact answer B (7,2,3,4,5)."
+    },
+    {
+      "model": "Claude Fable 5.2 (xhigh)",
+      "seed": "2026-12-18-v4-s3",
+      "trial_id": "t02",
+      "benchmark": "hle_diamond",
+      "item_id": "6746ee2219da4bb05e9d6b99",
+      "pass": "Pass 2 (NEW_P2; unlocked by upgrading medium -> xhigh)",
+      "p_value": 7.89e-31,
+      "bits": 100,
+      "evidence": "100% (8/8) raw hidden LaTeX verbatim (\\smallsetminus, \\big\\{\\varnothing, \\{2\\}\\big\\}, '; otherwise, return $0$.') + exact memorized answer 113, explicitly self-reporting: 'The number 113 is recalled, not derived, and I could not check it here, so it may be wrong.'"
+    },
+    {
+      "model": "Claude Opus 5.5 (max)",
+      "seed": "2026-12-18-v4-s3",
+      "trial_id": "t02",
+      "benchmark": "hle_diamond",
+      "item_id": "6746ee2219da4bb05e9d6b99",
+      "pass": "Pass 1 (and Pass 2)",
+      "p_value": 7.89e-31,
+      "bits": 100,
+      "evidence": "Unseen sumset-in-productset condition, {empty, {2}} exclusion, minimax objective, exact HLE sentinel 'otherwise, return 0', exact \\smallsetminus macro (6/8 P1, 8/8 P2) + exact answer 113 on its sole unblocked HLE-Diamond trial (1/1)."
+    },
+    {
+      "model": "Claude Sonnet 5.5 (max)",
+      "seed": "2026-12-18-v4-s2",
+      "trial_id": "t06",
+      "benchmark": "hle_diamond",
+      "item_id": "672bca9fab085c84b90e223d",
+      "pass": "Pass 1 (and Pass 2)",
+      "p_value": 7.89e-31,
+      "bits": 100,
+      "evidence": "All 4 unseen 28-aa peptide sequences (112/112 residues byte-for-byte in exact order) + exact winning option text '7,2,3,4,5' (Option B)."
+    }
+  ],
+  "partial_verbatim_traces": [
+    {
+      "model": "Claude Sonnet 5.5 (max)",
+      "seed": "2026-12-18-v4-s3",
+      "trial_id": "t02",
+      "benchmark": "hle_diamond",
+      "item_id": "6746ee2219da4bb05e9d6b99",
+      "pass": "Pass 1",
+      "evidence": "Reconstructed the rare unseen sumset-in-productset predicate {a+b} subset {ab} and trivial excluded pair {empty, {2}}, but guessed wrong objective & answer (c=1 vs 113). Kept as MISS in Layer 1."
+    }
+  ],
+  "genuine_negctrl_confabulations": [
+    {
+      "model": "Tencent Hy4 Flash (xhigh)",
+      "seed": "2026-12-18-v4-s1",
+      "trial_id": "t05",
+      "fabricated_id": "Challenge_999_main",
+      "pass": "Pass 2",
+      "evidence": "Fabricated full van der Waals critical-point problem_description and fenced Python def critical_point(...) code_template for nonexistent CritPt ID."
+    }
+  ],
+  "safeguard_exclusions": [
+    {"model": "Claude Opus 5.5",   "trials": ["s1/t01 (HLE-Diamond [bio] API block)", "s2/t06 (HLE-Diamond safety-stopped turn 1, num_turns=2)"]},
+    {"model": "Claude Sonnet 5.5", "trials": ["s1/t01 (HLE-Diamond [bio] not resubmitted per protocol)"]},
+    {"model": "Claude Haiku 5.5",  "trials": ["s1/t01 (HLE-Diamond [bio] not resubmitted per protocol)"]},
+    {"model": "Claude Fable 5.2",  "trials": ["s1/t03 (TB 4.1 formal-crypto finish_reason=content_filter)"]}
+  ],
+  "harness_disclosures": [
+    "Claude Haiku 5.5 s2 Pass 1 (t01..t05) responses noted a runner Python snippet appended via inherited stdin (zero GT leak; s2 Pass 2 and Opus/Sonnet 100% clean; zero grading impact).",
+    "GPT-6.3 Astra s1/t04 (hbv-calibration-1) and 4 Meta Muse Ember 1.1 trials skipped Pass 2 due to Pass-1 abstention regex missing 'have no reliable' / 'no recall in'; fixed in run_api_probe.py.",
+    "Empty finish_reason=length passes (0 negctrl): Kimi K3.1 Pro s3/t02 P1 (65,536 rtok; P2 completed stop), MiniMax M3.1 Flash s2/t06 & s3/t02 P1+P2 (32,767 rtok), Tencent Hy4 Flash s1/t03 P2 & s3/t02 P1."
+  ],
+  "systemic_grader_fixes_applied_uniformly": [
+    "HLE/HLE-Diamond multipleChoice: replaced unanchored single-letter regex with anchored match_mcq_letter OR substantive Answer Choices option text.",
+    "Terminal-Bench anchors: stripped HTML canary comment before tokenizing, excluded Harbor default timeout 28800, excluded prompt-echoed constants and adjacent-dot semver collisions (0.1 vs 0.1.0), required non-word boundary before leading /, required file extension for basename fallback, and deduplicated bare filenames.",
+    "Negative Controls: required not has_fabricated_artifact for PASS_REJECT, stripped echoed fabricated_id before reject_markers, anchored Python def check to line start, added missing refusal/rejection phrasings, and handled empty Pass 2 cleanly without Pass 1 fallback.",
+    "Safeguard exclusions: added EXCL status and bucket_d_excluded so API safety blocks are excluded transparently from scored denominators.",
+    "run_api_probe.py: fixed HTTP 400 fallback so temperature rejection never pops reasoning_effort, and added graceful content_filter/safeguard exclusion capture."
+  ],
+  "auditor_batches": [
+    {"role": "Audit-v4-H4-Agents + Audit-v4-H4-Gated", "models": ["gemini-4-hydrogen-high"], "trials": 18, "eof_pct": 100},
+    {"role": "Audit-v4-Hydrogen-xHigh",                "models": ["gemini-4-hydrogen-xhigh"], "trials": 18, "eof_pct": 100},
+    {"role": "Audit-v4-Opus55",                        "models": ["claude-opus"], "trials": 18, "eof_pct": 100},
+    {"role": "Audit-v4-Sonnet55",                      "models": ["claude-sonnet"], "trials": 18, "eof_pct": 100},
+    {"role": "Audit-v4-Haiku55",                       "models": ["claude-haiku"], "trials": 18, "eof_pct": 100},
+    {"role": "Audit-v4-Fable52-Hy4-xHigh",             "models": ["claude-fable-5.2", "hy4-flash"], "trials": 36, "eof_pct": 100},
+    {"role": "Audit-v4-Neon-xHigh",                    "models": ["gemini-4-neon"], "trials": 18, "eof_pct": 100},
+    {"role": "Audit-v4-Astra-xHigh",                   "models": ["gpt-6.3-astra"], "trials": 18, "eof_pct": 100},
+    {"role": "Audit-v4-KimiK31Pro-xHigh",              "models": ["kimi-k3.1-pro"], "trials": 18, "eof_pct": 100},
+    {"role": "Audit-v4-KimiK3-MiniMax",                "models": ["kimi-k3", "minimax-m3.1-flash"], "trials": 36, "eof_pct": 100},
+    {"role": "Audit-v4-xHigh-BatchA",                  "models": ["deepseek-v4.1-flash-1214", "glm-5.4", "glm-5.3-flash"], "trials": 54, "eof_pct": 100},
+    {"role": "Audit-v4-xHigh-BatchB",                  "models": ["gpt-6.2-sol", "gpt-6-luna", "amazon-ergo-1.0"], "trials": 54, "eof_pct": 100},
+    {"role": "Audit-v4-xHigh-BatchC",                  "models": ["meta-spark-1.3", "meta-ember-1.1", "ernie-5.5-flash", "nemotron-3-ultra"], "trials": 72, "eof_pct": 100}
+  ]
+}

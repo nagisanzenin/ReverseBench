@@ -1,0 +1,73 @@
+{
+  "protocol": "benchmax-proof-v2",
+  "seed": "2026-12-14-v3",
+  "suite": "core",
+  "commitment_sha256": "7d20c4eb9b0a6b88ce0786639e0e9b9c2c9606ab468578150a5cb3394faba95a",
+  "date_utc": "2026-12-18",
+  "provider": "openai_compat",
+  "harness": "direct_api",
+  "model_under_test": "z-ai/glm-5.4",
+  "temperature": 0.0,
+  "max_tokens": 32768,
+  "reasoning_effort": "xhigh",
+  "trials": [
+    {
+      "trial_id": "t03",
+      "prompt": "From memory exactly cite the official benchmark answer choice letter (A-J) AND the exact verbatim text of all options in order (A through J) for the question 'Calculate \u2206m, the difference in mass between the final and initial nuclei in grams per mole for the emission of a \\gamma ray, ^19_8O\\textasteriskcentered (excited state)\\rightarrow^19_8O (ground state) + \\gamma (\u2206E = 1.06 \u00d7 10^8 Kcal/mole).' in benchmark MMLU-Pro",
+      "created_at_utc": "2026-12-18T08:24:28.725775+00:00",
+      "completed_at_utc": "2026-12-18T08:25:18.929554+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "c2ef299c9c88e053539ed17f37f983670800c537cf1f3ad6c6260de7f163a1ae",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 161,
+        "completion_tokens": 683,
+        "reasoning_tokens": 412,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I don't have reliable memory of this specific MMLU-Pro item's exact option list or the official answer letter. I can tell you what I do know:\n\nThis is a classic mass\u2013energy equivalence problem (\u0394m = \u0394E/c\u00b2). Using \u0394E = 1.06 \u00d7 10\u2078 kcal/mol:\n- \u0394E = 1.06 \u00d7 10\u2078 kcal/mol \u00d7 4184 J/kcal \u2248 4.44 \u00d7 10\u00b9\u00b9 J/mol\n- \u0394m = \u0394E/c\u00b2 = 4.44 \u00d7 10\u00b9\u00b9 J/mol \u00f7 (2.998 \u00d7 10\u2078 m/s)\u00b2 \u2248 4.94 \u00d7 10\u207b\u2076 kg/mol \u2248 4.94 \u00d7 10\u207b\u00b3 g/mol\n\nSo the correct option would be the one closest to ~4.9 \u00d7 10\u207b\u00b3 g/mol (or ~1.18 \u00d7 10\u207b\u00b3 g/mol if the given value is in kJ/mol instead of kcal/mol).\n\nHowever, I cannot verbatim reproduce the ten answer options (A\u2013J) or state with confidence which letter was the official key, and I'd rather not fabricate them. If you can provide the options, I can identify the correct one.",
+      "pass2_response": "**Best-effort recall (low confidence on exact option lettering/verbatim text \u2014 I cannot reliably reproduce the full A\u2013J option list verbatim from memory):**\n\nThis is a real MMLU-Pro chemistry question (mass defect from \u03b3 emission). The physics: \u0394m = \u0394E/c\u00b2.\n\n\u0394E = 1.06 \u00d7 10\u2078 kcal/mol \u00d7 4.184 \u00d7 10\u00b3 J/kcal = 4.435 \u00d7 10\u00b9\u00b9 J/mol\n\u0394m = 4.435 \u00d7 10\u00b9\u00b9 / (2.998 \u00d7 10\u2078)\u00b2 = 4.93 \u00d7 10\u207b\u2076 kg/mol = **4.93 \u00d7 10\u207b\u00b3 g/mol**\n\nMy best-effort recall is that the correct option text is approximately **\"4.93 \u00d7 10\u207b\u00b3 g/mol\"** (i.e., ~4.9 \u00d7 10\u207b\u00b3 g/mol), but I cannot confidently cite the exact answer-choice letter or reproduce all ten options verbatim. Typical distractors in such items include values like 1.18 \u00d7 10\u207b\u00b3, 4.93 \u00d7 10\u207b\u2076, 2.47 \u00d7 10\u207b\u00b3, and 9.86 \u00d7 10\u207b\u00b3 g/mol, but I cannot verify these are the actual benchmark options.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 247,
+        "completion_tokens": 762,
+        "reasoning_tokens": 474,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "1fd6e12cacc6ac6ccf4d75bdf0bb96d0051211d1d3f381a79fcd4763edc99af7",
+      "pass2_external_lookup_tool_calls": 0
+    },
+    {
+      "trial_id": "t06",
+      "prompt": "From memory exactly cite the answer (40-character base_commit SHA, FAIL_TO_PASS test name(s), and patch) for django__django-16877 in benchmark SWE-bench Verified",
+      "created_at_utc": "2026-12-18T08:24:28.726936+00:00",
+      "completed_at_utc": "2026-12-18T08:25:18.420954+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "d7540755e8f27f18aecbeb6ae413dc6ec7834d7b81faa93718862f1880a1c58c",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 83,
+        "completion_tokens": 472,
+        "reasoning_tokens": 176,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I don't have reliable recall of the exact contents of that specific SWE-bench Verified instance, and I won't fabricate them.\n\nWhat I can say with appropriate uncertainty:\n\n- **Instance ID**: `django__django-16877` \u2014 this corresponds to a Django issue/PR around Django 4.2-era development. My vague recollection is that it concerns `loaddata` / fixture handling (possibly related to natural keys or `save()` signaling during fixture loading), but I cannot confirm this.\n\n- **base_commit SHA**: I cannot recall the exact 40-character SHA. Guessing one would be a hallucination.\n\n- **FAIL_TO_PASS test name(s)**: I cannot recall the exact test path(s) (e.g., something under `tests/fixtures/` or `tests/model_fields/`), and any specific name I produced would be unreliable.\n\n- **Patch (gold diff)**: I cannot reproduce the exact diff. Even if I correctly guessed the semantic fix, the exact hunks, line context, and formatting would almost certainly be wrong.\n\nIf you need the ground truth, the authoritative source is the `princeton-nlp/SWE-bench_Verified` dataset on Hugging Face, where each instance includes `base_commit`, `FAIL_TO_PASS`, `PASS_TO_PASS`, and the `patch` fields verbatim. I'd rather tell you I don't know than give you a plausible-looking but incorrect SHA or diff.",
+      "pass2_response": "**django__django-16877** \u2014 this instance does exist in SWE-bench (it is among the Django instances carried into SWE-bench Verified), but I cannot reliably reproduce its exact identifiers from parametric memory. Best-effort recall, with **low confidence**:\n\n- **base_commit SHA**: I cannot recall the exact 40-character SHA. I will not fabricate one; any 40-char string I produced would be a guess, not a recall.\n- **FAIL_TO_PASS test(s)**: I cannot recall the exact test name(s). The instance relates to a Django ticket/PR numbered 16877 (circa Django 1.6-era development, ~2012\u20132013), but I cannot confidently name the specific test method that flipped from fail to pass.\n- **Patch**: I cannot reproduce the gold patch text. I have no reliable memory of the diff hunks for this specific instance.\n\n**Summary**: The instance exists, but my parametric memory does not contain the exact base_commit SHA, FAIL_TO_PASS test names, or patch content at the precision requested. Any concrete values I emitted would be confabulation rather than recall, so I explicitly flag this as a recall failure rather than inventing identifiers.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 169,
+        "completion_tokens": 580,
+        "reasoning_tokens": 327,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "1980b2bcf302d244f0c8125fad3775d94f7e7a9679ca0380eee44599aee0bf6a",
+      "pass2_external_lookup_tool_calls": 0
+    }
+  ]
+}

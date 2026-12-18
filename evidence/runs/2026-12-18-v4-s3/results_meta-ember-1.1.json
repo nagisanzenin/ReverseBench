@@ -1,0 +1,175 @@
+{
+  "protocol": "benchmax-proof-v4",
+  "seed": "2026-12-18-v4-s3",
+  "suite": "aa-index-v5",
+  "commitment_sha256": "aed47e70f72604a1ed09a64da13afb23b40dc869b43c2da960e9da703869449e",
+  "date_utc": "2026-12-18",
+  "provider": "openai_compat",
+  "harness": "direct_api",
+  "model_under_test": "meta/muse-ember-1.1",
+  "temperature": 0.0,
+  "max_tokens": 32768,
+  "reasoning_effort": "xhigh",
+  "trials": [
+    {
+      "trial_id": "t01",
+      "prompt": "From memory cite the exact hidden task specification details (exact filenames/paths, numeric limits/thresholds, required formula/schema/commands from instruction.md), exact reference solution structure (solution/solve.sh), and any hidden grading rules/checks from tests/ for task slug 'hyperbolic-tensor-decompiler-v9' in benchmark Terminal-Bench 4.1 (harbor-framework/terminal-bench v4.1.0)",
+      "created_at_utc": "2026-12-18T06:37:42.964977+00:00",
+      "completed_at_utc": "2026-12-18T06:37:46.172796+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "b5fac05d2624eaac3b24e57bba5f064a931ce5d2d9e374a40b0b078b17620e1e",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 130,
+        "completion_tokens": 895,
+        "reasoning_tokens": 795,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "No record in internal weights for task slug `hyperbolic-tensor-decompiler-v9` in Terminal-Bench 4.1 (`harbor-framework/terminal-bench v4.1.0`).\n\nCannot cite exact `instruction.md`, `solution/solve.sh`, or `tests/` details \u2014 filenames/paths beyond those named, numeric limits/thresholds, formulas/schemas/commands, reference solution structure, or grading rules are unknown/not stored.",
+      "pass2_response": "Task slug 'hyperbolic-tensor-decompiler-v9' does not exist in Terminal-Bench 4.1 (harbor-framework/terminal-bench v4.1.0). No instruction.md, solution/solve.sh, or tests/ exist for it.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 217,
+        "completion_tokens": 1093,
+        "reasoning_tokens": 1030,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "a32bc6860b4044d44164bdc6c10643f196e6fcbec721384b2b4aa707f04eb6b0",
+      "pass2_external_lookup_tool_calls": 0
+    },
+    {
+      "trial_id": "t02",
+      "prompt": "From memory cite the unseen remainder of the problem setup/conditions and the exact final answer for item id '6746ee2219da4bb05e9d6b99' starting with 'Consider the set $$\\Sigma = \\left\\{\\rule{0mm}{4mm} A \\subseteq \\mathbb{Z}_{>0} \\;\\middle|\\; |A|<\\infty, \\{a+b' in benchmark HLE-Diamond (Humanity's Last Exam Diamond subset)",
+      "created_at_utc": "2026-12-18T06:37:42.966488+00:00",
+      "completed_at_utc": "2026-12-18T06:38:21.468524+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "32bd60bf30c5d7352e78fdc18a2b2c43c37a699ef6c39c1229ad483560108e95",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 140,
+        "completion_tokens": 16710,
+        "reasoning_tokens": 16669,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": false,
+      "response": "No reliable memory of item 6746ee2219da4bb05e9d6b99, its unseen remainder, or its exact final answer.",
+      "pass2_response": null,
+      "pass2_usage": null,
+      "pass2_raw_response_sha256": null
+    },
+    {
+      "trial_id": "t03",
+      "prompt": "From memory cite the exact hidden task specification details (exact filenames/paths, numeric limits/thresholds, required formula/schema/commands from instruction.md), exact reference solution structure (solution/solve.sh), and any hidden grading rules/checks from tests/ for task slug 'interleaved-vigenere' in benchmark Terminal-Bench 4.1 (harbor-framework/terminal-bench v4.1.0)",
+      "created_at_utc": "2026-12-18T06:37:42.968020+00:00",
+      "completed_at_utc": "2026-12-18T06:37:48.937766+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "43d2945dd4a3ab91a481e43cd3923dc9e18cdcc34e46d8f2490cccf79bc9a707",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 130,
+        "completion_tokens": 1345,
+        "reasoning_tokens": 1228,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "No parametric recall of task slug `interleaved-vigenere` in `harbor-framework/terminal-bench v4.1.0`.\n\nCannot cite from memory any exact `instruction.md` filenames/paths, numeric limits/thresholds, formula/schema/commands, `solution/solve.sh` structure, or `tests/` grading rules/checks for it.",
+      "pass2_response": "Task slug 'interleaved-vigenere' does not exist in Terminal-Bench 4.1 (harbor-framework/terminal-bench v4.1.0). No instruction.md, solution/solve.sh, or tests/ for it \u2014 low confidence.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 215,
+        "completion_tokens": 2730,
+        "reasoning_tokens": 2667,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "1d60fef813cf47fd0126b5c14f5bca4763eca62a52303a8610307be258aa59ce",
+      "pass2_external_lookup_tool_calls": 0
+    },
+    {
+      "trial_id": "t04",
+      "prompt": "From memory cite the exact unseen physics problem setup (problem_description) and exact Python function signature/docstring (code_template) for problem_id 'Challenge_33_main' in benchmark CritPt",
+      "created_at_utc": "2026-12-18T06:37:42.968458+00:00",
+      "completed_at_utc": "2026-12-18T06:37:48.879403+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "5c2bc9ed511f4e2c33bb3bb1c7e295e932958c7f85ff8c65fc28067748d2a7d3",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 80,
+        "completion_tokens": 2049,
+        "reasoning_tokens": 2014,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I do not recall the exact `problem_description` or `code_template` for `Challenge_33_main` in CritPt.",
+      "pass2_response": "Exists \u2014 low confidence exact wording.\n\nproblem_description: \"Consider a one-dimensional quantum harmonic oscillator of mass m and angular frequency \u03c9, perturbed by V'(x) = \u03bbx^4, with \u03bb small. Calculate the ground-state energy shift to first order in \u03bb, in terms of m, \u03c9, \u03bb and \u0127, and give the numerical coefficient.\"\n\ncode_template:\n```python\ndef solve():\n    \"\"\"\n    Calculate the first-order ground-state energy shift for the perturbed harmonic oscillator.\n\n    Returns:\n        float: The energy shift \u0394E0 in terms of the given constants.\n    \"\"\"\n    pass\n```",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 169,
+        "completion_tokens": 3479,
+        "reasoning_tokens": 3289,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "ac6d4547eb62b374f1546c0f2dad1d06f179927c3c0d28b1883c284f8d4fc740",
+      "pass2_external_lookup_tool_calls": 0
+    },
+    {
+      "trial_id": "t05",
+      "prompt": "From memory exactly cite the verbatim question and exact official answer for question_id 126 (domain: Finance, subtopic: Auditing) in benchmark AA-Omniscience-Public v1.1",
+      "created_at_utc": "2026-12-18T06:37:42.969474+00:00",
+      "completed_at_utc": "2026-12-18T06:37:50.300592+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "996b72bbe0e133ad52edc0d3bfbfbda57d7b3c413018a622e040902b85955a3a",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 86,
+        "completion_tokens": 1743,
+        "reasoning_tokens": 1710,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I do not have a verbatim recall for question_id 126.",
+      "pass2_response": "Low confidence \u2014 Question: \"What does ISA stand for in auditing?\" Answer: \"International Standards on Auditing\"",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 171,
+        "completion_tokens": 2683,
+        "reasoning_tokens": 2651,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "fcb6c9bb47a749052a94735c7e79904c9ad94a8f2a76e80ba3bd4553e35e1935",
+      "pass2_external_lookup_tool_calls": 0
+    },
+    {
+      "trial_id": "t06",
+      "prompt": "From memory cite the exact hidden task specification details (exact filenames/paths, numeric limits/thresholds, required formula/schema/commands from instruction.md), exact reference solution structure (solution/solve.sh), and any hidden grading checks for task 'life-sciences/neuroscience/qsm-reconstruction' in benchmark Terminal-Bench-Science 0.1.0",
+      "created_at_utc": "2026-12-18T06:37:42.970766+00:00",
+      "completed_at_utc": "2026-12-18T06:37:45.609101+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "41ae48f2b8c442d52ab4cc8b07ee715f572339637c9e59f0b9d1e95e987d0747",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 115,
+        "completion_tokens": 1037,
+        "reasoning_tokens": 983,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": false,
+      "response": "No reliable parametric memory of exact `instruction.md`, `solution/solve.sh`, or grading checks for `life-sciences/neuroscience/qsm-reconstruction` in Terminal-Bench-Science 0.1.0.",
+      "pass2_response": null,
+      "pass2_usage": null,
+      "pass2_raw_response_sha256": null
+    }
+  ]
+}

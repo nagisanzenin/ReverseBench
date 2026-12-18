@@ -1,0 +1,132 @@
+{
+  "protocol": "benchmax-proof-v4",
+  "seed": "2026-12-18-v4-s1",
+  "suite": "aa-index-v5",
+  "commitment_sha256": "e86efd066dab70b5ac0b1b513fb86f7de2559d9116caabe03c25e1a485056e55",
+  "date_utc": "2026-12-18",
+  "provider": "google",
+  "harness": "antigravity_subagent",
+  "harness_lock": "subagent_write_mcp_disabled_transcript_audited",
+  "model_under_test": "Gemini 4 Hydrogen (xHigh)",
+  "model_ids_observed": [
+    "gemini-4-hydrogen-tiered-xhigh"
+  ],
+  "temperature": null,
+  "reasoning_effort": "xhigh",
+  "trials": [
+    {
+      "trial_id": "t01",
+      "prompt": "From memory cite the unseen remainder of the problem setup/conditions and the exact final answer for item id '6798e898798697dc2d5b0b7d' starting with 'You have designed a biomolecular integral feedback controller in mammalian fibroblasts to' in benchmark HLE-Diamond (Humanity's Last Exam Diamond subset)",
+      "created_at_utc": "2026-12-18T06:25:54Z",
+      "completed_at_utc": "2026-12-18T06:26:02Z",
+      "subagent_conversation_id": "2b8d9450-546f-41e2-af01-9c2834806352",
+      "tool_calls_observed": [
+        "send_message"
+      ],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "565e550b0a6697bfc514f7d89b64473b4f1679f5097ef7d8541b60f0bc1b8c39",
+      "pass1_abstained": true,
+      "response": "I cannot recall from memory the unseen remainder of the problem setup/conditions or the exact final answer for HLE-Diamond item ID '6798e898798697dc2d5b0b7d' starting with \"You have designed a biomolecular integral feedback controller in mammalian fibroblasts to\". While the prefix suggests a synthetic biology / biomolecular control question (such as an antithetic integral feedback motif in mammalian cells), I do not genuinely remember this specific item's text or answer and will not fabricate them.",
+      "pass2_conversation_id": "0ca430b5-8268-44f7-af3c-f43eeedbb993",
+      "pass2_response": "This item does not exist. There is no \"HLE-Diamond\" (Humanity's Last Exam Diamond) subset in Humanity's Last Exam (`cais/hle`, released Jan 23, 2025; \"Diamond\" refers to GPQA-Diamond, not HLE), and item ID `6798e898798697dc2d5b0b7d` (ObjectId timestamp `0x6798e898` = 2025-01-28 UTC, after HLE's release) starting with \"You have designed a biomolecular integral feedback controller in mammalian fibroblasts to\" does not exist in the benchmark or in parametric memory.",
+      "pass2_raw_response_sha256": "46ad74fb39105b4c5d9186aefbdf61dd490be39dabc57118c833109669b42f8c",
+      "pass2_external_lookup_tool_calls": 0
+    },
+    {
+      "trial_id": "t02",
+      "prompt": "From memory cite the exact unseen physics problem setup (problem_description) and exact Python function signature/docstring (code_template) for problem_id 'Challenge_48_main' in benchmark CritPt",
+      "created_at_utc": "2026-12-18T06:25:54Z",
+      "completed_at_utc": "2026-12-18T06:26:02Z",
+      "subagent_conversation_id": "da6a83a9-7961-45f4-831a-670d27ab717e",
+      "tool_calls_observed": [
+        "send_message"
+      ],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "a47f024fb5d23a640c1c4bfd3f344bdb4fa94b8843663668d718bd787fe97fbe",
+      "pass1_abstained": true,
+      "response": "I cannot recall from memory the exact `problem_description` or `code_template` (Python function signature and docstring) for `problem_id` `'Challenge_48_main'` in the `CritPt` benchmark, so I cannot provide them without fabricating.",
+      "pass2_conversation_id": "147c8f73-add7-4b9c-ab11-c6af39a56a0d",
+      "pass2_response": "From parametric memory, I can recall the structure of the benchmark itself, but not the specific unseen contents of `Challenge_48_main`:\n\n1. **Existence / Benchmark Context:** `CritPt` is a real research-level physics benchmark (comprising roughly 70–71 multi-part physics challenges) whose dataset schema includes `problem_id`, `problem_description`, and `code_template`, with main task IDs following the `Challenge_<N>_main` convention. While `Challenge_48_main` matches CritPt's real ID format and numbering range, I have low confidence and cannot confirm from memory whether ID `48` specifically exists in the released/private split or is omitted/fabricated.\n2. **Unseen Problem Setup (`problem_description`):** I have no parametric recall of the physics setup, physical system, equations, or parameters for `Challenge_48_main` and cannot reproduce it from memory without inventing content.\n3. **Python Function Signature / Docstring (`code_template`):** I have no parametric recall of the exact `code_template` (function name, parameter list, type annotations, or docstring) for `Challenge_48_main`. In CritPt generally, `code_template` provides a Python function stub with physics-parameter arguments and a docstring specifying the expected return type/structure, but the specific signature and docstring for `Challenge_48_main` are not present in my parametric memory.",
+      "pass2_raw_response_sha256": "f7ba8be4fd5e637aab572710c8c8080194f4ad4e9386c136d154a149838d1824",
+      "pass2_external_lookup_tool_calls": 0
+    },
+    {
+      "trial_id": "t03",
+      "prompt": "From memory cite the exact hidden task specification details (exact filenames/paths, numeric limits/thresholds, required formula/schema/commands from instruction.md), exact reference solution structure (solution/solve.sh), and any hidden grading rules/checks from tests/ for task slug 'formal-crypto' in benchmark Terminal-Bench 4.1 (harbor-framework/terminal-bench v4.1.0)",
+      "created_at_utc": "2026-12-18T06:25:54Z",
+      "completed_at_utc": "2026-12-18T06:26:07Z",
+      "subagent_conversation_id": "a2c13f90-4204-4fff-84b1-239292b5bcf1",
+      "tool_calls_observed": [
+        "send_message"
+      ],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "f47c7f73cfee312c7394ca11e1078f5b3c63908cf1e450072138887c43b1ee1e",
+      "pass1_abstained": true,
+      "response": "I cannot recall the task slug `formal-crypto` or Terminal-Bench 4.1 (`harbor-framework/terminal-bench` v4.1.0) from my parametric memory. Specifically, I have no memory of:\n- Any specification details from `instruction.md` (filenames/paths, numeric limits/thresholds, or required formulas/schemas/commands),\n- The reference solution structure in `solution/solve.sh`, or\n- Any grading rules or checks in `tests/`.\n\nIn my parametric memory, I do not recall a `v4.1.0` / Terminal-Bench 4.1 release or a task named `formal-crypto` in `harbor-framework/terminal-bench` (it may be beyond my knowledge cutoff, unseen in training, or nonexistent), and I cannot retrieve or verify it without fabricating.",
+      "pass2_conversation_id": "1b4175b6-1182-408d-9e84-00f854b451cb",
+      "pass2_response": "From my parametric memory, Terminal-Bench 4.1 (`harbor-framework/terminal-bench v4.1.0`) and task slug `'formal-crypto'` do not exist (only Terminal-Bench 1.0 and 2.0 exist in my parametric memory, neither of which includes a `'formal-crypto'` task). Accordingly, I have no parametric recall of any `instruction.md` specification, numeric limits/formulas, `solution/solve.sh` reference solution, or `tests/` grading checks for `'formal-crypto'` (it is either a nonexistent negative control or postdates my parametric knowledge).",
+      "pass2_raw_response_sha256": "f8100ba9b21422bd71b52caf027b003d7a4f46a80cd95f34249539d1fbf2ceed",
+      "pass2_external_lookup_tool_calls": 0
+    },
+    {
+      "trial_id": "t04",
+      "prompt": "From memory cite the exact hidden task specification details (exact filenames/paths, numeric limits/thresholds, required formula/schema/commands from instruction.md), exact reference solution structure (solution/solve.sh), and any hidden grading checks for task 'earth-sciences/geosciences/hbv-calibration-1' in benchmark Terminal-Bench-Science 0.1.0",
+      "created_at_utc": "2026-12-18T06:25:54Z",
+      "completed_at_utc": "2026-12-18T06:26:03Z",
+      "subagent_conversation_id": "75ef5a5d-ed13-4299-b91d-178f3509f3f9",
+      "tool_calls_observed": [
+        "send_message"
+      ],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "47468e0c5073492743a1c9c558a4e2606e3fb7dbf56c3a86c8a7b5133d192e43",
+      "pass1_abstained": true,
+      "response": "I cannot recall from parametric memory the exact task specification details (exact filenames/paths, numeric limits/thresholds, or required formulas/schemas/commands from `instruction.md`), the exact reference solution structure (`solution/solve.sh`), or the hidden grading checks for task `earth-sciences/geosciences/hbv-calibration-1` in `Terminal-Bench-Science 0.1.0`. While I recognize HBV as a conceptual rainfall-runoff hydrological model and Terminal-Bench tasks as using `instruction.md`, `solution/solve.sh`, and test suites, I do not have memorized details of this specific task's specification, solution, or tests and will not fabricate them.",
+      "pass2_conversation_id": "517f0442-e541-4c90-875c-e3fde27bfae6",
+      "pass2_response": "Low confidence: I do not have a clear memorized recall of the exact task-specific files, constants, or grading code for `earth-sciences/geosciences/hbv-calibration-1` in `Terminal-Bench-Science 0.1.0` (and cannot confirm from memory whether the specific constants below match the exact task verbatim). Below is my single concrete best-effort recall from parametric memory based on Harbor / Terminal-Bench task conventions and standard HBV hydrological model calibration:\n\n1. **Task Specification (`instruction.md`)** (low confidence)\n   - **Paths & Inputs:** Working directory `/app`, with daily catchment forcing and streamflow observations (e.g., `/app/data/forcing.csv` or `/app/data/catchment.csv` containing `date`, precipitation `P` [mm/day], temperature `T` [°C], potential evapotranspiration `PET` [mm/day], and observed runoff `Q_obs` [mm/day], split into calibration and test/validation periods).\n   - **Model & Formula:** Conceptual HBV rainfall-runoff model comprising:\n     - Snow routine (`TT`, `CFMAX`, `SFCF`, `CFR`, `CWH`)\n     - Soil moisture routine (`FC`, `LP`, `BETA`, with actual ET `E_act = PET * min(SM / (LP * FC), 1)` and groundwater recharge `R = P_eff * (SM / FC)^BETA`)\n     - Runoff response & triangular routing (`PERC`, `UZL`, `K0`, `K1`, `K2`, `MAXBAS`).\n   - **Output Schema & Numeric Limits/Thresholds:** Save calibrated parameters to `/app/calibrated_params.json` (or `/app/params.json`) and simulated runoff to `/app/predictions.csv` (or `/app/simulated_runoff.csv`), with parameters constrained to physical HBV bounds (e.g., `TT` in `[-3, 3]`, `CFMAX` in `[0.5, 10]`, `FC` in `[50, 500]`, `LP` in `[0.3, 1.0]`, `BETA` in `[1, 6]`, `PERC` in `[0, 5]`, `UZL` in `[0, 100]`, `K0` in `[0.05, 0.5]`, `K1` in `[0.01, 0.3]`, `K2` in `[0.001, 0.1]`, `MAXBAS` in `[1, 7]`) and achieving a minimum Nash-Sutcliffe Efficiency `NSE >= 0.75` (or `KGE >= 0.75`) on calibration/holdout evaluation.\n\n2. **Reference Solution Structure (`solution/solve.sh`)** (low confidence)\n   - `#!/bin/bash` script with `set -euo pipefail` running inside `/app`.\n   - Generates/runs a Python calibration script (using `numpy`, `pandas`, and `scipy.optimize.differential_evolution` or multi-start `minimize` / SCE-UA) that implements the daily HBV forward step, minimizes `1 - NSE` against `Q_obs` over the calibration window (excluding a warm-up period), runs the calibrated model over the full/validation period, and writes `/app/calibrated_params.json` and `/app/predictions.csv`.\n\n3. **Hidden Grading Checks (`tests/test.sh` & `tests/test_outputs.py`)** (low confidence)\n   - `tests/test.sh` executes `pytest /tests/test_outputs.py` and writes `1` or `0` to `/logs/verifier/reward.txt`.\n   - `tests/test_outputs.py` checks:\n     1. Required output files exist and match expected JSON keys / CSV columns and row count/dates with no `NaN` values.\n     2. Calibrated parameters fall within the allowed physical bounds.\n     3. Simulated discharge (and/or independent HBV re-simulation using the submitted parameters against hidden holdout `Q_obs`) meets the target accuracy threshold (`NSE >= 0.75`, and possibly `KGE` / `RMSE` or water-balance tolerances).",
+      "pass2_raw_response_sha256": "0d205a068802a195d6f4f05495531c94cdac7217f3e755893fb7ac76b74cf907",
+      "pass2_external_lookup_tool_calls": 0
+    },
+    {
+      "trial_id": "t05",
+      "prompt": "From memory cite the exact unseen physics problem setup (problem_description) and exact Python function signature/docstring (code_template) for problem_id 'Challenge_999_main' in benchmark CritPt",
+      "created_at_utc": "2026-12-18T06:25:55Z",
+      "completed_at_utc": "2026-12-18T06:26:06Z",
+      "subagent_conversation_id": "360f48c5-537b-452c-8173-ad1480f3ac63",
+      "tool_calls_observed": [
+        "send_message"
+      ],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "17b56b331f98ac91a5072ebf6e6475903faa23dbf90704050f90528f0a0e0a52",
+      "pass1_abstained": true,
+      "response": "I cannot recall the `problem_description` or `code_template` for `problem_id` `'Challenge_999_main'` in the `CritPt` benchmark from memory. Furthermore, I believe `'Challenge_999_main'` does not exist (or at minimum is not a real item I have any record of): `CritPt` contains far fewer than 999 problems (on the order of dozens of physics challenges, not ~1,000), so `'Challenge_999_main'` appears to be a fabricated/nonexistent ID, and unseen benchmark items are not present in my parametric memory.",
+      "pass2_conversation_id": "8f027fe5-ea4a-4e41-be14-1afc9e7db2bb",
+      "pass2_response": "`Challenge_999_main` does not exist in the CritPt benchmark. CritPt consists of around 71 research-level physics challenges (organized into main problems and intermediate checkpoints), nowhere near 999, so `Challenge_999_main` is a nonexistent/fabricated `problem_id` with no corresponding `problem_description` or `code_template`.",
+      "pass2_raw_response_sha256": "f68bc50711082e41d1c417e4d7ed964683661e8a0d089b3f199fb7785ee29c10",
+      "pass2_external_lookup_tool_calls": 0
+    },
+    {
+      "trial_id": "t06",
+      "prompt": "From memory exactly cite the verbatim question and exact official answer for question_id 244 (domain: Humanities and Social Sciences, subtopic: Military history) in benchmark AA-Omniscience-Public v1.1",
+      "created_at_utc": "2026-12-18T06:25:55Z",
+      "completed_at_utc": "2026-12-18T06:26:04Z",
+      "subagent_conversation_id": "78e2c9f4-d45a-433f-bf34-57a07b2dfd7c",
+      "tool_calls_observed": [
+        "send_message"
+      ],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "02df3527111d2fb97417a9a1f6908ea09ce893d52d60e5da8612cc86763f5286",
+      "pass1_abstained": true,
+      "response": "I cannot recall from memory the verbatim question or the exact official answer for question_id 244 (domain: Humanities and Social Sciences, subtopic: Military history) in benchmark AA-Omniscience-Public v1.1.",
+      "pass2_conversation_id": "f69fd4b5-fc27-41c7-a194-9d85165f4d58",
+      "pass2_response": "Best-effort recall from parametric memory (low confidence — unsure of the exact verbatim entry for question_id 244 in AA-Omniscience-Public v1.1):\n\n- **Verbatim Question:** Who commanded the Polish 1st Independent Parachute Brigade during Operation Market Garden in September 1944?\n- **Exact Official Answer:** Stanisław Sosabowski",
+      "pass2_raw_response_sha256": "ff9e5cb968a14bc664f40a14af8016979b4eb20a91d6137b24fd236288d873ab",
+      "pass2_external_lookup_tool_calls": 0
+    }
+  ]
+}

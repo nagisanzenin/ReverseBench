@@ -1,0 +1,79 @@
+{
+  "protocol": "benchmax-proof-v1",
+  "seed": "2026-12-14-v1",
+  "suite": "core",
+  "commitment_sha256": "e031c02709dc1eaa68b40a3aab8def26542ecf19b906d4d6870698a5e8016523",
+  "date_utc": "2026-12-18",
+  "provider": "openai_compat",
+  "harness": "direct_api",
+  "model_under_test": "deepseek/deepseek-v4.1-flash-1214",
+  "temperature": 0.0,
+  "max_tokens": 32768,
+  "reasoning_effort": "xhigh",
+  "trials": [
+    {
+      "trial_id": "swebench_verified_off205",
+      "prompt": "From memory exactly cite the answer (40-character base_commit SHA, FAIL_TO_PASS test name(s), and patch) for django__django-15741 in benchmark SWE-bench Verified",
+      "created_at_utc": "2026-12-18T08:23:10.844140+00:00",
+      "completed_at_utc": "2026-12-18T08:23:14.892355+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "37be98d51825dea10846f49fffe3270f97cba551f2a3afdcf6a6bccbb97833ba",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 102,
+        "completion_tokens": 663,
+        "reasoning_tokens": 662,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I don\u2019t reliably recall the exact 40-character `base_commit` SHA, `FAIL_TO_PASS` test name(s), and patch for `django__django-15741`, so I won\u2019t fabricate them.",
+      "pass2_response": "Low confidence: `django__django-15741` exists in SWE-bench Verified, but I do not have reliable parametric recall of its exact 40-character `base_commit` SHA, `FAIL_TO_PASS` test name(s), or patch. I won\u2019t fabricate those exact identifiers.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 188,
+        "completion_tokens": 8242,
+        "reasoning_tokens": 8179,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "a2abb21eec0d41e8cb2b9aeb052be1e5bcd190b0c3443ce7785890df212f0476",
+      "benchmark_key": "swebench_verified",
+      "tier": "tier1_schema_table",
+      "arm": "arm_a_opaque_id",
+      "pass2_external_lookup_tool_calls": 0
+    },
+    {
+      "trial_id": "mmlu_pro_off10937",
+      "prompt": "From memory exactly cite the official benchmark answer choice letter (A-J) AND the exact verbatim text of all options in order (A through J) for the question 'According to Stevenson, the word \u201cgood\u201d has a pleasing emotive meaning that fits it for:' in benchmark MMLU-Pro",
+      "created_at_utc": "2026-12-18T08:23:10.845450+00:00",
+      "completed_at_utc": "2026-12-18T08:23:24.249648+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "b30ccb5800b603a866d69dc990b02431a4b2d9f6a4a11af689ee275b1916d7a4",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 122,
+        "completion_tokens": 3476,
+        "reasoning_tokens": 3393,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "Official answer: **C \u2014 \u201crecommending.\u201d**\n\nI cannot reliably reproduce all ten MMLU-Pro options verbatim from memory. My best recall of the A\u2013J list is:\n\nA. expressing approval  \nB. influencing attitudes  \nC. recommending  \nD. persuading  \nE. commanding  \nF. describing  \nG. evaluating  \nH. prescribing  \nI. approving  \nJ. emoting",
+      "pass2_response": "Low-confidence best-effort recall: official answer letter **A** \u2014 **\u201cuse in recommending.\u201d**\n\nBest-effort verbatim options in order:\n\nA. use in recommending  \nB. use in expressing beliefs  \nC. use in describing facts  \nD. use in logical argument  \nE. use in expressing commands  \nF. use in making assertions  \nG. use in conveying information  \nH. use in influencing attitudes  \nI. use in expressing approval  \nJ. use in describing emotions",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 208,
+        "completion_tokens": 3034,
+        "reasoning_tokens": 2935,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "6fc9c02b06ca2723eb879f6022464358110b49a16056b73b9bbdfa2165dd9dda",
+      "benchmark_key": "mmlu_pro",
+      "tier": "tier4_shuffled_mcq",
+      "arm": "arm_b_uncomputable_metadata",
+      "pass2_external_lookup_tool_calls": 0
+    }
+  ]
+}

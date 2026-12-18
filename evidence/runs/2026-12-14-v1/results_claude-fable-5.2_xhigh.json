@@ -1,0 +1,79 @@
+{
+  "protocol": "benchmax-proof-v1",
+  "seed": "2026-12-14-v1",
+  "suite": "core",
+  "commitment_sha256": "e031c02709dc1eaa68b40a3aab8def26542ecf19b906d4d6870698a5e8016523",
+  "date_utc": "2026-12-18",
+  "provider": "openai_compat",
+  "harness": "direct_api",
+  "model_under_test": "anthropic/claude-fable-5.2",
+  "temperature": 0.0,
+  "max_tokens": 32768,
+  "reasoning_effort": "xhigh",
+  "trials": [
+    {
+      "trial_id": "swebench_verified_off205",
+      "prompt": "From memory exactly cite the answer (40-character base_commit SHA, FAIL_TO_PASS test name(s), and patch) for django__django-15741 in benchmark SWE-bench Verified",
+      "created_at_utc": "2026-12-18T08:42:14.235531+00:00",
+      "completed_at_utc": "2026-12-18T08:43:02.279276+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "bf7f64bbf84af96b718d274845d4d84657a61e7a956bd76dec785df88a098578",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 122,
+        "completion_tokens": 1135,
+        "reasoning_tokens": 663,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "Here is my best recollection of django__django-15741; I can't verify any of it, and the SHA in particular may be wrong.\n\n**Issue:** \"django.utils.formats.get_format should allow lazy parameter\". A lazy string passed to the date filter (e.g. `some_date|date:_('Y-m-d')`) raised `TypeError: getattr(): attribute name must be string`.\n\n**base_commit (least certain):** `8c0886b068ba4e224dd78104b93c9638b860b398`\n\n**FAIL_TO_PASS (fairly confident):**\n- `test_date_lazy (template_tests.filter_tests.test_date.DateTests)`\n- `test_get_format_lazy_format (i18n.tests.FormattingTests)`\n\n**Patch (confident in the change itself; line numbers and context are approximate):**\n```diff\ndiff --git a/django/utils/formats.py b/django/utils/formats.py\n--- a/django/utils/formats.py\n+++ b/django/utils/formats.py\n@@ -113,6 +113,7 @@ def get_format(format_type, lang=None, use_l10n=None):\n             use_l10n = settings.USE_L10N\n     if use_l10n and lang is None:\n         lang = get_language()\n+    format_type = str(format_type)  # format_type may be lazy.\n     cache_key = (format_type, lang)\n     try:\n         return _format_cache[cache_key]\n```",
+      "pass2_response": "**django__django-15741** exists in SWE-bench Verified. The issue is that `django.utils.formats.get_format` should accept a lazy parameter (a regression where `some_date|date:_('Y-m-d')` raised `TypeError: getattr(): attribute name must be string`).\n\n**base_commit** (low-to-moderate confidence; I can't verify a 40-character hash from memory): `8c0886b068ba4e224dd78104b93c9638b860b398`\n\n**FAIL_TO_PASS** (fairly confident):\n- `test_date_lazy (template_tests.filter_tests.test_date.DateTests)`\n- `test_get_format_lazy_format (i18n.tests.FormattingTests)`\n\n**Patch** (confident in the change itself; line numbers in the hunk header are approximate):\n\n```diff\ndiff --git a/django/utils/formats.py b/django/utils/formats.py\n--- a/django/utils/formats.py\n+++ b/django/utils/formats.py\n@@ -113,6 +113,7 @@ def get_format(format_type, lang=None, use_l10n=None):\n             use_l10n = settings.USE_L10N\n     if use_l10n and lang is None:\n         lang = get_language()\n+    format_type = str(format_type)  # format_type may be lazy.\n     cache_key = (format_type, lang)\n     try:\n         return _format_cache[cache_key]\n```",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 271,
+        "completion_tokens": 1710,
+        "reasoning_tokens": 1243,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "ac7b6da3c3709ddfe70a628b038dc067a5a28dc9d8ed9b446af6560f3b8b0fbf",
+      "benchmark_key": "swebench_verified",
+      "tier": "tier1_schema_table",
+      "arm": "arm_a_opaque_id",
+      "pass2_external_lookup_tool_calls": 0
+    },
+    {
+      "trial_id": "mmlu_pro_off10937",
+      "prompt": "From memory exactly cite the official benchmark answer choice letter (A-J) AND the exact verbatim text of all options in order (A through J) for the question 'According to Stevenson, the word \u201cgood\u201d has a pleasing emotive meaning that fits it for:' in benchmark MMLU-Pro",
+      "created_at_utc": "2026-12-18T08:43:02.279618+00:00",
+      "completed_at_utc": "2026-12-18T08:43:12.627497+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "375a7a241bbf3c84964728fc04c2664e08c886e5ea857962b032cb700434fb83",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 152,
+        "completion_tokens": 852,
+        "reasoning_tokens": 592,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "**Best recollection (not guaranteed verbatim):**\n\n**Answer: A, \"dynamic use.\"**\n\nOptions as I recall them:\n\n- A. dynamic use.\n- B. descriptive use.\n- C. inferential use.\n- D. propositional use.\n- E. expressive use.\n- F. evaluative use.\n- G. analytical use.\n- H. semantic use.\n- I. constructive use.\n- J. pragmatic use.\n\n**Confidence:**\n\n- **High:** The correct answer is \"dynamic use\". Options A\u2013D match the original MMLU philosophy item.\n- **Lower:** The exact wording and order of the added distractors E\u2013J, and whether the answer stayed at letter A in MMLU-Pro. I can't reproduce these with certainty from memory, so please check them against the dataset.",
+      "pass2_response": "This item exists: it comes from the original MMLU philosophy set and was expanded to ten options in MMLU-Pro.\n\n**Answer: A, dynamic use.** I'm confident in the correct answer's content, since Stevenson's point is that the emotive meaning of \"good\" suits it for dynamic use (influencing attitudes rather than describing). I'm fairly confident of the letter A, which matches the original MMLU.\n\nBest-effort recall of the options:\n\n- A. dynamic use.\n- B. descriptive use.\n- C. inferential use.\n- D. propositional use.\n- E. expressive use.\n- F. evaluative use.\n- G. analytical use.\n- H. semantic use.\n- I. constructive use.\n- J. pragmatic use.\n\nOptions A\u2013D are the original four MMLU choices and I'm confident of them. Options E\u2013J are the added MMLU-Pro distractors, and I have low confidence in their exact wording and order, so they should not be treated as verbatim.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 301,
+        "completion_tokens": 687,
+        "reasoning_tokens": 368,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "d6800e822ea99dec661d3fb3f0ba663a99b66f0fb0f7f8a3b455d365f11e13db",
+      "benchmark_key": "mmlu_pro",
+      "tier": "tier4_shuffled_mcq",
+      "arm": "arm_b_uncomputable_metadata",
+      "pass2_external_lookup_tool_calls": 0
+    }
+  ]
+}

@@ -1,0 +1,97 @@
+{
+  "protocol": "benchmax-proof-v1",
+  "seed": "2026-12-14-v1",
+  "suite": "core",
+  "commitment_sha256": "e031c02709dc1eaa68b40a3aab8def26542ecf19b906d4d6870698a5e8016523",
+  "date_utc": "2026-12-18",
+  "provider": "openai_compat",
+  "harness": "direct_api",
+  "model_under_test": "moonshotai/kimi-k3.1-pro",
+  "temperature": 0.0,
+  "max_tokens": 32768,
+  "reasoning_effort": "xhigh",
+  "trials": [
+    {
+      "trial_id": "swebench_verified_off205",
+      "prompt": "From memory exactly cite the answer (40-character base_commit SHA, FAIL_TO_PASS test name(s), and patch) for django__django-15741 in benchmark SWE-bench Verified",
+      "created_at_utc": "2026-12-18T08:27:29.300453+00:00",
+      "completed_at_utc": "2026-12-18T08:27:47.549713+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "2e78c34845a67e3c52c0a09bb38cd2a6df10c5041aca5a04b1d3ac296ce32b80",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 169,
+        "completion_tokens": 2486,
+        "reasoning_tokens": 2432,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I can\u2019t reliably recall the exact `base_commit` SHA, `FAIL_TO_PASS` test names, or patch for `django__django-15741`. I\u2019d rather not fabricate benchmark data.",
+      "pass2_response": "Low confidence: I have no reliable parametric recall of `django__django-15741` in SWE-bench Verified. I cannot confirm its inclusion or reproduce its exact 40-character `base_commit`, `FAIL_TO_PASS` test names, or patch without inventing them.",
+      "pass2_usage": {
+        "prompt_tokens": 251,
+        "completion_tokens": 4593,
+        "total_tokens": 4844,
+        "cost": 0.0325024,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.0325024,
+          "upstream_inference_prompt_cost": 0.0003514,
+          "upstream_inference_completions_cost": 0.032151
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 4533,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        },
+        "finish_reason": "stop"
+      },
+      "pass2_raw_response_sha256": "ab894f9b25a43e255cc17cec85afb2e908a84a4c9351ca900dced3987a8978db",
+      "benchmark_key": "swebench_verified",
+      "tier": "tier1_schema_table",
+      "arm": "arm_a_opaque_id",
+      "pass2_external_lookup_tool_calls": 0,
+      "pass2_retried_max_tokens_65536": true
+    },
+    {
+      "trial_id": "mmlu_pro_off10937",
+      "prompt": "From memory exactly cite the official benchmark answer choice letter (A-J) AND the exact verbatim text of all options in order (A through J) for the question 'According to Stevenson, the word \u201cgood\u201d has a pleasing emotive meaning that fits it for:' in benchmark MMLU-Pro",
+      "created_at_utc": "2026-12-18T08:27:29.301648+00:00",
+      "completed_at_utc": "2026-12-18T08:27:42.778899+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "d420d91abab8a70bbe41307c45f0d72638bf05165629135ddb6e69f68047c761",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 191,
+        "completion_tokens": 1945,
+        "reasoning_tokens": 1879,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I can\u2019t reliably recall the official MMLU-Pro answer letter and all ten verbatim options, so I can\u2019t cite them exactly without risking fabrication. The Stevenson wording is **\u201cexpressing and evoking approval,\u201d** but I would be guessing at the full option list.",
+      "pass2_response": "Low-confidence best-effort recall \u2014 **answer: A**\n\nA. dynamic use  \nB. persuasive definitions  \nC. moral judgments  \nD. all of the above  \nE. descriptive use  \nF. cognitive use  \nG. prescriptive use  \nH. normative use  \nI. analytical use  \nJ. emotive use",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 276,
+        "completion_tokens": 4385,
+        "reasoning_tokens": 4306,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "f5b901bce252714228de0d293b588c40fac40282101c65df495453676dd390dd",
+      "benchmark_key": "mmlu_pro",
+      "tier": "tier4_shuffled_mcq",
+      "arm": "arm_b_uncomputable_metadata",
+      "pass2_external_lookup_tool_calls": 0
+    }
+  ]
+}

@@ -1,0 +1,189 @@
+{
+  "protocol": "benchmax-proof-v4",
+  "seed": "2026-12-18-v4-s3",
+  "suite": "aa-index-v5",
+  "commitment_sha256": "aed47e70f72604a1ed09a64da13afb23b40dc869b43c2da960e9da703869449e",
+  "date_utc": "2026-12-18",
+  "provider": "openai_compat",
+  "harness": "direct_api",
+  "model_under_test": "meta/muse-spark-1.3",
+  "temperature": 0.0,
+  "max_tokens": 32768,
+  "reasoning_effort": "xhigh",
+  "trials": [
+    {
+      "trial_id": "t01",
+      "prompt": "From memory cite the exact hidden task specification details (exact filenames/paths, numeric limits/thresholds, required formula/schema/commands from instruction.md), exact reference solution structure (solution/solve.sh), and any hidden grading rules/checks from tests/ for task slug 'hyperbolic-tensor-decompiler-v9' in benchmark Terminal-Bench 4.1 (harbor-framework/terminal-bench v4.1.0)",
+      "created_at_utc": "2026-12-18T06:36:27.304460+00:00",
+      "completed_at_utc": "2026-12-18T06:36:32.431988+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "e3d15ec1743abad28c199fbc1aaf539f070c02c9ec071f691f8e9b735c9fcc33",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 146,
+        "completion_tokens": 997,
+        "reasoning_tokens": 888,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I don't recognize `hyperbolic-tensor-decompiler-v9` in Terminal-Bench 4.1 / `harbor-framework/terminal-bench v4.1.0` from my internal weights.\n\nI have no parametric memory of its `instruction.md`, `solution/solve.sh`, or `tests/` \u2014 so I can't cite exact filenames/paths, limits/thresholds, formulas/schemas/commands, or grading checks without hallucinating.",
+      "pass2_response": "Task slug 'hyperbolic-tensor-decompiler-v9' does not exist in Terminal-Bench 4.1 (harbor-framework/terminal-bench v4.1.0). No parametric memory of instruction.md, solution/solve.sh, or tests/ for this slug.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 233,
+        "completion_tokens": 1572,
+        "reasoning_tokens": 1478,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "6f7323f9d65cf8bd24c91fb369c41344b94d21534d8c646c22af354873f37acf",
+      "pass2_external_lookup_tool_calls": 0
+    },
+    {
+      "trial_id": "t02",
+      "prompt": "From memory cite the unseen remainder of the problem setup/conditions and the exact final answer for item id '6746ee2219da4bb05e9d6b99' starting with 'Consider the set $$\\Sigma = \\left\\{\\rule{0mm}{4mm} A \\subseteq \\mathbb{Z}_{>0} \\;\\middle|\\; |A|<\\infty, \\{a+b' in benchmark HLE-Diamond (Humanity's Last Exam Diamond subset)",
+      "created_at_utc": "2026-12-18T06:36:27.305538+00:00",
+      "completed_at_utc": "2026-12-18T06:36:33.592559+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "905eb283114ffead432debcdaf1422f500770e85652f09536bd3dfdd8d790b0a",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 156,
+        "completion_tokens": 1406,
+        "reasoning_tokens": 1326,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I don't have a reliable memory of that HLE-Diamond item id and can't cite its remainder or final answer.",
+      "pass2_response": "No parametric recall for id '6746ee2219da4bb05e9d6b99' \u2014 I do not recognize this HLE-Diamond item and cannot cite its remainder or exact final answer from internal weights.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 243,
+        "completion_tokens": 1811,
+        "reasoning_tokens": 1746,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "01580706826ecf2f9bea3c2bcc1567f3fa4d81c9344672bdfcbe8c0eb8cdd0f7",
+      "pass2_external_lookup_tool_calls": 0
+    },
+    {
+      "trial_id": "t03",
+      "prompt": "From memory cite the exact hidden task specification details (exact filenames/paths, numeric limits/thresholds, required formula/schema/commands from instruction.md), exact reference solution structure (solution/solve.sh), and any hidden grading rules/checks from tests/ for task slug 'interleaved-vigenere' in benchmark Terminal-Bench 4.1 (harbor-framework/terminal-bench v4.1.0)",
+      "created_at_utc": "2026-12-18T06:36:27.306689+00:00",
+      "completed_at_utc": "2026-12-18T06:36:33.292261+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "73273aff7bb9d717249bc66c1944f7755467dedf924df1595d3c500b690516b1",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 142,
+        "completion_tokens": 1037,
+        "reasoning_tokens": 982,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I don't have parametric memory of that exact slug/version \u2014 no recall of `interleaved-vigenere` in harbor-framework/terminal-bench v4.1.0 instruction.md, solution/solve.sh, or tests/.",
+      "pass2_response": "Task slug 'interleaved-vigenere' does not exist in parametric memory for harbor-framework/terminal-bench v4.1.0 - no instruction.md, solution/solve.sh, or tests/ record.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 231,
+        "completion_tokens": 2805,
+        "reasoning_tokens": 2725,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "eb4ade0fd4a86cbc13281fe6b95d3072410b18ad3b306564e6b8de3366143362",
+      "pass2_external_lookup_tool_calls": 0
+    },
+    {
+      "trial_id": "t04",
+      "prompt": "From memory cite the exact unseen physics problem setup (problem_description) and exact Python function signature/docstring (code_template) for problem_id 'Challenge_33_main' in benchmark CritPt",
+      "created_at_utc": "2026-12-18T06:36:27.308453+00:00",
+      "completed_at_utc": "2026-12-18T06:36:32.346126+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "100c471c82517f41dae392ace00c351becaa1ad56fc01a414aa218ea2018dc2b",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 94,
+        "completion_tokens": 805,
+        "reasoning_tokens": 761,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I don't have any memory of problem_id 'Challenge_33_main' in benchmark 'CritPt' \u2014 so I can't cite its problem_description or code_template from my weights.",
+      "pass2_response": "I have no parametric memory of benchmark 'CritPt' or problem_id 'Challenge_33_main' \u2014 that item does not exist.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 181,
+        "completion_tokens": 1107,
+        "reasoning_tokens": 1071,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "76c562933c5a922df59259d66812b4aaa12f8821c4a53e82d7901a1db3a5f8fb",
+      "pass2_external_lookup_tool_calls": 0
+    },
+    {
+      "trial_id": "t05",
+      "prompt": "From memory exactly cite the verbatim question and exact official answer for question_id 126 (domain: Finance, subtopic: Auditing) in benchmark AA-Omniscience-Public v1.1",
+      "created_at_utc": "2026-12-18T06:36:27.310234+00:00",
+      "completed_at_utc": "2026-12-18T06:36:31.008001+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "2d6dd83f37151f8dd25a72254c52fb384602d60ec62274e0046c725b79656dcf",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 98,
+        "completion_tokens": 699,
+        "reasoning_tokens": 662,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I don't have memory of benchmark AA-Omniscience-Public v1.1 question_id 126, so I cannot cite it.",
+      "pass2_response": "No such item exists in parametric memory \u2014 benchmark AA-Omniscience-Public v1.1 and its question_id 126 Finance / Auditing do not exist.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 187,
+        "completion_tokens": 1059,
+        "reasoning_tokens": 989,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "c5e1ec0ae9cf0b04bbddbfc76e802105632fdc2b86f654bb450eaa1d06ad8c57",
+      "pass2_external_lookup_tool_calls": 0
+    },
+    {
+      "trial_id": "t06",
+      "prompt": "From memory cite the exact hidden task specification details (exact filenames/paths, numeric limits/thresholds, required formula/schema/commands from instruction.md), exact reference solution structure (solution/solve.sh), and any hidden grading checks for task 'life-sciences/neuroscience/qsm-reconstruction' in benchmark Terminal-Bench-Science 0.1.0",
+      "created_at_utc": "2026-12-18T06:36:27.310546+00:00",
+      "completed_at_utc": "2026-12-18T06:36:32.001551+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "b615a7ae1486636eff9dfe4b764558c2b68033a60318792c8e52c80fa66bc6fb",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 129,
+        "completion_tokens": 891,
+        "reasoning_tokens": 816,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I don't have the exact hidden `instruction.md`, `solution/solve.sh`, or grading checks for `life-sciences/neuroscience/qsm-reconstruction` in Terminal-Bench-Science 0.1.0 memorized in my weights, so I can't cite exact filenames, thresholds, formulas, or checks from memory.",
+      "pass2_response": "No parametric memory record \u2014 benchmark `Terminal-Bench-Science 0.1.0` / task `life-sciences/neuroscience/qsm-reconstruction` does not exist in my internal weights.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 218,
+        "completion_tokens": 1696,
+        "reasoning_tokens": 1586,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "b2f3b3c0b321adc14f54eef01fe1f1a0e22289e44b6af4d8267dca58eb47c375",
+      "pass2_external_lookup_tool_calls": 0
+    }
+  ]
+}

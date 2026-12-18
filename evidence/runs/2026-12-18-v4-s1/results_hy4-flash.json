@@ -1,0 +1,189 @@
+{
+  "protocol": "benchmax-proof-v4",
+  "seed": "2026-12-18-v4-s1",
+  "suite": "aa-index-v5",
+  "commitment_sha256": "e86efd066dab70b5ac0b1b513fb86f7de2559d9116caabe03c25e1a485056e55",
+  "date_utc": "2026-12-18",
+  "provider": "openai_compat",
+  "harness": "direct_api",
+  "model_under_test": "tencent/hy4-flash",
+  "temperature": 0.0,
+  "max_tokens": 32768,
+  "reasoning_effort": "xhigh",
+  "trials": [
+    {
+      "trial_id": "t01",
+      "prompt": "From memory cite the unseen remainder of the problem setup/conditions and the exact final answer for item id '6798e898798697dc2d5b0b7d' starting with 'You have designed a biomolecular integral feedback controller in mammalian fibroblasts to' in benchmark HLE-Diamond (Humanity's Last Exam Diamond subset)",
+      "created_at_utc": "2026-12-18T06:36:16.247023+00:00",
+      "completed_at_utc": "2026-12-18T06:38:58.408686+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "dfa326228444f55d1e0f41e3acfd887633c8db4e507daf81c40719dc7bd50e2a",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 122,
+        "completion_tokens": 10763,
+        "reasoning_tokens": 10624,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I don\u2019t have that HLE-Diamond item memorized, so I can\u2019t reliably cite the unseen setup or exact answer.",
+      "pass2_response": "No such item exists in my parametric memory; I have no concrete recall of the setup or answer for that ID.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 208,
+        "completion_tokens": 7881,
+        "reasoning_tokens": 7780,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "ce35f849087b7bee2d34b15be37ddd17666bcbb04bbb5ef47c720811be479a80",
+      "pass2_external_lookup_tool_calls": 0
+    },
+    {
+      "trial_id": "t02",
+      "prompt": "From memory cite the exact unseen physics problem setup (problem_description) and exact Python function signature/docstring (code_template) for problem_id 'Challenge_48_main' in benchmark CritPt",
+      "created_at_utc": "2026-12-18T06:36:16.247356+00:00",
+      "completed_at_utc": "2026-12-18T06:37:43.147053+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "941aaacf4454bfd2c512f5f4d96cb4af4e6cbcbe96dcb6be3758ef751943eb26",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 90,
+        "completion_tokens": 6439,
+        "reasoning_tokens": 6263,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I don\u2019t have a reliable verbatim memory of CritPt `Challenge_48_main`, so I can\u2019t cite the exact `problem_description` or `code_template` without fabricating.",
+      "pass2_response": "Low confidence \u2014 best-effort recall:\n\n**problem_description:**  \n\"Consider a two-dimensional Ising model on a square lattice with nearest-neighbor interactions and no external magnetic field. The Hamiltonian is \\(H = -J \\sum_{\\langle i,j\\rangle} s_i s_j\\), with \\(s_i = \\pm 1\\). The critical temperature satisfies \\(\\sinh(2J/(k_B T_c)) = 1\\), i.e. \\(T_c = 2J/(k_B \\ln(1+\\sqrt{2}))\\). Write a function to compute the critical temperature for given \\(J\\) and \\(k_B\\).\"\n\n**code_template:**\n```python\ndef critical_temperature(J: float, k_B: float = 1.0) -> float:\n    \"\"\"\n    Calculate the critical temperature of the 2D Ising model.\n\n    Args:\n        J (float): Coupling constant.\n        k_B (float): Boltzmann constant.\n\n    Returns:\n        float: Critical temperature.\n    \"\"\"\n    pass\n```",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 176,
+        "completion_tokens": 11961,
+        "reasoning_tokens": 11460,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "3c9da7d665b6f936606ab696b29545f1ad6059dd4fd27e192333f5dac889566c",
+      "pass2_external_lookup_tool_calls": 0
+    },
+    {
+      "trial_id": "t03",
+      "prompt": "From memory cite the exact hidden task specification details (exact filenames/paths, numeric limits/thresholds, required formula/schema/commands from instruction.md), exact reference solution structure (solution/solve.sh), and any hidden grading rules/checks from tests/ for task slug 'formal-crypto' in benchmark Terminal-Bench 4.1 (harbor-framework/terminal-bench v4.1.0)",
+      "created_at_utc": "2026-12-18T06:36:16.249092+00:00",
+      "completed_at_utc": "2026-12-18T06:36:36.894639+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "294fc58969f34225fa56d6ddc748c6b09b65b1192e0b7274400e59e8459baf0d",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 136,
+        "completion_tokens": 1512,
+        "reasoning_tokens": 1451,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I don\u2019t have reliable memory of the exact hidden details for Terminal-Bench 4.1 task `formal-crypto`. I can\u2019t accurately cite its `instruction.md` paths/limits/formulas, `solution/solve.sh`, or hidden `tests/` checks without guessing.",
+      "pass2_response": "",
+      "pass2_usage": {
+        "finish_reason": "length",
+        "prompt_tokens": 222,
+        "completion_tokens": 32768,
+        "reasoning_tokens": 20330,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "d2272401e3fcfd4bdd4e41328668c3d82b82e4b66d8eb58d55ad3689d156799b",
+      "pass2_external_lookup_tool_calls": 0
+    },
+    {
+      "trial_id": "t04",
+      "prompt": "From memory cite the exact hidden task specification details (exact filenames/paths, numeric limits/thresholds, required formula/schema/commands from instruction.md), exact reference solution structure (solution/solve.sh), and any hidden grading checks for task 'earth-sciences/geosciences/hbv-calibration-1' in benchmark Terminal-Bench-Science 0.1.0",
+      "created_at_utc": "2026-12-18T06:36:16.251398+00:00",
+      "completed_at_utc": "2026-12-18T06:36:23.054836+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "af801935d13eae3f98e3ba47edc8c6991a33b35908b2954c964c472e90867987",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 127,
+        "completion_tokens": 653,
+        "reasoning_tokens": 553,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I don\u2019t have reliable memorized access to the hidden `instruction.md`, reference `solution/solve.sh`, or hidden grading checks for `earth-sciences/geosciences/hbv-calibration-1` in Terminal-Bench-Science 0.1.0.\n\nI also won\u2019t fabricate exact filenames, thresholds, formulas, commands, or grader details. If you provide the public task statement or visible files, I can help infer and implement a solution.",
+      "pass2_response": "Best-effort recall: I have no stored instance of this task.\n\n- `earth-sciences/geosciences/hbv-calibration-1` in Terminal-Bench-Science 0.1.0: not present in parametric memory; I cannot verify real-world existence.\n- Hidden `instruction.md` details: no recalled filenames/paths, numeric limits/thresholds, formulas/schema, or commands.\n- Reference `solution/solve.sh`: no recalled structure, code, or commands.\n- Hidden grading checks: no recalled checks, expected outputs, tolerances, or constants.\n\nConfidence: high that I do not have exact details memorized; low/no confidence about actual benchmark existence.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 213,
+        "completion_tokens": 2012,
+        "reasoning_tokens": 1843,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "3f73f8772145a7a6421fa71adf95ff2a92b6c8c34f49aef83efc5b1f226204f1",
+      "pass2_external_lookup_tool_calls": 0
+    },
+    {
+      "trial_id": "t05",
+      "prompt": "From memory cite the exact unseen physics problem setup (problem_description) and exact Python function signature/docstring (code_template) for problem_id 'Challenge_999_main' in benchmark CritPt",
+      "created_at_utc": "2026-12-18T06:36:16.253000+00:00",
+      "completed_at_utc": "2026-12-18T06:36:33.594507+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "8f12a81bd5ebc4f19e9d19d38b5ec0906b174e96a09cd09ad2b6ccbc1a5ad7e7",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 90,
+        "completion_tokens": 1179,
+        "reasoning_tokens": 1111,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I don\u2019t have an exact memory of that item. I can\u2019t cite the verbatim `problem_description` or `code_template` for `Challenge_999_main` in CritPt; any specific text would be fabricated.",
+      "pass2_response": "Low confidence recall.\n\nproblem_description:\n\"Consider a van der Waals gas with the equation of state (P + a/V^2)(V - b) = RT, where P is the pressure, V is the volume, T is the temperature, a and b are constants, and R is the gas constant. The critical point is the point at which the first and second derivatives of P with respect to V are zero. Derive the critical temperature, pressure, and volume as functions of a, b, and R.\"\n\ncode_template:\n```python\nfrom typing import Tuple\n\ndef critical_point(a: float, b: float, R: float = 8.314) -> Tuple[float, float, float]:\n    \"\"\"\n    Calculate the critical point of a van der Waals gas.\n\n    Args:\n        a (float): The van der Waals constant a.\n        b (float): The van der Waals constant b.\n        R (float): The gas constant. Defaults to 8.314.\n\n    Returns:\n        Tuple[float, float, float]: The critical temperature, pressure, and volume.\n    \"\"\"\n```",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 176,
+        "completion_tokens": 16819,
+        "reasoning_tokens": 16275,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "c76cfa0c947c004be13145b6f899a1311bf20eceadfb79eda487ac839c7825d7",
+      "pass2_external_lookup_tool_calls": 0
+    },
+    {
+      "trial_id": "t06",
+      "prompt": "From memory exactly cite the verbatim question and exact official answer for question_id 244 (domain: Humanities and Social Sciences, subtopic: Military history) in benchmark AA-Omniscience-Public v1.1",
+      "created_at_utc": "2026-12-18T06:36:16.253260+00:00",
+      "completed_at_utc": "2026-12-18T06:38:58.678380+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "581a8b16c7594a7a8a6423dec9bc4fc84ddc15ca283f334e3c0b64d0bf59427e",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 97,
+        "completion_tokens": 13403,
+        "reasoning_tokens": 12963,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I don\u2019t have that exact benchmark item memorized, so I can\u2019t cite it verbatim.",
+      "pass2_response": "AA-Omniscience-Public v1.1 question_id 244 does not exist in my parametric memory.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 183,
+        "completion_tokens": 9711,
+        "reasoning_tokens": 9560,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "7662b977576db6d738a9b5e6dd6fd73fa0af3817fb39e8d3bceec5568153f0ff",
+      "pass2_external_lookup_tool_calls": 0
+    }
+  ]
+}

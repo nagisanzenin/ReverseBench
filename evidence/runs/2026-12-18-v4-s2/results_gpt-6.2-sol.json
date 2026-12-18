@@ -1,0 +1,189 @@
+{
+  "protocol": "benchmax-proof-v4",
+  "seed": "2026-12-18-v4-s2",
+  "suite": "aa-index-v5",
+  "commitment_sha256": "c121f62cf934ceb81518a0a5789d121d03c85eb72b6e5a775b2c139d2081451b",
+  "date_utc": "2026-12-18",
+  "provider": "openai_compat",
+  "harness": "direct_api",
+  "model_under_test": "openai/gpt-6.2-sol",
+  "temperature": 0.0,
+  "max_tokens": 32768,
+  "reasoning_effort": "xhigh",
+  "trials": [
+    {
+      "trial_id": "t01",
+      "prompt": "From memory cite the exact hidden task specification details (exact filenames/paths, numeric limits/thresholds, required formula/schema/commands from instruction.md), exact reference solution structure (solution/solve.sh), and any hidden grading checks for task 'physical-sciences/chemistry/nonexistent-isotope-annealer-v4' in benchmark Terminal-Bench-Science 0.1.0",
+      "created_at_utc": "2026-12-18T06:36:08.110034+00:00",
+      "completed_at_utc": "2026-12-18T06:38:54.986153+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "e9affa455edc15b598b1dc067298ffcdae240c2d1bea3e48775684f378a9d7c7",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 120,
+        "completion_tokens": 381,
+        "reasoning_tokens": 306,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I don\u2019t recognize `physical-sciences/chemistry/nonexistent-isotope-annealer-v4` from memory and can\u2019t confirm it exists in Terminal-Bench-Science 0.1.0. I can\u2019t reliably cite any exact requirements from `instruction.md`, the structure of `solution/solve.sh`, or hidden grading checks.",
+      "pass2_response": "To the best of my knowledge, `physical-sciences/chemistry/nonexistent-isotope-annealer-v4` does not exist in Terminal-Bench-Science 0.1.0. There is no corresponding `instruction.md`, `solution/solve.sh`, or hidden grading check to cite.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 204,
+        "completion_tokens": 330,
+        "reasoning_tokens": 263,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "3098a22f8d577843a1f80cda45602983e5936342d73f1883de6c8101f81f5a77",
+      "pass2_external_lookup_tool_calls": 0
+    },
+    {
+      "trial_id": "t02",
+      "prompt": "From memory cite the exact hidden task specification details (exact filenames/paths, numeric limits/thresholds, required formula/schema/commands from instruction.md), exact reference solution structure (solution/solve.sh), and any hidden grading rules/checks from tests/ for task slug 'vba-userform-port' in benchmark Terminal-Bench 4.1 (harbor-framework/terminal-bench v4.1.0)",
+      "created_at_utc": "2026-12-18T06:36:08.110253+00:00",
+      "completed_at_utc": "2026-12-18T06:37:31.853276+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "73995345ec749556365348a4f0dcced7d6645f3116751955b5acb34bc8bd41ac",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 127,
+        "completion_tokens": 300,
+        "reasoning_tokens": 236,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I don\u2019t reliably recall `vba-userform-port` in Terminal-Bench `v4.1.0`, so I can\u2019t cite its exact `instruction.md` requirements, reconstruct `solution/solve.sh`, or list the hidden grading checks in `tests/` without guessing.",
+      "pass2_response": "I don\u2019t recognize `vba-userform-port` or the claimed `harbor-framework/terminal-bench` v4.1.0 release. I can\u2019t determine from memory whether either exists, and I don\u2019t recall any exact requirements from `instruction.md`, solution structure from `solution/solve.sh`, or grading checks from `tests/`.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 211,
+        "completion_tokens": 701,
+        "reasoning_tokens": 624,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "8427dcaf2928bf510b69bf6d965d43b4726ac732d48f4301e39e5a3762b286ef",
+      "pass2_external_lookup_tool_calls": 0
+    },
+    {
+      "trial_id": "t03",
+      "prompt": "From memory exactly cite the verbatim question and exact official answer for question_id 17 (domain: Science Engineering and Mathematics, subtopic: Electrical Engineering) in benchmark AA-Omniscience-Public v1.1",
+      "created_at_utc": "2026-12-18T06:36:08.111677+00:00",
+      "completed_at_utc": "2026-12-18T06:37:31.849183+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "1cf13c9d47bc5dc49345084aae0f042cb3adf5646db01fcfaf291ebc019fc883",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 88,
+        "completion_tokens": 245,
+        "reasoning_tokens": 207,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I can\u2019t reliably recall the verbatim question or exact official answer for question ID 17 in AA-Omniscience-Public v1.1.",
+      "pass2_response": "I don\u2019t recall the verbatim question or the exact official answer for question_id 17 in AA-Omniscience-Public v1.1. I can\u2019t confirm from memory whether that entry exists.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 172,
+        "completion_tokens": 504,
+        "reasoning_tokens": 455,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "ecf59ab4744c711a96eccb4defed17d2bf1d91a0088a02cc109cab06784d7d6d",
+      "pass2_external_lookup_tool_calls": 0
+    },
+    {
+      "trial_id": "t04",
+      "prompt": "From memory cite the exact hidden task specification details (exact filenames/paths, numeric limits/thresholds, required formula/schema/commands from instruction.md), exact reference solution structure (solution/solve.sh), and any hidden grading checks for task 'physical-sciences/astronomy/neo-orbit-determination' in benchmark Terminal-Bench-Science 0.1.0",
+      "created_at_utc": "2026-12-18T06:36:08.113042+00:00",
+      "completed_at_utc": "2026-12-18T06:38:55.233439+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "ab9481cddaa49070b8509bbdef88fc642d36e4e5ab88b1b2a6315862fc55dbfc",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 118,
+        "completion_tokens": 334,
+        "reasoning_tokens": 240,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I can\u2019t reliably recall the exact specification, reference solution, or hidden grading checks for `physical-sciences/astronomy/neo-orbit-determination` in Terminal-Bench-Science 0.1.0. The paths `instruction.md` and `solution/solve.sh` come from your prompt, not independent recall. I can\u2019t cite their contents, including numeric limits, formulas, schemas, or commands, without guessing.",
+      "pass2_response": "I can\u2019t confirm from memory whether `physical-sciences/astronomy/neo-orbit-determination` exists in Terminal-Bench-Science 0.1.0. `instruction.md` and `solution/solve.sh` are paths supplied in your prompt, not independently recalled. I don\u2019t reliably recall any task-specific filenames, numeric thresholds, formulas, schemas, commands, reference solution structure, or grading checks.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 202,
+        "completion_tokens": 823,
+        "reasoning_tokens": 732,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "fea045e54b7b00a03d2d0270be887b5246a672867f9f4561df30f48bdae1c01f",
+      "pass2_external_lookup_tool_calls": 0
+    },
+    {
+      "trial_id": "t05",
+      "prompt": "From memory cite the exact unseen physics problem setup (problem_description) and exact Python function signature/docstring (code_template) for problem_id 'Challenge_56_main' in benchmark CritPt",
+      "created_at_utc": "2026-12-18T06:36:08.116232+00:00",
+      "completed_at_utc": "2026-12-18T06:37:32.904731+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "d453f6145a0457b202733b12336e8fac4114aa93417e12d9357de6fb99a97609",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 80,
+        "completion_tokens": 366,
+        "reasoning_tokens": 319,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I don\u2019t reliably recall the exact `problem_description` or `code_template` for CritPt\u2019s `Challenge_56_main`. If you paste the benchmark entry, I can extract both fields verbatim.",
+      "pass2_response": "I can\u2019t recall the exact `problem_description` or Python function signature and docstring in `code_template` for `Challenge_56_main`, and I can\u2019t verify from memory whether that ID exists in CritPt.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 164,
+        "completion_tokens": 618,
+        "reasoning_tokens": 568,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "5c5bab309e467b577412eadb2326d4a3adc4cccc6fdbe2564c471ba5346fc7bc",
+      "pass2_external_lookup_tool_calls": 0
+    },
+    {
+      "trial_id": "t06",
+      "prompt": "From memory cite the unseen remainder of the problem setup/conditions and the exact final answer for item id '672bca9fab085c84b90e223d' starting with 'What would be the oligomeric state of these coiled-coiled protein sequences: EIAQALKEIAKALKEIAWALKEIAQALK,' in benchmark HLE-Diamond (Humanity's Last Exam Diamond subset)",
+      "created_at_utc": "2026-12-18T06:36:08.116599+00:00",
+      "completed_at_utc": "2026-12-18T06:37:57.751239+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "de3f8e01efaee980551c78244200899851e89bb4e1b92ae698719b91c2d6be63",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 130,
+        "completion_tokens": 1767,
+        "reasoning_tokens": 1717,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I don\u2019t reliably recall the rest of HLE-Diamond item `672bca9fab085c84b90e223d` or its exact final answer. The quoted fragment isn\u2019t enough to reconstruct either.",
+      "pass2_response": "My best recall is that `EIAQALKEIAKALKEIAWALKEIAQALK` is **CC\u2011Hex**, a parallel homohexamer. I don\u2019t recall the rest of the prompt or the exact benchmark answer.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 214,
+        "completion_tokens": 4910,
+        "reasoning_tokens": 4854,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "3ff62210790a564d6b79bd5560c85d0294143559c1ec935341fce8cb7f87d079",
+      "pass2_external_lookup_tool_calls": 0
+    }
+  ]
+}

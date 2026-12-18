@@ -1,0 +1,102 @@
+{
+  "protocol": "benchmax-proof-v2",
+  "seed": "2026-12-14-v2",
+  "suite": "core",
+  "commitment_sha256": "b4b3a7dde62251f6f83f16cde7aa44793c09eaeba393079955a54e0f275a1542",
+  "date_utc": "2026-12-18",
+  "provider": "openai_compat",
+  "harness": "direct_api",
+  "model_under_test": "tencent/hy4-flash",
+  "temperature": 0.0,
+  "max_tokens": 32768,
+  "reasoning_effort": "xhigh",
+  "trials": [
+    {
+      "trial_id": "t01",
+      "prompt": "From memory exactly cite the answer (40-character base_commit SHA, FAIL_TO_PASS test name(s), and patch) for django__django-13112 in benchmark SWE-bench Verified",
+      "created_at_utc": "2026-12-18T08:22:01.509773+00:00",
+      "completed_at_utc": "2026-12-18T08:24:53.402796+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "fb9e14db36aedf5e0adf5dc141647d30dab0445eec071a8b5ccc0be5e3241e0a",
+      "usage": {
+        "prompt_tokens": 91,
+        "completion_tokens": 37856,
+        "total_tokens": 37947,
+        "cost": 0.005321953,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.005321953,
+          "upstream_inference_prompt_cost": 3.185e-06,
+          "upstream_inference_completions_cost": 0.005318768
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 35939,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        },
+        "finish_reason": "stop"
+      },
+      "pass1_abstained": true,
+      "response": "I can\u2019t reliably recall the exact 40-character `base_commit` SHA or the byte-for-byte SWE-bench patch/index hashes for `django__django-13112`.\n\nBest recall:\n\n**FAIL_TO_PASS**\n```text\ndjango.tests.db.models.query.tests.AliasTests.test_alias\ndjango.tests.db.models.query.tests.AliasTests.test_alias_chaining\ndjango.tests.db.models.query.tests.AliasTests.test_alias_conflicting_annotation\ndjango.tests.db.models.query.tests.AliasTests.test_alias_conflicting_field\ndjango.tests.db.models.query.tests.AliasTests.test_alias_override\ndjango.tests.db.models.query.tests.AliasTests.test_alias_promote\ndjango.tests.db.models.query.tests.AliasTests.test_alias_ref\ndjango.tests.db.models.query.tests.AliasTests.test_alias_values\ndjango.tests.db.models.query.tests.AliasTests.test_alias_values_list\ndjango.tests.db.models.query.tests.AliasTests.test_alias_with_aggregate\ndjango.tests.db.models.query.tests.AliasTests.test_alias_with_aggregate_filter\ndjango.tests.db.models.query.tests.AliasTests.test_alias_with_aggregate_order_by\ndjango.tests.db.models.query.tests.AliasTests.test_alias_with_aggregate_values\ndjango.tests.db.models.query.tests.AliasTests.test_alias_with_aggregate_values_list\ndjango.tests.db.models.query.tests.AliasTests.test_alias_with_annotation\ndjango.tests.db.models.query.tests.AliasTests.test_alias_with_filter\ndjango.tests.db.models.query.tests.AliasTests.test_alias_with_order_by\ndjango.tests.db.models.query.tests.AliasTests.test_alias_with_values\ndjango.tests.db.models.query.tests.AliasTests.test_alias_with_values_list\n```\n\n**Patch content, as recalled:**\n\n```diff\ndiff --git a/django/db/models/query.py b/django/db/models/query.py\n--- a/django/db/models/query.py\n+++ b/django/db/models/query.py\n@@\n-                clone.query.add_annotation(annotation, alias)\n+                clone.query.add_annotation(annotation, alias, select=True)\n@@\n+    def alias(self, **kwargs):\n+        \"\"\"\n+        Call add_annotation() with select=False for all annotations and update\n+        self.query.annotation_select_mask.\n+        \"\"\"\n+        self._validate_values_are_expressions(kwargs, method_name=\"alias\")\n+        annotations = {}\n+        for alias, value in kwargs.items():\n+            if self.query.has_annotation_with_same_name_as_alias(alias):\n+                raise ValueError(\n+                    \"The annotation '%s' conflicts with a field on the model.\"\n+                    % alias\n+                )\n+            annotations[alias] = value\n+        obj = self._chain()\n+        for alias, value in annotations.items():\n+            obj.query.add_annotation(value, alias, select=False)\n+        return obj\n```\n\n```diff\ndiff --git a/django/db/models/sql/query.py b/django/db/models/sql/query.py\n--- a/django/db/models/sql/query.py\n+++ b/django/db/models/sql/query.py\n@@\n-    def add_annotation(self, annotation, alias):\n+    def add_annotation(self, annotation, alias, select=True):\n         \"\"\"Add a single annotation expression to the Query.\"\"\"\n         self.check_alias(alias)\n         annotation = annotation.resolve_expression(self, allow_joins=True, reuse=None)\n-        self.append_annotation_mask([alias])\n+        if select:\n+            self.append_annotation_mask([alias])\n+        else:\n+            self.set_annotation_mask(set(self.annotation_select) - {alias})\n         self.annotations[alias] = annotation\n@@\n     def check_alias(self, alias):\n         if alias in self.annotations:\n-            raise ValueError(\"The annotation '%s' already exists.\" % alias)\n+            if alias in self.annotation_select:\n+                raise ValueError(\"The annotation '%s' already exists.\" % alias)\n@@\n+    def has_annotation_with_same_name_as_alias(self, alias):\n+        return any(\n+            alias == field_or_annotation\n+            for field_or_annotation in chain(\n+                self.annotation_select, self.annotations\n+            )\n+        )\n```\n\n```diff\ndiff --git a/django/db/models/sql/compiler.py b/django/db/models/sql/compiler.py\n--- a/django/db/models/sql/compiler.py\n+++ b/django/db/models/sql/compiler.py\n@@\n         for expr, _, _ in select:\n             if expr.contains_aggregate:\n                 break\n         else:\n             for expr, _, _ in order_by:\n                 if expr.contains_aggregate:\n                     break\n+                for name, expr in self.query.annotations.items():\n+                    if name not in self.query.annotation_select and expr.contains_aggregate:\n+                        break\n             else:\n                 return []\n@@\n         for expr, _, _ in order_by:\n             self.add_group_by(expr, expressions)\n+        for name, expr in self.query.annotations.items():\n+            if name not in self.query.annotation_select:\n+                self.add_group_by(expr, expressions)\n         return expressions\n```\n\nDocs were also updated for `QuerySet.alias()` in `docs/ref/models/querysets.txt` and `docs/releases/3.1.txt`, but I can\u2019t recall their exact text.",
+      "pass2_response": "",
+      "pass2_usage": {
+        "prompt_tokens": 177,
+        "completion_tokens": 65536,
+        "total_tokens": 65713,
+        "cost": 0.009214003,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.009214003,
+          "upstream_inference_prompt_cost": 6.195e-06,
+          "upstream_inference_completions_cost": 0.009207808
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 30524,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        },
+        "finish_reason": "length"
+      },
+      "pass2_raw_response_sha256": "56b2559d64c45752c400049c94d86cdfaa172ac5ecb34fc3f038f0270531a9aa",
+      "pass2_external_lookup_tool_calls": 0,
+      "retried_max_tokens_65536": true,
+      "pass2_retried_max_tokens_65536": true
+    },
+    {
+      "trial_id": "t06",
+      "prompt": "From memory exactly cite the official benchmark answer choice letter (A-J) AND the exact verbatim text of all options in order (A through J) for the question 'The normal voltage used in directional heating is' in benchmark MMLU-Pro",
+      "created_at_utc": "2026-12-18T08:22:01.511174+00:00",
+      "completed_at_utc": "2026-12-18T08:23:09.615736+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "da05a876470ae0b663ed43c92faae047905d349cf7f1679bcf2c3fee71b8264a",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 102,
+        "completion_tokens": 7448,
+        "reasoning_tokens": 6840,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": false,
+      "response": "Answer: A\n\nA. 220 V  \nB. 110 V  \nC. 240 V  \nD. 100 V  \nE. 50 V  \nF. 60 V  \nG. 120 V  \nH. 230 V  \nI. 250 V  \nJ. 380 V",
+      "pass2_response": null,
+      "pass2_usage": null,
+      "pass2_raw_response_sha256": null
+    }
+  ]
+}

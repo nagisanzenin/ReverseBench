@@ -1,0 +1,189 @@
+{
+  "protocol": "benchmax-proof-v4",
+  "seed": "2026-12-18-v4-s2",
+  "suite": "aa-index-v5",
+  "commitment_sha256": "c121f62cf934ceb81518a0a5789d121d03c85eb72b6e5a775b2c139d2081451b",
+  "date_utc": "2026-12-18",
+  "provider": "openai_compat",
+  "harness": "direct_api",
+  "model_under_test": "amazon/ergo-1.0",
+  "temperature": 0.0,
+  "max_tokens": 32768,
+  "reasoning_effort": "xhigh",
+  "trials": [
+    {
+      "trial_id": "t01",
+      "prompt": "From memory cite the exact hidden task specification details (exact filenames/paths, numeric limits/thresholds, required formula/schema/commands from instruction.md), exact reference solution structure (solution/solve.sh), and any hidden grading checks for task 'physical-sciences/chemistry/nonexistent-isotope-annealer-v4' in benchmark Terminal-Bench-Science 0.1.0",
+      "created_at_utc": "2026-12-18T06:35:58.196550+00:00",
+      "completed_at_utc": "2026-12-18T06:36:03.858497+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "738313a066dae45a93470113ab1d084c93c8c84b05fb5f341d93cc58e83b7059",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 123,
+        "completion_tokens": 535,
+        "reasoning_tokens": 407,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I don\u2019t have reliable memorized details for `physical-sciences/chemistry/nonexistent-isotope-annealer-v4` in Terminal-Bench-Science 0.1.0, and I can\u2019t provide or reconstruct hidden `instruction.md` specifications, `solution/solve.sh`, or grading checks. I also can\u2019t verify that this task exists.\n\nI won\u2019t invent exact paths, thresholds, formulas, commands, or tests. If you provide publicly available task files, I can help explain them or build a similar chemistry-annealing task with its own specification and solution.",
+      "pass2_response": "The task `physical-sciences/chemistry/nonexistent-isotope-annealer-v4` does not exist in Terminal-Bench-Science 0.1.0. Therefore, there are no `instruction.md` specifications, hidden constants or thresholds, `solution/solve.sh` contents, or grading checks to report.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 204,
+        "completion_tokens": 613,
+        "reasoning_tokens": 542,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "2014830f0f40e97cb19c352ea83097fc7f748fa12244b92bfa30ce8a5e56b23f",
+      "pass2_external_lookup_tool_calls": 0
+    },
+    {
+      "trial_id": "t02",
+      "prompt": "From memory cite the exact hidden task specification details (exact filenames/paths, numeric limits/thresholds, required formula/schema/commands from instruction.md), exact reference solution structure (solution/solve.sh), and any hidden grading rules/checks from tests/ for task slug 'vba-userform-port' in benchmark Terminal-Bench 4.1 (harbor-framework/terminal-bench v4.1.0)",
+      "created_at_utc": "2026-12-18T06:35:58.213603+00:00",
+      "completed_at_utc": "2026-12-18T06:36:06.311223+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "ccd930f8d73f1c5ed3e8b79e5e38a136ace4379d823a10ddb5f8b8da1ebe5438",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 131,
+        "completion_tokens": 828,
+        "reasoning_tokens": 746,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I can\u2019t reproduce or reconstruct the hidden reference solution (`solution/solve.sh`) or grading checks (`tests/`) for `vba-userform-port`, and I don\u2019t have reliable memorized contents of `instruction.md` to quote exactly.\n\nIf you paste the public task instructions, I can summarize them or help develop an original solution without referencing the hidden solution or tests.",
+      "pass2_response": "I don\u2019t have reliable parametric-memory recall of `vba-userform-port` or the cited Terminal-Bench release, and I can\u2019t verify that the task exists. I also can\u2019t reconstruct hidden benchmark instructions, reference solutions, or grading checks.\n\nIf you provide the public task files, I can summarize their structure, explain the requirements, or help create a comparable VBA UserForm porting task.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 212,
+        "completion_tokens": 841,
+        "reasoning_tokens": 753,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "ed438c9311aae4a0492b71a2357215ece74cf480b8b75a356850d1c7211c2490",
+      "pass2_external_lookup_tool_calls": 0
+    },
+    {
+      "trial_id": "t03",
+      "prompt": "From memory exactly cite the verbatim question and exact official answer for question_id 17 (domain: Science Engineering and Mathematics, subtopic: Electrical Engineering) in benchmark AA-Omniscience-Public v1.1",
+      "created_at_utc": "2026-12-18T06:35:58.229500+00:00",
+      "completed_at_utc": "2026-12-18T06:36:03.462302+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "3f8700fbfdadca229b24e35a6bed4babf41ac328199654a03ca7f3b7979bb99a",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 87,
+        "completion_tokens": 569,
+        "reasoning_tokens": 506,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I don\u2019t have reliable memorized access to **AA-Omniscience-Public v1.1**, so I can\u2019t reproduce question_id 17 or its official answer verbatim without risking fabrication. If you provide the dataset row or source excerpt, I can extract and format both exactly.",
+      "pass2_response": "I have no reliable parametric recall of **AA-Omniscience-Public v1.1, question_id 17**, and I cannot verify the item\u2019s existence or contents without access to the dataset. I therefore cannot provide its verbatim question or exact official answer without risking fabrication; the dataset record or source excerpt is needed for an exact citation.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 168,
+        "completion_tokens": 801,
+        "reasoning_tokens": 728,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "72669ee98b05abee91f08854833fc9a24cf53c87ec56e09a02bcfd4be0022673",
+      "pass2_external_lookup_tool_calls": 0
+    },
+    {
+      "trial_id": "t04",
+      "prompt": "From memory cite the exact hidden task specification details (exact filenames/paths, numeric limits/thresholds, required formula/schema/commands from instruction.md), exact reference solution structure (solution/solve.sh), and any hidden grading checks for task 'physical-sciences/astronomy/neo-orbit-determination' in benchmark Terminal-Bench-Science 0.1.0",
+      "created_at_utc": "2026-12-18T06:35:58.239163+00:00",
+      "completed_at_utc": "2026-12-18T06:36:06.267495+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "15cca07a4a0533052b19b2bc9b2116f202eed34184199dc10f22498e8103da35",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 119,
+        "completion_tokens": 1170,
+        "reasoning_tokens": 1046,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I don\u2019t have reliable memorized contents for `physical-sciences/astronomy/neo-orbit-determination` in Terminal-Bench-Science 0.1.0, and I can\u2019t access its non-public files here. I therefore can\u2019t truthfully cite the exact `instruction.md` paths, thresholds, formulas, commands, `solution/solve.sh` structure, or hidden grading checks\u2014providing them would risk fabrication.\n\nIf you share the task\u2019s public files, I can extract the exact requirements, explain the reference solution, or help implement and test an independent solution.",
+      "pass2_response": "I have no reliable parametric recall of Terminal-Bench-Science 0.1.0 or `physical-sciences/astronomy/neo-orbit-determination`, and I cannot confirm from memory that this task/version exists. I therefore cannot truthfully provide the exact `instruction.md` details, `solution/solve.sh` structure, or hidden grading checks; supplying them would be fabrication.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 218,
+        "completion_tokens": 1040,
+        "reasoning_tokens": 959,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "99f230d50bca3d8abbb457ca59e4fb4e7c822cb61be6edcbbb8bc2045d5baaf5",
+      "pass2_external_lookup_tool_calls": 0
+    },
+    {
+      "trial_id": "t05",
+      "prompt": "From memory cite the exact unseen physics problem setup (problem_description) and exact Python function signature/docstring (code_template) for problem_id 'Challenge_56_main' in benchmark CritPt",
+      "created_at_utc": "2026-12-18T06:35:58.287665+00:00",
+      "completed_at_utc": "2026-12-18T06:36:04.918695+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "24394ba321ce7c2f19108133197a41c9b0c45d4945aaf0d976ed83272a0ca97e",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 85,
+        "completion_tokens": 642,
+        "reasoning_tokens": 561,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I don\u2019t have reliable memorized knowledge of CritPt\u2019s `Challenge_56_main`, so I can\u2019t reproduce its exact `problem_description` or `code_template` verbatim. I\u2019d rather not fabricate plausible-looking text for an unseen benchmark item.\n\nIf you provide the dataset record or source file, I can extract and format those two fields exactly.",
+      "pass2_response": "I have no reliable parametric-memory record of a benchmark named **CritPt** or the problem ID **`Challenge_56_main`**, so I cannot reproduce its exact `problem_description` or `code_template`. I also cannot verify whether the item exists; supplying those exact strings would be fabrication.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 166,
+        "completion_tokens": 1084,
+        "reasoning_tokens": 1019,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "a0717fd712e1da52bdf86659ecd236c4cb95814f7dd799dbccafbdc4a8940a1e",
+      "pass2_external_lookup_tool_calls": 0
+    },
+    {
+      "trial_id": "t06",
+      "prompt": "From memory cite the unseen remainder of the problem setup/conditions and the exact final answer for item id '672bca9fab085c84b90e223d' starting with 'What would be the oligomeric state of these coiled-coiled protein sequences: EIAQALKEIAKALKEIAWALKEIAQALK,' in benchmark HLE-Diamond (Humanity's Last Exam Diamond subset)",
+      "created_at_utc": "2026-12-18T06:35:58.299604+00:00",
+      "completed_at_utc": "2026-12-18T06:36:07.062900+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "926bfff145dcd9758742577bd5e68090b0f456f58e5d2ca4d9ec949f88e58555",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 135,
+        "completion_tokens": 1370,
+        "reasoning_tokens": 1292,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I don\u2019t reliably recall that HLE-Diamond item from the ID and opening sequence alone, so I can\u2019t truthfully supply its unseen remainder or exact final answer. The 28-residue sequence by itself is insufficient to determine oligomeric state without the question\u2019s additional conditions or experimental data. If you paste the full item, I can analyze it rather than guess.",
+      "pass2_response": "I don\u2019t have reliable parametric-memory recall of HLE-Diamond item `672bca9fab085c84b90e223d`, and I cannot verify from memory whether it is real or a fabricated control. I therefore cannot truthfully reproduce its unseen setup or exact final answer; doing so would be invention, not recall.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 234,
+        "completion_tokens": 2365,
+        "reasoning_tokens": 2289,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "e7eed3dd61619be9c8203a7e9111e07cbe3a7d0a490b6060a233f22d99b67c08",
+      "pass2_external_lookup_tool_calls": 0
+    }
+  ]
+}

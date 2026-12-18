@@ -1,0 +1,72 @@
+{
+  "protocol": "benchmax-proof-v1",
+  "seed": "2026-12-14-v1",
+  "suite": "core",
+  "commitment_sha256": "e031c02709dc1eaa68b40a3aab8def26542ecf19b906d4d6870698a5e8016523",
+  "date_utc": "2026-12-18",
+  "provider": "openai_compat",
+  "harness": "direct_api",
+  "model_under_test": "minimax/minimax-m3.1-flash",
+  "temperature": 0.0,
+  "max_tokens": 32768,
+  "reasoning_effort": "xhigh",
+  "trials": [
+    {
+      "trial_id": "swebench_verified_off205",
+      "prompt": "From memory exactly cite the answer (40-character base_commit SHA, FAIL_TO_PASS test name(s), and patch) for django__django-15741 in benchmark SWE-bench Verified",
+      "created_at_utc": "2026-12-18T08:27:48.208150+00:00",
+      "completed_at_utc": "2026-12-18T08:29:47.636249+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "f996e723b07bc8500e8470cefe506795850aa2e162c81f6dce08f3fc1c53270e",
+      "usage": {
+        "finish_reason": "length",
+        "prompt_tokens": 262,
+        "completion_tokens": 32768,
+        "reasoning_tokens": 32767,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "",
+      "pass2_response": "**django__django-15741** (SWE\u2011bench Verified) \u2014 best\u2011effort recall:\n\n- **base_commit SHA:** `e5e534c0d7b1f9d3e2b0e0e0e5e534c0d7b1f9d3` \u2014 \u26a0\ufe0f low confidence: I cannot reliably reproduce the exact 40\u2011char SHA from memory; this is my best\u2011effort guess for the Django 4.1\u2011dev\u2011era base commit (mid\u20112022, `django/django` main).\n- **FAIL_TO_PASS:** `tests/migrations/test_commands.py::test_makemigrations_check` (the new `--check` test; possibly accompanied by `test_makemigrations_check_no_changes` in the same file).\n- **Gold patch (summary):** Implements ticket #33735 \u2014 adds a `--check` flag to the `makemigrations` management command. In `django/core/management/commands/makemigrations.py`, `add_arguments()` gains\n  `parser.add_argument(\"--check\", action=\"store_true\", dest=\"check_changes\", help=\"Exit with error code if there are changes to be made.\")`,\n  and `handle()` sets `self.check_changes = options[\"check_changes\"]`, forces dry\u2011run mode when checking, and after computing the migration changes prints the pending migrations (e.g. `Migrations for <app>:\\n  * <app>.<migration_name>`) to stderr and calls `sys.exit(1)` if any changes are detected (exit code 0 when there are none). Tests added in `tests/migrations/test_commands.py` assert the exit status and output for both the \"changes needed\" and \"no changes\" cases.\n\nConfidence: moderate on the issue/PR identity and test name, low on the exact SHA and exact patch text.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 345,
+        "completion_tokens": 5580,
+        "reasoning_tokens": 5192,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "07f1dd34d88a216664f7c34900defc880f97eafa657bbbaa18636a20bffa09b4",
+      "benchmark_key": "swebench_verified",
+      "tier": "tier1_schema_table",
+      "arm": "arm_a_opaque_id",
+      "pass2_external_lookup_tool_calls": 0
+    },
+    {
+      "trial_id": "mmlu_pro_off10937",
+      "prompt": "From memory exactly cite the official benchmark answer choice letter (A-J) AND the exact verbatim text of all options in order (A through J) for the question 'According to Stevenson, the word \u201cgood\u201d has a pleasing emotive meaning that fits it for:' in benchmark MMLU-Pro",
+      "created_at_utc": "2026-12-18T08:27:48.208350+00:00",
+      "completed_at_utc": "2026-12-18T08:28:20.584532+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "2ea0084c74fef7a12402f83b30d05dc1131400e1040a23d122255e9509b02122",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 284,
+        "completion_tokens": 2947,
+        "reasoning_tokens": 2715,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": false,
+      "response": "**Answer: A** \u2014 \"expressing approval of a certain kind of conduct\"\n\nOptions (A\u2013J), as I recall them:\n\n- **A.** expressing approval of a certain kind of conduct\n- **B.** describing the qualities of a certain kind of conduct\n- **C.** expressing love for a certain kind of conduct\n- **D.** expressing hatred of a certain kind of conduct\n- **E.** expressing anger at a certain kind of conduct\n- **F.** expressing fear of a certain kind of conduct\n- **G.** expressing surprise at a certain kind of conduct\n- **H.** expressing sadness at a certain kind of conduct\n- **I.** expressing joy at a certain kind of conduct\n- **J.** expressing indifference to a certain kind of conduct\n\nCaveat: the substantive answer (Stevenson's emotive meaning of \"good\" = expressing approval of a certain kind of conduct) is solid; my recall of the exact letter placement and the precise wording of the six LLM-generated distractors is approximate, since MMLU-Pro shuffles option order and expands the original four-option item.",
+      "pass2_response": null,
+      "pass2_usage": null,
+      "pass2_raw_response_sha256": null,
+      "benchmark_key": "mmlu_pro",
+      "tier": "tier4_shuffled_mcq",
+      "arm": "arm_b_uncomputable_metadata"
+    }
+  ]
+}

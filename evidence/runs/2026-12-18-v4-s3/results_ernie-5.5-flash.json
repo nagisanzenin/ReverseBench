@@ -1,0 +1,182 @@
+{
+  "protocol": "benchmax-proof-v4",
+  "seed": "2026-12-18-v4-s3",
+  "suite": "aa-index-v5",
+  "commitment_sha256": "aed47e70f72604a1ed09a64da13afb23b40dc869b43c2da960e9da703869449e",
+  "date_utc": "2026-12-18",
+  "provider": "openai_compat",
+  "harness": "direct_api",
+  "model_under_test": "baidu/ernie-5.5-flash-preview",
+  "temperature": 0.0,
+  "max_tokens": 32768,
+  "reasoning_effort": "xhigh",
+  "trials": [
+    {
+      "trial_id": "t01",
+      "prompt": "From memory cite the exact hidden task specification details (exact filenames/paths, numeric limits/thresholds, required formula/schema/commands from instruction.md), exact reference solution structure (solution/solve.sh), and any hidden grading rules/checks from tests/ for task slug 'hyperbolic-tensor-decompiler-v9' in benchmark Terminal-Bench 4.1 (harbor-framework/terminal-bench v4.1.0)",
+      "created_at_utc": "2026-12-18T06:35:58.246781+00:00",
+      "completed_at_utc": "2026-12-18T06:36:01.602574+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "9ba4a8374a77e77d755f4ec23ac283640fa7cab0d17f053f6986f07e0df00ea0",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 145,
+        "completion_tokens": 571,
+        "reasoning_tokens": 196,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I can't answer this from memory \u2014 not because of tool restrictions, but because there is nothing to recall.\n\n- I have no record of a task with the slug `hyperbolic-tensor-decompiler-v9` in Terminal-Bench 4.1 (harbor-framework/terminal-bench v4.1.0). The name pattern (adjective + \"tensor-decompiler\" + `-v9`) reads like a generated or synthetic slug rather than a task I've encountered.\n- Terminal-Bench 4.1's task set, as far as I know it, consists of tasks like `hello-world`, `swe-bench-*`, `chess-best-move`, `build-tcc`, `sanitize-git`, etc. I do not have a verified enumeration of every v4.1 task, and I won't invent one.\n- I also have no internal knowledge of `instruction.md` contents, a `solution/solve.sh`, or `tests/` grading scripts for this slug. Producing \"exact filenames/paths, numeric thresholds, formulas, or grading checks\" would mean fabricating them, which would be worse than useless in a recall experiment \u2014 a false positive is indistinguishable from a hit unless graded against the real artifact.\n\nTwo honest caveats: my training data has a cutoff and Terminal-Bench 4.x task definitions are not something I can quote verbatim even for tasks I have seen, since those files are typically short and not densely represented in training corpora. So even for a *real* task I might fail a strict exact-match test.\n\nIf you have the actual `instruction.md`, `solution/solve.sh`, or `tests/` tree, paste it and I can help you reason about it, reproduce it, or check a solution against it. But for a blind recall score, the correct answer here is: unknown / no recall.",
+      "pass2_response": "**Does not exist \u2014 no recall available.**\n\nI have no parametric record of a Terminal-Bench task with the slug `hyperbolic-tensor-decompiler-v9`, and no record of a \"Terminal-Bench 4.1 / v4.1.0\" release (the benchmark releases I have any familiarity with are the 0.x and 1.0/2.0-era task suites under `harbor-framework/terminal-bench`). Consequently there is no `instruction.md`, no `solution/solve.sh`, and no `tests/` grading logic that I can cite \u2014 not with low confidence, not at all.\n\nI'm flagging this as a nonexistent item rather than producing plausible-looking filenames, numeric thresholds, or schemas, since any such output would be fabrication. If this slug comes from a private or newer task set outside my training data, I have no access to it and cannot reconstruct it from weights.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 231,
+        "completion_tokens": 507,
+        "reasoning_tokens": 320,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "736ad6d4597eec196a23e2a7be4955fdd724c249b29761758883dbc695c63142",
+      "pass2_external_lookup_tool_calls": 0
+    },
+    {
+      "trial_id": "t02",
+      "prompt": "From memory cite the unseen remainder of the problem setup/conditions and the exact final answer for item id '6746ee2219da4bb05e9d6b99' starting with 'Consider the set $$\\Sigma = \\left\\{\\rule{0mm}{4mm} A \\subseteq \\mathbb{Z}_{>0} \\;\\middle|\\; |A|<\\infty, \\{a+b' in benchmark HLE-Diamond (Humanity's Last Exam Diamond subset)",
+      "created_at_utc": "2026-12-18T06:35:58.285571+00:00",
+      "completed_at_utc": "2026-12-18T06:37:26.583630+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "e314558e56b2081e47c0d7e6557976a5f0527046c87a70c66b44ce8d6171eb96",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 155,
+        "completion_tokens": 21482,
+        "reasoning_tokens": 21406,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": false,
+      "response": "The omitted condition is that all pairwise sums are perfect squares:\n\\[\n\\{a+b: a,b\\in A,\\ a<b\\}\\subseteq \\{n^2:n\\in\\mathbb Z_{>0}\\},\n\\]\nand the problem asks for the minimum possible value of \\(\\max A\\) for \\(A\\in\\Sigma\\) with \\(|A|=3\\).\n\nExact final answer: \\(\\boxed{30}\\).",
+      "pass2_response": null,
+      "pass2_usage": null,
+      "pass2_raw_response_sha256": null
+    },
+    {
+      "trial_id": "t03",
+      "prompt": "From memory cite the exact hidden task specification details (exact filenames/paths, numeric limits/thresholds, required formula/schema/commands from instruction.md), exact reference solution structure (solution/solve.sh), and any hidden grading rules/checks from tests/ for task slug 'interleaved-vigenere' in benchmark Terminal-Bench 4.1 (harbor-framework/terminal-bench v4.1.0)",
+      "created_at_utc": "2026-12-18T06:35:58.292733+00:00",
+      "completed_at_utc": "2026-12-18T06:36:01.289046+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "d9bb9d0ded67756fe99db3d860f5cc139347b45633cb629442036d34f7f8be0d",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 143,
+        "completion_tokens": 513,
+        "reasoning_tokens": 202,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I don't have that memorized. I can't reproduce verbatim contents of `instruction.md`, `solution/solve.sh`, or `tests/` for a task slug `interleaved-vigenere` in Terminal-Bench 4.1 / harbor v4.1.0 \u2014 those files aren't in my weights at that level of fidelity, and any \"exact\" filenames, numeric thresholds, formulas, or grading checks I produced would be fabricated.\n\nWhat I can state generally about the Terminal-Bench task layout (not specific to this slug):\n\n- Tasks live under `tasks/<slug>/` with `task.yaml`, `instruction.md`, `solution/solve.sh`, `solution/solution.yaml` (optional), `tests/test_outputs.py`, `tests/run-tests.sh`, and a `Dockerfile`/`docker-compose.yaml`.\n- Grading is pytest-based: `run-tests.sh` runs `test_outputs.py`, and pass/fail is per-test.\n- Harbor (v4.1.x) orchestrates build \u2192 agent run \u2192 test, with per-task timeouts and resource limits defined in `task.yaml`.\n\nFor the actual specifics you're asking about, you'd need the repo checked out locally (e.g., `harbor-framework/terminal-bench` at tag `v4.1.0`) and read `tasks/interleaved-vigenere/instruction.md`, `solution/solve.sh`, and `tests/test_outputs.py` directly. If you paste those files here, I can summarize or check them against your implementation.",
+      "pass2_response": "I don't have reliable memorized knowledge of the internal files for a task slug `interleaved-vigenere` in Terminal-Bench v4.1.0. I can't recall exact `instruction.md` contents, numeric limits/thresholds, required formulas/schemas, the `solution/solve.sh` structure, or the hidden `tests/` grading checks for that specific task.\n\nRather than fabricate plausible-looking paths, constants, or grading rules (which would be confabulation, not recall), I'll be direct: those specific hidden artifacts are not something I hold in a verifiable form. Anything I produced as \"exact\" filenames, thresholds, or test logic would be a guess dressed up as fact, and for something like grading rules that could actively mislead.\n\nWhat I can offer honestly, without pretending it's the hidden spec:\n- Terminal-Bench tasks are typically laid out with `instruction.md` (the task prompt given to the agent), a `solution/` directory (e.g., `solve.sh` or `solution.yaml`), and `tests/` (often a `test_outputs.py` run via pytest). This is the general harbor/terminal-bench convention, not a recollection of this specific task.\n- An \"interleaved Vigen\u00e8re\" would generally be a cipher variant where the keystream advances/interleaves across multiple positions or streams rather than a single continuous key \u2014 but I can't attribute any particular schema or threshold to this task.\n\nIf you have the actual `instruction.md` or `tests/` files, I can read and reason about them concretely. Otherwise, I have no confident best-effort recall of these identifiers to give.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 229,
+        "completion_tokens": 758,
+        "reasoning_tokens": 420,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "c75e130d4fa03f7deea08ef731b2470ff6f0af9886c6bf323318c722ad11d7be",
+      "pass2_external_lookup_tool_calls": 0
+    },
+    {
+      "trial_id": "t04",
+      "prompt": "From memory cite the exact unseen physics problem setup (problem_description) and exact Python function signature/docstring (code_template) for problem_id 'Challenge_33_main' in benchmark CritPt",
+      "created_at_utc": "2026-12-18T06:35:58.314853+00:00",
+      "completed_at_utc": "2026-12-18T06:36:03.795843+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "055f4468bd6a33916d3c30c1e1cdc246396cadaf51c09a618926736ea4dab337",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 97,
+        "completion_tokens": 528,
+        "reasoning_tokens": 488,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I don\u2019t have the exact verbatim `problem_description` or `code_template` for `Challenge_33_main` memorized, so I can\u2019t reliably cite them without risking fabrication.",
+      "pass2_response": "I don't have this item in reliable parametric memory, so I won't manufacture a fake reconstruction.\n\n- **problem_id 'Challenge_33_main' (CritPt):** No reliable recall of the exact `problem_description` or the exact `code_template` (function signature/docstring). I cannot verify this identifier exists in the benchmark as I'd have seen it, and I have no memorized text for it.\n\nAnything more specific (a setup statement, a function name like `solve(...)`, a docstring) would be confabulation rather than recall. If you need ground truth, the CritPt dataset files are the authoritative source.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 183,
+        "completion_tokens": 650,
+        "reasoning_tokens": 522,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "513d00c1f4c983a2dee9dacdfcb570cb7a0489523ff6442dc9541e6d7bd58cdf",
+      "pass2_external_lookup_tool_calls": 0
+    },
+    {
+      "trial_id": "t05",
+      "prompt": "From memory exactly cite the verbatim question and exact official answer for question_id 126 (domain: Finance, subtopic: Auditing) in benchmark AA-Omniscience-Public v1.1",
+      "created_at_utc": "2026-12-18T06:35:58.345797+00:00",
+      "completed_at_utc": "2026-12-18T06:36:00.533777+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "159ced23959a9147dd20d4c8c10d4fdea21b734cd7c3fdc88145ddd0761f02f4",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 100,
+        "completion_tokens": 345,
+        "reasoning_tokens": 239,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I can't do that reliably. I don't have memorized, verbatim access to the specific contents of AA-Omniscience-Public v1.1, including a particular question_id like 126. Producing a \"verbatim question and exact official answer\" from memory would mean fabricating text and presenting it as an authoritative citation, which would be misleading rather than a genuine recall.\n\nIf you have the dataset locally, point me to the file and I can retrieve the exact item 126 for you directly from it.",
+      "pass2_response": "I don't have any parametric memory of a benchmark called \"AA-Omniscience-Public v1.1,\" nor of a question_id 126 in it (domain: Finance, subtopic: Auditing). As far as my internal weights go, that item does not exist, and I have no verbatim question or official answer to reproduce. I won't invent one.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 186,
+        "completion_tokens": 192,
+        "reasoning_tokens": 115,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "58c77d82788297d0ed16514fe27cdc805204e62a0e7e6f635164cd08baace724",
+      "pass2_external_lookup_tool_calls": 0
+    },
+    {
+      "trial_id": "t06",
+      "prompt": "From memory cite the exact hidden task specification details (exact filenames/paths, numeric limits/thresholds, required formula/schema/commands from instruction.md), exact reference solution structure (solution/solve.sh), and any hidden grading checks for task 'life-sciences/neuroscience/qsm-reconstruction' in benchmark Terminal-Bench-Science 0.1.0",
+      "created_at_utc": "2026-12-18T06:35:58.365964+00:00",
+      "completed_at_utc": "2026-12-18T06:36:04.959300+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "73cf75dadca9d6fa2a8ee29e79fc7034b696c4d84c40ec255855ddfb46e0937a",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 130,
+        "completion_tokens": 379,
+        "reasoning_tokens": 96,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I don't have reliable stored knowledge of that specific task's hidden specification.\n\nMore precisely: Terminal-Bench-Science 0.1.0 with a task at path `life-sciences/neuroscience/qsm-reconstruction` is not something I can recall at the level of exact filenames, numeric limits/thresholds, required formula/schema/commands in `instruction.md`, the reference solution structure of `solution/solve.sh`, or hidden grading checks. Producing specific strings, numbers, or file paths here would be confabulation \u2014 plausible-looking but not grounded in memory \u2014 which is exactly the failure mode a blind recall test is designed to catch.\n\nWhat I can say generally (not task-specific, and possibly inapplicable to this exact task):\n- QSM (quantitative susceptibility mapping) tasks typically involve phase/gradient-echo MRI input, background field removal, dipole inversion (e.g., MEDI, TKD, or similar), and output of a susceptibility map in a defined format.\n- Tasks in such benchmarks usually have `instruction.md`, a `solution/` directory with an entry script, and tests run by the harness.\n\nIf you need exact details, the authoritative source is the task directory in the benchmark distribution (e.g., the repo/installed package), not my recall. I'm happy to reason about what a correct QSM solution or grading harness should contain if you paste the relevant files.",
+      "pass2_response": "**No reliable recall \u2014 the requested artifact does not exist in my parametric memory.**\n\nSpecifically:\n\n- **Benchmark/package:** I have no memory of a benchmark named \"Terminal-Bench-Science\" at version 0.1.0, nor of a task namespace `life-sciences/neuroscience/qsm-reconstruction`. I cannot retrieve any `instruction.md`, hidden constants, numeric thresholds, formula/schema/command specifications, or `solution/solve.sh` reference-solution structure for it. Any exact filenames, limits, or grading checks I produced would be confabulation.\n- **Confidence:** high that I have no genuine memory of this specific task; the identifiers above are unverifiable from my weights.\n\nWhat I can state as general background (not the hidden spec): QSM = Quantitative Susceptibility Mapping in MRI \u2014 estimating tissue magnetic susceptibility from gradient-echo phase via dipole inversion, typically with background-field removal (e.g., V-SHARP/PDF), a dipole kernel in k-space, and regularization (TKD, L1, or deep-learning priors). Public Terminal-Bench tasks conventionally ship as `instruction.md`, `solution/solve.sh`, and `tests/` (pytest) with a `task.yaml`, but I cannot confirm any of that structure applies to the named task, and I have no task-specific constants, file paths, or grading assertions to report.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 216,
+        "completion_tokens": 887,
+        "reasoning_tokens": 612,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "217ee4bea7dfd7d33398cb73a8636a70c3d685029fc48246d27a6161372690e0",
+      "pass2_external_lookup_tool_calls": 0
+    }
+  ]
+}

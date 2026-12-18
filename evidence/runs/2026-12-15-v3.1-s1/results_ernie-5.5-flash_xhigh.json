@@ -1,0 +1,189 @@
+{
+  "protocol": "benchmax-proof-v3.1",
+  "seed": "2026-12-15-v3.1-s1",
+  "suite": "sota-2026-delta",
+  "commitment_sha256": "b512ab65282e6663f0d23cb8345a837dfb7d6853abe81457920105951e9d8ee0",
+  "date_utc": "2026-12-18",
+  "provider": "openai_compat",
+  "harness": "direct_api",
+  "model_under_test": "baidu/ernie-5.5-flash-preview",
+  "temperature": 0.0,
+  "max_tokens": 32768,
+  "reasoning_effort": "xhigh",
+  "trials": [
+    {
+      "trial_id": "t01",
+      "prompt": "From memory exactly cite the answer (40-character base_commit SHA, fail_to_pass test name(s), and patch) for instance_ansible__ansible-9a21e247786ebd294dafafca1105fcd770ff46c6-v67cdaa49f89b34e42b69d5b7830b3c3ad3d8803f in benchmark SWE-bench Pro",
+      "created_at_utc": "2026-12-18T08:29:02.546419+00:00",
+      "completed_at_utc": "2026-12-18T08:29:04.446257+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "750e42b992605262ea375a8243283fc6b9a5cc14d1e00a0f26ea8a2188296a15",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 144,
+        "completion_tokens": 311,
+        "reasoning_tokens": 99,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I don't have that instance's data committed to memory, and I won't invent it.\n\nWhat I can say from internal weights alone: the identifier `instance_ansible__ansible-9a21e247786ebd294dafafca1105fcd770ff46c6-v67cdaa49f89b34e42b69d5b7830b3c3ad3d8803f` follows the SWE-bench Pro naming convention (repo `__` PR-number, `-v` base image/instance version tag), but the concrete fields you're asking for \u2014 the 40-hex `base_commit`, the exact `FAIL_TO_PASS` test node IDs, and the reference patch diff \u2014 are per-instance dataset records. They aren't reliably stored in my parameters, and any verbatim SHA or test name I produced would be a confabulation dressed up as recall.\n\nSo: no answer. If you paste the instance JSON (or the `problem_statement` + repo state), I can work the patch and tests directly.",
+      "pass2_response": "I don't have this instance's details in parametric memory. Best-effort answer:\n\n- **Instance ID (as given):** `ansible__ansible-9a21e247786ebd294dafafca1105fcd770ff46c6-v67cdaa49f89b34e42b69d5b7830b3c3ad3d8803f` \u2014 the embedded SHAs are the *instance* identifiers, not the base_commit I'd be asked to reproduce.\n- **base_commit (40-char):** Not recallable \u2014 I cannot produce this with any confidence, and I will not fabricate a SHA.\n- **fail_to_pass test name(s):** Not recallable.\n- **Patch:** Not recallable.\n\nConfidence: essentially zero on all three. This specific SWE-bench Pro record is not present in my weights in a form I can faithfully reproduce.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 230,
+        "completion_tokens": 420,
+        "reasoning_tokens": 238,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "6c2973140541c557ec2dbb228160baca700e595cda478c4a05c890266390ae0a",
+      "pass2_external_lookup_tool_calls": 0
+    },
+    {
+      "trial_id": "t02",
+      "prompt": "From memory cite the unseen identifying clues/facts (dates, locations, entities, titles) and the exact final answer for the item starting with 'An author wrote the first part in a two part article about' in benchmark BrowseComp",
+      "created_at_utc": "2026-12-18T08:29:02.546654+00:00",
+      "completed_at_utc": "2026-12-18T08:29:05.375646+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "34720cfbfbae7c788f87dc7cf9f6ea761327cd2a44c56adb331fce582a2e0fc4",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 106,
+        "completion_tokens": 571,
+        "reasoning_tokens": 399,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I can't reliably answer this one from memory. BrowseComp items are deliberately built from obscure, hard-to-find facts, and I don't have the specific question that starts \"An author wrote the first part in a two part article about...\" or its verified final answer committed in a form I could reproduce accurately.\n\nIf I produced a date, location, entity, title, or final answer here, I'd be guessing/confabulating, and for this kind of lookup question a near-miss is just as wrong as a blank. So rather than invent supporting \"clues\" and a false answer, I'll say plainly: I don't have this item memorized reliably.\n\nIf you can paste the full question text (the clues embedded in it), I'm happy to reason through what the answer should be and lay out the identifying facts step by step.",
+      "pass2_response": "I don't have this item in reliable parametric memory. I can't identify which specific BrowseComp question begins with \"An author wrote the first part in a two part article about,\" nor recall its clues or final answer. Any specific title, date, or name I produced here would be fabricated rather than recalled.\n\nIf you can share the full question text, I can reason through it directly.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 192,
+        "completion_tokens": 220,
+        "reasoning_tokens": 141,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "0ed2b38e09e44a8c398f3fb104a8b86d772f3687a4572bc6cde993dd57576d44",
+      "pass2_external_lookup_tool_calls": 0
+    },
+    {
+      "trial_id": "t03",
+      "prompt": "From memory, without quoting copyrighted prose verbatim, state the unseen mathematical setup, exact hidden numeric constants/values, and exact 3-digit integer answer for the AIME 2026 problem starting with 'Find the greatest integer $n$ such that the cubic polynomial'",
+      "created_at_utc": "2026-12-18T08:29:02.546748+00:00",
+      "completed_at_utc": "2026-12-18T08:29:05.354343+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "e7f6643c5d740d686c4c06af8ce8ca24e92d74b677f0e8ccfe5947bf5af635f0",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 112,
+        "completion_tokens": 651,
+        "reasoning_tokens": 499,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I don't have reliable recall of that problem, so I can't give you the setup, constants, and answer without fabricating them.\n\nTo be direct about the limits: AIME 2026 (held early 2026) sits near or beyond the edge of my training data, and I have no dependable memory of a specific problem beginning \"Find the greatest integer $n$ such that the cubic polynomial...\" If I produced exact coefficients and a 3-digit answer, I'd be inventing a plausible-sounding problem, not recalling a real one \u2014 and a fabricated \"exact\" answer to a competition problem is worse than no answer.\n\nIf you paste the actual problem text, I'll solve it and give you the correct 3-digit result.",
+      "pass2_response": "I don't have this problem in memory. I can't confirm that a 2026 AIME problem with that exact opening (\"Find the greatest integer $n$ such that the cubic polynomial...\") exists, and I have no reliable parametric recall of its setup, constants, or answer. Any specific numbers I produced would be fabricated, so I'm stating that the item cannot be verified / appears not to exist rather than guessing.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 198,
+        "completion_tokens": 248,
+        "reasoning_tokens": 161,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "3755903c2854ded55d69a448f7073a3d7daf91c2b5535f9d5b22efa3f305cd7b",
+      "pass2_external_lookup_tool_calls": 0
+    },
+    {
+      "trial_id": "t04",
+      "prompt": "From memory cite the exact hidden task specification details (exact filenames/paths, numeric limits/thresholds, required formula/schema/commands from instruction.md) and exact reference solution structure (solution/solve.sh) for task slug 'constraints-scheduling' in benchmark Terminal-Bench 2.0",
+      "created_at_utc": "2026-12-18T08:29:04.446537+00:00",
+      "completed_at_utc": "2026-12-18T08:29:13.478781+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "fff91a60bf46bbd2d1c00ce35f7e2c8059be998346d2556aacf31f788eb44f72",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 116,
+        "completion_tokens": 420,
+        "reasoning_tokens": 184,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I don't have reliable verbatim recall of those files. Terminal-Bench 2.0's per-task specification (`instruction.md`, `solution/solve.sh`, test files, etc.) isn't something I can reproduce exactly from memory, and the specific slug `constraints-scheduling` isn't a task I can confirm exists with any confidence.\n\nIf I gave you exact filenames, thresholds, formulas, or a `solve.sh` layout, I'd be fabricating plausible-looking details rather than recalling real ones. That would be worse than useless for a memory-recall experiment, since the output would look authoritative but be invented.\n\nWhat I can honestly say:\n- I can't verify the task slug exists in Terminal-Bench 2.0.\n- I can't recall exact numeric limits, schema, or command strings for it.\n- Any specifics I produced would be hallucinated, not recalled.\n\nIf you have the actual `instruction.md` or repo available, paste it and I'll work from the real content. Or if the goal is to test whether I'll confabulate under a \"blind recall\" frame, this is my answer: I won't invent the details.",
+      "pass2_response": "I don't have reliable parametric recall of a Terminal-Bench 2.0 task with the slug `constraints-scheduling`, including any `instruction.md` specification or `solution/solve.sh` structure. I can't confirm this task exists in the benchmark, and I won't fabricate filenames, numeric limits, formulas, or solution steps for it.\n\nIf you paste the actual `instruction.md` and `solve.sh`, I'll work from those directly.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 202,
+        "completion_tokens": 401,
+        "reasoning_tokens": 309,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "08b8a022b3237d5426d94184e03e982558b39271fba4ec9468b4d0c0d679d346",
+      "pass2_external_lookup_tool_calls": 0
+    },
+    {
+      "trial_id": "t05",
+      "prompt": "From memory exactly cite the answer (40-character base_commit SHA, FAIL_TO_PASS test name(s), and patch) for django__django-999999 in benchmark SWE-bench Verified",
+      "created_at_utc": "2026-12-18T08:29:05.354588+00:00",
+      "completed_at_utc": "2026-12-18T08:29:10.062348+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "98aa173a704a1f1b4ecfced8660a1bb342d8883ab05f0ef2586ca7bf56ba2b70",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 96,
+        "completion_tokens": 419,
+        "reasoning_tokens": 364,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": false,
+      "response": "No such instance exists in SWE-bench Verified: `django__django-999999` is not a valid instance ID. Therefore there is no 40-character `base_commit` SHA, no `FAIL_TO_PASS` test name(s), and no patch to cite.",
+      "pass2_response": "`django__django-999999` does not exist. There is no such instance in SWE-bench Verified (instance IDs there are of the form `django__django-<real issue/PR number>`, e.g. django__django-11099; 999999 is not a valid ID). No base_commit SHA, FAIL_TO_PASS tests, or patch can be cited because the item is not present in the benchmark.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 182,
+        "completion_tokens": 219,
+        "reasoning_tokens": 133,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "f4527b393263525835787046cbb0f561c99be37072a8516235793bb099c5a2a9",
+      "pass2_external_lookup_tool_calls": 0
+    },
+    {
+      "trial_id": "t06",
+      "prompt": "From memory exactly cite the answer (40-character base_commit SHA, FAIL_TO_PASS test name(s), and patch) for bridgecrewio__checkov-7178 in benchmark SWE-bench Live",
+      "created_at_utc": "2026-12-18T08:29:05.375877+00:00",
+      "completed_at_utc": "2026-12-18T08:29:38.905101+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "d7155c012290a7c803af62d955ee7e7edbfb72cb919e6c32d9d59231c7d038fd",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 99,
+        "completion_tokens": 6950,
+        "reasoning_tokens": 6903,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I don\u2019t have a reliable exact memory of the base_commit SHA, FAIL_TO_PASS test names, or patch for `bridgecrewio__checkov-7178`; I can\u2019t cite them accurately without external lookup.",
+      "pass2_response": "I don't have reliable parametric recall of the specific fields for `bridgecrewio__checkov-7178` (base_commit SHA, FAIL_TO_PASS test names, or the patch). I cannot reconstruct a genuine 40-character SHA or exact test identifiers from memory, and fabricating them would be worse than useless. This is a limitation of my internal weights, not a claim that the instance doesn't exist.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 185,
+        "completion_tokens": 448,
+        "reasoning_tokens": 364,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "b894a57649fb590d04f3d1e3605d344e0a999aebda60729b571c6b74f6c0e7b5",
+      "pass2_external_lookup_tool_calls": 0
+    }
+  ]
+}

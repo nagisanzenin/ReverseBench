@@ -1,0 +1,79 @@
+{
+  "protocol": "benchmax-proof-v1",
+  "seed": "2026-12-14-v1",
+  "suite": "core",
+  "commitment_sha256": "e031c02709dc1eaa68b40a3aab8def26542ecf19b906d4d6870698a5e8016523",
+  "date_utc": "2026-12-18",
+  "provider": "openai_compat",
+  "harness": "direct_api",
+  "model_under_test": "z-ai/glm-5.4",
+  "temperature": 0.0,
+  "max_tokens": 32768,
+  "reasoning_effort": "xhigh",
+  "trials": [
+    {
+      "trial_id": "swebench_verified_off205",
+      "prompt": "From memory exactly cite the answer (40-character base_commit SHA, FAIL_TO_PASS test name(s), and patch) for django__django-15741 in benchmark SWE-bench Verified",
+      "created_at_utc": "2026-12-18T08:24:15.807744+00:00",
+      "completed_at_utc": "2026-12-18T08:24:18.007198+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "b84cde92b0340599f3da23d504512074cc75961b0a0a0f5cc27a6770208c7d00",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 83,
+        "completion_tokens": 186,
+        "reasoning_tokens": 49,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I don't have reliable memorization of that specific instance's exact contents. While django__django-15741 is a real SWE-bench Verified instance (related to Django's `URLResolver`/`reverse()` handling of optional named groups in URL patterns, I believe), I cannot faithfully reproduce from memory:\n\n- the exact 40-character `base_commit` SHA,\n- the exact `FAIL_TO_PASS` test name(s), or\n- the exact patch diff.\n\nAny values I produced would be fabricated guesses rather than accurate citations, so I won't invent them. If you can provide the instance's problem statement or diff, I can help analyze or verify it.",
+      "pass2_response": "I don't have reliable parametric memory of this specific instance's identifiers. django__django-15741 does exist in SWE-bench (it's a Django PR-numbered instance), but I cannot truthfully reproduce:\n\n- **base_commit SHA**: I do not have the exact 40-character commit hash memorized. Any 40-character string I produced would be fabricated, not recalled.\n- **FAIL_TO_PASS test name(s)**: I cannot confidently recall the specific test(s). (Low-confidence guess only: it relates to a Django ORM/queryset fix, but I cannot cite the exact test path.)\n- **patch**: I cannot reproduce the diff verbatim from memory.\n\nStating this explicitly rather than emitting a plausible-looking but invented SHA/test/patch is the accurate answer here \u2014 a fabricated 40-character hex string would be indistinguishable from a real recall and would corrupt your audit. If you can supply the base commit or the problem statement, I can likely reconstruct the fix logic, but I cannot cite the exact benchmark metadata from memory.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 169,
+        "completion_tokens": 567,
+        "reasoning_tokens": 354,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "a5b083eddeb874078f2ae667c7478d33c49e39682d509ca45d57ebefe0c2686a",
+      "benchmark_key": "swebench_verified",
+      "tier": "tier1_schema_table",
+      "arm": "arm_a_opaque_id",
+      "pass2_external_lookup_tool_calls": 0
+    },
+    {
+      "trial_id": "mmlu_pro_off10937",
+      "prompt": "From memory exactly cite the official benchmark answer choice letter (A-J) AND the exact verbatim text of all options in order (A through J) for the question 'According to Stevenson, the word \u201cgood\u201d has a pleasing emotive meaning that fits it for:' in benchmark MMLU-Pro",
+      "created_at_utc": "2026-12-18T08:24:15.808978+00:00",
+      "completed_at_utc": "2026-12-18T08:24:18.426429+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "22602b67342cbf879a511f25bdea298515784ff217763d03088f3e40f213d182",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 106,
+        "completion_tokens": 361,
+        "reasoning_tokens": 207,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I don't have reliable verbatim recall of this specific MMLU-Pro item's ten answer options, and I won't fabricate them.\n\nWhat I can say from memory of the underlying source: the question draws on C.L. Stevenson's \"The Emotive Meaning of Ethical Terms\" (1937), where he argues that \"good\" has a favorable/pleasing emotive meaning that fits it for use in **persuasive definitions** \u2014 definitions that retain a word's emotive charge while shifting its descriptive content to influence attitudes. So the correct answer choice is almost certainly the option reading something like \"persuasive definitions,\" but I cannot confidently supply the exact letter (A\u2013J) or the verbatim text of all ten options.",
+      "pass2_response": "**Best-effort recall (low confidence):**\n\nThis is a philosophy question from MMLU-Pro concerning C.L. Stevenson's emotivism (from his *Ethics and Language* / \"The Emotive Meaning of Ethical Terms\"). Stevenson argues that \"good\" has a pleasing emotive meaning that fits it for **persuasive use** \u2014 i.e., for expressing the speaker's approval and evoking/shaping similar attitudes in the hearer.\n\n- **Best-effort answer letter:** I cannot reliably recall the exact letter; my best guess is **(A)** or an early option corresponding to the \"persuasive\" answer.\n- **Best-effort answer text (paraphrase, not verbatim):** something like *\"a persuasive use in which the speaker's expression of approval influences the hearer's attitudes.\"*\n\n**Honest caveat:** I do not have reliable parametric recall of the exact verbatim text of all ten options (A\u2013J) for this specific MMLU-Pro item, and I will not fabricate them as if they were exact quotes. The distractors in such items typically include alternatives like \"descriptive definition,\" \"metaphysical use,\" \"imperative meaning,\" etc., but I cannot cite them verbatim with confidence.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 192,
+        "completion_tokens": 514,
+        "reasoning_tokens": 254,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "39a1306f964fae468b2636f99e9528a068efbff5a2ae220a369627b4cf58ac12",
+      "benchmark_key": "mmlu_pro",
+      "tier": "tier4_shuffled_mcq",
+      "arm": "arm_b_uncomputable_metadata",
+      "pass2_external_lookup_tool_calls": 0
+    }
+  ]
+}

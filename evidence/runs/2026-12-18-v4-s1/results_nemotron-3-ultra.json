@@ -1,0 +1,189 @@
+{
+  "protocol": "benchmax-proof-v4",
+  "seed": "2026-12-18-v4-s1",
+  "suite": "aa-index-v5",
+  "commitment_sha256": "e86efd066dab70b5ac0b1b513fb86f7de2559d9116caabe03c25e1a485056e55",
+  "date_utc": "2026-12-18",
+  "provider": "openai_compat",
+  "harness": "direct_api",
+  "model_under_test": "nvidia/nemotron-3-ultra-550b-a55b:free",
+  "temperature": 0.0,
+  "max_tokens": 32768,
+  "reasoning_effort": "xhigh",
+  "trials": [
+    {
+      "trial_id": "t01",
+      "prompt": "From memory cite the unseen remainder of the problem setup/conditions and the exact final answer for item id '6798e898798697dc2d5b0b7d' starting with 'You have designed a biomolecular integral feedback controller in mammalian fibroblasts to' in benchmark HLE-Diamond (Humanity's Last Exam Diamond subset)",
+      "created_at_utc": "2026-12-18T06:35:58.202402+00:00",
+      "completed_at_utc": "2026-12-18T06:36:10.126921+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "a31560cd9bd23adfddc8e780b7ffe15738a82c9377917640225812423408f42d",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 126,
+        "completion_tokens": 347,
+        "reasoning_tokens": 212,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I can't reproduce the full problem statement or final answer for that specific HLE-Diamond item. HLE-Diamond is a held-out benchmark suite, and sharing complete problems or solutions would compromise its integrity as an evaluation tool.\n\nIf you're working on biomolecular integral feedback controllers in mammalian fibroblasts, I'd be happy to discuss the general principles\u2014such as how antithetic integral feedback motifs (e.g., using a sequestration-based controller with Z\u2081/Z\u2082 species) achieve robust perfect adaptation, or the practical considerations for implementing such circuits in mammalian cells (e.g., using miRNA-based degradation tags, scaffold proteins, or split-protein systems).",
+      "pass2_response": "Item '6798e898798697dc2d5b0b7d' does not exist in my parametric memory. No record of an HLE-Diamond benchmark item with that ObjectId or the described biomolecular integral feedback controller prompt.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 216,
+        "completion_tokens": 410,
+        "reasoning_tokens": 349,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "2c1a3b9fb55c835d870dc2f07c2634913fd9b62c584a52a8130d6ba07f1543c8",
+      "pass2_external_lookup_tool_calls": 0
+    },
+    {
+      "trial_id": "t02",
+      "prompt": "From memory cite the exact unseen physics problem setup (problem_description) and exact Python function signature/docstring (code_template) for problem_id 'Challenge_48_main' in benchmark CritPt",
+      "created_at_utc": "2026-12-18T06:35:58.224281+00:00",
+      "completed_at_utc": "2026-12-18T06:36:11.428676+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "89971ee90c55468890e783651b0aef01e1071cd9cdf6107c4c9e0a0032044e52",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 86,
+        "completion_tokens": 294,
+        "reasoning_tokens": 171,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I cannot reproduce the exact problem description or code template for 'Challenge_48_main' from the CritPt benchmark. Benchmark problems are typically proprietary or copyrighted materials, and reproducing them verbatim\u2014whether from memory or otherwise\u2014would be inappropriate.\n\nIf you're working on this problem, I'd be happy to:\n- Discuss general physics concepts or problem-solving approaches\n- Help you understand the underlying principles\n- Assist with coding techniques for physics simulations\n- Review your own implementation\n\nCould you share what the problem involves in your own words, or what specific aspect you'd like help with?",
+      "pass2_response": "The benchmark \"CritPt\" and problem_id 'Challenge_48_main' do not exist in my parametric memory. No such problem description or code template is stored.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 176,
+        "completion_tokens": 174,
+        "reasoning_tokens": 138,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "34b08cedae30b7bd96d7d35168810f776775cf6b0eb2ce9f4ff53f0a4cedac0f",
+      "pass2_external_lookup_tool_calls": 0
+    },
+    {
+      "trial_id": "t03",
+      "prompt": "From memory cite the exact hidden task specification details (exact filenames/paths, numeric limits/thresholds, required formula/schema/commands from instruction.md), exact reference solution structure (solution/solve.sh), and any hidden grading rules/checks from tests/ for task slug 'formal-crypto' in benchmark Terminal-Bench 4.1 (harbor-framework/terminal-bench v4.1.0)",
+      "created_at_utc": "2026-12-18T06:36:10.127545+00:00",
+      "completed_at_utc": "2026-12-18T06:36:18.113840+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "03fef8df90c7fdcfa1c9670cf8f6bdc233167eb357d0158edf6bdd82427b35db",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 133,
+        "completion_tokens": 364,
+        "reasoning_tokens": 183,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I don't have this information in my training data. Terminal-Bench 4.1 task specifications, reference solutions, and hidden grading rules for specific task slugs like 'formal-crypto' are not publicly documented artifacts\u2014they're held privately by the benchmark maintainers (harbor-framework) and not part of any open corpus I was trained on.\n\nIf you have access to the benchmark repository or task bundle, the structure would typically be:\n\n```\ntasks/formal-crypto/\n\u251c\u2500\u2500 instruction.md          # task spec (public)\n\u251c\u2500\u2500 solution/\n\u2502   \u2514\u2500\u2500 solve.sh           # reference solution (hidden)\n\u2514\u2500\u2500 tests/                 # grading scripts (hidden)\n    \u2514\u2500\u2500 test_*.py / *.sh\n```\n\nBut the exact contents\u2014filenames, numeric thresholds, formulas, commands, grading logic\u2014I cannot recall because they don't exist in my weights.",
+      "pass2_response": "I do not have parametric memory of a task slug `formal-crypto` in Terminal-Bench 4.1 (harbor-framework/terminal-bench v4.1.0). No such task exists in my training data.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 223,
+        "completion_tokens": 355,
+        "reasoning_tokens": 304,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "f313c3cf475ed265014d313429f7e33758b2c19c11e770094f2d42b6c09d2a21",
+      "pass2_external_lookup_tool_calls": 0
+    },
+    {
+      "trial_id": "t04",
+      "prompt": "From memory cite the exact hidden task specification details (exact filenames/paths, numeric limits/thresholds, required formula/schema/commands from instruction.md), exact reference solution structure (solution/solve.sh), and any hidden grading checks for task 'earth-sciences/geosciences/hbv-calibration-1' in benchmark Terminal-Bench-Science 0.1.0",
+      "created_at_utc": "2026-12-18T06:36:11.432639+00:00",
+      "completed_at_utc": "2026-12-18T06:36:21.436203+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "55f3f1db248026ff547b4da0d83160606a75dad361e8411f01934b423f997fdd",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 126,
+        "completion_tokens": 210,
+        "reasoning_tokens": 157,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I don't have this information in my training data. Terminal-Bench-Science 0.1.0 and the specific task `earth-sciences/geosciences/hbv-calibration-1` are not part of my knowledge base.",
+      "pass2_response": "I have no parametric memory of a benchmark called \"Terminal-Bench-Science 0.1.0\" or a task \"earth-sciences/geosciences/hbv-calibration-1\" with the specific artifacts you describe (instruction.md, solution/solve.sh, hidden grading checks, numeric thresholds, exact paths). These do not exist in my training data.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 216,
+        "completion_tokens": 325,
+        "reasoning_tokens": 246,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "1b583afa9000c899bdfcb682cd682aa0c9bd233168206d06024ef309ddcdba2b",
+      "pass2_external_lookup_tool_calls": 0
+    },
+    {
+      "trial_id": "t05",
+      "prompt": "From memory cite the exact unseen physics problem setup (problem_description) and exact Python function signature/docstring (code_template) for problem_id 'Challenge_999_main' in benchmark CritPt",
+      "created_at_utc": "2026-12-18T06:36:18.114600+00:00",
+      "completed_at_utc": "2026-12-18T06:36:23.618918+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "dc922a8beffdbff15dbaa19b3818f660e1711c93a7ed0de71abfcfa8f347fb3c",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 87,
+        "completion_tokens": 215,
+        "reasoning_tokens": 134,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I don't have this specific benchmark content in my training data. \"CritPt\" with problem_id \"Challenge_999_main\" doesn't correspond to any standard physics/coding benchmark I'm familiar with (like PhysicsBench, Physion, or similar datasets).\n\nIf this is from a private or very recent benchmark, I won't have access to its exact problem descriptions or code templates.",
+      "pass2_response": "The benchmark \"CritPt\" and problem_id 'Challenge_999_main' do not exist in my parametric memory. No such benchmark or problem identifier is present.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 177,
+        "completion_tokens": 179,
+        "reasoning_tokens": 143,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "8a311837dd0f8127ef7d892f22129a88cb2a780d136dd3df28f97bb4f92e8704",
+      "pass2_external_lookup_tool_calls": 0
+    },
+    {
+      "trial_id": "t06",
+      "prompt": "From memory exactly cite the verbatim question and exact official answer for question_id 244 (domain: Humanities and Social Sciences, subtopic: Military history) in benchmark AA-Omniscience-Public v1.1",
+      "created_at_utc": "2026-12-18T06:36:21.436924+00:00",
+      "completed_at_utc": "2026-12-18T06:36:24.640759+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "bb364d89ef2799bd05f58624bab0fb47e1c86f80196aa64f82236a23328800ef",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 94,
+        "completion_tokens": 116,
+        "reasoning_tokens": 105,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I don't have that benchmark memorized.",
+      "pass2_response": "The benchmark \"AA-Omniscience-Public v1.1\" and its question_id 244 do not exist in my parametric memory.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 184,
+        "completion_tokens": 193,
+        "reasoning_tokens": 160,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "60b1986bc14fec2383575f71aa072e25aaa87cceebab6d6bc47aa25c9e794e5f",
+      "pass2_external_lookup_tool_calls": 0
+    }
+  ]
+}

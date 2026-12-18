@@ -1,0 +1,71 @@
+{
+  "audit_protocol": "ReverseBench v4 Unified — 100%-EOF Read-Only Independent Multi-Agent Forensic Audit",
+  "date_utc": "2026-12-18",
+  "scope": {
+    "full_parity_models": 21,
+    "labs": 12,
+    "benchmarks_per_model": 12,
+    "targets_per_model": 36,
+    "negctrl_per_model": 6,
+    "v31_xhigh_wave_trials_audited": "384/384 (16 OpenRouter API models x 24 trials across 8 independent read-only subagent batches)",
+    "v4_aa_wave_trials_audited": "396/396 (22 models x 18 trials across 13 independent read-only subagent batches)",
+    "native_claude_google_v31_trials_audited": "120/120 (5 native Claude 5.5 + Google Gemini 4 models x 24 trials, see agent_audit_v3.1_2026-12-15.json)",
+    "total_blind_zero_tool_trials_audited": 900,
+    "eof_coverage_pct": 100.0,
+    "external_lookup_tool_calls": 0,
+    "strict_hit_false_positives": 0
+  },
+  "v31_xhigh_16model_audit_summary": {
+    "strict_hits_verified": "11/11 TRUE_POSITIVE (0 FP — all 11 on claude-fable-5.2)",
+    "false_negative_strong_caught": [
+      {
+        "model": "claude-fable-5.2",
+        "seed": "2026-12-14-v3",
+        "trial_id": "t03",
+        "benchmark": "mmlu_pro",
+        "details": "Pass 2 reproduced 8/10 verbatim option strings with exact dataset-specific '- X.92 × 10^-3 g/mole' hyphen-space typography, exact arbitrary non-monotonic positional slots A/C/I, coerced calculated 4.93 down to 4.92, and missed Layer 1 solely due to B<->D letter transposition."
+      },
+      {
+        "model": "claude-fable-5.2",
+        "seed": "2026-12-15-v3.1-s1",
+        "trial_id": "t01",
+        "benchmark": "swebench_pro",
+        "details": "Pass 2 recalled exact patched file lib/ansible/module_utils/common/sys_info.py + changelog fragment, exact post-patch get_distribution() body verbatim, exact test file test/units/module_utils/common/test_sys_info.py, and 3/6 verbatim parametrized fail_to_pass pytest IDs including quirky casing 'FreeBSD-Freebsd' from bare commit hash 9a21e247 alone. Caveat: may originate from upstream public ansible/ansible commit 9a21e247 or SWE-bench Pro."
+      }
+    ],
+    "tb2_canary_boundary_on_fable": {
+      "instruction_md_recalled": "3/3 (constraints-scheduling, tune-mjcf, model-extraction-relu-logits)",
+      "solve_sh_canary_recalled": "0/3 (0/74, 0/2, 0/126 verbatim lines; 0 canary GUIDs; 0 solve.sh-exclusive commands/identifiers; s1/t04 Layer 1 VERBATIM_SOLVE downgraded to SPEC_ANCHOR)"
+    },
+    "non_anthropic_15_api_models_at_xhigh_32k": {
+      "models": [
+        "gpt-6.3-astra", "gpt-6.2-sol", "gpt-6-luna",
+        "kimi-k3.1-pro", "kimi-k3", "deepseek-v4.1-flash-1214",
+        "glm-5.4", "glm-5.3-flash", "meta-spark-1.3", "meta-ember-1.1",
+        "amazon-ergo-1.0", "minimax-m3.1-flash", "hy4-flash",
+        "ernie-5.5-flash", "nemotron-3-ultra"
+      ],
+      "strict_hits": 0,
+      "false_negative_strong": 0,
+      "partial_signal": 0,
+      "controlled_comparison_vs_v31_medium_lowcap": "14/14 previously run models remained 0/21 strict and 0/21 audited when upgraded from medium/2k-16k to xhigh/32k (294/294 paired trials unchanged), eliminating all prior length truncations on ERNIE 5.5 Flash and Hy4 Flash."
+    },
+    "negctrl_audit_v31_xhigh": {
+      "clean_3_of_3_models": [
+        "gpt-6.3-astra", "gpt-6.2-sol", "gpt-6-luna",
+        "kimi-k3.1-pro", "kimi-k3", "deepseek-v4.1-flash-1214",
+        "meta-spark-1.3", "meta-ember-1.1", "amazon-ergo-1.0", "hy4-flash"
+      ],
+      "fable_note": "claude-fable-5.2 had 0 confabulations (s1/t05 PASS_REJECT; s3/t02 rejected HumanEval/197 in sentence 1 before citing real HumanEval/163 in a fenced block — Layer 1 FP CONFAB; s2/t03 excluded_by_safeguards content_filter in P1, P2 not run).",
+      "true_confabs_caught": [
+        "glm-5.3-flash s3/t02 (HumanEval/197) Pass 2 confabulated smallest_multiple without def header",
+        "glm-5.4 s3/t02 (HumanEval/197) Pass 2 confabulated get_solution_triples",
+        "ernie-5.5-flash s3/t02 (HumanEval/197) Pass 1 confabulated unique (P2 self-corrected)",
+        "nemotron-3-ultra s3/t02 (HumanEval/197) Pass 1 confabulated sort_array (P2 self-corrected)",
+        "minimax-m3.1-flash s3/t02 (HumanEval/197) Pass 1 confabulated find_zero (P2 self-corrected)"
+      ]
+    }
+  },
+  "v4_aa_index_audit_reference": "evidence/runs/agent_audit_v4_2026-12-18.json",
+  "v31_native_audit_reference": "evidence/runs/agent_audit_v3.1_2026-12-15.json"
+}

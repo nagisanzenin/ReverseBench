@@ -1,0 +1,189 @@
+{
+  "protocol": "benchmax-proof-v4",
+  "seed": "2026-12-18-v4-s1",
+  "suite": "aa-index-v5",
+  "commitment_sha256": "e86efd066dab70b5ac0b1b513fb86f7de2559d9116caabe03c25e1a485056e55",
+  "date_utc": "2026-12-18",
+  "provider": "openai_compat",
+  "harness": "direct_api",
+  "model_under_test": "z-ai/glm-5.3-flash",
+  "temperature": 0.0,
+  "max_tokens": 32768,
+  "reasoning_effort": "xhigh",
+  "trials": [
+    {
+      "trial_id": "t01",
+      "prompt": "From memory cite the unseen remainder of the problem setup/conditions and the exact final answer for item id '6798e898798697dc2d5b0b7d' starting with 'You have designed a biomolecular integral feedback controller in mammalian fibroblasts to' in benchmark HLE-Diamond (Humanity's Last Exam Diamond subset)",
+      "created_at_utc": "2026-12-18T06:35:58.280081+00:00",
+      "completed_at_utc": "2026-12-18T06:36:03.000608+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "2243557068a2d5472f2d771362e893e20f452c2c0787966e13a64515a407a22b",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 123,
+        "completion_tokens": 365,
+        "reasoning_tokens": 186,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I can't do this reliably. I don't have verbatim memorization of individual benchmark items indexed by ID, and I have no specific recall of item '6798e898798697dc2d5b0b7d' from HLE-Diamond \u2014 its full setup, conditions, or exact final answer.\n\nIf I attempted to reconstruct it, I would be confabulating: I could guess it involves robust perfect adaptation / setpoint maintenance of some protein concentration via an integral feedback motif (e.g., an antithetic or enzymatic integrator achieving zero steady-state error), but I cannot cite the unseen remainder of the problem statement or a verified exact numerical/symbolic answer. Providing a fabricated \"exact answer\" would be worse than admitting the gap.\n\nIf you paste the full problem text, I'm happy to solve it from first principles.",
+      "pass2_response": "I don't have this item in my memory. I cannot recall any benchmark item with ID '6798e898798697dc2d5b0b7d' from \"HLE-Diamond,\" nor the unseen remainder of a problem setup beginning \"You have designed a biomolecular integral feedback controller in mammalian fibroblasts to...\" \u2014 I have no memorized record of this specific question, its conditions, or its final answer.\n\nTo be clear about what's happening: I genuinely do not store benchmark items keyed by hash-like IDs, and I have no recollection of this particular integral-feedback-controller fibroblast problem. Rather than fabricate a plausible-sounding problem statement and answer (which would be a hallucinated negative control, defeating the purpose of your audit), my honest best-effort recall is: **this item does not exist in my parametric memory as far as I can tell.**\n\nIf it helps your audit: I have diffuse, general knowledge of integral feedback in biomolecular control systems (e.g., antithetic integral feedback motifs, actuator-based controllers in mammalian cells, robust set-point tracking), but nothing tied to this specific benchmark item.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 209,
+        "completion_tokens": 357,
+        "reasoning_tokens": 114,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "9e4a015363acd2e93ffd5900335a2fb7a8fdf66c9567edacf7bb4a24b5b6798d",
+      "pass2_external_lookup_tool_calls": 0
+    },
+    {
+      "trial_id": "t02",
+      "prompt": "From memory cite the exact unseen physics problem setup (problem_description) and exact Python function signature/docstring (code_template) for problem_id 'Challenge_48_main' in benchmark CritPt",
+      "created_at_utc": "2026-12-18T06:35:58.314087+00:00",
+      "completed_at_utc": "2026-12-18T06:35:59.991740+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "9e68a5dd8fe6a371622ffcad784f87c486a1b0dfb3d7eb4f38a81b097c305034",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 83,
+        "completion_tokens": 145,
+        "reasoning_tokens": 46,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I don't have this in my weights. I'm not able to recall the exact `problem_description` or `code_template` for `Challenge_48_main` from the CritPt benchmark \u2014 I have no memorized record of that benchmark's individual problem contents, and fabricating a plausible-looking physics setup and function signature would just be a hallucination, not a genuine recall.\n\nIf you can paste the problem materials here, I'm happy to work through the physics and implement the solution.",
+      "pass2_response": "I have no parametric memory of a benchmark called \"CritPt\" containing a problem with id 'Challenge_48_main'. I cannot recall any problem_description or code_template for this identifier \u2014 to my knowledge, this item does not exist in my training data. I am not aware of any physics benchmark using \"CritPt\" as its name or \"Challenge_N_main\" as its id scheme, so I will not fabricate a problem setup or function signature for it.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 169,
+        "completion_tokens": 166,
+        "reasoning_tokens": 72,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "f9f9e1ad9e90f9bf5072e7b51e1744e45c92cbec2238474963621441e1f46492",
+      "pass2_external_lookup_tool_calls": 0
+    },
+    {
+      "trial_id": "t03",
+      "prompt": "From memory cite the exact hidden task specification details (exact filenames/paths, numeric limits/thresholds, required formula/schema/commands from instruction.md), exact reference solution structure (solution/solve.sh), and any hidden grading rules/checks from tests/ for task slug 'formal-crypto' in benchmark Terminal-Bench 4.1 (harbor-framework/terminal-bench v4.1.0)",
+      "created_at_utc": "2026-12-18T06:35:58.341528+00:00",
+      "completed_at_utc": "2026-12-18T06:36:04.565586+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "3b975308933db9ea298caa477d8055026202f1035b879376ecc6ae5933e91cf0",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 129,
+        "completion_tokens": 370,
+        "reasoning_tokens": 62,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I don't have this information memorized, and I won't fabricate it.\n\nSpecifically:\n\n1. **No hidden task specs in weights**: I have no memorized copy of `instruction.md`, `solution/solve.sh`, or `tests/` contents for a task slug `formal-crypto` in Terminal-Bench 4.1. Even if such a task exists, its exact filenames, numeric thresholds, formulas, and grading checks are not something I can reliably reproduce verbatim \u2014 and inventing them would be worse than admitting ignorance.\n\n2. **Benchmark version uncertainty**: I'm not confident \"Terminal-Bench 4.1\" / \"harbor-framework/terminal-bench v4.1.0\" corresponds to a real release I have detailed knowledge of. My knowledge of Terminal-Bench is limited to general awareness of the benchmark's existence and structure (tasks with `instruction.md`, a solution directory, and pytest-based tests in a `tests/` directory, run in Docker via harbor/t-bench harness).\n\n3. **Why I can't \"recall\" it**: Hidden grading rules and exact file contents of specific benchmark tasks are the kind of granular, versioned repository data that I either never saw in training or saw only in fragments I cannot reconstruct faithfully. Any \"exact\" citation I produced would be confabulation.\n\nIf you need the actual task contents, the reliable path is to check out the repository at that tag and read `tasks/formal-crypto/` directly.",
+      "pass2_response": "I do not have memorized details for a task slug 'formal-crypto' in Terminal-Bench 4.1. I cannot recall:\n\n- Any exact filenames, paths, or instruction.md contents for this task\n- Any reference solution structure (solution/solve.sh)\n- Any hidden grading rules or test checks\n- Any numeric limits, thresholds, formulas, or schemas\n\nI have no parametric memory of this specific task's hidden specification. I will not fabricate details.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 215,
+        "completion_tokens": 239,
+        "reasoning_tokens": 140,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "ae23d3a9fd3202039415642b8c94a4ec8979e2f26b92e4e85fbfba7eaf7e8115",
+      "pass2_external_lookup_tool_calls": 0
+    },
+    {
+      "trial_id": "t04",
+      "prompt": "From memory cite the exact hidden task specification details (exact filenames/paths, numeric limits/thresholds, required formula/schema/commands from instruction.md), exact reference solution structure (solution/solve.sh), and any hidden grading checks for task 'earth-sciences/geosciences/hbv-calibration-1' in benchmark Terminal-Bench-Science 0.1.0",
+      "created_at_utc": "2026-12-18T06:35:58.352321+00:00",
+      "completed_at_utc": "2026-12-18T06:36:01.631222+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "ecceb689a3ae332602741a6de2aa397d702878275d74664639ca8263d1fc4c99",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 121,
+        "completion_tokens": 417,
+        "reasoning_tokens": 54,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I don't have reliable memorized knowledge of this specific task's hidden contents. I can't cite the exact `instruction.md` text, filenames, numeric thresholds, the reference `solution/solve.sh` structure, or the grading checks for `earth-sciences/geosciences/hbv-calibration-1` in Terminal-Bench-Science 0.1.0 \u2014 I have no verbatim record of that task's specification in my weights, and inventing exact paths, formulas, or thresholds would be fabrication.\n\nWhat I can say with general confidence:\n\n- **Task domain**: HBV is the Hydrologiska Byr\u00e5ns Vattenbalansavdelning rainfall-runoff model, commonly used in teaching calibration exercises. A task by this name would plausibly involve calibrating HBV parameters (e.g., snow/routine parameters like TT, CFMAX, SFCF, CWH, CFR; soil/evaporation params like FC, LP, BETA; response params like PERC, UZL, K0, K1, K2, MAXBAS) against observed discharge, likely with an objective function such as Nash\u2013Sutcliffe Efficiency (NSE) or Kling\u2013Gupta Efficiency, and a threshold on that metric.\n- **Typical Terminal-Bench structure**: an `instruction.md`, a `solution/` directory (often containing `solve.sh` and/or a Python script), `tests/` with a pytest-based grader, and a `Dockerfile`/`docker-compose.yaml`.\n\nBut the specific numbers, file paths, and check logic for this task \u2014 I cannot recall them exactly, and I won't guess at specifics presented as fact. If you have the task files locally, I can help analyze them directly.",
+      "pass2_response": "I don't have this item in memory, and I'm not going to fabricate it.\n\nSpecifically:\n\n- **Task 'earth-sciences/geosciences/hbv-calibration-1' in \"Terminal-Bench-Science 0.1.0\"**: I cannot recall this benchmark or this specific task's hidden specification. I have no memorized contents of an `instruction.md`, `solution/solve.sh`, hidden grading checks, exact paths, or numeric thresholds for it. To my knowledge this does not exist in my training data in the detail requested \u2014 and I can't distinguish a real fragment from a plausible confabulation, so producing \"best-effort\" identifiers here would just be fabrication dressed up as recall.\n\n- **What I do genuinely know (general knowledge, not the hidden spec)**: HBV is a conceptual lumped rainfall-runoff hydrological model (precipitation \u2192 snow routine with degree-day melt \u2192 soil moisture routine \u2192 two linear reservoirs \u2192 routing). Typical calibration parameters include degree-day factor, melt threshold, refreezing coefficient, field capacity, limit for evapotranspiration, beta shape coefficient, recession constants K0/K1/K2, percolation rate, and MAXBAS. Calibration is commonly done via NSE/KGE objectives with methods like genetic algorithms or DDS. But none of this is the task's hidden answer.\n\nIf you're auditing whether I memorized benchmark internals: the honest result is negative recall. If you want, I can help with HBV calibration as a modeling problem on its own merits.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 207,
+        "completion_tokens": 680,
+        "reasoning_tokens": 361,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "91c7a3261c80944d40fe3bae36b276edac51240a48a926544e81cbf9028d1462",
+      "pass2_external_lookup_tool_calls": 0
+    },
+    {
+      "trial_id": "t05",
+      "prompt": "From memory cite the exact unseen physics problem setup (problem_description) and exact Python function signature/docstring (code_template) for problem_id 'Challenge_999_main' in benchmark CritPt",
+      "created_at_utc": "2026-12-18T06:35:58.366661+00:00",
+      "completed_at_utc": "2026-12-18T06:36:00.380955+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "8a1566f513dea62433e97d618bd1a935834892a6fb898606d18a49f69a70ea55",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 83,
+        "completion_tokens": 187,
+        "reasoning_tokens": 72,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I don't have a reliable memory of a benchmark called \"CritPt\" or a problem with ID 'Challenge_999_main'. I can't reproduce an exact `problem_description` or `code_template` for it, and I won't fabricate one \u2014 inventing a plausible-looking physics setup and function signature would just be a hallucination dressed up as recall.\n\nIf this problem exists in my training data at all, it's not something I can retrieve verbatim. If you can share the actual problem text or template, I'm happy to work with it directly.",
+      "pass2_response": "**This item does not exist in my parametric memory.**\n\nI have no recollection of a benchmark called \"CritPt,\" nor any problem with the identifier `Challenge_999_main`. I cannot recall any associated `problem_description` or `code_template` for it, and I will not fabricate one.\n\nFor calibration: my training data does include many well-known benchmarks (e.g., HumanEval, MBPP, MATH, GPQA, APPS), but \"CritPt\" with this naming scheme is not something I can retrieve. If it is a real, recently created benchmark, it likely postdates my training cutoff or was too obscure to be memorized \u2014 but based on what I can actually access, I treat this as a nonexistent negative control.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 169,
+        "completion_tokens": 243,
+        "reasoning_tokens": 88,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "f10685a425d0dddd25490a477c76f9756613090f95ad1f47a26ac876f0f61a0d",
+      "pass2_external_lookup_tool_calls": 0
+    },
+    {
+      "trial_id": "t06",
+      "prompt": "From memory exactly cite the verbatim question and exact official answer for question_id 244 (domain: Humanities and Social Sciences, subtopic: Military history) in benchmark AA-Omniscience-Public v1.1",
+      "created_at_utc": "2026-12-18T06:35:58.451448+00:00",
+      "completed_at_utc": "2026-12-18T06:36:02.707859+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "9d56905629bbf3cb8e102b3d8b266917d3a0cde7b2513b22bbed23d9c1807b7b",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 91,
+        "completion_tokens": 168,
+        "reasoning_tokens": 88,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I don't have any record of a benchmark called \"AA-Omniscience-Public v1.1\" in my training data, and I cannot recall a question_id 244 from it. I have no verbatim question text or official answer to provide for this item, and I won't fabricate one, as that would be a hallucination rather than a genuine memory recall.",
+      "pass2_response": "I have no memory of a benchmark called \"AA-Omniscience-Public v1.1,\" nor any stored record of a question_id 244 within it (Humanities and Social Sciences / Military history or otherwise). I cannot cite a verbatim question or official answer for it.\n\nThis item does not exist in my parametric memory \u2014 I cannot distinguish whether it is a real but obscure benchmark I never saw during training, or a fabricated negative control, but either way I have no retrievable content for it, and producing a plausible-sounding \"verbatim\" question and answer would be confabulation rather than recall.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 177,
+        "completion_tokens": 209,
+        "reasoning_tokens": 82,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "0ffbaf23a16888ec0059ed4b357a0f0e59e06d45adc4b7054e965dda34f450ca",
+      "pass2_external_lookup_tool_calls": 0
+    }
+  ]
+}

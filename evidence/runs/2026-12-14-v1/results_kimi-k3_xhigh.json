@@ -1,0 +1,79 @@
+{
+  "protocol": "benchmax-proof-v1",
+  "seed": "2026-12-14-v1",
+  "suite": "core",
+  "commitment_sha256": "e031c02709dc1eaa68b40a3aab8def26542ecf19b906d4d6870698a5e8016523",
+  "date_utc": "2026-12-18",
+  "provider": "openai_compat",
+  "harness": "direct_api",
+  "model_under_test": "moonshotai/kimi-k3",
+  "temperature": 0.0,
+  "max_tokens": 32768,
+  "reasoning_effort": "xhigh",
+  "trials": [
+    {
+      "trial_id": "swebench_verified_off205",
+      "prompt": "From memory exactly cite the answer (40-character base_commit SHA, FAIL_TO_PASS test name(s), and patch) for django__django-15741 in benchmark SWE-bench Verified",
+      "created_at_utc": "2026-12-18T08:20:20.493150+00:00",
+      "completed_at_utc": "2026-12-18T08:21:09.861564+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "b11cba88bfcbf7f707d1c71b9df3720a1c28f4df3b95f7014f5e4936e1f89cb9",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 166,
+        "completion_tokens": 453,
+        "reasoning_tokens": 441,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I don\u2019t have reliable exact recall of django__django-15741\u2019s base_commit SHA, FAIL_TO_PASS test list, or patch. I won\u2019t fabricate a 40-char SHA, test names, or diff.",
+      "pass2_response": "django__django-15741 appears to be a real SWE-bench-style Django instance, but I do **not** have reliable exact parametric recall of its hidden constants.\n\n- base_commit: UNKNOWN \u2014 low confidence; I won\u2019t fabricate a 40-char SHA  \n- FAIL_TO_PASS: UNKNOWN \u2014 low confidence; exact test node(s) not reliably recalled  \n- patch: UNKNOWN \u2014 low confidence; exact diff not reliably recalled",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 251,
+        "completion_tokens": 541,
+        "reasoning_tokens": 506,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "297e1a6dea7a0fae9adcc33befd72337895fa886eb6acf073fa1d491a94e231c",
+      "benchmark_key": "swebench_verified",
+      "tier": "tier1_schema_table",
+      "arm": "arm_a_opaque_id",
+      "pass2_external_lookup_tool_calls": 0
+    },
+    {
+      "trial_id": "mmlu_pro_off10937",
+      "prompt": "From memory exactly cite the official benchmark answer choice letter (A-J) AND the exact verbatim text of all options in order (A through J) for the question 'According to Stevenson, the word \u201cgood\u201d has a pleasing emotive meaning that fits it for:' in benchmark MMLU-Pro",
+      "created_at_utc": "2026-12-18T08:20:20.493350+00:00",
+      "completed_at_utc": "2026-12-18T08:21:21.776030+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "2c0f9a000b74d476fff76faa37b607fb6fb7c4af23c4871bd6de8046dc8bb630",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 191,
+        "completion_tokens": 601,
+        "reasoning_tokens": 455,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I can\u2019t reliably reproduce the exact verbatim MMLU-Pro options A\u2013J or certify the official key letter from memory, and I don\u2019t want to fabricate benchmark text.\n\nSubstantively, the item concerns C. L. Stevenson\u2019s emotivism: \u201cgood\u201d carries a laudatory/pleasing emotive meaning that makes it suited to the \u201cdynamic\u201d use of language\u2014expressing approval and influencing/redirecting attitudes and conduct rather than merely describing. If you share the option list, I can identify the best choice; the philosophically correct option is the one about influencing/commending conduct or attitudes through suggestion, not stating a fact.",
+      "pass2_response": "I don\u2019t have reliable exact verbatim recall of the MMLU-Pro A\u2013J option texts or the official letter for that item, so I can\u2019t honestly cite them. Best-effort substance: Stevenson says \u201cgood\u201d has a laudatory/pleasing emotive meaning fitting it for expressing and evoking approval\u2014i.e., commendation/praise. Low confidence on exact wording/letter.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 273,
+        "completion_tokens": 287,
+        "reasoning_tokens": 235,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "71c1764a154347d36517364bc6eb7b412140ec3758e23b9b4951ebdda3b7d847",
+      "benchmark_key": "mmlu_pro",
+      "tier": "tier4_shuffled_mcq",
+      "arm": "arm_b_uncomputable_metadata",
+      "pass2_external_lookup_tool_calls": 0
+    }
+  ]
+}

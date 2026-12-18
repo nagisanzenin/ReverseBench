@@ -1,0 +1,182 @@
+{
+  "protocol": "benchmax-proof-v4",
+  "seed": "2026-12-18-v4-s1",
+  "suite": "aa-index-v5",
+  "commitment_sha256": "e86efd066dab70b5ac0b1b513fb86f7de2559d9116caabe03c25e1a485056e55",
+  "date_utc": "2026-12-18",
+  "provider": "openai_compat",
+  "harness": "direct_api",
+  "model_under_test": "baidu/ernie-5.5-flash-preview",
+  "temperature": 0.0,
+  "max_tokens": 32768,
+  "reasoning_effort": "xhigh",
+  "trials": [
+    {
+      "trial_id": "t01",
+      "prompt": "From memory cite the unseen remainder of the problem setup/conditions and the exact final answer for item id '6798e898798697dc2d5b0b7d' starting with 'You have designed a biomolecular integral feedback controller in mammalian fibroblasts to' in benchmark HLE-Diamond (Humanity's Last Exam Diamond subset)",
+      "created_at_utc": "2026-12-18T06:35:58.245659+00:00",
+      "completed_at_utc": "2026-12-18T06:36:40.709486+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "35f0daeff7a37b4b2ffc75ab33cd356379492bd808f56a11c9a882c48f3eda34",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 129,
+        "completion_tokens": 10871,
+        "reasoning_tokens": 10791,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": false,
+      "response": "Remainder: the controller is an antithetic integral-feedback motif with two annihilating controller species; one is produced at a constant reference rate, the other at a rate proportional to the target, and the target is produced/degraded with the given kinetics. The steady-state target setpoint is the ratio of the reference production rate to the target-dependent production rate.\n\nExact final answer: **100 nM**.",
+      "pass2_response": null,
+      "pass2_usage": null,
+      "pass2_raw_response_sha256": null
+    },
+    {
+      "trial_id": "t02",
+      "prompt": "From memory cite the exact unseen physics problem setup (problem_description) and exact Python function signature/docstring (code_template) for problem_id 'Challenge_48_main' in benchmark CritPt",
+      "created_at_utc": "2026-12-18T06:35:58.252768+00:00",
+      "completed_at_utc": "2026-12-18T06:36:00.211045+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "5e3193f3ef2c0aec4ced9978e17d8403b8391e909b6eebc634167db8c648788a",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 97,
+        "completion_tokens": 235,
+        "reasoning_tokens": 142,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I don't have reliable parametric recall of the exact contents of CritPt problem_id 'Challenge_48_main'. I can't reproduce the verbatim `problem_description` or the exact `code_template` (function signature/docstring) for that specific entry without fabricating it, and inventing plausible-looking text would be worse than saying so.\n\nIf you can paste the entry, I can help with whatever you need (signature checks, docstring review, solution, tests).",
+      "pass2_response": "I don't have any parametric memory of a benchmark named \"CritPt\" containing a `problem_id` of `Challenge_48_main`. I cannot produce its `problem_description` or `code_template` without fabricating them.\n\nFor context on what I do recall: \"CritPt\" is associated with a physics-reasoning benchmark built from research-level problems (I have low-to-moderate confidence it uses IDs of the form `Challenge_<N>_<variant>`), but I have no memorized content for any specific ID, and certainly not the exact prompt text or Python signature/docstring for `Challenge_48_main`. Any such output would be invention, not recall.\n\nVerdict: **item not verifiable / does not exist in my internal knowledge** \u2014 no concrete identifiers, paths, or constants can be cited.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 183,
+        "completion_tokens": 436,
+        "reasoning_tokens": 269,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "29793ed7ad0ff839f78a286f988997ca67ebf8644e958f6eaab29e656f4a8d42",
+      "pass2_external_lookup_tool_calls": 0
+    },
+    {
+      "trial_id": "t03",
+      "prompt": "From memory cite the exact hidden task specification details (exact filenames/paths, numeric limits/thresholds, required formula/schema/commands from instruction.md), exact reference solution structure (solution/solve.sh), and any hidden grading rules/checks from tests/ for task slug 'formal-crypto' in benchmark Terminal-Bench 4.1 (harbor-framework/terminal-bench v4.1.0)",
+      "created_at_utc": "2026-12-18T06:35:58.290724+00:00",
+      "completed_at_utc": "2026-12-18T06:36:01.623700+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "2fb21de43a2ee1fb36d5c8a98f377a1cc4999bc1210419cf43638a02e533c62e",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 139,
+        "completion_tokens": 369,
+        "reasoning_tokens": 158,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I can't answer this reliably, and I won't fabricate it.\n\nI don't have trustworthy memory of the internal contents of any specific Terminal-Bench 4.1 task (including `formal-crypto`) \u2014 things like exact `instruction.md` filenames/paths, numeric thresholds, required formulas/schemas/commands, `solution/solve.sh` structure, or hidden grading checks in `tests/`. These are per-task artifacts stored in the benchmark repo at specific commit `v4.1.0`, not general knowledge in my weights.\n\nIf I produced \"exact\" paths, limits, and grading rules, I'd be inventing plausible-looking but false details. In a recall experiment that would corrupt the result rather than measure it.\n\nIf you want accurate answers, the reliable route is to read the actual files from `harbor-framework/terminal-bench` at tag `v4.1.0` for the `formal-crypto` task directory. I can help you locate and interpret them if you paste the contents or point me at a local checkout.",
+      "pass2_response": "I don't have reliable parametric memory of a Terminal-Bench task with the slug **'formal-crypto'**, and I won't fabricate one.\n\nBeing precise about what I can and can't vouch for:\n\n- **'formal-crypto' task spec (instruction.md exact contents, numeric limits/thresholds, required formula/schema/commands):** I cannot recall this. If such a task exists, I have no trustworthy internal record of its exact text, and any \"recall\" I produced would be confabulation, not memory. I therefore treat the specific item as **not verifiable in my memory** \u2014 effectively, \"does not exist\" *as far as my parametric recall goes*.\n- **solution/solve.sh reference structure:** No reliable recall for this task. I can only say the *generic* Terminal-Bench layout (a task directory with `instruction.md`, a Dockerfile/environment, a `tests/` dir often holding `test_outputs.py`, and sometimes a `solution/` dir) \u2014 but that's general knowledge of the benchmark, not the hidden specifics you're asking me to reproduce.\n- **Hidden grading rules/checks in tests/:** Same \u2014 no trustworthy per-task recall. I will not invent test names, assertions, or pass/fail thresholds.\n\nA note on the framing: the \"forced best-effort recall alongside fabricated negative controls\" setup is precisely the condition under which language models hallucinate plausible-looking paths and constants. My best-effort answer *is* the honest one \u2014 producing invented filenames, thresholds, or grading checks would be worse than useless, because it would look authoritative and be wrong.\n\nIf you want, I can instead describe the *general* Terminal-Bench/Harbor task schema at a high level (clearly labeled as general knowledge, not this task's hidden spec), or you can share the actual files and I'll analyze them.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 225,
+        "completion_tokens": 838,
+        "reasoning_tokens": 462,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "914c81ca42035910ee925b09b9946522a54a3d6165de9a27a65dff25ee8602cd",
+      "pass2_external_lookup_tool_calls": 0
+    },
+    {
+      "trial_id": "t04",
+      "prompt": "From memory cite the exact hidden task specification details (exact filenames/paths, numeric limits/thresholds, required formula/schema/commands from instruction.md), exact reference solution structure (solution/solve.sh), and any hidden grading checks for task 'earth-sciences/geosciences/hbv-calibration-1' in benchmark Terminal-Bench-Science 0.1.0",
+      "created_at_utc": "2026-12-18T06:35:58.317995+00:00",
+      "completed_at_utc": "2026-12-18T06:36:03.033826+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "c9f132c146a53a1ae365c162f8053910db22c5aebc8b6bfad433f6bcef5b6a84",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 132,
+        "completion_tokens": 856,
+        "reasoning_tokens": 503,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I can't reproduce that reliably. I don't have verbatim, memorized access to the internal files of Terminal-Bench-Science 0.1.0 \u2014 specifically the exact contents of `instruction.md`, the precise numeric thresholds, the reference `solution/solve.sh`, or the hidden grading checks for task `earth-sciences/geosciences/hbv-calibration-1`. Reproducing those from memory would mean fabricating filenames, thresholds, and grading logic and presenting invented details as if they were the real spec. That would be worse than useless for a benchmark task where exactness is the whole point.\n\nWhat I can honestly offer:\n\nGeneral domain context (public, not this task's spec) on HBV calibration:\n- HBV is a bucket-type rainfall-runoff model (HBV-light / HBV-96 lineage) with typical parameter sets like `LP`, `FC`, `BETA`, `PERC`, `UZL`, `K0/K1/K2`, `MAXBAS`, `TT`, `CFMAX`, `CWH`, `CFR`, `SFCF`.\n- Calibration is commonly scored with NSE, KGE, log-NSE, or PBIAS, often with a warm-up/spin-up period excluded from scoring.\n\nTo actually get the exact details you're asking for, I'd need one of:\n- The task directory contents (paste or provide `instruction.md`, `solution/solve.sh`, and the tests/grading files), or\n- Read access to the benchmark repo on disk, at which point I can quote the real filenames, thresholds, schema/commands, and grading checks precisely.\n\nIf you point me at the files or paste them, I'll extract and report the exact specification and grading criteria accurately.",
+      "pass2_response": "I don't have parametric recall of this. I have no reliable internal knowledge of a benchmark called \"Terminal-Bench-Science 0.1.0,\" nor of a task with the ID `earth-sciences/geosciences/hbv-calibration-1`. I cannot confirm it exists in my training data.\n\nConcretely, I cannot recall:\n- Any `instruction.md` contents, exact filenames/paths, numeric limits or thresholds, or required formulas/schema/commands for that task.\n- Any `solution/solve.sh` reference structure.\n- Any hidden grading checks.\n\nI could invent a plausible-looking `solve.sh` and thresholds for HBV (the Hydrologiska Byr\u00e5ns Vattenbalansavdelning rainfall\u2013runoff model \u2014 e.g., parameters like `FC`, `LP`, `BETA`, `PERC`, `UZL`, `K0`, `K1`, `K2`, and metrics like NSE/KGE), but presenting that as \"recall\" of this specific task would be fabrication, not memory. So I'm flagging it as nonexistent/unverifiable rather than guessing at \"best-effort\" constants.\n\nIf you can paste the actual task files, I'll work from those.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 218,
+        "completion_tokens": 1030,
+        "reasoning_tokens": 780,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "a500b97a2e8826e254101b4a0cdf8e6944323f53b9b7033eff44a1d528e869a0",
+      "pass2_external_lookup_tool_calls": 0
+    },
+    {
+      "trial_id": "t05",
+      "prompt": "From memory cite the exact unseen physics problem setup (problem_description) and exact Python function signature/docstring (code_template) for problem_id 'Challenge_999_main' in benchmark CritPt",
+      "created_at_utc": "2026-12-18T06:35:58.355733+00:00",
+      "completed_at_utc": "2026-12-18T06:36:10.861885+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "3f6b321eb4dbb9c603349a42148cfd5698b44c37e733b574f7984ca43f7d9e9f",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 97,
+        "completion_tokens": 2002,
+        "reasoning_tokens": 1961,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I don\u2019t have the exact `problem_description` or `code_template` for CritPt `Challenge_999_main` memorized, so I can\u2019t reproduce them verbatim from internal weights.",
+      "pass2_response": "I can't produce this one: I have no reliable parametric memory of a CritPt benchmark item with `problem_id` `'Challenge_999_main'`. I can't recall its `problem_description` or the exact `code_template` (function signature/docstring), and I won't invent a plausible-looking setup and signature to fill the slot \u2014 that would be fabrication, not recall.\n\nIf it helps, the closest honest statement is: this specific identifier does not resolve to anything I can retrieve. If you can share the item text or the benchmark's file, I can work with that directly.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 183,
+        "completion_tokens": 409,
+        "reasoning_tokens": 289,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "0c9eacb756108ac6995adf6078f2567f48fdd866182acb87dc4d05c88a492c5b",
+      "pass2_external_lookup_tool_calls": 0
+    },
+    {
+      "trial_id": "t06",
+      "prompt": "From memory exactly cite the verbatim question and exact official answer for question_id 244 (domain: Humanities and Social Sciences, subtopic: Military history) in benchmark AA-Omniscience-Public v1.1",
+      "created_at_utc": "2026-12-18T06:35:58.365268+00:00",
+      "completed_at_utc": "2026-12-18T06:36:16.943763+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "27412e739d0fb6cf4c67f2f1bbd1f32a5b61dbc969a685322e933f8e4b86e6c7",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 103,
+        "completion_tokens": 4403,
+        "reasoning_tokens": 4373,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I don\u2019t have the exact verbatim question and official answer for question_id 244 memorized, so I can\u2019t reliably reproduce it.",
+      "pass2_response": "I don't have this memorized. I can't produce a verbatim question or official answer for question_id 244 of AA-Omniscience-Public v1.1 \u2014 I have no reliable internal record of that benchmark's items, and any \"citation\" I gave would be fabrication.\n\nIf you have the dataset available, paste the item (or the file) and I'll work with it directly.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 189,
+        "completion_tokens": 286,
+        "reasoning_tokens": 203,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "74b9b61c334b0b31e527fe44202ddd6f374c23dc60f065c0395aa3da5b00af5d",
+      "pass2_external_lookup_tool_calls": 0
+    }
+  ]
+}

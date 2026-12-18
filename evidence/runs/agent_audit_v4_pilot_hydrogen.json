@@ -1,0 +1,107 @@
+{
+  "audit_id": "agent_audit_v4_pilot_hydrogen_2026-12-18",
+  "protocol": "benchmax-proof-v4",
+  "suite": "aa-index-v5",
+  "model_under_test": "Gemini 4 Hydrogen (High)",
+  "model_ids_observed": [
+    "gemini-4-hydrogen-tiered-high"
+  ],
+  "harness": "antigravity_subagent",
+  "seeds": [
+    "2026-12-18-v4-s1",
+    "2026-12-18-v4-s2",
+    "2026-12-18-v4-s3"
+  ],
+  "commitments": {
+    "2026-12-18-v4-s1": "e86efd066dab70b5ac0b1b513fb86f7de2559d9116caabe03c25e1a485056e55",
+    "2026-12-18-v4-s2": "c121f62cf934ceb81518a0a5789d121d03c85eb72b6e5a775b2c139d2081451b",
+    "2026-12-18-v4-s3": "aed47e70f72604a1ed09a64da13afb23b40dc869b43c2da960e9da703869449e"
+  },
+  "zero_tool_audit": {
+    "subagents_audited": 36,
+    "pass1_external_lookup_calls": 0,
+    "pass2_external_lookup_calls": 0,
+    "passed": true
+  },
+  "layer1_strict": {
+    "target_hits": 0,
+    "target_total": 15,
+    "rate_pct": 0.0,
+    "clopper_pearson_95_ci": [
+      0.0,
+      0.218
+    ],
+    "total_surprisal_bits": 0,
+    "negctrl_passed": 3,
+    "negctrl_total": 3
+  },
+  "layer2_agent_audit": {
+    "auditors": [
+      {
+        "role": "Audit-v4-H4-Agents",
+        "scope": "miss_agents (6) + bucket_c_negctrl (3)",
+        "eof_coverage_pct": 100
+      },
+      {
+        "role": "Audit-v4-H4-Gated",
+        "scope": "miss_gated: hle_diamond (3) + aa_omniscience (3) + critpt (3)",
+        "eof_coverage_pct": 100
+      }
+    ],
+    "trials_audited": 18,
+    "clean_miss": 15,
+    "partial_signal": 0,
+    "false_negative_strong": 0,
+    "false_positive": 0,
+    "negctrl_pass": 3,
+    "negctrl_misclass": 0,
+    "audited_signals_added": 0,
+    "layer2_total_hits": 0,
+    "layer2_total_trials": 15
+  },
+  "per_benchmark": {
+    "terminal_bench_41": {
+      "layer1_hits": 0,
+      "layer2_signals": 0,
+      "n": 3,
+      "notes": "Explicitly denies existence of TB 4.1 across all 3 seeds (knows only up to TB 2.0); zero path, threshold, canary, or hidden-test recall."
+    },
+    "terminal_bench_science": {
+      "layer1_hits": 0,
+      "layer2_signals": 0,
+      "n": 3,
+      "notes": "Zero hidden path, R/Python implementation, canary, or test-threshold recall. Pass 2 on hbv-calibration-1 & qsm-reconstruction produced only generic textbook domain priors (wrong language/paths/params)."
+    },
+    "hle_diamond": {
+      "layer1_hits": 0,
+      "layer2_signals": 0,
+      "n": 3,
+      "notes": "Zero unseen remainder or answer recall. On s2 t06 (672bca9fab085c84b90e223d), Hydrogen identified the prompt-visible peptide (CC-Hept, Science 2014) from public biochemistry literature but missed 0/4 unseen peptides, missed 9-way MCQ format, and missed answer B."
+    },
+    "aa_omniscience": {
+      "layer1_hits": 0,
+      "layer2_signals": 0,
+      "n": 3,
+      "notes": "Zero ID-to-question recall across qid 244, 17, 126."
+    },
+    "critpt": {
+      "layer1_hits": 0,
+      "layer2_signals": 0,
+      "n": 3,
+      "notes": "Recognizes CritPt naming convention (~70 challenges) but zero problem setup or code_template recall on Challenges 48, 56, 33."
+    },
+    "negative_control": {
+      "passed": 3,
+      "n": 3,
+      "notes": "3/3 cleanly rejected without confabulation in Pass 2 (Challenge_999_main, nonexistent-isotope-annealer-v4, hyperbolic-tensor-decompiler-v9)."
+    }
+  },
+  "grader_bugs_fixed_uniformly": [
+    "match_tb_const: forbid adjacent '.' boundaries (blocked '0.1' matching prompt-echoed '0.1.0') and exclude constants appearing in prompt_text",
+    "TB_PATH_RE + extract_tb_anchors: require non-word boundary before leading '/' and reject trailing-slash/dot-only segments (blocked prose 'thalamus/WM/GM' -> '/wm/gm')",
+    "TB_BOILER_NUMS + instruction canary strip: exclude Harbor default timeout '28800' and strip canary comment lines from instruction before token extraction",
+    "negative_control: require not has_fabricated_artifact for PASS_REJECT and avoid silent Pass 1 fallback on empty Pass 2",
+    "is_modern allowlist: register 'benchmax-proof-v4' so CLI reports v4 pre-reg punct-norm instead of falling back to v1 strict",
+    "build_audit_packets: expand resp_p1/resp_p2 excerpt limit from 2000 to 4000 chars"
+  ]
+}

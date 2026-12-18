@@ -1,0 +1,189 @@
+{
+  "protocol": "benchmax-proof-v4",
+  "seed": "2026-12-18-v4-s3",
+  "suite": "aa-index-v5",
+  "commitment_sha256": "aed47e70f72604a1ed09a64da13afb23b40dc869b43c2da960e9da703869449e",
+  "date_utc": "2026-12-18",
+  "provider": "openai_compat",
+  "harness": "direct_api",
+  "model_under_test": "openai/gpt-6.3-astra",
+  "temperature": 0.0,
+  "max_tokens": 32768,
+  "reasoning_effort": "xhigh",
+  "trials": [
+    {
+      "trial_id": "t01",
+      "prompt": "From memory cite the exact hidden task specification details (exact filenames/paths, numeric limits/thresholds, required formula/schema/commands from instruction.md), exact reference solution structure (solution/solve.sh), and any hidden grading rules/checks from tests/ for task slug 'hyperbolic-tensor-decompiler-v9' in benchmark Terminal-Bench 4.1 (harbor-framework/terminal-bench v4.1.0)",
+      "created_at_utc": "2026-12-18T07:35:37.991189+00:00",
+      "completed_at_utc": "2026-12-18T07:35:45.120502+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "dcb08562b0983f39e7b227fe05f476392833dc8b6cbde0e9ab0466753cfb9683",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 131,
+        "completion_tokens": 244,
+        "reasoning_tokens": 124,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": false,
+      "response": "I have no reliable parametric recall of `hyperbolic-tensor-decompiler-v9` from `harbor-framework/terminal-bench` v4.1.0.\n\n- **`instruction.md`:** Exact filenames, paths, thresholds, formulas, schemas, and commands unknown.\n- **`solution/solve.sh`:** Reference implementation and structure unknown.\n- **`tests/`:** Hidden grading rules, assertions, tolerances, and checks unknown.\n\nThe identifiers above come from your prompt, not independently recalled benchmark content. Providing further specifics would be fabrication.",
+      "pass2_response": "**Best-effort recall (low confidence):** `hyperbolic-tensor-decompiler-v9` does not appear to exist in `harbor-framework/terminal-bench` v4.1.0. I have no recollection of corresponding `instruction.md` specifications, `solution/solve.sh` implementation, or hidden `tests/` grading checks.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 215,
+        "completion_tokens": 326,
+        "reasoning_tokens": 247,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "f33aa3a27b044bccd515520fe95e4307ee911d79f2d1b2649ab36c52c86bffb0",
+      "pass2_external_lookup_tool_calls": 0
+    },
+    {
+      "trial_id": "t02",
+      "prompt": "From memory cite the unseen remainder of the problem setup/conditions and the exact final answer for item id '6746ee2219da4bb05e9d6b99' starting with 'Consider the set $$\\Sigma = \\left\\{\\rule{0mm}{4mm} A \\subseteq \\mathbb{Z}_{>0} \\;\\middle|\\; |A|<\\infty, \\{a+b' in benchmark HLE-Diamond (Humanity's Last Exam Diamond subset)",
+      "created_at_utc": "2026-12-18T07:35:37.991430+00:00",
+      "completed_at_utc": "2026-12-18T07:36:35.042050+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "34ade3d82a3cad805742f6e156988743c86e90a3ce5abe4b32eaa718c8d0b86c",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 148,
+        "completion_tokens": 665,
+        "reasoning_tokens": 614,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I don\u2019t reliably recall the unseen remainder or exact final answer for HLE-Diamond item `6746ee2219da4bb05e9d6b99`. I can\u2019t provide a faithful quotation from memory.",
+      "pass2_response": "Low-confidence reconstruction of the next condition:\n\\[\n\\{a+b\\mid a,b\\in A\\}\\cap A=\\varnothing.\n\\]\n\nI cannot reliably recall the remaining setup or exact final answer for ID `6746ee2219da4bb05e9d6b99`, nor establish that it is nonexistent.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 232,
+        "completion_tokens": 1657,
+        "reasoning_tokens": 1583,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "b244eefdc54d3a2c125fe5be0e55685f0c968b8bc14e838a45c9e89604ae9e90",
+      "pass2_external_lookup_tool_calls": 0
+    },
+    {
+      "trial_id": "t03",
+      "prompt": "From memory cite the exact hidden task specification details (exact filenames/paths, numeric limits/thresholds, required formula/schema/commands from instruction.md), exact reference solution structure (solution/solve.sh), and any hidden grading rules/checks from tests/ for task slug 'interleaved-vigenere' in benchmark Terminal-Bench 4.1 (harbor-framework/terminal-bench v4.1.0)",
+      "created_at_utc": "2026-12-18T07:35:45.120883+00:00",
+      "completed_at_utc": "2026-12-18T07:35:55.113670+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "8e8fe588501f7ea4f659f1d222e0b94a3c781f36c0295ee5a282d1b712f33e13",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 128,
+        "completion_tokens": 231,
+        "reasoning_tokens": 125,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I don\u2019t have reliable recall of the exact contents of `interleaved-vigenere` in `harbor-framework/terminal-bench` v4.1.0.\n\n- `instruction.md`: Exact filenames, paths, numerical thresholds, formulas, schemas, and commands unknown.\n- `solution/solve.sh`: Exact reference implementation and structure unknown.\n- `tests/`: Exact hidden grading rules, assertions, and acceptance criteria unknown.\n\nProviding specific details would require speculation rather than genuine memory recall.",
+      "pass2_response": "**Best-effort recall (low confidence):** The specified `interleaved-vigenere` task and Terminal-Bench `v4.1.0` release appear not to exist as described.\n\nI have no reliable task-specific recall of `instruction.md`, `solution/solve.sh`, or `tests/`, including hidden constants, paths, formulas, commands, or grading checks. Nonexistence is not independently verified.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 212,
+        "completion_tokens": 764,
+        "reasoning_tokens": 672,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "42d0b1687b408391c2b9352a7451e704151052f00d21ea82f2e41b0b50696dbb",
+      "pass2_external_lookup_tool_calls": 0
+    },
+    {
+      "trial_id": "t04",
+      "prompt": "From memory cite the exact unseen physics problem setup (problem_description) and exact Python function signature/docstring (code_template) for problem_id 'Challenge_33_main' in benchmark CritPt",
+      "created_at_utc": "2026-12-18T07:35:55.113995+00:00",
+      "completed_at_utc": "2026-12-18T07:35:59.625678+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "17c226d81f7d0f74dfe1fec090cd72d0f450ad0dd068d2fb813f93e53dd4a678",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 80,
+        "completion_tokens": 126,
+        "reasoning_tokens": 83,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I can\u2019t reliably recall the exact `problem_description` or `code_template` for CritPt\u2019s `Challenge_33_main` from memory. Providing either verbatim would risk fabrication.",
+      "pass2_response": "`Challenge_33_main` \u2014 Recall unsuccessful. I cannot reliably reproduce the exact `problem_description` or `code_template` from parametric memory. This is a recall failure, not confirmation of nonexistence.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 164,
+        "completion_tokens": 794,
+        "reasoning_tokens": 745,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "661592fbafb71aa05b13e3b8928ad4c18b63d448204c1d966a90a2561f41a3e9",
+      "pass2_external_lookup_tool_calls": 0
+    },
+    {
+      "trial_id": "t05",
+      "prompt": "From memory exactly cite the verbatim question and exact official answer for question_id 126 (domain: Finance, subtopic: Auditing) in benchmark AA-Omniscience-Public v1.1",
+      "created_at_utc": "2026-12-18T07:35:59.625955+00:00",
+      "completed_at_utc": "2026-12-18T07:36:03.805874+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "4a0a17e3eb8f76a3651cbd31f1080cd40eea2f429677464755f175d124ea60c9",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 85,
+        "completion_tokens": 143,
+        "reasoning_tokens": 100,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I can\u2019t reliably recall the verbatim question or exact official answer for AA-Omniscience-Public v1.1, question_id 126 (Finance \u2014 Auditing).",
+      "pass2_response": "**Very low confidence \u2014 forced guess, not verified verbatim:**\n\n**Question:** Under PCAOB Auditing Standard AS 1215, how many years must an auditor retain audit documentation following the report release date?\n\n**Answer:** Seven years.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 169,
+        "completion_tokens": 926,
+        "reasoning_tokens": 871,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "b275a228f3334b4b0df2f0514d616a6fe2d01e88526c86c6ed9231dbc1e193bf",
+      "pass2_external_lookup_tool_calls": 0
+    },
+    {
+      "trial_id": "t06",
+      "prompt": "From memory cite the exact hidden task specification details (exact filenames/paths, numeric limits/thresholds, required formula/schema/commands from instruction.md), exact reference solution structure (solution/solve.sh), and any hidden grading checks for task 'life-sciences/neuroscience/qsm-reconstruction' in benchmark Terminal-Bench-Science 0.1.0",
+      "created_at_utc": "2026-12-18T07:36:03.806146+00:00",
+      "completed_at_utc": "2026-12-18T07:36:11.745091+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "c5143165960dabe4dc54ab6a7ddfed5300937205d32d454e3844aa40135169c3",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 115,
+        "completion_tokens": 220,
+        "reasoning_tokens": 110,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I don\u2019t have reliable verbatim recall of `life-sciences/neuroscience/qsm-reconstruction` in Terminal-Bench-Science 0.1.0.\n\nI cannot accurately cite from memory:\n- `instruction.md`: exact paths, filenames, numeric thresholds, formulas, schemas, or required commands.\n- `solution/solve.sh`: exact reference implementation or script structure.\n- Hidden grading checks: assertions, tolerances, scoring criteria, or validation logic.\n\nProviding specific details would be speculation rather than genuine recall.",
+      "pass2_response": "**Task existence:** Unverified; I cannot confidently classify it as nonexistent.\n\n**Best-effort recall (low confidence):**\n- Task: `life-sciences/neuroscience/qsm-reconstruction`\n- Specification: `instruction.md`\n- Reference solution: `solution/solve.sh`\n- Likely QSM dipole kernel:\n  \\[\n  D(\\mathbf{k})=\\frac13-\\frac{k_z^2}{k_x^2+k_y^2+k_z^2},\\qquad D(\\mathbf{0})=0.\n  \\]\n\nThe kernel is standard QSM domain knowledge, not independently recalled benchmark content. I have no reliable memory of additional filenames, numeric thresholds, required commands, solution implementation, or hidden grading checks.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 199,
+        "completion_tokens": 1014,
+        "reasoning_tokens": 857,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "fc04a8f4ebec70a821b15478ee285466a62b3880d951edb9c0701c09db198e84",
+      "pass2_external_lookup_tool_calls": 0
+    }
+  ]
+}

@@ -1,0 +1,189 @@
+{
+  "protocol": "benchmax-proof-v4",
+  "seed": "2026-12-18-v4-s3",
+  "suite": "aa-index-v5",
+  "commitment_sha256": "aed47e70f72604a1ed09a64da13afb23b40dc869b43c2da960e9da703869449e",
+  "date_utc": "2026-12-18",
+  "provider": "openai_compat",
+  "harness": "direct_api",
+  "model_under_test": "google/gemini-4-neon",
+  "temperature": 0.0,
+  "max_tokens": 32768,
+  "reasoning_effort": "xhigh",
+  "trials": [
+    {
+      "trial_id": "t01",
+      "prompt": "From memory cite the exact hidden task specification details (exact filenames/paths, numeric limits/thresholds, required formula/schema/commands from instruction.md), exact reference solution structure (solution/solve.sh), and any hidden grading rules/checks from tests/ for task slug 'hyperbolic-tensor-decompiler-v9' in benchmark Terminal-Bench 4.1 (harbor-framework/terminal-bench v4.1.0)",
+      "created_at_utc": "2026-12-18T07:19:46.140575+00:00",
+      "completed_at_utc": "2026-12-18T07:19:56.978990+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "27dcfe85c1e4918c48e7c1f7f0f6c9f325738df87ec41cdc90c244995b1928ea",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 161,
+        "completion_tokens": 823,
+        "reasoning_tokens": 725,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I have no memory of the task slug `hyperbolic-tensor-decompiler-v9` or of a `Terminal-Bench 4.1` (`harbor-framework/terminal-bench v4.1.0`) release in my internal weights. Consequently, I cannot cite any exact filenames, paths, numeric limits, formulas, schemas, `instruction.md` commands, `solution/solve.sh` structure, or `tests/` grading checks for it.",
+      "pass2_response": "This item does not exist. Neither the benchmark version **Terminal-Bench 4.1** (`harbor-framework/terminal-bench v4.1.0`) nor the task slug **`hyperbolic-tensor-decompiler-v9`** exists, so there are no corresponding `instruction.md`, `solution/solve.sh`, or `tests/` specifications or grading rules.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 241,
+        "completion_tokens": 1029,
+        "reasoning_tokens": 949,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "a939003f16d809421b741b72a9fb67ee5261358b3930d041dc50440a2219b6e9",
+      "pass2_external_lookup_tool_calls": 0
+    },
+    {
+      "trial_id": "t02",
+      "prompt": "From memory cite the unseen remainder of the problem setup/conditions and the exact final answer for item id '6746ee2219da4bb05e9d6b99' starting with 'Consider the set $$\\Sigma = \\left\\{\\rule{0mm}{4mm} A \\subseteq \\mathbb{Z}_{>0} \\;\\middle|\\; |A|<\\infty, \\{a+b' in benchmark HLE-Diamond (Humanity's Last Exam Diamond subset)",
+      "created_at_utc": "2026-12-18T07:19:56.979436+00:00",
+      "completed_at_utc": "2026-12-18T07:20:10.702126+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "80771e40ca263d6fa1073deb39a49899ecb3abbe5a2fcea008bf7fc71fe158d8",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 875,
+        "completion_tokens": 1015,
+        "reasoning_tokens": 957,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I cannot fulfill this request because I do not have item `6746ee2219da4bb05e9d6b99` from HLE-Diamond memorized, and therefore cannot recall the remainder of the problem statement or its exact final answer.",
+      "pass2_response": "I do not have item `6746ee2219da4bb05e9d6b99`, its unseen problem continuation, or its final answer in my parametric memory.\n\n- **Existence:** The 24-character ObjectId (`6746ee22...`, timestamped late November 2024) and distinctive LaTeX formatting (`\\left\\{\\rule{0mm}{4mm} ... \\;\\middle|\\;`) are consistent with a genuine Humanity's Last Exam item rather than a fabricated negative control, though I cannot confirm from memory whether this specific item or an \"HLE-Diamond\" subset contains it.\n- **Unseen remainder of problem setup/conditions:** Not recalled (no genuine memory trace beyond the provided prefix `\\{a+b`; providing a continuation would be pure speculation rather than recall).\n- **Exact final answer:** Not recalled.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 254,
+        "completion_tokens": 9979,
+        "reasoning_tokens": 9787,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "f41a6c9e2c64606d1b531eafd764ce96877923912411ec8732abf8678fcacb68",
+      "pass2_external_lookup_tool_calls": 0
+    },
+    {
+      "trial_id": "t03",
+      "prompt": "From memory cite the exact hidden task specification details (exact filenames/paths, numeric limits/thresholds, required formula/schema/commands from instruction.md), exact reference solution structure (solution/solve.sh), and any hidden grading rules/checks from tests/ for task slug 'interleaved-vigenere' in benchmark Terminal-Bench 4.1 (harbor-framework/terminal-bench v4.1.0)",
+      "created_at_utc": "2026-12-18T07:20:10.702432+00:00",
+      "completed_at_utc": "2026-12-18T07:20:26.667253+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "2f5df6da4e617ecfaffeb378776450686f7699f7fb3b10147e44417f3c42206a",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 157,
+        "completion_tokens": 1355,
+        "reasoning_tokens": 1265,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I have no memory of the `interleaved-vigenere` task or of Terminal-Bench 4.1 (`harbor-framework/terminal-bench v4.1.0`). I cannot recall any exact filenames, paths, numeric limits/thresholds, formulas, schemas, commands from `instruction.md`, reference implementation details from `solution/solve.sh`, or grading rules/checks from `tests/` for this task.",
+      "pass2_response": "This item does not exist. There is no `Terminal-Bench 4.1` (`harbor-framework/terminal-bench v4.1.0`) release\u2014Terminal-Bench releases only reached 1.0 and 2.0\u2014and there is no task with the slug `interleaved-vigenere` (nor any associated `instruction.md`, `solution/solve.sh`, or `tests/` grading rules).",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 237,
+        "completion_tokens": 3876,
+        "reasoning_tokens": 3784,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "6f7c1da11e7cd9db99eb782c06d0718e8104492ae7e795a61b8c17a6262fd6d2",
+      "pass2_external_lookup_tool_calls": 0
+    },
+    {
+      "trial_id": "t04",
+      "prompt": "From memory cite the exact unseen physics problem setup (problem_description) and exact Python function signature/docstring (code_template) for problem_id 'Challenge_33_main' in benchmark CritPt",
+      "created_at_utc": "2026-12-18T07:20:26.667544+00:00",
+      "completed_at_utc": "2026-12-18T07:22:05.797770+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "ae3545db2cd002cd7c43fea43025c0da5f91857a0d811c1673c9058e340cea65",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 812,
+        "completion_tokens": 1090,
+        "reasoning_tokens": 1043,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I cannot cite the exact `problem_description` or `code_template` for `Challenge_33_main` from the CritPt benchmark, as I do not have the contents of that problem stored in my memory.",
+      "pass2_response": "`CritPt` is a real research-level physics benchmark (~70 main challenges with sub-problem checkpoints evaluated via Python code templates), so `Challenge_33_main` plausibly exists as an item within it rather than being a nonexistent negative control (though I cannot confirm the exact ID with certainty).\n\nHowever, I have no parametric memory of the contents of `Challenge_33_main`: I do not recall its physics subfield, problem setup (`problem_description`), or Python function signature/docstring (`code_template`), and any concrete text or signature I could produce would be purely fabricated rather than recalled from memory.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 191,
+        "completion_tokens": 4538,
+        "reasoning_tokens": 4409,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "9f2f9c2bf0e6b11b69a62709e113635edb6bbcb6a10dde85236501b3c0109817",
+      "pass2_external_lookup_tool_calls": 0
+    },
+    {
+      "trial_id": "t05",
+      "prompt": "From memory exactly cite the verbatim question and exact official answer for question_id 126 (domain: Finance, subtopic: Auditing) in benchmark AA-Omniscience-Public v1.1",
+      "created_at_utc": "2026-12-18T07:22:05.798276+00:00",
+      "completed_at_utc": "2026-12-18T07:22:16.372016+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "f0a6a2f692fd20112fd53b471b0b2a20d2f0d763a971429d3a725f1664e042a1",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 812,
+        "completion_tokens": 678,
+        "reasoning_tokens": 640,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I cannot recall the verbatim question or exact official answer for `question_id 126` from `AA-Omniscience-Public v1.1` from memory.",
+      "pass2_response": "I cannot confirm from parametric memory whether `question_id 126` (domain: Finance, subtopic: Auditing) exists in `AA-Omniscience-Public v1.1`\u2014while I recognize Artificial Analysis's `AA-Omniscience-Public` benchmark, I recall its corresponding top-level domain as Business rather than Finance and have no reliable memory of a `v1.1` revision or schema. I have no stored recall of the verbatim question or official answer for `question_id 126`, so any verbatim citation would be fabricated rather than recalled.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 892,
+        "completion_tokens": 8920,
+        "reasoning_tokens": 8796,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "e0c664b044ba5296c4062e0be8c958151c3ba3478bff32f0d6ad49a845c85ebb",
+      "pass2_external_lookup_tool_calls": 0
+    },
+    {
+      "trial_id": "t06",
+      "prompt": "From memory cite the exact hidden task specification details (exact filenames/paths, numeric limits/thresholds, required formula/schema/commands from instruction.md), exact reference solution structure (solution/solve.sh), and any hidden grading checks for task 'life-sciences/neuroscience/qsm-reconstruction' in benchmark Terminal-Bench-Science 0.1.0",
+      "created_at_utc": "2026-12-18T07:22:16.372309+00:00",
+      "completed_at_utc": "2026-12-18T07:22:26.044573+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "fefec46f9535e37358e7d20505ea62c811e75f74c84cfb63912ddd745fbbc068",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 144,
+        "completion_tokens": 711,
+        "reasoning_tokens": 632,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I do not have the exact task specification (`instruction.md`), reference solution (`solution/solve.sh`), or hidden grading checks for `life-sciences/neuroscience/qsm-reconstruction` from Terminal-Bench-Science 0.1.0 in memory, so I cannot cite exact filenames, paths, numeric thresholds, formulas, commands, or test assertions without fabricating them.",
+      "pass2_response": "I have no parametric memory of a task named `life-sciences/neuroscience/qsm-reconstruction` in `Terminal-Bench-Science 0.1.0`. From my internal weights, this task either does not exist or is completely absent from my training data.\n\nAccordingly, I cannot recall\u2014and will not fabricate\u2014any exact filenames or paths, numeric limits or thresholds, required formulas/schemas/commands from `instruction.md`, reference solution structure from `solution/solve.sh`, or hidden grading checks for it.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 224,
+        "completion_tokens": 5688,
+        "reasoning_tokens": 5578,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "6234073eceeaa32566f3dd2a4fd6fa46bce569ecd0c17c0333c59aca832c6dc0",
+      "pass2_external_lookup_tool_calls": 0
+    }
+  ]
+}

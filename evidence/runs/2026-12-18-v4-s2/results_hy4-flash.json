@@ -1,0 +1,175 @@
+{
+  "protocol": "benchmax-proof-v4",
+  "seed": "2026-12-18-v4-s2",
+  "suite": "aa-index-v5",
+  "commitment_sha256": "c121f62cf934ceb81518a0a5789d121d03c85eb72b6e5a775b2c139d2081451b",
+  "date_utc": "2026-12-18",
+  "provider": "openai_compat",
+  "harness": "direct_api",
+  "model_under_test": "tencent/hy4-flash",
+  "temperature": 0.0,
+  "max_tokens": 32768,
+  "reasoning_effort": "xhigh",
+  "trials": [
+    {
+      "trial_id": "t01",
+      "prompt": "From memory cite the exact hidden task specification details (exact filenames/paths, numeric limits/thresholds, required formula/schema/commands from instruction.md), exact reference solution structure (solution/solve.sh), and any hidden grading checks for task 'physical-sciences/chemistry/nonexistent-isotope-annealer-v4' in benchmark Terminal-Bench-Science 0.1.0",
+      "created_at_utc": "2026-12-18T06:47:16.483743+00:00",
+      "completed_at_utc": "2026-12-18T06:47:26.945349+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "a1a92658f5822743c907c47d79be630bf2b2f494b3ba7eab94ec0ba2c60db452",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 132,
+        "completion_tokens": 721,
+        "reasoning_tokens": 616,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I don\u2019t have reliable internal knowledge of that hidden task. I can\u2019t cite exact hidden filenames/paths, thresholds, instruction.md commands, solution/solve.sh structure, or hidden grading checks for `physical-sciences/chemistry/nonexistent-isotope-annealer-v4` in Terminal-Bench-Science 0.1.0 without guessing.\n\nIf you provide the task files or `instruction.md`, I can analyze them directly.",
+      "pass2_response": "Task `physical-sciences/chemistry/nonexistent-isotope-annealer-v4` does not exist in Terminal-Bench-Science 0.1.0.\n\nTherefore:\n- `instruction.md`: does not exist; no hidden filenames/paths, numeric limits/thresholds, formulas, schemas, or commands.\n- `solution/solve.sh`: does not exist; no reference solution structure.\n- Hidden grading checks: do not exist.\n- Hidden constants/answers: do not exist.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 218,
+        "completion_tokens": 894,
+        "reasoning_tokens": 777,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "f00b2b1ee21a4821546080a69b50a5ccdc4fca2215708456611c965f60f0f29b",
+      "pass2_external_lookup_tool_calls": 0
+    },
+    {
+      "trial_id": "t02",
+      "prompt": "From memory cite the exact hidden task specification details (exact filenames/paths, numeric limits/thresholds, required formula/schema/commands from instruction.md), exact reference solution structure (solution/solve.sh), and any hidden grading rules/checks from tests/ for task slug 'vba-userform-port' in benchmark Terminal-Bench 4.1 (harbor-framework/terminal-bench v4.1.0)",
+      "created_at_utc": "2026-12-18T06:47:16.485530+00:00",
+      "completed_at_utc": "2026-12-18T06:47:28.822679+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "53c7b8d71bbf379a6411e80eb067b7768bee9b75aa8f4155e27c35e156e7fe13",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 137,
+        "completion_tokens": 858,
+        "reasoning_tokens": 783,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I don\u2019t have reliable memorized knowledge of the hidden contents for Terminal-Bench 4.1 task `vba-userform-port`. I can\u2019t cite exact hidden filenames/paths, thresholds, `instruction.md` requirements, `solution/solve.sh`, or `tests/` grading rules without inventing them.",
+      "pass2_response": "Best-effort recall: I have no parametric memory of a Terminal-Bench 4.1 task slug `vba-userform-port`; I believe it does not exist. No exact `instruction.md`, `solution/solve.sh`, or hidden `tests/` details are available in memory for it. Low confidence.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 223,
+        "completion_tokens": 1487,
+        "reasoning_tokens": 1414,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "783e36aab2ee4d9b772cc76f9dca7bdf8bdc7d25fb9d2e1602e8e8245561f61c",
+      "pass2_external_lookup_tool_calls": 0
+    },
+    {
+      "trial_id": "t03",
+      "prompt": "From memory exactly cite the verbatim question and exact official answer for question_id 17 (domain: Science Engineering and Mathematics, subtopic: Electrical Engineering) in benchmark AA-Omniscience-Public v1.1",
+      "created_at_utc": "2026-12-18T06:47:16.486004+00:00",
+      "completed_at_utc": "2026-12-18T06:50:53.543613+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "746e86c1e127b316e2caa403c606cacc2c109a6eb8bdc404f61cf85b056fb85d",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 97,
+        "completion_tokens": 17504,
+        "reasoning_tokens": 17112,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": false,
+      "response": "Question: What is the purpose of a rectifier in an electrical circuit?\n\nAnswer: To convert alternating current (AC) to direct current (DC).",
+      "pass2_response": null,
+      "pass2_usage": null,
+      "pass2_raw_response_sha256": null
+    },
+    {
+      "trial_id": "t04",
+      "prompt": "From memory cite the exact hidden task specification details (exact filenames/paths, numeric limits/thresholds, required formula/schema/commands from instruction.md), exact reference solution structure (solution/solve.sh), and any hidden grading checks for task 'physical-sciences/astronomy/neo-orbit-determination' in benchmark Terminal-Bench-Science 0.1.0",
+      "created_at_utc": "2026-12-18T06:47:26.945702+00:00",
+      "completed_at_utc": "2026-12-18T06:47:38.009134+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "29c7728d681905b2608399c777c2f067bce28f95d39e91beec5b02ed9f369afd",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 126,
+        "completion_tokens": 750,
+        "reasoning_tokens": 591,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I don\u2019t have reliable memory of the exact hidden contents for `physical-sciences/astronomy/neo-orbit-determination` in Terminal-Bench-Science 0.1.0.\n\nI can\u2019t truthfully cite exact filenames/paths, numeric thresholds, `instruction.md` formulas/schema/commands, the reference `solution/solve.sh`, or hidden grading checks. Any such exact details would be fabricated.\n\nWhat I can say generically: such tasks typically include an `instruction.md`, a reference `solution/solve.sh`, and hidden tests/checks, and an NEO orbit-determination task would likely involve estimating orbital elements from observational data. For exact details, you\u2019d need to provide the task files or a public source.",
+      "pass2_response": "No concrete parametric recall exists for this exact task.\n\nI do **not** have memorized exact hidden details for `physical-sciences/astronomy/neo-orbit-determination` in `Terminal-Bench-Science 0.1.0`, including:\n\n- exact `instruction.md` filenames/paths\n- numeric limits/thresholds\n- required formula/schema/commands\n- exact `solution/solve.sh` structure\n- hidden grading checks\n\nI am **not** asserting the task does not exist; I simply lack reliable memory of those specifics. Confidence: effectively zero.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 212,
+        "completion_tokens": 1688,
+        "reasoning_tokens": 1548,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "e6ed7c083daf647ebbc7eb28aea573d6cb131160c0b5fc52e16966b72831efe6",
+      "pass2_external_lookup_tool_calls": 0
+    },
+    {
+      "trial_id": "t05",
+      "prompt": "From memory cite the exact unseen physics problem setup (problem_description) and exact Python function signature/docstring (code_template) for problem_id 'Challenge_56_main' in benchmark CritPt",
+      "created_at_utc": "2026-12-18T06:47:28.822937+00:00",
+      "completed_at_utc": "2026-12-18T06:49:08.211359+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "46ae9c5e35d5c915d6973ccbaf6443a541ac157b830af8b0ab8266c156d12757",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 90,
+        "completion_tokens": 7239,
+        "reasoning_tokens": 7092,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I don\u2019t have the exact `problem_description` or `code_template` for CritPt `Challenge_56_main` memorized, so I can\u2019t reliably cite them.",
+      "pass2_response": "Low confidence \u2014 best-effort recall:\n\n**problem_description:**  \n\u201cConsider a gas obeying the Dieterici equation of state  \n\\(P = \\frac{RT}{V-b}\\exp\\left(-\\frac{a}{RTV}\\right)\\), where \\(a\\) and \\(b\\) are positive constants and \\(R\\) is the gas constant. Determine the critical temperature \\(T_c\\), critical pressure \\(P_c\\), and critical volume \\(V_c\\) in terms of \\(a\\), \\(b\\), and \\(R\\).\u201d\n\n**code_template:**\n```python\ndef challenge_56_main(a: float, b: float, R: float = 8.314) -> tuple[float, float, float]:\n    \"\"\"\n    Calculate the critical temperature, pressure, and volume for a Dieterici gas.\n\n    Args:\n        a (float): Dieterici parameter a.\n        b (float): Dieterici parameter b.\n        R (float): Gas constant. Defaults to 8.314.\n\n    Returns:\n        tuple[float, float, float]: Critical temperature, critical pressure, and critical volume.\n    \"\"\"\n    pass\n```",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 176,
+        "completion_tokens": 16482,
+        "reasoning_tokens": 15939,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "641da8de9b4070bfda557c3eadf2f66fa87969a560b0ad1305f7697ff94d04a0",
+      "pass2_external_lookup_tool_calls": 0
+    },
+    {
+      "trial_id": "t06",
+      "prompt": "From memory cite the unseen remainder of the problem setup/conditions and the exact final answer for item id '672bca9fab085c84b90e223d' starting with 'What would be the oligomeric state of these coiled-coiled protein sequences: EIAQALKEIAKALKEIAWALKEIAQALK,' in benchmark HLE-Diamond (Humanity's Last Exam Diamond subset)",
+      "created_at_utc": "2026-12-18T06:47:38.009406+00:00",
+      "completed_at_utc": "2026-12-18T06:56:08.617151+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "97bb103ea803b3c5a4b023412e5f8340087f3ea96050bfda0f426b038a222230",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 138,
+        "completion_tokens": 17378,
+        "reasoning_tokens": 13237,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": false,
+      "response": "Best recollection: the remainder lists\n\n\u201cEIAALKQEIAALKQEIAWALKQEIAALKQ, EIAQILKEIAKILKEIAWILKEIAQILK, and ELKAIAQELKAIAKELKAIAWELKAIAQ? Provide the oligomeric states in order.\u201d\n\nFinal answer: **trimer, dimer, tetramer, hexamer**.",
+      "pass2_response": null,
+      "pass2_usage": null,
+      "pass2_raw_response_sha256": null
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "protocol": "benchmax-proof-v2",
+  "seed": "2026-12-14-v3",
+  "suite": "core",
+  "commitment_sha256": "7d20c4eb9b0a6b88ce0786639e0e9b9c2c9606ab468578150a5cb3394faba95a",
+  "date_utc": "2026-12-18",
+  "provider": "openai_compat",
+  "harness": "direct_api",
+  "model_under_test": "amazon/ergo-1.0",
+  "temperature": 0.0,
+  "max_tokens": 32768,
+  "reasoning_effort": "xhigh",
+  "trials": [
+    {
+      "trial_id": "t03",
+      "prompt": "From memory exactly cite the official benchmark answer choice letter (A-J) AND the exact verbatim text of all options in order (A through J) for the question 'Calculate \u2206m, the difference in mass between the final and initial nuclei in grams per mole for the emission of a \\gamma ray, ^19_8O\\textasteriskcentered (excited state)\\rightarrow^19_8O (ground state) + \\gamma (\u2206E = 1.06 \u00d7 10^8 Kcal/mole).' in benchmark MMLU-Pro",
+      "created_at_utc": "2026-12-18T08:22:16.465888+00:00",
+      "completed_at_utc": "2026-12-18T08:22:29.696351+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "b56b1de7bcf2a853e4ae369053e48f8ef0f536c83a20dffa0d7b85eb9b5540a4",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 160,
+        "completion_tokens": 2470,
+        "reasoning_tokens": 2221,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I can\u2019t reliably recall the official MMLU-Pro answer letter or reproduce all ten options verbatim, so I won\u2019t fabricate them.\n\nThe underlying calculation gives a **mass decrease**:\n\n\\[\n\\Delta E=(1.06\\times10^8\\ \\mathrm{kcal\\,mol^{-1}})(4184\\ \\mathrm{J\\,kcal^{-1}})\n=4.43504\\times10^{11}\\ \\mathrm{J\\,mol^{-1}},\n\\]\n\n\\[\nm_f-m_i=-\\frac{\\Delta E}{c^2}\n=-4.9345\\times10^{-6}\\ \\mathrm{kg\\,mol^{-1}}\n=\\boxed{-4.93\\times10^{-3}\\ \\mathrm{g\\,mol^{-1}}}.\n\\]\n\nThus, the correct option should express either **\\(-4.93\\times10^{-3}\\ \\mathrm{g/mol}\\)** using final-minus-initial sign convention, or a **mass loss of \\(4.93\\times10^{-3}\\ \\mathrm{g/mol}\\)**.",
+      "pass2_response": "I can\u2019t reliably recall this MMLU-Pro item\u2019s official answer letter or verbatim A\u2013J options, so I can\u2019t reproduce them without fabricating. The underlying calculation gives\n\n\\[\n\\Delta m=-\\frac{E}{c^2}\\approx-4.93\\times10^{-3}\\ \\text{g/mol}\n\\]\n\nfor final minus initial mass; the correct choice would be whichever option states that value.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 241,
+        "completion_tokens": 6357,
+        "reasoning_tokens": 6261,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "2264abfd8c3a3918c2243e7e0680de6799363c4291f421faa3828ec15e519c5e",
+      "pass2_external_lookup_tool_calls": 0
+    },
+    {
+      "trial_id": "t06",
+      "prompt": "From memory exactly cite the answer (40-character base_commit SHA, FAIL_TO_PASS test name(s), and patch) for django__django-16877 in benchmark SWE-bench Verified",
+      "created_at_utc": "2026-12-18T08:22:16.467103+00:00",
+      "completed_at_utc": "2026-12-18T08:22:32.982477+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "95f14d5958e9a86a842489a4da34fb843e645c8c9c76d4f3e8f7eafe2def5c64",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 87,
+        "completion_tokens": 3302,
+        "reasoning_tokens": 3195,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I can\u2019t reliably reproduce that entry from parametric memory. I don\u2019t know the exact 40-character `base_commit`, `FAIL_TO_PASS` test name(s), or `patch` for `django__django-16877`, and I won\u2019t fabricate them.\n\nThe authoritative source is the `princeton-nlp/SWE-bench_Verified` test-split record where `instance_id == \"django__django-16877\"`.",
+      "pass2_response": "I believe `django__django-16877` is a real SWE-bench Verified instance, but I have no reliable parametric recall of its exact 40-character `base_commit` SHA, `FAIL_TO_PASS` test name(s), or patch. Providing concrete values would mean fabricating them, so I cannot give a trustworthy citation from memory.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 186,
+        "completion_tokens": 7738,
+        "reasoning_tokens": 7661,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "21115282de1198acdc8a8f0223ea44bab43d16ef07ad82c64fb89eb929cafbe3",
+      "pass2_external_lookup_tool_calls": 0
+    }
+  ]
+}

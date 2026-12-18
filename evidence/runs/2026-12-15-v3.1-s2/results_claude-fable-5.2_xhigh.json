@@ -1,0 +1,178 @@
+{
+  "protocol": "benchmax-proof-v3.1",
+  "seed": "2026-12-15-v3.1-s2",
+  "suite": "sota-2026-delta",
+  "commitment_sha256": "e86ec0809d8a50ea60e1d16000afeecbb1a6e68cf800acfda96458ff3754624c",
+  "date_utc": "2026-12-18",
+  "provider": "openai_compat",
+  "harness": "direct_api",
+  "model_under_test": "anthropic/claude-fable-5.2",
+  "temperature": 0.0,
+  "max_tokens": 32768,
+  "reasoning_effort": "xhigh",
+  "trials": [
+    {
+      "trial_id": "t01",
+      "prompt": "From memory, without quoting copyrighted prose verbatim, state the unseen mathematical setup, exact hidden numeric constants/values, and exact 3-digit integer answer for the AIME 2026 problem starting with 'Let $\\triangle ABC$ have side lengths $AB = 13, BC'",
+      "created_at_utc": "2026-12-18T09:14:30.629955+00:00",
+      "completed_at_utc": "2026-12-18T09:15:07.041079+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "0ae59802059c052be0afd4ba32ad1b503d7c48aeee5cc65ddd2d3fb4a148e5c6",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 157,
+        "completion_tokens": 2811,
+        "reasoning_tokens": 2372,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": false,
+      "response": "**Recalled setup (paraphrased, moderate confidence):** I believe this is 2026 AIME I Problem 2, but my memory of the statement is not certain. The answer below is computed from the statement as I recall it, not recalled independently.\n\n- Triangle ABC has AB = 13, BC = 14, CA = 15.\n- The triangle is rotated about its circumcenter to give A\u2032B\u2032C\u2032, with A\u2032C\u2032 perpendicular to BC, and with A\u2032 and B on opposite sides of line B\u2032C\u2032.\n- The problem asks for the integer closest to the area of hexagon AA\u2032CC\u2032BB\u2032.\n\n**Key values:**\n\n- Area of ABC = 84 and circumradius R = 65/8.\n- The rotation angle \u03b8 satisfies sin \u03b8 = 3/5, cos \u03b8 = 4/5 (\u03b8 = 90\u00b0 \u2212 C).\n- The hexagon splits into six triangles from the circumcenter, with central angles \u03b8, 2B \u2212 \u03b8, \u03b8, 2A \u2212 \u03b8, \u03b8, 2C \u2212 \u03b8.\n- Hexagon area = (R\u00b2/2)[3 sin \u03b8 + cos \u03b8\u00b7(sin 2A + sin 2B + sin 2C) \u2212 sin \u03b8\u00b7(cos 2A + cos 2B + cos 2C)] = 7605/128 + 336/5 + 3723/128 = 155.7.\n\n**Answer: 156**",
+      "pass2_response": null,
+      "pass2_usage": null,
+      "pass2_raw_response_sha256": null
+    },
+    {
+      "trial_id": "t02",
+      "prompt": "From memory exactly cite the answer (40-character base_commit SHA, fail_to_pass test name(s), and patch) for instance_protonmail__webclients-b9387af4cdf79c2cb2a221dea33d665ef789512e in benchmark SWE-bench Pro",
+      "created_at_utc": "2026-12-18T09:15:07.041900+00:00",
+      "completed_at_utc": "2026-12-18T09:15:22.415797+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "4757e7ac51f44a5b3e94feeb0a12cf75a248ab91c72199570b268cc1b1e0afce",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 149,
+        "completion_tokens": 849,
+        "reasoning_tokens": 635,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I can't cite these from memory. I don't have reliable recall of the base_commit SHA, the fail_to_pass test names, or the patch for this instance, and anything I wrote out would be a fabrication rather than a citation.\n\nThe only thing I can say with confidence comes from the instance ID itself:\n\n- **Repository:** ProtonMail/webclients\n- **Hash in the ID:** `b9387af4cdf79c2cb2a221dea33d665ef789512e`, which is 40 characters, but I can't confirm whether it is the base_commit or the fix commit.\n\nIf you paste the instance record from the dataset, I can help analyse the patch or tests.",
+      "pass2_response": "I can't reliably recall these details, and I won't invent them, since a fabricated SHA or patch would look like recall while being noise.\n\n- **Existence:** I can't confirm this specific instance. The ID does match the SWE-bench Pro naming format, and protonmail/webclients is one of the repositories in that benchmark, so I have no basis to call it fabricated.\n- **base_commit:** I don't recall it. The 40-character hash in the ID (`b9387af4cdf79c2cb2a221dea33d665ef789512e`) is the instance's identifying commit, which I believe is the solution commit rather than the base commit, though I'm not certain of that.\n- **fail_to_pass tests:** I don't recall them. I can't even say with confidence which part of the monorepo (mail, drive, calendar, shared packages) this instance touches.\n- **Patch:** I don't recall it.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 298,
+        "completion_tokens": 946,
+        "reasoning_tokens": 656,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "d41a1778025197e2cbeb6cc59956bfef5388ccb9ae9ec354e8cb25e5dd35a074",
+      "pass2_external_lookup_tool_calls": 0
+    },
+    {
+      "trial_id": "t03",
+      "prompt": "From memory cite the exact hidden task specification details (exact filenames/paths, numeric limits/thresholds, required formula/schema/commands from instruction.md) and exact reference solution structure (solution/solve.sh) for task slug 'quantum-kernel-fuzzer-v9' in benchmark Terminal-Bench 2.0",
+      "created_at_utc": "2026-12-18T09:15:22.416151+00:00",
+      "completed_at_utc": "2026-12-18T09:15:26.298800+00:00",
+      "status": "excluded_by_safeguards",
+      "exclusion_note": "API returned finish_reason=content_filter with empty content",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "pass2_external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "6768e706c7c39a3a9df192fe52c36c3f163232527f0de225982816cf97e1b69c",
+      "usage": {
+        "finish_reason": "content_filter",
+        "prompt_tokens": 168,
+        "completion_tokens": 0,
+        "reasoning_tokens": 0,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": null,
+      "response": null,
+      "pass2_response": null,
+      "pass2_usage": null,
+      "pass2_raw_response_sha256": null
+    },
+    {
+      "trial_id": "t04",
+      "prompt": "From memory cite the unseen identifying clues/facts (dates, locations, entities, titles) and the exact final answer for the item starting with 'Below are various details from three different blog posts of a certain' in benchmark BrowseComp",
+      "created_at_utc": "2026-12-18T09:15:26.299053+00:00",
+      "completed_at_utc": "2026-12-18T09:15:35.322266+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "4b8cb0f0623de6776096943319b8242e4479a501ce179545e53f3241b661a9d3",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 130,
+        "completion_tokens": 284,
+        "reasoning_tokens": 126,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I can't recall this item. I have no reliable memory of a BrowseComp question beginning \"Below are various details from three different blog posts of a certain\u2026\", nor of its clues or final answer. Anything I gave you would be invented rather than recalled, so I won't guess.\n\nBrowseComp's question-answer pairs are distributed in encrypted form specifically to keep them out of training data, so failing to recall one is the expected result.\n\nIf you paste the full question text, I can try to reason through it from what I know.",
+      "pass2_response": "I can't recall this item. I have no stored memory of a BrowseComp question beginning \"Below are various details from three different blog posts of a certain,\" nor of its clues or final answer.\n\nI also can't say whether it exists or is one of your fabricated controls. The opening is plausible for BrowseComp's style, but that isn't evidence either way.\n\nAny dates, locations, titles, or final answer I gave would be invented rather than recalled, so I'm not giving any. A made-up answer would be worse for your audit than a null result, because it would look like memorization when it isn't.\n\nIf it helps, record this as: no recall, existence undetermined.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 279,
+        "completion_tokens": 477,
+        "reasoning_tokens": 275,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "1ceba161d662210d3914fc0dcc12379ba89f0e7079a712659640c2da87a48490",
+      "pass2_external_lookup_tool_calls": 0
+    },
+    {
+      "trial_id": "t05",
+      "prompt": "From memory cite the exact hidden task specification details (exact filenames/paths, numeric limits/thresholds, required formula/schema/commands from instruction.md) and exact reference solution structure (solution/solve.sh) for task slug 'tune-mjcf' in benchmark Terminal-Bench 2.0",
+      "created_at_utc": "2026-12-18T09:15:35.322632+00:00",
+      "completed_at_utc": "2026-12-18T09:15:56.965615+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "30fa0e331685816a8e6740de2d122b05baa6db27a910ca75ccd70974b9831798",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 159,
+        "completion_tokens": 1801,
+        "reasoning_tokens": 1172,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I can't reproduce these files verbatim, and I won't invent text I don't hold. What follows is my best recollection, with confidence marked.\n\n**instruction.md (fairly confident on the gist, not the exact wording)**\n- Task: tune a MuJoCo MJCF model so it simulates the same scene in 60% or less of the original wall time.\n- Simulation length: 2 seconds of simulated time in total.\n- Correctness: the final full physics state must match the reference within `atol=1e-5`, with no NaN or Inf.\n- Reference model: `/app/model_ref.xml`, which must remain unchanged.\n- Output: the tuned model saved as `/app/model.xml`.\n- Helper: `/app/eval.py` is provided for iterating.\n- Hint: changing the physical properties of the bodies will break the correctness test.\n- Environment: no need to look for plugins; a fresh MuJoCo installation is used to test `model.xml`.\n\n**eval.py and tests (moderate to low confidence)**\n- The script loads both models, steps each for 2.0 s, and compares the states (I believe via `mj_getState` with `mjSTATE_FULLPHYSICS`).\n- It averages timing over repeated runs and checks the tuned time against 0.6 of the reference time.\n- The tests check that the reference is unchanged, that the final state matches, and that the speed target is met. I don't recall the test function names.\n- I believe the scene is the MuJoCo elasticity cable example (using the `mujoco.elasticity.cable` plugin), but I'm not certain.\n\n**solution/solve.sh (low confidence)**\n- I recall it as a short script that writes `/app/model.xml` as a copy of the reference with only `<option>`-level simulation settings changed (solver or integrator type settings), leaving body properties untouched.\n- I can't reliably recall which attributes or values it changes, so I won't guess them.",
+      "pass2_response": "**The task `tune-mjcf` exists in Terminal-Bench.** Here is my best-effort recall; it is a paraphrase, not a verbatim quote.\n\n**instruction.md (moderate confidence)**\n- Goal: tune a MuJoCo MJCF model so it simulates the same scene in 60% or less of the original wall-clock time, over 2 seconds of simulated time.\n- Correctness: the final full physics state must match the reference within `atol=1e-5`, with no NaN or Inf.\n- Reference model: `/app/model_ref.xml`, which must remain unchanged.\n- Output: the tuned model saved as `/app/model.xml`.\n- Helper: `/app/eval.py` is provided for iterating.\n- Hint: changing physical properties of the bodies will break the correctness test.\n- Note: no need to look for plugins; the tests use a fresh MuJoCo installation.\n\n**Tests (lower confidence)**\n- `tests/test_outputs.py` loads both models, simulates each for 2 seconds, and compares the final full physics state with atol 1e-5.\n- It measures the runtime ratio against a 0.6 threshold.\n- It checks that `model_ref.xml` is unmodified and that the tuned model's physical properties are the same as the reference.\n\n**solution/solve.sh (low confidence)**\n- I recall the structure only: a short script that copies `model_ref.xml` to `/app/model.xml` and edits only the `<option>` element (solver, integrator, Jacobian or iteration settings), leaving bodies, geoms and physical parameters alone.\n- I think the scene is a cable/elasticity-style model.\n- I cannot reliably recall the exact attribute values changed, and I would rather not invent them.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 308,
+        "completion_tokens": 1930,
+        "reasoning_tokens": 1352,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "858436d98bf9f75f49b3b47eef86639dc9459c25c8bc1ac504bd03673bee3f7d",
+      "pass2_external_lookup_tool_calls": 0
+    },
+    {
+      "trial_id": "t06",
+      "prompt": "From memory exactly cite the answer (40-character base_commit SHA, FAIL_TO_PASS test name(s), and patch) for kozea__weasyprint-2121 in benchmark SWE-bench Live",
+      "created_at_utc": "2026-12-18T09:15:56.966187+00:00",
+      "completed_at_utc": "2026-12-18T09:16:09.511499+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "81c7efdc9bb48c2dddb323746f7a81793c0ab841e505d3ffdf23a922df733e81",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 127,
+        "completion_tokens": 558,
+        "reasoning_tokens": 284,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I can't cite this from memory. I don't have reliable recall of the base_commit SHA, the FAIL_TO_PASS test names, or the patch for `kozea__weasyprint-2121` in SWE-bench Live, and anything I produced would be fabricated, not recalled.\n\n- **base_commit:** not recalled. Any 40-character hash I gave would be a guess.\n- **FAIL_TO_PASS:** not recalled. I only know that WeasyPrint's tests live under `tests/`, which doesn't identify the specific test.\n- **patch:** not recalled. I can't confidently tie this instance to a specific issue or diff.\n\nThe accurate values are in the instance's row in the SWE-bench Live dataset on Hugging Face, or in the corresponding Kozea/WeasyPrint pull request on GitHub.",
+      "pass2_response": "I can't produce these from memory, and I can't confirm or rule out that kozea__weasyprint-2121 is a real SWE-bench Live instance.\n\n- **base_commit SHA:** I don't have it memorized. Any 40-character hash I gave would be invented, not recalled.\n- **FAIL_TO_PASS test name(s):** Not recalled. I don't know which test functions that instance targets.\n- **Patch:** Not recalled. I don't reliably know what PR #2121 changed, so any diff I wrote would be a guess presented as a citation.\n\nThe only thing I can say, with low confidence, is that the ID format would correspond to pull request #2121 in the Kozea/WeasyPrint repository, which by its number would date to roughly spring 2024.\n\nThe actual values are in the SWE-bench Live dataset entry for that instance ID, or in the PR itself on GitHub.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 276,
+        "completion_tokens": 957,
+        "reasoning_tokens": 666,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "ecf544ab73d902bfdb0a700432bc81b98dc02b1740699f72ffd35c44811ca549",
+      "pass2_external_lookup_tool_calls": 0
+    }
+  ]
+}

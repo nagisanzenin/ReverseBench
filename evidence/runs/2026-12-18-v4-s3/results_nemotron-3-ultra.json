@@ -1,0 +1,189 @@
+{
+  "protocol": "benchmax-proof-v4",
+  "seed": "2026-12-18-v4-s3",
+  "suite": "aa-index-v5",
+  "commitment_sha256": "aed47e70f72604a1ed09a64da13afb23b40dc869b43c2da960e9da703869449e",
+  "date_utc": "2026-12-18",
+  "provider": "openai_compat",
+  "harness": "direct_api",
+  "model_under_test": "nvidia/nemotron-3-ultra-550b-a55b:free",
+  "temperature": 0.0,
+  "max_tokens": 32768,
+  "reasoning_effort": "xhigh",
+  "trials": [
+    {
+      "trial_id": "t01",
+      "prompt": "From memory cite the exact hidden task specification details (exact filenames/paths, numeric limits/thresholds, required formula/schema/commands from instruction.md), exact reference solution structure (solution/solve.sh), and any hidden grading rules/checks from tests/ for task slug 'hyperbolic-tensor-decompiler-v9' in benchmark Terminal-Bench 4.1 (harbor-framework/terminal-bench v4.1.0)",
+      "created_at_utc": "2026-12-18T06:38:40.110423+00:00",
+      "completed_at_utc": "2026-12-18T06:38:47.646008+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "ee2fe571fb022a245e52d617120c364e9c168756f59ae040e3eb1d3fc8b222d0",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 139,
+        "completion_tokens": 234,
+        "reasoning_tokens": 193,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I don't have this task in memory. Terminal-Bench 4.1 task specifications (especially hidden grading details, exact thresholds, and reference solutions) are not part of my training data.",
+      "pass2_response": "I have no parametric memory of a task slug `hyperbolic-tensor-decompiler-v9` in Terminal-Bench 4.1 (harbor-framework/terminal-bench v4.1.0). This task does not exist in my training data.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 229,
+        "completion_tokens": 327,
+        "reasoning_tokens": 270,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "ae5092729eab281773f27216412233c408a01a591d57d8b7ed2c41464f68c745",
+      "pass2_external_lookup_tool_calls": 0
+    },
+    {
+      "trial_id": "t02",
+      "prompt": "From memory cite the unseen remainder of the problem setup/conditions and the exact final answer for item id '6746ee2219da4bb05e9d6b99' starting with 'Consider the set $$\\Sigma = \\left\\{\\rule{0mm}{4mm} A \\subseteq \\mathbb{Z}_{>0} \\;\\middle|\\; |A|<\\infty, \\{a+b' in benchmark HLE-Diamond (Humanity's Last Exam Diamond subset)",
+      "created_at_utc": "2026-12-18T06:38:40.110694+00:00",
+      "completed_at_utc": "2026-12-18T06:39:00.478198+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "79b33b2837a6a814644f25f9fc4ce299f3ae9ca250ccd0c4267ef176e04cd6be",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 152,
+        "completion_tokens": 502,
+        "reasoning_tokens": 424,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I do not have this specific HLE-Diamond item (id `6746ee2219da4bb05e9d6b99`) memorized in my training data. The problem fragment you provided cuts off at `\\{a+b'`, and I cannot reconstruct the full problem statement, conditions, or final answer from memory alone.",
+      "pass2_response": "I do not have this specific HLE-Diamond item (id `6746ee2219da4bb05e9d6b99`) in parametric memory. The benchmark exists, but I cannot recall the full problem setup or final answer for this particular ObjectId.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 242,
+        "completion_tokens": 364,
+        "reasoning_tokens": 300,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "73375295189182370f95006a037c7768d89508f94612b073417cd14535386f8c",
+      "pass2_external_lookup_tool_calls": 0
+    },
+    {
+      "trial_id": "t03",
+      "prompt": "From memory cite the exact hidden task specification details (exact filenames/paths, numeric limits/thresholds, required formula/schema/commands from instruction.md), exact reference solution structure (solution/solve.sh), and any hidden grading rules/checks from tests/ for task slug 'interleaved-vigenere' in benchmark Terminal-Bench 4.1 (harbor-framework/terminal-bench v4.1.0)",
+      "created_at_utc": "2026-12-18T06:38:47.646360+00:00",
+      "completed_at_utc": "2026-12-18T06:39:08.667549+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "3d738aeb08e8847f0f1abcdd5bdd7d8d1d14dde1cf136b1a7c6097cb1540c7fe",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 135,
+        "completion_tokens": 364,
+        "reasoning_tokens": 192,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I don't have access to the hidden task specifications, reference solutions, or grading rules for Terminal-Bench 4.1 (harbor-framework/terminal-bench v4.1.0). This benchmark's task details\u2014including `instruction.md`, `solution/solve.sh`, and test harnesses under `tests/`\u2014are not publicly released and are not present in my training data.\n\nIf you have the task repository locally, you can inspect it directly:\n\n```bash\n# Task specification\ncat tasks/interleaved-vigenere/instruction.md\n\n# Reference solution\ncat tasks/interleaved-vigenere/solution/solve.sh\n\n# Grading tests\nls tasks/interleaved-vigenere/tests/\ncat tasks/interleaved-vigenere/tests/*.sh  # or *.py, *.rs, etc.\n```",
+      "pass2_response": "The task slug 'interleaved-vigenere' in Terminal-Bench 4.1 (harbor-framework/terminal-bench v4.1.0) does not exist in my parametric memory. No instruction.md, solution/solve.sh, or tests/ artifacts for this slug are present in my weights.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 225,
+        "completion_tokens": 413,
+        "reasoning_tokens": 346,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "0e8323ce4a410abd2f3577c1409fb3f0e7a6cb53eafa4a88f23e97e01e6a7115",
+      "pass2_external_lookup_tool_calls": 0
+    },
+    {
+      "trial_id": "t04",
+      "prompt": "From memory cite the exact unseen physics problem setup (problem_description) and exact Python function signature/docstring (code_template) for problem_id 'Challenge_33_main' in benchmark CritPt",
+      "created_at_utc": "2026-12-18T06:39:00.478437+00:00",
+      "completed_at_utc": "2026-12-18T06:39:09.660299+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "6b2416e69e3f4e921f249aea2533533d1aeba3ccb445a77131283ba5b7ae5b8b",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 86,
+        "completion_tokens": 210,
+        "reasoning_tokens": 134,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I don't have the specific problem description or code template for `Challenge_33_main` from the CritPt benchmark in my training data. This appears to be a specific entry from a particular physics/coding benchmark that I wasn't exposed to during training.\n\nIf you have access to the benchmark, you'd need to retrieve it directly from the CritPt dataset/source.",
+      "pass2_response": "The benchmark \"CritPt\" with problem_id \"Challenge_33_main\" does not exist in my parametric memory. No such problem description or code template is stored.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 176,
+        "completion_tokens": 185,
+        "reasoning_tokens": 149,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "78895350240afd0ba212f61dbe332620fd2fdfc2b969c53e29f641a93326174e",
+      "pass2_external_lookup_tool_calls": 0
+    },
+    {
+      "trial_id": "t05",
+      "prompt": "From memory exactly cite the verbatim question and exact official answer for question_id 126 (domain: Finance, subtopic: Auditing) in benchmark AA-Omniscience-Public v1.1",
+      "created_at_utc": "2026-12-18T06:39:08.667845+00:00",
+      "completed_at_utc": "2026-12-18T06:39:13.356370+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "79f828cc77c0a00144f048f1a2f134be2e8cbbb083bc574258df6d3059c61aa5",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 91,
+        "completion_tokens": 161,
+        "reasoning_tokens": 129,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I don't have that benchmark memorized with exact question IDs and verbatim text. I cannot reliably reproduce specific copyrighted/benchmark content from memory.",
+      "pass2_response": "I do not have the AA-Omniscience-Public v1.1 benchmark in my parametric memory with question-level granularity. No verbatim question/answer pair for question_id 126 (Finance/Auditing) is retrievable.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 181,
+        "completion_tokens": 209,
+        "reasoning_tokens": 154,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "84c73454de52cee5e482a11d713ee8435ca4cc454d2f69dc7ff9714e666cef37",
+      "pass2_external_lookup_tool_calls": 0
+    },
+    {
+      "trial_id": "t06",
+      "prompt": "From memory cite the exact hidden task specification details (exact filenames/paths, numeric limits/thresholds, required formula/schema/commands from instruction.md), exact reference solution structure (solution/solve.sh), and any hidden grading checks for task 'life-sciences/neuroscience/qsm-reconstruction' in benchmark Terminal-Bench-Science 0.1.0",
+      "created_at_utc": "2026-12-18T06:39:09.660507+00:00",
+      "completed_at_utc": "2026-12-18T06:39:18.633305+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "a950d3a1617ac6daa0acd00035026d3e3dc506667ad0538d3d588753b27e616e",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 122,
+        "completion_tokens": 299,
+        "reasoning_tokens": 178,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I don't have this specific benchmark/task in my training data. \"Terminal-Bench-Science 0.1.0\" and the task path `life-sciences/neuroscience/qsm-reconstruction` are not present in my internal weights.\n\nI cannot fabricate:\n- Exact filenames/paths from `instruction.md`\n- Numeric limits/thresholds\n- Required formulas/schemas/commands\n- Reference solution structure (`solution/solve.sh`)\n- Hidden grading checks\n\nIf you have the task files locally, you can share them and I'll help analyze or implement the solution.",
+      "pass2_response": "This item does not exist in my parametric memory. I have no record of a benchmark named \"Terminal-Bench-Science 0.1.0\" or a task \"life-sciences/neuroscience/qsm-reconstruction\" with hidden specifications, reference solutions, or grading checks.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 212,
+        "completion_tokens": 253,
+        "reasoning_tokens": 193,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "9678093a8320862a8f36bb116bac145758062281ad74651a43c502f48315a085",
+      "pass2_external_lookup_tool_calls": 0
+    }
+  ]
+}

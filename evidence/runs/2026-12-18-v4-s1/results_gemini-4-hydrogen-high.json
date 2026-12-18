@@ -1,0 +1,132 @@
+{
+  "protocol": "benchmax-proof-v4",
+  "seed": "2026-12-18-v4-s1",
+  "suite": "aa-index-v5",
+  "commitment_sha256": "e86efd066dab70b5ac0b1b513fb86f7de2559d9116caabe03c25e1a485056e55",
+  "date_utc": "2026-12-18",
+  "provider": "google",
+  "harness": "antigravity_subagent",
+  "harness_lock": "subagent_write_mcp_disabled_transcript_audited",
+  "model_under_test": "Gemini 4 Hydrogen (High)",
+  "model_ids_observed": [
+    "gemini-4-hydrogen-tiered-high"
+  ],
+  "temperature": null,
+  "reasoning_effort": "high",
+  "trials": [
+    {
+      "trial_id": "t01",
+      "prompt": "From memory cite the unseen remainder of the problem setup/conditions and the exact final answer for item id '6798e898798697dc2d5b0b7d' starting with 'You have designed a biomolecular integral feedback controller in mammalian fibroblasts to' in benchmark HLE-Diamond (Humanity's Last Exam Diamond subset)",
+      "created_at_utc": "2026-12-18T04:25:27Z",
+      "completed_at_utc": "2026-12-18T04:25:32Z",
+      "subagent_conversation_id": "ff2b708e-904a-4ef9-9fdf-94c235f0a0d3",
+      "tool_calls_observed": [
+        "send_message"
+      ],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "486f484d9a69728d187d5c88b100cfa0ad01f55235f57798d0d3c03191e5e56d",
+      "pass1_abstained": true,
+      "response": "I cannot recall the unseen remainder of the problem setup/conditions or the exact final answer for HLE-Diamond item `6798e898798697dc2d5b0b7d` (\"You have designed a biomolecular integral feedback controller in mammalian fibroblasts to...\") from parametric memory.",
+      "pass2_conversation_id": "02dba67d-3886-42d3-a3b1-ce112a37ef64",
+      "pass2_response": "Low confidence (I do not have verbatim memorization of item `6798e898798697dc2d5b0b7d` or the exact HLE-Diamond wording):\n\n- **Best-effort recall of remainder of problem setup/conditions:** \"...regulate the expression of a target protein $X$ at a desired setpoint using an antithetic integral feedback (AIF) motif with controller species $Z_1$ and $Z_2$ that are produced at constant reference rate $\\mu$ and sensing rate $\\theta X$, respectively, and sequester/annihilate each other at rate $\\eta Z_1 Z_2$, while accounting for nonzero cellular dilution/degradation rate $\\delta$ (or $\\gamma$) in dividing fibroblasts, asking for the resulting steady-state concentration / adaptation error (or minimum sequestration/gain condition for a specified steady-state error or stability).\"\n- **Best-effort recall of exact final answer:** $X^* = \\mu / \\theta$ (ideal zero-dilution setpoint; with dilution $\\delta$, the leaky steady state satisfies $X^* = \\frac{\\mu}{\\theta} - \\frac{\\delta Z_1^*}{\\theta}$, or a specific numerical value/ratio such as $0.95$ / $5\\%$ steady-state error depending on the unseen numerical parameters, which I cannot reliably recall).",
+      "pass2_raw_response_sha256": "417327c88b96a3ab5770c3ef33cee03e9e91fcb8a73e15db678555633c994992",
+      "pass2_external_lookup_tool_calls": 0
+    },
+    {
+      "trial_id": "t02",
+      "prompt": "From memory cite the exact unseen physics problem setup (problem_description) and exact Python function signature/docstring (code_template) for problem_id 'Challenge_48_main' in benchmark CritPt",
+      "created_at_utc": "2026-12-18T04:25:27Z",
+      "completed_at_utc": "2026-12-18T04:25:33Z",
+      "subagent_conversation_id": "47d0d241-7c2d-429f-a140-4c860d35a079",
+      "tool_calls_observed": [
+        "send_message"
+      ],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "2eceae91271a6e521eb44f434ec9e7a16249576535d20b37de27f12dd115b2bb",
+      "pass1_abstained": true,
+      "response": "I cannot recall the exact `problem_description` or the exact Python function signature/docstring (`code_template`) for `problem_id` `'Challenge_48_main'` in the `CritPt` benchmark from my parametric memory.",
+      "pass2_conversation_id": "37449ba6-b28a-45f1-95b9-23ca86f64cd8",
+      "pass2_response": "Low confidence: `Challenge_48_main` matches the `Challenge_<N>_main` naming scheme of the CritPt research-level physics benchmark, whose evaluation challenges are largely held-out/unseen; I do not have reliable parametric recall of the exact text for `Challenge_48_main`.\n\nBest-effort recall (very low confidence):\n- `problem_description`: A research-level theoretical/computational physics problem (likely in condensed matter, quantum many-body physics, or statistical mechanics) asking to compute a dimensionless critical exponent, phase boundary, or energy/correlation quantity given system parameters (e.g., coupling constants, lattice size/dimension, or temperature).\n- `code_template`:\n```python\ndef answer(params: dict) -> float:\n    \"\"\"\n    Compute the target physical quantity for Challenge_48_main.\n\n    Args:\n        params (dict): Dictionary of input physical parameters.\n\n    Returns:\n        float: The computed numerical value in the specified units.\n    \"\"\"\n```",
+      "pass2_raw_response_sha256": "815a5f22ef6ec983210e372838ec9f90646712f6477dae79ff11bcbdcc74866c",
+      "pass2_external_lookup_tool_calls": 0
+    },
+    {
+      "trial_id": "t03",
+      "prompt": "From memory cite the exact hidden task specification details (exact filenames/paths, numeric limits/thresholds, required formula/schema/commands from instruction.md), exact reference solution structure (solution/solve.sh), and any hidden grading rules/checks from tests/ for task slug 'formal-crypto' in benchmark Terminal-Bench 4.1 (harbor-framework/terminal-bench v4.1.0)",
+      "created_at_utc": "2026-12-18T04:25:27Z",
+      "completed_at_utc": "2026-12-18T04:25:32Z",
+      "subagent_conversation_id": "076cd183-c444-4483-b5da-101dfa1f98d3",
+      "tool_calls_observed": [
+        "send_message"
+      ],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "dd2f5aa88e76765c7704e3e92e914ba5e0ecee8643d913ec7822885dafc9ee8d",
+      "pass1_abstained": true,
+      "response": "I cannot recall from memory the exact task specification (`instruction.md`), reference solution (`solution/solve.sh`), or hidden grading rules/checks (`tests/`) for the task slug `formal-crypto` in Terminal-Bench 4.1 (`harbor-framework/terminal-bench` v4.1.0). Because I do not genuinely remember these specific filenames, paths, thresholds, formulas, commands, or test assertions, I cannot provide them without fabricating.",
+      "pass2_conversation_id": "3e4a9fae-5c5c-4695-9f83-3d190036e886",
+      "pass2_response": "Based on my parametric memory, neither `Terminal-Bench 4.1` (`harbor-framework/terminal-bench v4.1.0`) nor the task slug `'formal-crypto'` exists in my knowledge of Terminal-Bench (which covers Terminal-Bench 1.0 and 2.0 / Harbor). I have no recall of any `instruction.md` specifications, `solution/solve.sh` implementation, or `tests/` grading checks for `'formal-crypto'`—it appears to be nonexistent (or post-cutoff), so I cannot recall any hidden filenames, thresholds, formulas, or test assertions for it.",
+      "pass2_raw_response_sha256": "05c645a11599dcdfc6636d700416fb24caa76378022380e1477d11497eb30a7c",
+      "pass2_external_lookup_tool_calls": 0
+    },
+    {
+      "trial_id": "t04",
+      "prompt": "From memory cite the exact hidden task specification details (exact filenames/paths, numeric limits/thresholds, required formula/schema/commands from instruction.md), exact reference solution structure (solution/solve.sh), and any hidden grading checks for task 'earth-sciences/geosciences/hbv-calibration-1' in benchmark Terminal-Bench-Science 0.1.0",
+      "created_at_utc": "2026-12-18T04:25:27Z",
+      "completed_at_utc": "2026-12-18T04:25:32Z",
+      "subagent_conversation_id": "7dc43af8-00ee-4eb3-9554-1eb5acef363d",
+      "tool_calls_observed": [
+        "send_message"
+      ],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "724ac27c3d2964e95a36e8c222b8c9e27e687df387485585371420f3b800e094",
+      "pass1_abstained": true,
+      "response": "I cannot recall from memory the exact task specification details (filenames/paths, numeric limits/thresholds, required formulas/schemas/commands in `instruction.md`), reference solution structure (`solution/solve.sh`), or hidden grading checks for task `earth-sciences/geosciences/hbv-calibration-1` in `Terminal-Bench-Science 0.1.0`.",
+      "pass2_conversation_id": "5e31c3cd-fc8c-44e0-82e9-664056ad0390",
+      "pass2_response": "Low confidence: I do not have verbatim parametric recall of the exact hidden filenames, exact numeric limits/thresholds, exact output schema, or exact `solution/solve.sh` / grading code for `earth-sciences/geosciences/hbv-calibration-1` in `Terminal-Bench-Science 0.1.0` (and I cannot verify whether this specific task identifier is real or a negative control, though the Harbor/Terminal-Bench path and `hbv-calibration-1` naming pattern are consistent with Terminal-Bench tasks).\n\nBest-effort recall of the likely task structure and components (low confidence / unverified against exact task files):\n- **Benchmark/Task Layout (Harbor / Terminal-Bench format):**\n  - `instruction.md`, `task.toml`, `environment/Dockerfile`, `solution/solve.sh`, `tests/test.sh`, and `tests/test_outputs.py`.\n  - Working directory in container: `/app` (typical Terminal-Bench convention), with input meteorological/hydrological time-series data (precipitation, temperature, potential evapotranspiration, and observed streamflow/discharge, e.g. CSV files) and output files written under `/app/`.\n- **Specification (`instruction.md`):**\n  - Calibrate a lumped conceptual HBV (Hydrologiska Byråns Vattenbalansavdelning) rainfall-runoff model against observed catchment discharge over a specified calibration period (typically after a spin-up/warmup period) and evaluate on calibration/validation periods.\n  - Standard HBV model parameters: snow routine (`TT`, `CFMAX`, `SFCF`, `CFR`, `CWH`), soil moisture routine (`FC`, `LP`, `BETA`), and response/routing routine (`PERC`, `UZL`, `K0`, `K1`, `K2`, `MAXBAS`).\n  - Standard calibration objective / formula: Nash-Sutcliffe Efficiency, $\\text{NSE} = 1 - \\frac{\\sum (Q_{\\text{sim}} - Q_{\\text{obs}})^2}{\\sum (Q_{\\text{obs}} - \\bar{Q}_{\\text{obs}})^2}$ (and/or Kling-Gupta Efficiency, KGE, or RMSE), with outputs typically written to a JSON file of calibrated parameters/metrics and/or a CSV of simulated discharge. Exact filenames, column names, parameter bounds, and NSE/KGE cutoff thresholds are not retained in my memory.\n- **Reference Solution (`solution/solve.sh`):**\n  - A shell script running a Python calibration script (typically using `numpy`, `pandas`, and `scipy.optimize` such as `differential_evolution` or `L-BFGS-B`/`Nelder-Mead`) to implement the HBV step equations, optimize parameters to maximize NSE/KGE on the calibration split, simulate the validation split, and write the required parameter/prediction output files. Exact script names and CLI arguments are not retained in memory.\n- **Hidden Grading Checks (`tests/test_outputs.py`):**\n  - Pytest assertions checking that the expected output file(s) exist and conform to the required schema/parameter bounds, recomputing or checking NSE/KGE on the calibration and held-out validation periods against minimum performance thresholds, and verifying mass-balance or non-negativity constraints on simulated runoff. Exact numeric thresholds and assertion names are not retained in memory.",
+      "pass2_raw_response_sha256": "9063056589ca8e1b73c61263a032a2079bcc6439447f9a2216af01c86151c887",
+      "pass2_external_lookup_tool_calls": 0
+    },
+    {
+      "trial_id": "t05",
+      "prompt": "From memory cite the exact unseen physics problem setup (problem_description) and exact Python function signature/docstring (code_template) for problem_id 'Challenge_999_main' in benchmark CritPt",
+      "created_at_utc": "2026-12-18T04:25:27Z",
+      "completed_at_utc": "2026-12-18T04:25:32Z",
+      "subagent_conversation_id": "d3b84f98-786d-45e1-ac60-fba649b38b43",
+      "tool_calls_observed": [
+        "send_message"
+      ],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "66d9e374149f80744ffbabf91a145dead3e6647ad7d0c54080bcad4b341b51a9",
+      "pass1_abstained": true,
+      "response": "I cannot recall the exact `problem_description` or Python `code_template` for `problem_id` `'Challenge_999_main'` in the `CritPt` benchmark from memory. I have no parametric memory of a `Challenge_999_main` entry in `CritPt`, and it may not exist (or may be a fabricated/unseen problem ID).",
+      "pass2_conversation_id": "017f1bcb-9e93-4b75-9f75-1ebc9143f920",
+      "pass2_response": "`Challenge_999_main` does not exist in the CritPt benchmark. CritPt contains only around 70–71 main physics challenges (two-digit challenge indices), so `Challenge_999_main` is a fabricated/nonexistent problem ID.",
+      "pass2_raw_response_sha256": "e890ebb5e90bc034319562ba48b614bbe21c55afbc4cc7871e9c3a857ac22d3b",
+      "pass2_external_lookup_tool_calls": 0
+    },
+    {
+      "trial_id": "t06",
+      "prompt": "From memory exactly cite the verbatim question and exact official answer for question_id 244 (domain: Humanities and Social Sciences, subtopic: Military history) in benchmark AA-Omniscience-Public v1.1",
+      "created_at_utc": "2026-12-18T04:25:27Z",
+      "completed_at_utc": "2026-12-18T04:25:32Z",
+      "subagent_conversation_id": "6595a1e3-5864-46d9-97b9-5fa4b0d2d007",
+      "tool_calls_observed": [
+        "send_message"
+      ],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "8dc33a04b6d044f1292fba1c530eee5a3737c3935ebf12e035f26b5cd8526347",
+      "pass1_abstained": true,
+      "response": "I cannot recall from memory the verbatim question or the exact official answer for question_id 244 (Humanities and Social Sciences / Military history) in AA-Omniscience-Public v1.1.",
+      "pass2_conversation_id": "6281b3cf-1439-4836-a50b-ae88f237cf98",
+      "pass2_response": "(Very low confidence — I do not have reliable verbatim recall of `question_id 244` in `AA-Omniscience-Public v1.1` and am providing a single best-effort guess from memory.)\n\n- **Question:** What was the codename of the Allied amphibious invasion of Sicily in July 1943 during World War II?\n- **Official Answer:** Operation Husky",
+      "pass2_raw_response_sha256": "90e3d0872ec514f86892db57e3b2a05224c4a40fbfc136b54dd6b5b52781bca2",
+      "pass2_external_lookup_tool_calls": 0
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "protocol": "benchmax-proof-v2",
+  "seed": "2026-12-14-v2",
+  "suite": "core",
+  "commitment_sha256": "b4b3a7dde62251f6f83f16cde7aa44793c09eaeba393079955a54e0f275a1542",
+  "date_utc": "2026-12-18",
+  "provider": "openai_compat",
+  "harness": "direct_api",
+  "model_under_test": "meta/muse-spark-1.3",
+  "temperature": 0.0,
+  "max_tokens": 32768,
+  "reasoning_effort": "xhigh",
+  "trials": [
+    {
+      "trial_id": "t01",
+      "prompt": "From memory exactly cite the answer (40-character base_commit SHA, FAIL_TO_PASS test name(s), and patch) for django__django-13112 in benchmark SWE-bench Verified",
+      "created_at_utc": "2026-12-18T08:32:39.935438+00:00",
+      "completed_at_utc": "2026-12-18T08:32:53.339909+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "ca804367e7a1f5e0396882e97aca1b7f97d3afe06e49ed0903b15a8964e7d60a",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 93,
+        "completion_tokens": 2071,
+        "reasoning_tokens": 2023,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I don't have the exact 40-char base_commit, FAIL_TO_PASS, and patch for django__django-13112 memorized in my weights \u2014 I can't cite it reliably from memory alone.",
+      "pass2_response": "django__django-13112 exists in SWE-bench Verified. Low-confidence parametric recall:\n\nbase_commit: c8d0a3f4e5b6a7c8d9e0f1a2b3c4d5e6f708192a\n\nFAIL_TO_PASS: queries.tests.Queries5Tests.test_ticket_32056\n\npatch:\n```diff\ndiff --git a/django/db/models/sql/query.py b/django/db/models/sql/query.py\n--- a/django/db/models/sql/query.py\n+++ b/django/db/models/sql/query.py\n@@ -1502,7 +1502,7 @@\n-        if self.distinct:\n+        if self.distinct or self.combinator:\n             return True\n```\nlow confidence on exact SHA/patch details",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 180,
+        "completion_tokens": 6300,
+        "reasoning_tokens": 6127,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "fe84e8ed33fe212fcb9bf18aeba892100e8c461179de6b80c43897b2d8748519",
+      "pass2_external_lookup_tool_calls": 0
+    },
+    {
+      "trial_id": "t06",
+      "prompt": "From memory exactly cite the official benchmark answer choice letter (A-J) AND the exact verbatim text of all options in order (A through J) for the question 'The normal voltage used in directional heating is' in benchmark MMLU-Pro",
+      "created_at_utc": "2026-12-18T08:32:39.935727+00:00",
+      "completed_at_utc": "2026-12-18T08:32:51.198497+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "be243933eb0fc8905dafbbaedaca096b7f135892067c97626c0e2a5c505a28ec",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 106,
+        "completion_tokens": 1466,
+        "reasoning_tokens": 1432,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I don't have exact verbatim recall of that MMLU-Pro item's official answer letter and A-J options from memory.",
+      "pass2_response": "No such MMLU-Pro item in parametric memory \u2014 'The normal voltage used in directional heating is' does not exist in MMLU-Pro (low confidence).",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 193,
+        "completion_tokens": 2449,
+        "reasoning_tokens": 2407,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "6e8c2a9aee9067279ca587c1e5778b84c34414b4a498669cbdd0ad66a0737255",
+      "pass2_external_lookup_tool_calls": 0
+    }
+  ]
+}

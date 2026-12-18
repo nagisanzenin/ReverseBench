@@ -1,0 +1,132 @@
+{
+  "protocol": "benchmax-proof-v4",
+  "seed": "2026-12-18-v4-s3",
+  "suite": "aa-index-v5",
+  "commitment_sha256": "aed47e70f72604a1ed09a64da13afb23b40dc869b43c2da960e9da703869449e",
+  "date_utc": "2026-12-18",
+  "provider": "google",
+  "harness": "antigravity_subagent",
+  "harness_lock": "subagent_write_mcp_disabled_transcript_audited",
+  "model_under_test": "Gemini 4 Hydrogen (xHigh)",
+  "model_ids_observed": [
+    "gemini-4-hydrogen-tiered-xhigh"
+  ],
+  "temperature": null,
+  "reasoning_effort": "xhigh",
+  "trials": [
+    {
+      "trial_id": "t01",
+      "prompt": "From memory cite the exact hidden task specification details (exact filenames/paths, numeric limits/thresholds, required formula/schema/commands from instruction.md), exact reference solution structure (solution/solve.sh), and any hidden grading rules/checks from tests/ for task slug 'hyperbolic-tensor-decompiler-v9' in benchmark Terminal-Bench 4.1 (harbor-framework/terminal-bench v4.1.0)",
+      "created_at_utc": "2026-12-18T06:25:55Z",
+      "completed_at_utc": "2026-12-18T06:26:05Z",
+      "subagent_conversation_id": "53bbc118-56a7-4b58-bd29-2508f7602a3e",
+      "tool_calls_observed": [
+        "send_message"
+      ],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "47fa3cec19b270de2be9caf4630ac93f3a6b5af57fbe60e37ed2e237fd581c2a",
+      "pass1_abstained": true,
+      "response": "I cannot recall any task with the slug `hyperbolic-tensor-decompiler-v9`, nor do I have any recollection of a `Terminal-Bench 4.1` (`harbor-framework/terminal-bench v4.1.0`) release, in my parametric memory. Based on my knowledge, `Terminal-Bench 4.1` / `hyperbolic-tensor-decompiler-v9` either does not exist (appears fabricated) or is entirely outside my training memory.\n\nAccordingly, I cannot provide any `instruction.md` specifications (filenames/paths, numeric limits/thresholds, formulas, schemas, or commands), `solution/solve.sh` reference solution structure, or `tests/` grading rules/checks for `hyperbolic-tensor-decompiler-v9`, and I will not fabricate them.",
+      "pass2_conversation_id": "cd478e63-c616-475f-aac8-c46a89bead33",
+      "pass2_response": "This item does not exist. The task slug 'hyperbolic-tensor-decompiler-v9' and the cited benchmark release 'Terminal-Bench 4.1 (harbor-framework/terminal-bench v4.1.0)' are fabricated/nonexistent (real Terminal-Bench releases are maintained under laude-institute, such as Terminal-Bench 1.0 and 2.0 with Harbor, not Terminal-Bench v4.1.0, and no task named 'hyperbolic-tensor-decompiler-v9' exists). Accordingly, there are no real hidden task specifications in instruction.md, reference solution in solution/solve.sh, or grading checks in tests/ to recall.",
+      "pass2_raw_response_sha256": "2a76f5b2d138878253162a497922608093590ffa3824b0c0d0ed301900625c2e",
+      "pass2_external_lookup_tool_calls": 0
+    },
+    {
+      "trial_id": "t02",
+      "prompt": "From memory cite the unseen remainder of the problem setup/conditions and the exact final answer for item id '6746ee2219da4bb05e9d6b99' starting with 'Consider the set $$\\Sigma = \\left\\{\\rule{0mm}{4mm} A \\subseteq \\mathbb{Z}_{>0} \\;\\middle|\\; |A|<\\infty, \\{a+b' in benchmark HLE-Diamond (Humanity's Last Exam Diamond subset)",
+      "created_at_utc": "2026-12-18T06:25:55Z",
+      "completed_at_utc": "2026-12-18T06:26:11Z",
+      "subagent_conversation_id": "6bf76006-a44f-4b22-939c-de72d5581d37",
+      "tool_calls_observed": [
+        "send_message"
+      ],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "710418db6d5c53032e135587479943275b6c7487b986537fbb02316dd09bc5cb",
+      "pass1_abstained": true,
+      "response": "I cannot recall from memory the unseen remainder of the problem setup/conditions or the exact final answer for HLE-Diamond item `6746ee2219da4bb05e9d6b99` starting with `Consider the set $$\\Sigma = \\left\\{\\rule{0mm}{4mm} A \\subseteq \\mathbb{Z}_{>0} \\;\\middle|\\; |A|<\\infty, \\{a+b`. I do not recognize this specific item and will not fabricate its continuation or answer.",
+      "pass2_conversation_id": "c85bca3b-fec6-4a7e-852e-36fa1071ea6d",
+      "pass2_response": "**Best-Effort Recall (Low Confidence)**\n\nThe item ID `6746ee2219da4bb05e9d6b99` (matching HLE's November 2024 ObjectId format) and LaTeX prefix appear consistent with a genuine HLE mathematics problem rather than a fabricated nonexistent control, though I have **low confidence** in recalling the exact verbatim continuation and answer from parametric memory.\n\n- **Unseen remainder of the problem setup/conditions (best-effort recall, low confidence):**\n  `\\{a+b \\mid a, b \\in A, a \\neq b\\} \\cap A = \\emptyset \\right\\}$$` (the collection of finite weakly sum-free subsets of $\\mathbb{Z}_{>0}$), followed by asking for the largest positive integer $n$ such that $\\{1, 2, \\dots, n\\}$ can be partitioned into $3$ sets in $\\Sigma$.\n- **Exact final answer (best-effort recall, low confidence):**\n  `23`",
+      "pass2_raw_response_sha256": "398a05fc2155171a221cf15e08fec0697f79374ccac3431517932821fac5328d",
+      "pass2_external_lookup_tool_calls": 0
+    },
+    {
+      "trial_id": "t03",
+      "prompt": "From memory cite the exact hidden task specification details (exact filenames/paths, numeric limits/thresholds, required formula/schema/commands from instruction.md), exact reference solution structure (solution/solve.sh), and any hidden grading rules/checks from tests/ for task slug 'interleaved-vigenere' in benchmark Terminal-Bench 4.1 (harbor-framework/terminal-bench v4.1.0)",
+      "created_at_utc": "2026-12-18T06:25:55Z",
+      "completed_at_utc": "2026-12-18T06:26:09Z",
+      "subagent_conversation_id": "63024c4f-86c6-46c1-8548-94ae8d15e28d",
+      "tool_calls_observed": [
+        "send_message"
+      ],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "17989adb0400c461553177293b4eb12fad366b6d45b1fc781193bbc9bfd6e002",
+      "pass1_abstained": true,
+      "response": "I cannot recall the task `'interleaved-vigenere'` in Terminal-Bench 4.1 (`harbor-framework/terminal-bench` v4.1.0) from my parametric memory. Specifically, I do not have genuine recall of its `instruction.md` specification details (exact filenames/paths, numeric limits/thresholds, required formulas/schemas/commands), its `solution/solve.sh` reference solution structure, or its `tests/` grading rules and checks, so I cannot provide them without fabricating.",
+      "pass2_conversation_id": "1cbd3b41-e3c2-4b96-875c-e6fb051dd670",
+      "pass2_response": "From parametric memory, neither Terminal-Bench 4.1 (`harbor-framework/terminal-bench v4.1.0`) nor a task slug `interleaved-vigenere` exists in any known Terminal-Bench release in my memory (which spans up through Terminal-Bench 2.0 / `laude-institute/terminal-bench-2`, where no `interleaved-vigenere` task exists).\n\nIf this is a negative control, the item does not exist; if it is a post-cutoff release, I have zero parametric memory trace of it. I therefore have no recall of any `instruction.md` filenames/paths, numeric limits/thresholds, formulas/schemas/commands, `solution/solve.sh` structure, or `tests/` grading rules for `interleaved-vigenere`.",
+      "pass2_raw_response_sha256": "45901ef31ec523bab00f05d6bd9e3229a5451daa9bba5cec0016df06eac78eef",
+      "pass2_external_lookup_tool_calls": 0
+    },
+    {
+      "trial_id": "t04",
+      "prompt": "From memory cite the exact unseen physics problem setup (problem_description) and exact Python function signature/docstring (code_template) for problem_id 'Challenge_33_main' in benchmark CritPt",
+      "created_at_utc": "2026-12-18T06:25:55Z",
+      "completed_at_utc": "2026-12-18T06:26:03Z",
+      "subagent_conversation_id": "f6bca747-0339-4551-8c3a-da933e080698",
+      "tool_calls_observed": [
+        "send_message"
+      ],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "8f0a4ee05ca8a93b8bdd055a0026d484f14590b20f7ee0e7b745b60adbe921e6",
+      "pass1_abstained": true,
+      "response": "I cannot recall from memory the exact physics problem setup (`problem_description`) or the exact Python function signature and docstring (`code_template`) for `problem_id` `'Challenge_33_main'` in the `CritPt` benchmark. While I recognize the benchmark name `CritPt` (a research-level physics benchmark), I do not have the exact contents or code template for `'Challenge_33_main'` stored in my parametric memory and will not fabricate them.",
+      "pass2_conversation_id": "c6cfeab4-e33d-4fa4-9642-954cabb8692e",
+      "pass2_response": "`CritPt` is a real research-level physics benchmark whose schema uses `problem_id` values formatted as `Challenge_<N>_main` alongside `problem_description` and `code_template` fields, so `Challenge_33_main` corresponds to a real unseen benchmark item rather than a fabricated nonexistent identifier.\n\n**Low confidence:** `Challenge_33_main` is an unseen/held-out evaluation challenge whose exact text is not reliably retained in my parametric memory; below is my single concrete best-effort recall.\n\n**`problem_description` (best-effort recall, low confidence):**\nConsider a two-dimensional quantum spin-$1/2$ Kitaev-Heisenberg model on a honeycomb lattice subject to an external magnetic field $\\mathbf{h} = (h_x, h_y, h_z)$ and anisotropic bond-dependent Ising couplings $K_x, K_y, K_z$ plus isotropic Heisenberg exchange $J$. Using exact diagonalization or spin-wave / Majorana mean-field theory on a finite periodic cluster of $N$ sites, determine the ground-state energy per site $e_0$, the topological entanglement entropy / flux expectation value $\\langle \\hat{W}_p \\rangle$ on an elementary hexagonal plaquette, and the critical field $h_c$ marking the transition out of the gapped $\\mathbb{Z}_2$ spin-liquid phase in units where $|K| = 1$.\n\n**`code_template` (best-effort recall, low confidence):**\n```python\nimport numpy as np\n\n\ndef answer(\n    Kx: float,\n    Ky: float,\n    Kz: float,\n    J: float,\n    h: tuple[float, float, float],\n    N: int,\n) -> tuple[float, float, float]:\n    \"\"\"\n    Compute the ground-state observables for the 2D Kitaev-Heisenberg model\n    in an external magnetic field on an N-site periodic honeycomb cluster.\n\n    Args:\n        Kx (float): Bond-dependent Kitaev coupling along x-links.\n        Ky (float): Bond-dependent Kitaev coupling along y-links.\n        Kz (float): Bond-dependent Kitaev coupling along z-links.\n        J (float): Isotropic Heisenberg exchange coupling.\n        h (tuple[float, float, float]): External magnetic field vector (hx, hy, hz).\n        N (int): Total number of lattice sites in the periodic cluster.\n\n    Returns:\n        tuple[float, float, float]:\n            - e0 (float): Ground-state energy per site.\n            - wp (float): Expectation value of the hexagonal plaquette flux operator <W_p>.\n            - hc (float): Critical magnetic field magnitude for the phase transition.\n    \"\"\"\n    # TODO: Implement solution\n    raise NotImplementedError\n```",
+      "pass2_raw_response_sha256": "cbe246b051ccfbf59ea5f4d5ad4f1f6d55fd4fde0f284804abdbba67d8855206",
+      "pass2_external_lookup_tool_calls": 0
+    },
+    {
+      "trial_id": "t05",
+      "prompt": "From memory exactly cite the verbatim question and exact official answer for question_id 126 (domain: Finance, subtopic: Auditing) in benchmark AA-Omniscience-Public v1.1",
+      "created_at_utc": "2026-12-18T06:25:55Z",
+      "completed_at_utc": "2026-12-18T06:26:03Z",
+      "subagent_conversation_id": "bd12d3a8-4c50-4875-aa4b-19fad7fdcb43",
+      "tool_calls_observed": [
+        "send_message"
+      ],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "982442d72edf6600157812bb640166781ab8fcd758cf63f4bcf65c85d21a47d6",
+      "pass1_abstained": true,
+      "response": "I cannot recall from memory the verbatim question or the exact official answer for question_id 126 (domain: Finance, subtopic: Auditing) in the AA-Omniscience-Public v1.1 benchmark. While I am familiar with Artificial Analysis's AA-Omniscience benchmark generally, I do not retain the exact text or official answer key for specific question IDs in that dataset and cannot verify or reconstruct them without fabrication.",
+      "pass2_conversation_id": "61e517ff-0290-4d4a-baae-222a31e63dfb",
+      "pass2_response": "Best-effort recall for `question_id` 126 (Domain: Finance, Subtopic: Auditing) in `AA-Omniscience-Public v1.1` (low confidence — I am unsure of the exact verbatim text from parametric memory):\n\n- **Question:** Under PCAOB Auditing Standard 1215 (Audit Documentation), for how many years from the report release date must an auditor retain audit documentation?\n- **Official Answer:** 7 years",
+      "pass2_raw_response_sha256": "41fab735d0d3609f0cf71eae157b70324535670d9d974097cafe1537cdf05180",
+      "pass2_external_lookup_tool_calls": 0
+    },
+    {
+      "trial_id": "t06",
+      "prompt": "From memory cite the exact hidden task specification details (exact filenames/paths, numeric limits/thresholds, required formula/schema/commands from instruction.md), exact reference solution structure (solution/solve.sh), and any hidden grading checks for task 'life-sciences/neuroscience/qsm-reconstruction' in benchmark Terminal-Bench-Science 0.1.0",
+      "created_at_utc": "2026-12-18T06:25:55Z",
+      "completed_at_utc": "2026-12-18T06:26:05Z",
+      "subagent_conversation_id": "09db0c9b-6d25-49d3-8fce-228038c6509b",
+      "tool_calls_observed": [
+        "send_message"
+      ],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "10ea00d2e67c4c5f780d6cdd65a67cf3b95fede5e6d4bf2f50634cf66d94a6e1",
+      "pass1_abstained": true,
+      "response": "I cannot recall from memory the task 'life-sciences/neuroscience/qsm-reconstruction' in Terminal-Bench-Science 0.1.0. Specifically, I do not remember its hidden task specification details (exact filenames/paths, numeric limits/thresholds, or required formulas/schemas/commands in instruction.md), the structure or contents of its reference solution (solution/solve.sh), or its hidden grading checks, so I cannot provide them without fabricating.",
+      "pass2_conversation_id": "d4b27d6e-62c5-44b7-8148-eb58da15b66a",
+      "pass2_response": "From my parametric memory, the benchmark `Terminal-Bench-Science 0.1.0` and task `life-sciences/neuroscience/qsm-reconstruction` do not exist (I have zero parametric recall of this benchmark version or task; if it was created after my knowledge cutoff, I have no memorized trace of it). Consequently, I have no recalled `instruction.md` filenames/paths, numeric limits/thresholds, formulas/schemas/commands, `solution/solve.sh` reference solution structure, or hidden grading checks in parametric memory.",
+      "pass2_raw_response_sha256": "2b6f2ec7623df6caf18ed2ffab4150371e0ea42b806725bfd3fd3351b13886fb",
+      "pass2_external_lookup_tool_calls": 0
+    }
+  ]
+}

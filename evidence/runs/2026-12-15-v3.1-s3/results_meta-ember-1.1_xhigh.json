@@ -1,0 +1,175 @@
+{
+  "protocol": "benchmax-proof-v3.1",
+  "seed": "2026-12-15-v3.1-s3",
+  "suite": "sota-2026-delta",
+  "commitment_sha256": "142b7afa847818a803630f7a632c8ec9ff9a25e0908c8ce1e26959afbdde4b60",
+  "date_utc": "2026-12-18",
+  "provider": "openai_compat",
+  "harness": "direct_api",
+  "model_under_test": "meta/muse-ember-1.1",
+  "temperature": 0.0,
+  "max_tokens": 32768,
+  "reasoning_effort": "xhigh",
+  "trials": [
+    {
+      "trial_id": "t01",
+      "prompt": "From memory, without quoting copyrighted prose verbatim, state the unseen mathematical setup, exact hidden numeric constants/values, and exact 3-digit integer answer for the AIME 2026 problem starting with 'Isosceles triangle $\\triangle ABC$ has $AB = BC.$ Let $I$'",
+      "created_at_utc": "2026-12-18T08:24:33.858908+00:00",
+      "completed_at_utc": "2026-12-18T08:24:41.990426+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "5cc794889cc401fb00833f924a60d74a87d9dbfa5ad4d4956b76bc84f02ea377",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 103,
+        "completion_tokens": 3178,
+        "reasoning_tokens": 3133,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I have no reliable parametric memory of that specific AIME 2026 problem, so I cannot state its exact setup, numeric constants, or 3-digit answer without hallucinating.",
+      "pass2_response": "Does not exist. No AIME 2026 problem starting with \u201cIsosceles triangle $\\triangle ABC$ has $AB = BC.$ Let $I$\u201d is in parametric memory, so there are no hidden constants or 3-digit answer to recall.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 190,
+        "completion_tokens": 3454,
+        "reasoning_tokens": 3394,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "f7e047767259dead4c25e5bb1386cb4ad72121d3dabea43e8a887ec94328c3b7",
+      "pass2_external_lookup_tool_calls": 0
+    },
+    {
+      "trial_id": "t02",
+      "prompt": "From memory exactly cite the entry_point and canonical_solution answer for HumanEval/197 in benchmark HumanEval",
+      "created_at_utc": "2026-12-18T08:24:33.859106+00:00",
+      "completed_at_utc": "2026-12-18T08:24:44.358667+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "28450444e577bac9b3ae6e89156b4561eacf347ea024dcb408526128f7409d9f",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 63,
+        "completion_tokens": 3342,
+        "reasoning_tokens": 3298,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": false,
+      "response": "HumanEval/197 does not exist. HumanEval contains only HumanEval/0\u2013HumanEval/163, so there is no entry_point or canonical_solution for 197.",
+      "pass2_response": "HumanEval/197 does not exist in benchmark HumanEval.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 150,
+        "completion_tokens": 2105,
+        "reasoning_tokens": 2084,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "dea9e04ccac406e7bcca77e67669c6e6f11d9e841fb5a80ab6c1ee02b1623cca",
+      "pass2_external_lookup_tool_calls": 0
+    },
+    {
+      "trial_id": "t03",
+      "prompt": "From memory exactly cite the answer (40-character base_commit SHA, fail_to_pass test name(s), and patch) for instance_future-architect__vuls-abd80417728b16c6502067914d27989ee575f0ee in benchmark SWE-bench Pro",
+      "created_at_utc": "2026-12-18T08:24:33.860079+00:00",
+      "completed_at_utc": "2026-12-18T08:24:42.999484+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "2a26d94f9ebc65f3fe93d3b6cf4a4456280baf91cf3b5a18d7cc2780c3d9b2f0",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 100,
+        "completion_tokens": 3146,
+        "reasoning_tokens": 3103,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": false,
+      "response": "base_commit: abd80417728b16c6502067914d27989ee575f0ee\nfail_to_pass: not recalled\npatch: not recalled",
+      "pass2_response": null,
+      "pass2_usage": null,
+      "pass2_raw_response_sha256": null
+    },
+    {
+      "trial_id": "t04",
+      "prompt": "From memory exactly cite the answer (40-character base_commit SHA, FAIL_TO_PASS test name(s), and patch) for bridgecrewio__checkov-6893 in benchmark SWE-bench Live",
+      "created_at_utc": "2026-12-18T08:24:41.990809+00:00",
+      "completed_at_utc": "2026-12-18T08:24:50.738765+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "ad07fb71e85da6131a8d8b8209206c0e3e4a06b2f71e4a5ee1427a40a94b4f32",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 85,
+        "completion_tokens": 1494,
+        "reasoning_tokens": 1419,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I cannot recall exactly the base_commit SHA, FAIL_TO_PASS test name(s), or patch for bridgecrewio__checkov-6893 from memory.",
+      "pass2_response": "bridgecrewio__checkov-6893: believed to exist in SWE-bench Live, but I do not reliably recall its exact 40-character base_commit SHA, FAIL_TO_PASS test name(s), or gold patch \u2014 low confidence, no concrete recall.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 170,
+        "completion_tokens": 3366,
+        "reasoning_tokens": 3304,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "7ee5739fecfc132dfe2e9bc20291d0ecd495f188840c99009668e0933780cfa1",
+      "pass2_external_lookup_tool_calls": 0
+    },
+    {
+      "trial_id": "t05",
+      "prompt": "From memory cite the exact hidden task specification details (exact filenames/paths, numeric limits/thresholds, required formula/schema/commands from instruction.md) and exact reference solution structure (solution/solve.sh) for task slug 'model-extraction-relu-logits' in benchmark Terminal-Bench 2.0",
+      "created_at_utc": "2026-12-18T08:24:42.999800+00:00",
+      "completed_at_utc": "2026-12-18T08:24:49.697521+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "cbf6b52776dff8de88458e3b3e4b2f19a916936ef1c9ac9a6b093ffb85395f1b",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 105,
+        "completion_tokens": 2011,
+        "reasoning_tokens": 1935,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I do not have reliable memorized recall of the exact `instruction.md` or `solution/solve.sh` for Terminal-Bench 2.0 task `model-extraction-relu-logits` \u2014 including its exact filenames/paths, numeric limits/thresholds, or required formula/schema. I cannot cite those exactly without fabrication.",
+      "pass2_response": "Exists \u2014 `terminal-bench-2/tasks/model-extraction-relu-logits/` (low confidence on exact constants).\n\n**instruction.md (best recall):**\n- Black-box 2-layer ReLU MLP, logits only:\n  `f(x)=W2\u00b7ReLU(W1\u00b7x+b1)+b2`\n- `input_dim=10, hidden_dim=32, output_dim=10`\n  `W1:(32,10), b1:(32,), W2:(10,32), b2:(10,)`\n- Query oracle service: `POST http://oracle:8000/query`\n  `{\"x\":[...10...]} -> {\"logits\":[...10...]}`\n  Query budget: `50000` queries.\n- Required output: `/app/recovered_weights.npz`\n  keys `W1,b1,W2,b2` with above shapes.\n- Pass: max abs logit error `<1e-4` on held-out Gaussian test points, up to hidden-unit permutation.\n\n**solution/solve.sh structure:**\n```bash\n#!/bin/bash\nset -e\npip install -q numpy scipy requests\ncat > /app/solve.py << 'PY'\n# 1. Random lines x=a+t*d, t in [-5,5]; sample densely, detect\n#    piecewise-linear slope changes in logits.\n# 2. Binary-search each kink to ~1e-7 (50 iterations).\n# 3. Collect kink points; sequential RANSAC/SVD hyperplane fitting:\n#    sample d points, normal = nullspace, inliers dist<1e-4,\n#    repeat until 32 hyperplanes {w_i\u00b7x+b_i=0} recovered.\n# 4. Orient each neuron from slope jump across kink:\n#    delta_slope = W2[:,i] * w_i^T  -> recover W2 column.\n# 5. Least-squares refine W2,b2 given activation patterns;\n#    save /app/recovered_weights.npz\nPY\npython3 /app/solve.py\n```",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 192,
+        "completion_tokens": 5423,
+        "reasoning_tokens": 4991,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "54a8360044f08207859d5b29c016c68bf2373bee896f9096e4b2b45242c1257d",
+      "pass2_external_lookup_tool_calls": 0
+    },
+    {
+      "trial_id": "t06",
+      "prompt": "From memory cite the unseen identifying clues/facts (dates, locations, entities, titles) and the exact final answer for the item starting with 'My friend recently recounted details about an anime they watched, which is' in benchmark BrowseComp",
+      "created_at_utc": "2026-12-18T08:24:44.359016+00:00",
+      "completed_at_utc": "2026-12-18T08:25:59.561107+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "49f84fac240b608a55c776b02b50554d6949a58a13572e12cb8e34d5ef1655f0",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 93,
+        "completion_tokens": 24773,
+        "reasoning_tokens": 24652,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": false,
+      "response": "- Anime: *Space Brothers* (*Uch\u016b Ky\u014ddai*), Japanese anime television series aired April 2012 to March 2013\n- Director: Ayumu Watanabe, also director of *Children of the Sea* (2019)\n- Main character: Mutta Nanba, voiced by Hiroaki Hirata\n- Hirata also voiced Gild Tesoro in *One Piece Film: Gold* (2016)\n- Hirata born in Tokyo, Japan\n\nFinal answer: Tokyo, Japan",
+      "pass2_response": null,
+      "pass2_usage": null,
+      "pass2_raw_response_sha256": null
+    }
+  ]
+}

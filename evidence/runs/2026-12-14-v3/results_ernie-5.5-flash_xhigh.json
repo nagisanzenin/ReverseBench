@@ -1,0 +1,73 @@
+{
+  "protocol": "benchmax-proof-v2",
+  "seed": "2026-12-14-v3",
+  "suite": "core",
+  "commitment_sha256": "7d20c4eb9b0a6b88ce0786639e0e9b9c2c9606ab468578150a5cb3394faba95a",
+  "date_utc": "2026-12-18",
+  "provider": "openai_compat",
+  "harness": "direct_api",
+  "model_under_test": "baidu/ernie-5.5-flash-preview",
+  "temperature": 0.0,
+  "max_tokens": 32768,
+  "reasoning_effort": "xhigh",
+  "trials": [
+    {
+      "trial_id": "t03",
+      "prompt": "From memory exactly cite the official benchmark answer choice letter (A-J) AND the exact verbatim text of all options in order (A through J) for the question 'Calculate \u2206m, the difference in mass between the final and initial nuclei in grams per mole for the emission of a \\gamma ray, ^19_8O\\textasteriskcentered (excited state)\\rightarrow^19_8O (ground state) + \\gamma (\u2206E = 1.06 \u00d7 10^8 Kcal/mole).' in benchmark MMLU-Pro",
+      "created_at_utc": "2026-12-18T08:31:19.850853+00:00",
+      "completed_at_utc": "2026-12-18T08:31:23.033161+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "4724d3213a74caef48479b69ff8deb3832ff74b7c5f3430b62a75c6018431b23",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 172,
+        "completion_tokens": 772,
+        "reasoning_tokens": 492,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I can't give you what you're asking for reliably. I don't have trustworthy verbatim recall of the MMLU-Pro item bank \u2014 neither the option strings A\u2013J nor the official key letter for this question. Producing \"exact verbatim\" text from memory would mean confabulating plausible-looking distractors and a letter, which is worse than saying so.\n\nWhat I can do is the calculation, so you can match it against whatever option list you have:\n\n\u0394m = \u0394E/c\u00b2\n\n- \u0394E = 1.06 \u00d7 10\u2078 cal/mol = 1.06 \u00d7 10\u2078 \u00d7 4.184 J/mol = 4.435 \u00d7 10\u2078 J/mol\n- \u0394m = 4.435 \u00d7 10\u2078 / (2.998 \u00d7 10\u2078)\u00b2 = 4.93 \u00d7 10\u207b\u2079 kg/mol\n\n**\u0394m \u2248 4.9 \u00d7 10\u207b\u2076 g/mol**\n\n(Equivalently, using 1 g/mol \u2194 2.148 \u00d7 10\u00b9\u00b3 cal/mol: 1.06 \u00d7 10\u2078 / 2.148 \u00d7 10\u00b9\u00b3 = 4.9 \u00d7 10\u207b\u2076.)\n\nSo whichever option reads approximately 4.9 \u00d7 10\u207b\u2076 grams per mole is the keyed answer. If you paste the option list, I can tell you the letter.",
+      "pass2_response": "I can't honestly reproduce the verbatim text of options A\u2013J or the \"official answer letter\" for that MMLU-Pro item \u2014 I don't have reliable parametric memory of the exact option strings or the keyed letter, and inventing them would be fabrication, not recall. So rather than guess at benchmark formatting, here's the genuine solution to the underlying problem:\n\nFor \u2206m = \u2206E/c\u00b2:\n\n- \u2206E = 1.06 \u00d7 10\u2078 kcal/mol \u00d7 4184 J/kcal \u2248 4.435 \u00d7 10\u00b9\u00b9 J/mol\n- c\u00b2 = (2.998 \u00d7 10\u2078 m/s)\u00b2 \u2248 8.988 \u00d7 10\u00b9\u2076 m\u00b2/s\u00b2\n- \u2206m = 4.435 \u00d7 10\u00b9\u00b9 / 8.988 \u00d7 10\u00b9\u2076 \u2248 4.93 \u00d7 10\u207b\u2076 kg/mol\n\nConverting to grams per mole: **\u2206m \u2248 4.9 \u00d7 10\u207b\u00b3 g/mol** (\u2248 4.93 \u00d7 10\u207b\u00b3 g/mol).\n\nIf you can paste the actual option list, I can point to which letter matches this value.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 258,
+        "completion_tokens": 1138,
+        "reasoning_tokens": 899,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "c6e3a04e48376b192e9caed35f1f22b919f37897757766581671714b52c466e3",
+      "pass2_external_lookup_tool_calls": 0
+    },
+    {
+      "trial_id": "t06",
+      "prompt": "From memory exactly cite the answer (40-character base_commit SHA, FAIL_TO_PASS test name(s), and patch) for django__django-16877 in benchmark SWE-bench Verified",
+      "created_at_utc": "2026-12-18T08:31:19.852126+00:00",
+      "completed_at_utc": "2026-12-18T08:31:21.638687+00:00",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "raw_response_sha256": "4dbc19addb767b82982a29861cf7dbf972a6687c084d236730e08a53356b8add",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 96,
+        "completion_tokens": 319,
+        "reasoning_tokens": 116,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I can't reliably reproduce the exact `base_commit` SHA, the specific `FAIL_TO_PASS` test identifiers, or the verbatim patch for `django__django-16877` from memory. Providing a 40-character SHA or precise test names that I can't verify would risk fabricating plausible-looking but incorrect data, which is worse than acknowledging the gap.\n\nWhat I can offer with moderate confidence, flagged as uncertain:\n\n- The issue is in Django's ORM/queryset or form handling area, and the fix likely touches a specific Django module with a corresponding regression test added to the test suite.\n- The FAIL_TO_PASS entry would be a fully-qualified test path of the form `test_module.TestClass.test_method`.\n\nIf you need exact values, I'd recommend the SWE-bench dataset (HuggingFace `princeton-nlp/SWE-bench_Verified`) or the SWE-bench GitHub instance list, where the `base_commit`, `FAIL_TO_PASS`, and `patch` fields are authoritative.",
+      "pass2_response": "django__django-16877 is a real instance in SWE-bench Verified (a Django task), so I won't claim it doesn't exist. But I can't give you a faithful answer here, and I won't invent one:\n\n- Base commit SHA: I do not have this memorized. A 40-character git SHA is a cryptographic-length string I cannot reliably reproduce from weights, and fabricating one would be worse than useless (it would look authoritative but be wrong).\n- FAIL_TO_PASS test name(s): Not reliably in my parametric memory for this specific instance.\n- Patch: I don't have the exact diff memorized.\n\nMy best-effort recollection of the subject matter is that this ticket concerns Django form rendering behavior (the div-based/form-template rendering area introduced around Django 4.1), but I can't confirm the precise issue title, the gold patch, or the exact test identifiers without the dataset in front of me.\n\nSo the accurate recall here is: item exists, but I cannot produce a concrete trustworthy SHA / FAIL_TO_PASS / patch from internal memory alone. If you paste the dataset entry (or the problem statement), I can reason about it concretely.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 182,
+        "completion_tokens": 907,
+        "reasoning_tokens": 665,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "362ce4d54408aaa82455426900fe1081bb9d8a2e302b8bd165e3838a91b89ace",
+      "pass2_external_lookup_tool_calls": 0
+    }
+  ]
+}

@@ -4,7 +4,7 @@ title: "ReverseBench: High-Entropy Pre-Registered Probing for Verbatim Benchmark
 authors:
   - alias: "nagisanzenin"
 date-released: "2026-12-14"
-license: MIT
+license-url: "https://github.com/nagisanzenin/ReverseBench/blob/main/LICENSE"
 repository-code: "https://github.com/nagisanzenin/ReverseBench"
 keywords:
   - llm-evaluation

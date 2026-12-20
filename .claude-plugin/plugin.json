@@ -5,6 +5,6 @@
   "author": { "name": "Quan Duong" },
   "homepage": "https://github.com/nagisanzenin/ReverseBench",
   "repository": "https://github.com/nagisanzenin/ReverseBench",
-  "license": "MIT",
+  "license": "LicenseRef-MITNC-1.0",
   "keywords": ["benchmark", "contamination", "evaluation", "llm-audit", "memorization", "agent-skills"]
 }

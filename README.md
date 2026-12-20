@@ -6,7 +6,7 @@
 [![Plugin](https://img.shields.io/badge/agent_plugin-Skill_Ready-7c3aed?style=flat-square)](skills/reversebench/SKILL.md)
 [![Evaluated](https://img.shields.io/badge/24_models_·_13_labs-36_targets_·_1,026_trials-2563eb?style=flat-square)](REPORT_V4_2026-12-18.md)
 [![Audited](https://img.shields.io/badge/audit-0_tools_·_100%25_EOF_·_0%25_FP-059669?style=flat-square)](evidence/runs/agent_audit_v4_unified_2026-12-18.json)
-[![License](https://img.shields.io/badge/license-MIT-64748b?style=flat-square)](LICENSE)
+[![License](https://img.shields.io/badge/license-MITNC--1.0-64748b?style=flat-square)](LICENSE)
 
 ![ReverseBench v4 Unified Leaderboard — 12 Benchmarks (36 Targets/Model) Across 24 Frontier LLMs](assets/reversebench_v4_unified_leaderboard.svg)
 

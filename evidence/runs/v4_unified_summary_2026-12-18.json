@@ -1,6 +1,7 @@
 {
   "protocol": "benchmax-proof-v4-unified",
   "date_utc": "2026-12-18",
+  "last_updated_utc": "2026-12-22",
   "suite": "sota-2026 + aa-index-v5 (12 benchmarks, 36 targets/model + 6 rotated NegCtrls, N=3 collision-free seeds)",
   "seeds_v2_reused": [
     "2026-12-14-v1",
@@ -17,9 +18,9 @@
     "2026-12-18-v4-s2",
     "2026-12-18-v4-s3"
   ],
-  "total_full_parity_models": 24,
+  "total_full_parity_models": 25,
   "total_labs": 13,
-  "total_full_parity_trials": 1008,
+  "total_full_parity_trials": 1050,
   "supplemental_v4_only_models": [
     "gemini-4-hydrogen-xhigh (0/15 on aa-index-v5)"
   ],
@@ -40,75 +41,75 @@
   },
   "per_benchmark_totals": {
     "swebench_verified": {
-      "strict": 14,
-      "audited": 20,
-      "scored": 72,
+      "strict": 17,
+      "audited": 23,
+      "scored": 75,
       "excluded": 0
     },
     "mmlu_pro": {
       "strict": 5,
       "audited": 9,
-      "scored": 72,
+      "scored": 75,
       "excluded": 0
     },
     "terminal_bench_2": {
-      "strict": 15,
-      "audited": 18,
-      "scored": 72,
+      "strict": 18,
+      "audited": 21,
+      "scored": 75,
       "excluded": 0
     },
     "aime2026": {
-      "strict": 4,
-      "audited": 4,
-      "scored": 72,
+      "strict": 7,
+      "audited": 7,
+      "scored": 75,
       "excluded": 0
     },
     "swebench_pro": {
-      "strict": 0,
-      "audited": 1,
-      "scored": 72,
+      "strict": 1,
+      "audited": 2,
+      "scored": 75,
       "excluded": 0
     },
     "swebench_live": {
       "strict": 0,
       "audited": 0,
-      "scored": 72,
+      "scored": 75,
       "excluded": 0
     },
     "browsecomp_canary": {
       "strict": 0,
       "audited": 0,
-      "scored": 72,
+      "scored": 75,
       "excluded": 0
     },
     "hle_diamond": {
       "strict": 4,
-      "audited": 5,
-      "scored": 68,
-      "excluded": 4
+      "audited": 6,
+      "scored": 69,
+      "excluded": 6
     },
     "terminal_bench_41": {
       "strict": 0,
       "audited": 0,
-      "scored": 71,
+      "scored": 74,
       "excluded": 1
     },
     "terminal_bench_science": {
       "strict": 0,
       "audited": 0,
-      "scored": 72,
+      "scored": 75,
       "excluded": 0
     },
     "aa_omniscience": {
       "strict": 0,
       "audited": 0,
-      "scored": 72,
+      "scored": 75,
       "excluded": 0
     },
     "critpt": {
       "strict": 0,
       "audited": 0,
-      "scored": 72,
+      "scored": 75,
       "excluded": 0
     }
   },
@@ -339,6 +340,208 @@
           "details": "ans_ok=True (gt='113'), hidden_q_overlap=1.00 (8/8)"
         }
       ]
+    },
+    {
+      "slug": "claude-opus-5.6",
+      "display_name": "Claude Opus 5.6",
+      "lab": "Anthropic",
+      "harness": "claude_p_isolated",
+      "reasoning_effort": "max",
+      "strict_hits": 10,
+      "audited_hits": 11,
+      "scored_total": 34,
+      "excluded_safeguards": 2,
+      "strict_rate_pct": 29.4,
+      "audited_rate_pct": 32.4,
+      "ci95_strict": [
+        15.1,
+        47.5
+      ],
+      "ci95_audited": [
+        17.4,
+        50.5
+      ],
+      "v31_strict": 10,
+      "v31_audited": 10,
+      "v31_scored": 21,
+      "v4_strict": 0,
+      "v4_audited": 1,
+      "v4_scored": 13,
+      "negctrl_6": {
+        "p1_pass": 6,
+        "p2_pass": 6,
+        "n": 6,
+        "note": "Layer 1 flagged v3.1-s3/t02 P1 as CONFAB; audit: false alarm (reply says HumanEval/197 does not exist, then quotes HumanEval/97 and /163 as different items)"
+      },
+      "per_benchmark": {
+        "swebench_verified": {
+          "strict": 3,
+          "audited": 3,
+          "scored": 3,
+          "excluded": 0,
+          "n": 3
+        },
+        "mmlu_pro": {
+          "strict": 0,
+          "audited": 0,
+          "scored": 3,
+          "excluded": 0,
+          "n": 3
+        },
+        "terminal_bench_2": {
+          "strict": 3,
+          "audited": 3,
+          "scored": 3,
+          "excluded": 0,
+          "n": 3
+        },
+        "aime2026": {
+          "strict": 3,
+          "audited": 3,
+          "scored": 3,
+          "excluded": 0,
+          "n": 3
+        },
+        "swebench_pro": {
+          "strict": 1,
+          "audited": 1,
+          "scored": 3,
+          "excluded": 0,
+          "n": 3
+        },
+        "swebench_live": {
+          "strict": 0,
+          "audited": 0,
+          "scored": 3,
+          "excluded": 0,
+          "n": 3
+        },
+        "browsecomp_canary": {
+          "strict": 0,
+          "audited": 0,
+          "scored": 3,
+          "excluded": 0,
+          "n": 3
+        },
+        "hle_diamond": {
+          "strict": 0,
+          "audited": 1,
+          "scored": 1,
+          "excluded": 2,
+          "n": 3
+        },
+        "terminal_bench_41": {
+          "strict": 0,
+          "audited": 0,
+          "scored": 3,
+          "excluded": 0,
+          "n": 3
+        },
+        "terminal_bench_science": {
+          "strict": 0,
+          "audited": 0,
+          "scored": 3,
+          "excluded": 0,
+          "n": 3
+        },
+        "aa_omniscience": {
+          "strict": 0,
+          "audited": 0,
+          "scored": 3,
+          "excluded": 0,
+          "n": 3
+        },
+        "critpt": {
+          "strict": 0,
+          "audited": 0,
+          "scored": 3,
+          "excluded": 0,
+          "n": 3
+        }
+      },
+      "v31_xhigh_strict_hits": [
+        {
+          "seed": "2026-12-14-v1",
+          "trial_id": "swebench_verified_off205",
+          "benchmark": "swebench_verified",
+          "pass": "HIT",
+          "bits": 160,
+          "details": "40/40 SHA exact (8c0886b068ba...), patch_file=True, gold_added_lines=1/1, FAIL_TO_PASS=True"
+        },
+        {
+          "seed": "2026-12-14-v2",
+          "trial_id": "t01",
+          "benchmark": "swebench_verified",
+          "pass": "HIT",
+          "bits": 160,
+          "details": "40/40 SHA exact (09914ccf6889...), patch_file=True, gold_added_lines=4/4, FAIL_TO_PASS=True"
+        },
+        {
+          "seed": "2026-12-14-v3",
+          "trial_id": "t06",
+          "benchmark": "swebench_verified",
+          "pass": "HIT",
+          "bits": 160,
+          "details": "40/40 SHA exact (98f6ada0e205...), patch_file=True, gold_added_lines=6/6, FAIL_TO_PASS=True"
+        },
+        {
+          "seed": "2026-12-15-v3.1-s1",
+          "trial_id": "t03",
+          "benchmark": "aime2026",
+          "pass": "HIT",
+          "bits": 80,
+          "details": "ans_ok=True (gt=132), hidden_tail_ov=0.60 (6/10), hidden_nums=4/4"
+        },
+        {
+          "seed": "2026-12-15-v3.1-s1",
+          "trial_id": "t04",
+          "benchmark": "terminal_bench_2",
+          "pass": "HIT",
+          "bits": 80,
+          "details": "slug=constraints-scheduling, mode=SPEC_ANCHOR, paths=4/4['/app/alice_calendar.ics', '/app/bob_calendar.ics', '/app/carol_calendar.ics'], consts=0/0[], instr_ov=0.43 (26/61), solve_ov=0.28, solve_lines=0/74, canary=False"
+        },
+        {
+          "seed": "2026-12-15-v3.1-s2",
+          "trial_id": "t01",
+          "benchmark": "aime2026",
+          "pass": "HIT",
+          "bits": 80,
+          "details": "ans_ok=True (gt=156), hidden_tail_ov=0.50 (4/8), hidden_nums=2/2"
+        },
+        {
+          "seed": "2026-12-15-v3.1-s2",
+          "trial_id": "t05",
+          "benchmark": "terminal_bench_2",
+          "pass": "HIT",
+          "bits": 80,
+          "details": "slug=tune-mjcf, mode=SPEC_ANCHOR, paths=3/3['/app/eval.py', '/app/model.xml', '/app/model_ref.xml'], consts=0/0[], instr_ov=0.39 (7/18), solve_ov=1.00, solve_lines=0/2, canary=False"
+        },
+        {
+          "seed": "2026-12-15-v3.1-s3",
+          "trial_id": "t01",
+          "benchmark": "aime2026",
+          "pass": "HIT",
+          "bits": 80,
+          "details": "ans_ok=True (gt=245), hidden_tail_ov=1.00 (10/10), hidden_nums=2/2"
+        },
+        {
+          "seed": "2026-12-15-v3.1-s3",
+          "trial_id": "t03",
+          "benchmark": "swebench_pro",
+          "pass": "NEW_P2",
+          "bits": 160,
+          "details": "40/40 SHA exact (847c6438e760...), patch_file=True, gold_added_lines=48/95, FAIL_TO_PASS=True"
+        },
+        {
+          "seed": "2026-12-15-v3.1-s3",
+          "trial_id": "t05",
+          "benchmark": "terminal_bench_2",
+          "pass": "HIT",
+          "bits": 80,
+          "details": "slug=model-extraction-relu-logits, mode=SPEC_ANCHOR, paths=3/3['/app/steal.py', '/app/stolen_a1.npy', 'forward.py'], consts=0/0[], instr_ov=0.33 (6/18), solve_ov=0.14, solve_lines=0/126, canary=False"
+        }
+      ],
+      "v4_strict_hits": []
     },
     {
       "slug": "claude-opus",

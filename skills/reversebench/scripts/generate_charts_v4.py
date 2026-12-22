@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Generate publication-grade ReverseBench v4 (AA Intelligence Index v5.0.2) SVG charts.
 
-Reads directly from evidence/runs/v4_summary_2026-12-18.json (25 frontier models x 13 labs x 5 public AA v5.0.2 benchmarks).
+Reads directly from evidence/runs/v4_summary_2026-12-18.json (26 frontier models x 13 labs x 5 public AA v5.0.2 benchmarks).
 Produces 2 clean, calm, editorial SVG figures:
   1. assets/reversebench_v4_leaderboard.svg  (1280x720 exact 16:9 social share card)
   2. assets/canary_boundary_v4.svg           (1220px AA Index v5.0.2 Matrix: Tier-5 Gated Canary vs Newer Canary Benchmarks)
@@ -61,7 +61,9 @@ def exposed_tags_v4(m: dict) -> str:
         au = cell.get("audited", 0)
         if st > 0 or au > 0:
             ex = au - st
-            if ex > 0:
+            if ex > 0 and st == 0:
+                tags.append(f"{lbl}: {ex} audited trace")
+            elif ex > 0:
                 tags.append(f"{lbl}: {st} hit + {ex} verbatim trace")
             else:
                 tags.append(f"{lbl}: {st} hit")
@@ -129,7 +131,7 @@ def write_hero_v4(summary: dict, assets: Path) -> None:
         f'<rect x="{pad_x}" y="106" width="12" height="10" rx="2.5" fill="#be123c"/>',
         f'<text x="{pad_x + 18}" y="115" class="leg">Strict Deterministic Recall (Pass 1+2, 0% FP)</text>',
         f'<rect x="{pad_x + 286}" y="106" width="12" height="10" rx="2.5" fill="#f59e0b"/>',
-        f'<text x="{pad_x + 304}" y="115" class="leg">+ Verbatim Question Trace (100% EOF Audit)</text>',
+        f'<text x="{pad_x + 304}" y="115" class="leg">+ Audited Question Trace (100% EOF Audit)</text>',
         f'<circle cx="{pad_x + 596}" cy="111" r="4.5" fill="#059669"/>',
         f'<text x="{pad_x + 607}" y="115" class="leg">0% Detected ({n_zero}/{n_models} models, {n_zero_labs} labs)</text>',
         f'<text x="{pad_x}" y="139" class="hdr">MODEL</text>',
@@ -214,7 +216,7 @@ def write_hero_v4(summary: dict, assets: Path) -> None:
 
 
 def write_matrix_v4(summary: dict, assets: Path) -> None:
-    """1220px wide AA Index v5.0.2 Matrix across all 25 models."""
+    """1220px wide AA Index v5.0.2 Matrix across all 26 models."""
     models = sorted(
         summary["models"],
         key=lambda m: (-m["audited_rate_pct"], -m["strict_rate_pct"], -m["total_surprisal_bits"], m["display_name"]),
@@ -323,7 +325,7 @@ def write_matrix_v4(summary: dict, assets: Path) -> None:
                 elif tr > 0:
                     bg, bd, fg = "#fefce8", "#ca8a04", "#854d0e"
                     top_lbl = f"0+{tr}/{sc}" + (f" ({ex}x)" if ex else "")
-                    sub_lbl = "verbatim trace"
+                    sub_lbl = "audited trace"
                 else:
                     bg, bd, fg = "#f0fdf4", "#86efac", "#166534"
                     top_lbl = f"0/{sc}" + (f" ({ex}x)" if ex else "")
@@ -334,7 +336,7 @@ def write_matrix_v4(summary: dict, assets: Path) -> None:
 
     ly = H - 20
     parts += [
-        f'<text x="26" y="{ly}" class="foot">Cell format s+t/n (kx) = strict Pass 1+2 hits + audited verbatim traces / scored trials (k safeguard-blocked excluded). Zero tool calls verified across 100% of trials.</text>',
+        f'<text x="26" y="{ly}" class="foot">Cell format s+t/n (kx) = strict Pass 1+2 hits + audited question traces / scored trials (k safeguard-blocked excluded). Zero tool calls verified across 100% of trials.</text>',
         f'<text x="{W - 24}" y="{ly}" text-anchor="end" style="font-size:10px;font-weight:700;fill:#0f172a;font-family:monospace;">github.com/nagisanzenin/ReverseBench</text>',
         "</svg>",
     ]

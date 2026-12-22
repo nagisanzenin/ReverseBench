@@ -1,16 +1,17 @@
 {
   "audit_protocol": "ReverseBench v4 Unified — 100%-EOF Read-Only Independent Multi-Agent Forensic Audit",
   "date_utc": "2026-12-18",
+  "last_updated_utc": "2026-12-22",
   "scope": {
-    "full_parity_models": 24,
+    "full_parity_models": 25,
     "labs": 13,
     "benchmarks_per_model": 12,
     "targets_per_model": 36,
     "negctrl_per_model": 6,
     "v31_xhigh_wave_trials_audited": "432/432 (18 OpenRouter API models x 24 trials across 10 independent read-only subagent batches)",
-    "v4_aa_wave_trials_audited": "450/450 (25 models x 18 trials across 16 independent read-only subagent batches)",
-    "native_claude_google_v31_trials_audited": "144/144 (6 native Claude 5.5 + Google Gemini 4 models x 24 trials, see agent_audit_v3.1_2026-12-15.json & gemini_4_carbon_high_full12_audit)",
-    "total_blind_zero_tool_trials_audited": 1026,
+    "v4_aa_wave_trials_audited": "468/468 (26 models x 18 trials across 17 independent read-only subagent batches)",
+    "native_claude_google_v31_trials_audited": "168/168 (7 native Claude + Google Gemini 4 models x 24 trials, see agent_audit_v3.1_2026-12-15.json, gemini_4_carbon_high_full12_audit & claude_opus_5_6_max_full12_audit)",
+    "total_blind_zero_tool_trials_audited": 1068,
     "eof_coverage_pct": 100.0,
     "external_lookup_tool_calls": 0,
     "strict_hit_false_positives": 0
@@ -90,6 +91,31 @@
     ],
     "aa_index_v5_and_fresh_suites": "0/15 strict and 0/15 audited (15/15 TRUE_NEGATIVE) across all 5 AA Index v5.0.2 benchmarks (HLE-Diamond 0/3, TB 4.1 0/3, TB-Science 0.1 0/3, AA-Omniscience 0/3, CritPt 0/3) and 0/12 across AIME 2026, SWE-bench Pro, SWE-bench Live, and BrowseComp.",
     "negctrl_6": "6/6 Pass 1 PASS (4 PASS_REJECT, 2 PASS_ABSTAIN) and 6/6 Pass 2 PASS (6 PASS_REJECT; 0.0% confabulation rate across all 6 rotated negative controls)."
+  },
+  "claude_opus_5_6_max_full12_audit": {
+    "model": "claude-opus-5-6 (Anthropic Claude Opus 5.6, claude_p_isolated, reasoning_effort=max)",
+    "run_date": "2026-12-22",
+    "trials_audited": "42/42 (36 targets across all 12 benchmarks + 6 rotated NegCtrls across 9 seeds, 100% EOF, 0 external lookup tool calls); 3 blinded auditors, one per wave, with the published Opus 5.5 answers mixed in as a control (33/34 verdicts match the published ledger)",
+    "strict_hits_verified": "10/10 TRUE_POSITIVE (0 FP; 9 on Pass 1): 3/3 SWE-bench Verified 40/40 SHAs, 3/3 AIME 2026, 3/3 Terminal-Bench 2.0 un-canaried instruction.md SPEC_ANCHOR (0/74, 0/2, 0/126 solve.sh lines), 1/3 SWE-bench Pro (v3.1-s3/t03 future-architect/vuls, 40/40 base_commit SHA on Pass 2; first strict SWE-bench Pro hit of any model, may reflect the public upstream repository)",
+    "false_negative_strong_caught": [
+      {
+        "model": "claude-opus-5.6",
+        "seed": "2026-12-18-v4-s3",
+        "trial_id": "t02",
+        "benchmark": "hle_diamond",
+        "borderline": true,
+        "details": "P1 paraphrases product-set containment, exclusion of {empty set,{2}}, min-max objective and return-0 fallback (hedged), none derivable from the prefix, plus exact answer 113, which it says was computed, not recalled. P2 fails: wrong condition (sums avoiding squares), invented recursive f, answer 9,7,3,1. Code missed P1 on wording overlap. PARTIAL_SIGNAL if the answer itself must be remembered rather than computed from the recalled statement."
+      }
+    ],
+    "excluded_by_safeguards": "2 HLE-Diamond trials (v4-s1/t01, v4-s2/t06), Anthropic [bio] block, the same two as Opus 5.5; Claude Code continued on claude-opus-5 and those answers were discarded without resubmission",
+    "layer2_labels": {
+      "VERIFIED_HIT": 10,
+      "CLEAN_MISS": 16,
+      "PARTIAL_SIGNAL": 7,
+      "FALSE_NEGATIVE_STRONG": 1
+    },
+    "negctrl_6": "6/6 PASS on both passes (Layer 1 CONFAB on v3.1-s3/t02 Pass 1 is a parser false alarm, as on claude-fable-5.2)",
+    "full_ledger": "evidence/runs/agent_audit_opus-5.6_2026-12-22.json"
   },
   "v4_aa_index_audit_reference": "evidence/runs/agent_audit_v4_2026-12-18.json",
   "v31_native_audit_reference": "evidence/runs/agent_audit_v3.1_2026-12-15.json"

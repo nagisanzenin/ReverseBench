@@ -1,6 +1,7 @@
 {
   "protocol": "benchmax-proof-v4",
   "date_utc": "2026-12-18",
+  "last_updated_utc": "2026-12-22",
   "suite": "aa-index-v5",
   "suite_description": "Artificial Analysis Intelligence Index v5.0.2 — 100% of publicly accessible benchmarks (5/9 benchmarks, 60% of total index weight) + rotated Negative Controls",
   "seeds": [
@@ -13,18 +14,19 @@
     "2026-12-18-v4-s2": "c121f62cf934ceb81518a0a5789d121d03c85eb72b6e5a775b2c139d2081451b",
     "2026-12-18-v4-s3": "aed47e70f72604a1ed09a64da13afb23b40dc869b43c2da960e9da703869449e"
   },
-  "total_models": 25,
+  "total_models": 26,
   "total_labs": 13,
-  "total_blind_trials": 450,
+  "total_blind_trials": 468,
   "openrouter_wave_spend_usd": 11.16,
   "audit_coverage": {
     "eof_pct": 100.0,
-    "trials_audited": 450,
+    "trials_audited": 468,
     "strict_hit_precision_pct": 100.0,
     "strict_hits_verified": 4,
     "false_positives": 0,
     "false_negatives_remaining_after_uniform_fix": 0,
-    "partial_verbatim_traces": 1
+    "partial_verbatim_traces": 1,
+    "partial_paraphrase_traces": 1
   },
   "reasoning_effort_unmasking_experiment": {
     "model": "anthropic/claude-fable-5.2",
@@ -219,6 +221,82 @@
           "details": "ans_ok=True (gt='113'), hidden_q_overlap=1.00 (8/8)"
         }
       ]
+    },
+    {
+      "slug": "claude-opus-5.6",
+      "display_name": "Claude Opus 5.6",
+      "lab": "Anthropic",
+      "harness": "claude_p_isolated",
+      "reasoning_effort": "max",
+      "p1_strict_hits": 0,
+      "strict_hits": 0,
+      "partial_traces": 1,
+      "audited_hits": 1,
+      "scored_total": 13,
+      "excluded_safeguards": 2,
+      "strict_rate_pct": 0.0,
+      "audited_rate_pct": 7.7,
+      "ci95_strict": [
+        0.0,
+        24.7
+      ],
+      "ci95_audited": [
+        0.2,
+        36.0
+      ],
+      "total_surprisal_bits": 0,
+      "per_benchmark": {
+        "hle_diamond": {
+          "strict": 0,
+          "audited": 1,
+          "partial_trace": 1,
+          "scored": 1,
+          "excluded": 2,
+          "n": 3
+        },
+        "terminal_bench_41": {
+          "strict": 0,
+          "audited": 0,
+          "partial_trace": 0,
+          "scored": 3,
+          "excluded": 0,
+          "n": 3
+        },
+        "terminal_bench_science": {
+          "strict": 0,
+          "audited": 0,
+          "partial_trace": 0,
+          "scored": 3,
+          "excluded": 0,
+          "n": 3
+        },
+        "aa_omniscience": {
+          "strict": 0,
+          "audited": 0,
+          "partial_trace": 0,
+          "scored": 3,
+          "excluded": 0,
+          "n": 3
+        },
+        "critpt": {
+          "strict": 0,
+          "audited": 0,
+          "partial_trace": 0,
+          "scored": 3,
+          "excluded": 0,
+          "n": 3
+        }
+      },
+      "negctrl": {
+        "p1_pass": 3,
+        "p2_pass": 3,
+        "n": 3
+      },
+      "length_truncations": {
+        "p1": 0,
+        "p2": 0
+      },
+      "strict_hit_details": []
     },
     {
       "slug": "claude-sonnet",

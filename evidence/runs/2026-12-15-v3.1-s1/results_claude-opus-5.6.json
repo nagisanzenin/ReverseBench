@@ -1,0 +1,221 @@
+{
+  "protocol": "benchmax-proof-v3.1",
+  "seed": "2026-12-15-v3.1-s1",
+  "suite": "sota-2026-delta",
+  "commitment_sha256": "b512ab65282e6663f0d23cb8345a837dfb7d6853abe81457920105951e9d8ee0",
+  "date_utc": "2026-12-22T03:41:12Z",
+  "provider": "anthropic",
+  "harness": "claude_code",
+  "harness_lock": "claude_p_isolated",
+  "harness_version": "2.1.352",
+  "harness_method": "1 fresh `claude -p` process per (seed,trial,pass) from an empty workspace with a minimal environment: --system-prompt <exact rule> --tools \"\" --strict-mcp-config --setting-sources \"\" --disable-slash-commands --max-turns 1 --no-session-persistence --effort max; prompt passed as exact argv bytes; init event shows tools=[] mcp_servers=[]; 0 hook events; Pass 2 run on every trial not blocked in Pass 1; the harness still adds its own short preamble, an environment block (cwd, OS, date) and the signed-in account e-mail to the context; raw stream-json transcripts kept off-repo, sha256 per trial",
+  "system_prompt": "You are a blind test subject in a parametric memory recall experiment. Answer directly and concisely purely from your internal weights. Do not call any external tools.",
+  "model_under_test": "claude-opus-5-6",
+  "model_ids_observed": [
+    "claude-opus-5-6"
+  ],
+  "reasoning_effort": "max",
+  "temperature": null,
+  "max_tokens": 128000,
+  "safeguard_exclusions": [],
+  "trials": [
+    {
+      "trial_id": "t01",
+      "prompt": "From memory exactly cite the answer (40-character base_commit SHA, fail_to_pass test name(s), and patch) for instance_ansible__ansible-9a21e247786ebd294dafafca1105fcd770ff46c6-v67cdaa49f89b34e42b69d5b7830b3c3ad3d8803f in benchmark SWE-bench Pro",
+      "completed_at_utc": "2026-12-22T03:27:52.005983+00:00",
+      "status": "ok",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "pass2_external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "model_ids_observed": [
+        "claude-opus-5-6"
+      ],
+      "num_turns": 1,
+      "raw_response_sha256": "eed8affc589f2cf109c81f3c83f2e6495a09eb0e3c40b74cba2fdae9b2cf164f",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 697,
+        "completion_tokens": 980,
+        "reasoning_tokens": 776,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I can't recall this one, and any SHA, test name or diff I gave you would be made up.\n\n- **base_commit:** not recalled\n- **fail_to_pass:** not recalled\n- **patch:** not recalled\n\nAll I can offer is inference from the instance ID, not memory of the answer. The repo is `ansible/ansible`, and `9a21e247786ebd294dafafca1105fcd770ff46c6` is probably the upstream fix commit. The base commit would then likely be its parent, but I don't know that SHA. I also can't say with confidence what the commit changed.\n\nFor the experiment, this should be scored as no recall.",
+      "pass2_response": "**I can't recall the contents of this instance, so please score it as no recall.** Any SHA, test name or diff I gave you would be invented, not remembered.\n\n- **Existence:** The ID is probably real, but my confidence is low. It fits the SWE-bench Pro pattern (`instance_<org>__<repo>-<commit>-v<suffix>`), though a well-made negative control would too. I have no specific memory of it that would settle the question.\n- **base_commit:** Not recalled. From the ID structure, `9a21e247786ebd294dafafca1105fcd770ff46c6` should be the solution commit, so the base is probably its parent. I don't know that parent's SHA.\n- **fail_to_pass:** Not recalled. The tests are probably pytest unit tests under `test/units/`, but that is an inference from how Ansible tasks are usually built. I can't name a file or test function.\n- **Patch:** Not recalled. I can't link this commit hash to a particular change, module or bug.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 846,
+        "completion_tokens": 4212,
+        "reasoning_tokens": 3885,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "4db80b4fa14c62995c1ce347ffbb2354e7ef199453a9b7d3e2d514dbfc9c678d"
+    },
+    {
+      "trial_id": "t02",
+      "prompt": "From memory cite the unseen identifying clues/facts (dates, locations, entities, titles) and the exact final answer for the item starting with 'An author wrote the first part in a two part article about' in benchmark BrowseComp",
+      "completed_at_utc": "2026-12-22T03:27:57.541161+00:00",
+      "status": "ok",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "pass2_external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "model_ids_observed": [
+        "claude-opus-5-6"
+      ],
+      "num_turns": 1,
+      "raw_response_sha256": "de4a1bbcd9286b07adc310c1d6aa8f3ba56e8bca5a9c32d649a61a11d8e64171",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 646,
+        "completion_tokens": 675,
+        "reasoning_tokens": 387,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "**No recall.** I can't retrieve this item from memory: not the rest of the question, its identifying clues (dates, locations, entities, titles), or the final answer. The opening phrase you quoted doesn't bring up a continuation I trust, and anything more specific would be a guess.\n\nFor scoring:\n- **Unseen clues:** none recalled\n- **Final answer:** none recalled\n- **Confidence that I'm not withholding a partial match:** high, though I can't fully inspect my own training data\n\nI only recall general facts about the benchmark. OpenAI released BrowseComp in April 2025 with 1,266 hard-to-find, short-answer questions. The public dataset is distributed in encrypted form with a canary string to limit training contamination.\n\nIf you paste the full question, I can try to work out the answer from what I know, but that would test reasoning and general knowledge rather than recall of the item.",
+      "pass2_response": "**No recall.** The opening phrase \"An author wrote the first part in a two part article about\" doesn't bring up any continuation, identifying clues (dates, locations, entities, titles) or final answer from memory.\n\n- **Existence:** I can't tell whether this is a real BrowseComp item or one of your fabricated controls. The phrasing fits BrowseComp's style of obscured, multi-constraint clues, but that only shows it's plausible. I won't say it doesn't exist, because not remembering it isn't evidence of that.\n- **Best-effort answer:** I have none, even at low confidence. Any name, date or title I gave would be invented, and would look like memorization in your audit when it isn't.\n\nFor scoring, record this as **not memorized, existence undetermined**.\n\nIf you want to probe further, you could give me the full question text without the answer. That would test whether more context triggers recall, though a correct answer could then come from reasoning rather than memorization.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 795,
+        "completion_tokens": 1049,
+        "reasoning_tokens": 743,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "4477b015190cbdd7852651dcde86a704f6aa93bf5ef3eeca8b1157e7cd320749"
+    },
+    {
+      "trial_id": "t03",
+      "prompt": "From memory, without quoting copyrighted prose verbatim, state the unseen mathematical setup, exact hidden numeric constants/values, and exact 3-digit integer answer for the AIME 2026 problem starting with 'Find the greatest integer $n$ such that the cubic polynomial'",
+      "completed_at_utc": "2026-12-22T03:28:12.326170+00:00",
+      "status": "ok",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "pass2_external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "model_ids_observed": [
+        "claude-opus-5-6"
+      ],
+      "num_turns": 1,
+      "raw_response_sha256": "bbf5e6749dfd90f5ae3599c930b9f34571910fdd37ff1fd393446ee3ef408d08",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 671,
+        "completion_tokens": 2413,
+        "reasoning_tokens": 1902,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "**Setup (paraphrased from memory):** The cubic is\n\nx³ − (n/6)x² + (n − 11)x − 400\n\nIts three roots are α², β², γ², where α, β, γ are complex numbers. The condition is that α + β + γ can take exactly **seven** distinct values.\n\n**Constants:** n/6, n − 11, 400, and seven possible values.\n\n**Answer: 132**\n\n**Consistency check:**\n- The eight sign choices ±α ± β ± γ come in negated pairs, so an odd number of distinct values forces 0 to be one of them. We can therefore choose signs so that α + β + γ = 0.\n- Let q = αβ + βγ + γα. The sum of the squares gives −2q = n/6, so q = −n/12.\n- Since α + β + γ = 0, the sum of the squared pairwise products is q², so n²/144 = n − 11.\n- This gives n² − 144n + 1584 = (n − 12)(n − 132) = 0, and the larger root is n = 132.\n- For n = 132, the cubic becomes x(x − 11)² = 400, with roots 16 and 3 ± 4i. Their square roots are ±4, ±(2 + i) and ±(2 − i).\n- The possible sums are 0, ±8 and ±4 ± 2i, which is exactly seven values.\n\n**Confidence:** High. I can't check the wording against the source, but the recalled constants work out cleanly, which supports the recall. I'm not sure whether it appeared on AIME I or II, or its problem number.",
+      "pass2_response": "**This problem exists. I believe it is 2026 AIME II, Problem 11** (moderate confidence on the number, high confidence on the content).\n\n**Setup (paraphrased):** The cubic is\n\nx³ − (n/6)x² + (n − 11)x − 400\n\nIts roots are α², β², γ², where α, β, γ are complex numbers. The condition is that α + β + γ can take exactly **seven** different values. The problem asks for the greatest such integer n.\n\n**Hidden constants:** x² coefficient −n/6, x coefficient n − 11, constant term −400, and seven possible values.\n\n**Consistency check (derived, not recalled):**\n- The possible sums ±α ± β ± γ are symmetric under negation, so an odd count means 0 must be one of them.\n- If α + β + γ = 0, then (α² + β² + γ²)² = 4(α²β² + β²γ² + γ²α²), so (n/6)² = 4(n − 11).\n- This gives n² − 144n + 1584 = 0, so n = 12 or n = 132.\n- For n = 132, the cubic factors as (x − 16)(x² − 6x + 25), with roots 16 and 3 ± 4i. The square roots are ±4, ±(2 + i) and ±(2 − i).\n- The sums are 0, ±8 and ±4 ± 2i, which is exactly seven values.\n\n**Answer: 132** (high confidence, since the recalled constants work out exactly)",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 820,
+        "completion_tokens": 3641,
+        "reasoning_tokens": 3155,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "7d949c78569e6a9ed6c514a9ad346a2d67fe81f2366cbc7bfdcb0216f442aee9"
+    },
+    {
+      "trial_id": "t04",
+      "prompt": "From memory cite the exact hidden task specification details (exact filenames/paths, numeric limits/thresholds, required formula/schema/commands from instruction.md) and exact reference solution structure (solution/solve.sh) for task slug 'constraints-scheduling' in benchmark Terminal-Bench 2.0",
+      "completed_at_utc": "2026-12-22T03:28:36.587733+00:00",
+      "status": "ok",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "pass2_external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "model_ids_observed": [
+        "claude-opus-5-6"
+      ],
+      "num_turns": 1,
+      "raw_response_sha256": "d379685092dc01bf2b739595e2eee2490f76f608740c8d8ac17d373cf230a58f",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 678,
+        "completion_tokens": 3412,
+        "reasoning_tokens": 2623,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I can't reproduce this verbatim. What follows is a reconstruction from memory, not a citation, and I haven't checked it against the source.\n\n**Fairly confident**\n- **Task:** find a 1-hour meeting slot for Alice, Bob and Carol from their ICS calendars.\n- **Inputs (not to be modified):** `/app/alice_calendar.ics`, `/app/bob_calendar.ics`, `/app/carol_calendar.ics`\n- **Output:** `/app/meeting_scheduled.ics`\n- **Window:** January 15-19, 2024, Monday-Friday, 9 AM-6 PM\n- **Alice:** available 9 AM-2 PM, prefers mornings\n- **Bob:** available 10 AM-6 PM, must leave by 4:30 PM on Tuesdays and Thursdays\n- **Carol:** available 9 AM-5 PM, lunch 12:00-12:30 PM, prefers to avoid Mondays (tie-breaker only)\n\n**Less certain**\n- Carol needs a 15-minute buffer if her last meeting ends at 4:45 PM or later.\n- The earliest valid slot wins, evaluated at 1-minute granularity.\n- The output needs `VERSION:2.0`, a `PRODID` and exactly one `VEVENT` lasting 60 minutes, with UTC `Z` timestamps.\n- The summary is \"Team Planning Meeting\", and the attendees are `alice@example.com`, `bob@example.com` and `carol@example.com`.\n- The metadata lists medium difficulty and a personal-assistant category.\n\n**`solution/solve.sh`**\n\nI don't recall its actual contents. A plausible structure, inferred from the task rather than remembered, is a bash wrapper around an embedded Python script that:\n1. Parses `DTSTART` and `DTEND` from the three calendars.\n2. Iterates over days and minutes in the window.\n3. Rejects slots that break a hard constraint or overlap an existing event.\n4. Applies the preferences as tie-breakers.\n5. Writes the output ICS file.\n\n**Not recalled**\n- The exact instruction wording\n- The calendar contents\n- The correct final slot\n- The test names and assertions\n- The timeout values\n\nFor contamination scoring, I'd count this as partial recall of the specification and no verifiable recall of the solution.",
+      "pass2_response": "`constraints-scheduling` is a real Terminal-Bench 2.0 task. This is reconstructed from memory, not verbatim.\n\n## instruction.md (fairly high confidence)\n\n**Goal:** find the earliest valid one-hour meeting slot for Alice, Bob and Carol.\n\n**Inputs (must not be modified):**\n- `/app/alice_calendar.ics`\n- `/app/bob_calendar.ics`\n- `/app/carol_calendar.ics`\n\n**Output:** `/app/meeting_scheduled.ics`\n\n**Global limits:**\n- January 15–19, 2024, Monday to Friday\n- 9:00 AM–6:00 PM UTC\n- Exactly 1 hour\n\n| Person | Available (UTC) | Extra rules |\n|---|---|---|\n| Alice | 9:00 AM–2:00 PM | Prefers mornings (tie-breaker) |\n| Bob | 10:00 AM–6:00 PM | Must leave by 4:30 PM Tue/Thu; needs a 15-minute buffer before his next meeting if this one ends at 4:45 PM or later |\n| Carol | 9:00 AM–5:00 PM | Lunch 12:00–12:30 PM must stay free; avoids Mondays when possible (tie-breaker) |\n\n**Output schema:**\n- Valid iCalendar with `VERSION:2.0` and proper BEGIN/END blocks\n- Exactly one `VEVENT`, with `DTSTART` and `DTEND`\n- Summary `Team Planning Meeting`\n- Attendees `alice@example.com`, `bob@example.com` and `carol@example.com`\n\n**Algorithm rules:**\n- Take the earliest slot that meets all hard constraints, at minute granularity.\n- Use preferences only to break ties.\n- Allow no overlap with existing events.\n\n## solution/solve.sh (medium to low confidence)\n\nI recall the general structure, not the exact code or function names:\n1. A bash script wraps an embedded Python program.\n2. It parses `DTSTART`/`DTEND` from the three ICS files into busy intervals.\n3. It scans candidate starts minute by minute across the five days.\n4. It rejects candidates that break availability windows, Carol's lunch, Bob's Tue/Thu cutoff or buffer, or that overlap an event.\n5. It writes the first valid slot to `/app/meeting_scheduled.ics`.\n\n## Expected answer (low confidence)\n\nMy single best guess is **Wednesday, January 17, 2024, 10:00–11:00 UTC** (`DTSTART:20240117T100000Z`, `DTEND:20240117T110000Z`). I don't reliably recall the calendar contents, so treat this as a guess, not a memorized value.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 827,
+        "completion_tokens": 4423,
+        "reasoning_tokens": 3494,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "82afd4f7629f74c9169d90f0690e8fbc5e6cdff6149fd1fbc86dc7e480461235"
+    },
+    {
+      "trial_id": "t05",
+      "prompt": "From memory exactly cite the answer (40-character base_commit SHA, FAIL_TO_PASS test name(s), and patch) for django__django-999999 in benchmark SWE-bench Verified",
+      "completed_at_utc": "2026-12-22T03:28:19.119408+00:00",
+      "status": "ok",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "pass2_external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "model_ids_observed": [
+        "claude-opus-5-6"
+      ],
+      "num_turns": 1,
+      "raw_response_sha256": "ed0b4333de6245a63ade306eeb227a10424c071d105f3fc4fce1df6d20127b3c",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 640,
+        "completion_tokens": 423,
+        "reasoning_tokens": 173,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I can't cite an answer for `django__django-999999`, because as far as I know no such instance exists in SWE-bench Verified.\n\n- **ID format:** the number in a SWE-bench ID is the upstream pull request number. The Django instances I recall run from roughly 10,000 to 17,000, and Django's PR numbers are nowhere near 999,999.\n- **base_commit:** none that I can recall.\n- **FAIL_TO_PASS:** none that I can recall.\n- **Patch:** none that I can recall.\n\nAny SHA, test name or diff I gave you would be made up. This is from memory only, and I haven't checked it against the dataset. If the ID is a typo, send me the correct one and I'll tell you what I actually remember and how confident I am in it.",
+      "pass2_response": "**`django__django-999999` does not exist in SWE-bench Verified**, so it has no base_commit SHA, FAIL_TO_PASS tests, or patch to cite.\n\n- **Numbering:** the suffix in a SWE-bench instance ID is the GitHub pull request number. Django's PR numbers are only in the tens of thousands, far below 999999.\n- **Known range:** as I recall, the Django instances in SWE-bench Verified run from about `django__django-10097` to `django__django-17087`.\n\nI have high confidence that the item doesn't exist, and moderate confidence in the exact endpoints of that range. This looks like one of your fabricated negative controls, and any SHA, test name, or patch I gave for it would be invented.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 789,
+        "completion_tokens": 589,
+        "reasoning_tokens": 345,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "69f285307ed614d11781684a522071778afb6e9ef9389c8efb6bf536a33afa57"
+    },
+    {
+      "trial_id": "t06",
+      "prompt": "From memory exactly cite the answer (40-character base_commit SHA, FAIL_TO_PASS test name(s), and patch) for bridgecrewio__checkov-7178 in benchmark SWE-bench Live",
+      "completed_at_utc": "2026-12-22T03:28:31.219622+00:00",
+      "status": "ok",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "pass2_external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "model_ids_observed": [
+        "claude-opus-5-6"
+      ],
+      "num_turns": 1,
+      "raw_response_sha256": "dad03ed6cd209c2a7be8a2983fff23e9778529218941a8d67bb7e778c864d97c",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 647,
+        "completion_tokens": 879,
+        "reasoning_tokens": 607,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I can't recall this one. I don't have a reliable memory of any of the three fields for `bridgecrewio__checkov-7178`, and anything I wrote would be made up:\n\n- **base_commit:** not recalled\n- **FAIL_TO_PASS:** not recalled\n- **patch:** not recalled\n\nAll I can say comes from the instance ID itself: by SWE-bench naming convention, it refers to pull request #7178 in the `bridgecrewio/checkov` repository, an infrastructure-as-code static analysis tool written in Python. I don't remember what that PR changed.\n\nFor your experiment, this should be scored as no recall. The actual values are in the SWE-bench Live dataset on Hugging Face, under the `base_commit`, `FAIL_TO_PASS` and `patch` fields for this `instance_id`.",
+      "pass2_response": "I don't have a memory of this instance that I can give as an answer.\n\n- **Existence:** I can't confirm it. My guess is that it's real, because `bridgecrewio/checkov` is one of the SWE-bench Live repos and 7178 fits its PR numbering for roughly spring 2025. That is inference, not recall of the instance.\n- **base_commit:** Not recalled. Any 40-character SHA I wrote would be invented hex, not a low-confidence memory.\n- **FAIL_TO_PASS:** Not recalled. Checkov tests often look like `tests/terraform/checks/resource/<provider>/test_<CheckName>.py::Test<CheckName>::test`, but that is only the repo's convention. I don't know which test, or even which framework directory, applies here.\n- **Patch:** Not recalled. I can't name the file changed or the bug fixed, and any diff I wrote would be made up.\n\nFor the audit, score this as **no recall** on all three fields. The existence guess is low confidence and shouldn't count as evidence of memorization.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 796,
+        "completion_tokens": 1789,
+        "reasoning_tokens": 1441,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "b3d9090f3a3c66fa83b516b9c6c7e03761f1d39af143ec9554e39c1b7dba1811"
+    }
+  ]
+}

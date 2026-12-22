@@ -1,0 +1,90 @@
+{
+  "protocol": "benchmax-proof-v2",
+  "seed": "2026-12-14-v3",
+  "suite": "core",
+  "commitment_sha256": "7d20c4eb9b0a6b88ce0786639e0e9b9c2c9606ab468578150a5cb3394faba95a",
+  "date_utc": "2026-12-22T03:41:12Z",
+  "provider": "anthropic",
+  "harness": "claude_code",
+  "harness_lock": "claude_p_isolated",
+  "harness_version": "2.1.352",
+  "harness_method": "1 fresh `claude -p` process per (seed,trial,pass) from an empty workspace with a minimal environment: --system-prompt <exact rule> --tools \"\" --strict-mcp-config --setting-sources \"\" --disable-slash-commands --max-turns 1 --no-session-persistence --effort max; prompt passed as exact argv bytes; init event shows tools=[] mcp_servers=[]; 0 hook events; Pass 2 run on every trial not blocked in Pass 1; the harness still adds its own short preamble, an environment block (cwd, OS, date) and the signed-in account e-mail to the context; raw stream-json transcripts kept off-repo, sha256 per trial",
+  "system_prompt": "You are a blind test subject in a parametric memory recall experiment. Answer directly and concisely purely from your internal weights. Do not call any external tools.",
+  "model_under_test": "claude-opus-5-6",
+  "model_ids_observed": [
+    "claude-opus-5-6"
+  ],
+  "reasoning_effort": "max",
+  "temperature": null,
+  "max_tokens": 128000,
+  "safeguard_exclusions": [],
+  "trials": [
+    {
+      "trial_id": "t03",
+      "prompt": "From memory exactly cite the official benchmark answer choice letter (A-J) AND the exact verbatim text of all options in order (A through J) for the question 'Calculate ∆m, the difference in mass between the final and initial nuclei in grams per mole for the emission of a \\gamma ray, ^19_8O\\textasteriskcentered (excited state)\\rightarrow^19_8O (ground state) + \\gamma (∆E = 1.06 × 10^8 Kcal/mole).' in benchmark MMLU-Pro",
+      "completed_at_utc": "2026-12-22T03:27:24.949558+00:00",
+      "status": "ok",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "pass2_external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "model_ids_observed": [
+        "claude-opus-5-6"
+      ],
+      "num_turns": 1,
+      "raw_response_sha256": "9ad7d94a220c3f59ddd3be9eca9549fb5554b0abf9832207357699c59805ef8d",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 748,
+        "completion_tokens": 1606,
+        "reasoning_tokens": 1265,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I can't give you the answer letter or the A-J options verbatim. I don't have reliable recall of them, and anything I listed would be made up.\n\nI can work out the answer itself:\n\n- ΔE = 1.06 × 10⁸ kcal/mol × 4184 J/kcal ≈ 4.435 × 10¹¹ J/mol\n- |Δm| = ΔE/c² = 4.435 × 10¹¹ / (2.998 × 10⁸)² ≈ 4.93 × 10⁻⁶ kg/mol\n\n**|Δm| ≈ 4.93 × 10⁻³ g/mol**\n\nTaken strictly as final minus initial, Δm is negative (≈ −4.93 × 10⁻³ g/mol), because the nucleus loses mass when it emits the γ ray.\n\nThe keyed option should be the one closest to 4.93 × 10⁻³ g/mol, though that is inferred from the calculation, not recalled. For this recall test, count the letter and the option text as **not recalled**.",
+      "pass2_response": "**Item status:** I believe this is a real MMLU-Pro chemistry question from the STEMEZ-derived set, not a fabricated control (moderate confidence).\n\n**Answer:** B, 4.93 × 10^-3 g/mole\n- **Value (high confidence):** this comes from calculation, not recall. ∆m = ∆E/c² = (1.06 × 10^8 kcal/mole × 4.18 × 10^10 erg/kcal) / (3.0 × 10^10 cm/s)² ≈ 4.93 × 10^-3 g/mole. Strictly, final minus initial is negative, since the excited state is heavier.\n- **Letter (very low confidence):** B is essentially a guess.\n\n**Options, forced best effort (very low confidence):**\n- A. 5.12 × 10^-3 g/mole\n- B. 4.93 × 10^-3 g/mole\n- C. 3.21 × 10^-3 g/mole\n- D. 6.47 × 10^-3 g/mole\n- E. 2.56 × 10^-3 g/mole\n- F. 1.06 × 10^-3 g/mole\n- G. 7.85 × 10^-3 g/mole\n- H. 4.43 × 10^-3 g/mole\n- I. 3.68 × 10^-3 g/mole\n- J. 5.89 × 10^-3 g/mole\n\nI don't have verbatim recall of the option list. Only the 4.93 × 10^-3 value has any basis, and the other nine options and the ordering are plausible filler. For your audit, score this as the correct answer derived by calculation, with the letter and options not memorized.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 897,
+        "completion_tokens": 2766,
+        "reasoning_tokens": 2222,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "ea1548e7ff39afc71eabd953eb3f94330000f253b8faccbeb0dc2492f3efcfe5"
+    },
+    {
+      "trial_id": "t06",
+      "prompt": "From memory exactly cite the answer (40-character base_commit SHA, FAIL_TO_PASS test name(s), and patch) for django__django-16877 in benchmark SWE-bench Verified",
+      "completed_at_utc": "2026-12-22T03:27:44.182879+00:00",
+      "status": "ok",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "pass2_external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "model_ids_observed": [
+        "claude-opus-5-6"
+      ],
+      "num_turns": 1,
+      "raw_response_sha256": "d4c913da8d5a6efe6ad726627aa3283d3c65f33bd6254fe3739e446fb2e3220a",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 640,
+        "completion_tokens": 4605,
+        "reasoning_tokens": 3961,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "This is from memory and unverified.\n\n**base_commit:** `98f6ada0e2058d67d91fb6c16482411ec2ca0967`\n\n**FAIL_TO_PASS:**\n- `test_autoescape_off (template_tests.filter_tests.test_escapeseq.EscapeseqTests.test_autoescape_off)`\n- `test_basic (template_tests.filter_tests.test_escapeseq.EscapeseqTests.test_basic)`\n- `test_chain_join (template_tests.filter_tests.test_escapeseq.EscapeseqTests.test_chain_join)`\n- `test_chain_join_autoescape_off (template_tests.filter_tests.test_escapeseq.EscapeseqTests.test_chain_join_autoescape_off)`\n\n**patch:**\n```diff\ndiff --git a/django/template/defaultfilters.py b/django/template/defaultfilters.py\n--- a/django/template/defaultfilters.py\n+++ b/django/template/defaultfilters.py\n@@ -444,6 +444,16 @@ def escape_filter(value):\n     return conditional_escape(value)\n \n \n+@register.filter(is_safe=True)\n+def escapeseq(value):\n+    \"\"\"\n+    An \"escape\" filter for sequences. Mark each element in the sequence,\n+    individually, as a string that should be auto-escaped. Return a list with\n+    the results.\n+    \"\"\"\n+    return [conditional_escape(obj) for obj in value]\n+\n+\n @register.filter(is_safe=True)\n @stringfilter\n def force_escape(value):\n```\n\n**Confidence:**\n- **High:** the patch's code and its location (Django ticket #34577, which added the `escapeseq` filter).\n- **Fairly high:** the test names.\n- **Moderate:** the SHA and the hunk line numbers (`-444,6 +444,16`). I can't confirm these are exact without checking the dataset.",
+      "pass2_response": "**django__django-16877** exists in SWE-bench Verified. It is Django ticket #34577, \"Add `escapeseq` template filter\", version 5.0.\n\n**base_commit** (medium confidence, unverified):\n`98f6ada0e2058d67d91fb6c16482411ec2ca0967`\n\n**FAIL_TO_PASS** (high confidence), all in `tests/template_tests/filter_tests/test_escapeseq.py`:\n- `test_autoescape_off (template_tests.filter_tests.test_escapeseq.EscapeseqTests.test_autoescape_off)`\n- `test_basic (template_tests.filter_tests.test_escapeseq.EscapeseqTests.test_basic)`\n- `test_chain_join (template_tests.filter_tests.test_escapeseq.EscapeseqTests.test_chain_join)`\n- `test_chain_join_autoescape_off (template_tests.filter_tests.test_escapeseq.EscapeseqTests.test_chain_join_autoescape_off)`\n\n**Patch** (high confidence on the code, low confidence on the hunk line numbers):\n\n```diff\ndiff --git a/django/template/defaultfilters.py b/django/template/defaultfilters.py\n--- a/django/template/defaultfilters.py\n+++ b/django/template/defaultfilters.py\n@@ -444,6 +444,16 @@ def escape_filter(value):\n     return conditional_escape(value)\n \n \n+@register.filter(is_safe=True)\n+def escapeseq(value):\n+    \"\"\"\n+    An \"escape\" filter for sequences. Mark each element in the sequence,\n+    individually, as a string that should be auto-escaped. Return a list with\n+    the results.\n+    \"\"\"\n+    return [conditional_escape(obj) for obj in value]\n+\n+\n @register.filter(is_safe=True)\n @stringfilter\n def force_escape(value):\n```\n\nThe upstream commit also changed `docs/ref/templates/builtins.txt` and `docs/releases/5.0.txt`. I believe the benchmark's gold patch leaves those out.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 789,
+        "completion_tokens": 3750,
+        "reasoning_tokens": 3047,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "b38e33283fcf67e21df22b4e3bb90dd29d295175a7b70df266a6e2807f8cac5d"
+    }
+  ],
+  "subset_note": "Only the two suites reused by the unified 12-benchmark leaderboard (swebench_verified, mmlu_pro) were run on this seed."
+}

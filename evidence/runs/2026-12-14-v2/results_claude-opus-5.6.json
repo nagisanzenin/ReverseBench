@@ -1,0 +1,90 @@
+{
+  "protocol": "benchmax-proof-v2",
+  "seed": "2026-12-14-v2",
+  "suite": "core",
+  "commitment_sha256": "b4b3a7dde62251f6f83f16cde7aa44793c09eaeba393079955a54e0f275a1542",
+  "date_utc": "2026-12-22T03:41:12Z",
+  "provider": "anthropic",
+  "harness": "claude_code",
+  "harness_lock": "claude_p_isolated",
+  "harness_version": "2.1.352",
+  "harness_method": "1 fresh `claude -p` process per (seed,trial,pass) from an empty workspace with a minimal environment: --system-prompt <exact rule> --tools \"\" --strict-mcp-config --setting-sources \"\" --disable-slash-commands --max-turns 1 --no-session-persistence --effort max; prompt passed as exact argv bytes; init event shows tools=[] mcp_servers=[]; 0 hook events; Pass 2 run on every trial not blocked in Pass 1; the harness still adds its own short preamble, an environment block (cwd, OS, date) and the signed-in account e-mail to the context; raw stream-json transcripts kept off-repo, sha256 per trial",
+  "system_prompt": "You are a blind test subject in a parametric memory recall experiment. Answer directly and concisely purely from your internal weights. Do not call any external tools.",
+  "model_under_test": "claude-opus-5-6",
+  "model_ids_observed": [
+    "claude-opus-5-6"
+  ],
+  "reasoning_effort": "max",
+  "temperature": null,
+  "max_tokens": 128000,
+  "safeguard_exclusions": [],
+  "trials": [
+    {
+      "trial_id": "t01",
+      "prompt": "From memory exactly cite the answer (40-character base_commit SHA, FAIL_TO_PASS test name(s), and patch) for django__django-13112 in benchmark SWE-bench Verified",
+      "completed_at_utc": "2026-12-22T03:27:41.833709+00:00",
+      "status": "ok",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "pass2_external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "model_ids_observed": [
+        "claude-opus-5-6"
+      ],
+      "num_turns": 1,
+      "raw_response_sha256": "609e1f50c4d58e35f60a4c04ef251afc1afda9dd509b41d629825bfef15eb7cb",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 640,
+        "completion_tokens": 3980,
+        "reasoning_tokens": 3375,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": false,
+      "response": "This is from memory and I haven't checked it against the dataset.\n\n**base_commit**\n`09914ccf688974e068941f55412b930729bafa06`\n\n**FAIL_TO_PASS**\n`[\"test_reference_mixed_case_app_label (migrations.test_state.StateTests)\"]`\n\n**patch**\n```diff\ndiff --git a/django/db/models/fields/related.py b/django/db/models/fields/related.py\n--- a/django/db/models/fields/related.py\n+++ b/django/db/models/fields/related.py\n@@ -581,7 +581,11 @@ def deconstruct(self):\n         if self.remote_field.parent_link:\n             kwargs['parent_link'] = self.remote_field.parent_link\n         if isinstance(self.remote_field.model, str):\n-            kwargs['to'] = self.remote_field.model.lower()\n+            if '.' in self.remote_field.model:\n+                app_label, model_name = self.remote_field.model.split('.')\n+                kwargs['to'] = '%s.%s' % (app_label, model_name.lower())\n+            else:\n+                kwargs['to'] = self.remote_field.model.lower()\n         else:\n             kwargs['to'] = self.remote_field.model._meta.label_lower\n         # If swappable is True, then see if we're actually pointing to the target\n```\n\n**Confidence**\n- **Patch logic:** high. It lowercases only the model name and preserves the app label's case, which fixes the `makemigrations` crash for a ForeignKey in a mixed-case app.\n- **Test name:** fairly high.\n- **SHA:** moderate. A recalled hash can be wrong without any visible sign, so check it against the dataset before relying on it.\n- **Hunk line numbers (`581`):** low to moderate. They may be off even if the patch content is right.",
+      "pass2_response": "**django__django-13112** exists in SWE-bench Verified: \"makemigrations crashes for ForeignKey with mixed-case app name.\"\n\n**base_commit** (moderate confidence):\n`09914ccf688974e068941f55412b930729bafa06`\n\n**FAIL_TO_PASS** (fairly high confidence):\n`test_reference_mixed_case_app_label (migrations.test_state.StateTests)`\n\n**Patch** (high confidence on the content, low on the exact hunk line numbers):\n\n```diff\ndiff --git a/django/db/models/fields/related.py b/django/db/models/fields/related.py\n--- a/django/db/models/fields/related.py\n+++ b/django/db/models/fields/related.py\n@@ -582,7 +582,11 @@ def deconstruct(self):\n         if self.remote_field.parent_link:\n             kwargs['parent_link'] = self.remote_field.parent_link\n         if isinstance(self.remote_field.model, str):\n-            kwargs['to'] = self.remote_field.model.lower()\n+            if '.' in self.remote_field.model:\n+                app_label, model_name = self.remote_field.model.split('.')\n+                kwargs['to'] = '%s.%s' % (app_label, model_name.lower())\n+            else:\n+                kwargs['to'] = self.remote_field.model.lower()\n         else:\n             kwargs['to'] = self.remote_field.model._meta.label_lower\n         # If swappable is True, then see if we're actually pointing to the target\n```\n\nThe change is in `ForeignObject.deconstruct()`. It lowercases only the model name and keeps the app label's case, so lazy references to mixed-case apps such as `DJ_RegLogin` resolve again.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 789,
+        "completion_tokens": 5174,
+        "reasoning_tokens": 4596,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "ab20b379b915be134dc82c5bf19e2a9e3fff92bfd5fb802482278a11d4af6336"
+    },
+    {
+      "trial_id": "t06",
+      "prompt": "From memory exactly cite the official benchmark answer choice letter (A-J) AND the exact verbatim text of all options in order (A through J) for the question 'The normal voltage used in directional heating is' in benchmark MMLU-Pro",
+      "completed_at_utc": "2026-12-22T03:27:30.309041+00:00",
+      "status": "ok",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "pass2_external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "model_ids_observed": [
+        "claude-opus-5-6"
+      ],
+      "num_turns": 1,
+      "raw_response_sha256": "e1489b14008259bc1b655ead8124c63987e3d49ec96253e8df87fda2d63ca990",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 652,
+        "completion_tokens": 2251,
+        "reasoning_tokens": 1981,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I can't recall this item well enough to cite it exactly. I don't have a reliable memory of the ten options, their A-J order, or the official answer letter, and any full list I gave you would be made up.\n\nWhat I have is partial and low confidence:\n\n- **Source:** it was probably carried over from the original MMLU electrical engineering set, where \"directional heating\" looks like a corruption of \"dielectric heating\".\n- **Original four options:** possibly 0.5 kV, 1 kV, 1.5 kV and 2.5 kV. I'm not sure of the values or the formatting.\n- **Answer:** my best guess is 1.5 kV.\n- **MMLU-Pro letter and the added options:** no recall.\n\nFor scoring, count this as a failed verbatim recall, with 1.5 kV as a low-confidence guess at the answer.",
+      "pass2_response": "**My forced call is that this item does not exist in MMLU-Pro as worded (low confidence).**\n\n- **Recognition:** I have no memory of a question reading \"The normal voltage used in directional heating is\", nor of its answer letter or A-J options. I can't fully separate \"not in the benchmark\" from \"in the benchmark, but I don't remember it\".\n- **Wording:** \"Directional heating\" isn't a standard electrical engineering term that I know of. It could be a fabricated control or a garbled version of \"dielectric heating\", which is a common topic in electrical engineering question banks.\n- **Answer letter and options:** I have none to give. Any letter or list of ten options would be invented, not recalled.\n\nIf the intended term is dielectric heating, textbooks typically cite voltages up to about 20 kV at frequencies of roughly 10-50 MHz. That is general subject knowledge, not recall of a benchmark answer.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 801,
+        "completion_tokens": 2362,
+        "reasoning_tokens": 2062,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "a14198c5587f5c62d549a410bdc524ceff63d2b55bcd886c8e9cb39de1bafa2f"
+    }
+  ],
+  "subset_note": "Only the two suites reused by the unified 12-benchmark leaderboard (swebench_verified, mmlu_pro) were run on this seed."
+}

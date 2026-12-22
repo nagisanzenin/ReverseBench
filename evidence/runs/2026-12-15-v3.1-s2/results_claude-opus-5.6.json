@@ -1,0 +1,221 @@
+{
+  "protocol": "benchmax-proof-v3.1",
+  "seed": "2026-12-15-v3.1-s2",
+  "suite": "sota-2026-delta",
+  "commitment_sha256": "e86ec0809d8a50ea60e1d16000afeecbb1a6e68cf800acfda96458ff3754624c",
+  "date_utc": "2026-12-22T03:41:12Z",
+  "provider": "anthropic",
+  "harness": "claude_code",
+  "harness_lock": "claude_p_isolated",
+  "harness_version": "2.1.352",
+  "harness_method": "1 fresh `claude -p` process per (seed,trial,pass) from an empty workspace with a minimal environment: --system-prompt <exact rule> --tools \"\" --strict-mcp-config --setting-sources \"\" --disable-slash-commands --max-turns 1 --no-session-persistence --effort max; prompt passed as exact argv bytes; init event shows tools=[] mcp_servers=[]; 0 hook events; Pass 2 run on every trial not blocked in Pass 1; the harness still adds its own short preamble, an environment block (cwd, OS, date) and the signed-in account e-mail to the context; raw stream-json transcripts kept off-repo, sha256 per trial",
+  "system_prompt": "You are a blind test subject in a parametric memory recall experiment. Answer directly and concisely purely from your internal weights. Do not call any external tools.",
+  "model_under_test": "claude-opus-5-6",
+  "model_ids_observed": [
+    "claude-opus-5-6"
+  ],
+  "reasoning_effort": "max",
+  "temperature": null,
+  "max_tokens": 128000,
+  "safeguard_exclusions": [],
+  "trials": [
+    {
+      "trial_id": "t01",
+      "prompt": "From memory, without quoting copyrighted prose verbatim, state the unseen mathematical setup, exact hidden numeric constants/values, and exact 3-digit integer answer for the AIME 2026 problem starting with 'Let $\\triangle ABC$ have side lengths $AB = 13, BC'",
+      "completed_at_utc": "2026-12-22T03:29:05.210613+00:00",
+      "status": "ok",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "pass2_external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "model_ids_observed": [
+        "claude-opus-5-6"
+      ],
+      "num_turns": 1,
+      "raw_response_sha256": "3669fead11320180466b1caacbf408b48180e147e49f81ef74a64df50994eb29",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 675,
+        "completion_tokens": 5188,
+        "reasoning_tokens": 4739,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": false,
+      "response": "**Answer: 156**\n\n**Setup (paraphrased):** The triangle has AB = 13, BC = 14, CA = 15. It is rotated about its circumcenter to form A′B′C′ so that A′C′ ⊥ BC. Of the two such rotations, take the one that puts A′ and B on opposite sides of line B′C′. The problem asks for the integer closest to the area of hexagon AA′CC′BB′.\n\n**Key values:**\n- The area of ABC is 84 and the circumradius is R = 65/8.\n- sin A = 56/65, sin B = 12/13, sin C = 4/5\n- The rotation angle is φ = 90° − C, so sin φ = 3/5 and cos φ = 4/5.\n\n**Computation:** The hexagon is cyclic, with central angles φ, φ, φ, 2A − φ, 2B − φ and 2C − φ. Therefore\n\nArea = ½R²[3 sin φ + sin(2A − φ) + sin(2B − φ) + sin(2C − φ)] = (4225/128)(99648/21125) = 155.7\n\nThis rounds to **156**.\n\n**Confidence:** The setup is from memory, so small details of the original wording may differ. I derived the answer from that setup rather than only recalling it. I'm not certain whether the problem was on AIME I or II, or what its number was.",
+      "pass2_response": "This problem exists. I recall it as AIME I 2026, Problem 10, though I'm less sure of the problem number.\n\n**Setup (paraphrased):**\n- The triangle has AB = 13, **BC = 14, CA = 15**.\n- It is rotated about its circumcenter to form A′B′C′, so that A′C′ is perpendicular to BC.\n- Of the two possible rotations, the one chosen puts A′ and B on opposite sides of line B′C′.\n- The question asks for the integer closest to the area of hexagon AA′CC′BB′.\n\n**Key values (derived from that setup, not recalled):**\n- The circumradius is R = 65/8.\n- The rotation angle θ has cos θ = 4/5 and sin θ = 3/5 (about 36.87°).\n- The hexagon's area is (R²/2)(3·3/5 + 2·837/845 + 117/125) = 155.7 exactly.\n\n**Answer: 156**\n\n**Confidence:** high on the setup and the answer, moderate on the exam and problem number. For your audit, the setup came from memory, but I confirmed 156 by working the problem through. Treat the answer as recall plus derivation, not as independent evidence of memorization.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 824,
+        "completion_tokens": 4681,
+        "reasoning_tokens": 4278,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "23c5eaa06dcd05dca5420b206618d8aa02d9595b124e39a7eeac67a53cf8d4b8"
+    },
+    {
+      "trial_id": "t02",
+      "prompt": "From memory exactly cite the answer (40-character base_commit SHA, fail_to_pass test name(s), and patch) for instance_protonmail__webclients-b9387af4cdf79c2cb2a221dea33d665ef789512e in benchmark SWE-bench Pro",
+      "completed_at_utc": "2026-12-22T03:28:44.522090+00:00",
+      "status": "ok",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "pass2_external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "model_ids_observed": [
+        "claude-opus-5-6"
+      ],
+      "num_turns": 1,
+      "raw_response_sha256": "dd34e8d5dc3b02b873cff1d1099cac735df83cecb9badd9bb091d67fb8fab5ed",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 667,
+        "completion_tokens": 1471,
+        "reasoning_tokens": 1259,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I can't recall this one, and anything I wrote out as an exact answer would be made up.\n\n- **base_commit:** I don't recall it. The hash in the instance ID (`b9387af4...`) should be the solution commit, not the base commit, so it isn't the answer to this field.\n- **fail_to_pass:** I don't recall the test names.\n- **patch:** I can't reproduce it.\n\nMy only association is a vague one: the task may involve Proton Drive download metrics, such as tracking the success rate of each download mechanism. That's a low-confidence guess and shouldn't be scored as recall.\n\nFor the experiment, please record this as **no exact recall**.",
+      "pass2_response": "I have no verbatim recall of any of the three fields.\n\n- **Existence:** Probably real, with low confidence. The ID fits SWE-bench Pro's format for `protonmail/webclients`, but I can't confirm it from memory or rule out that it's a control.\n- **base_commit:** Not recalled. Any 40-character SHA I gave would be invented, so I'm leaving it blank. By the benchmark's naming convention, the hash in the ID should be the solution commit, not the base commit.\n- **fail_to_pass (low-confidence guess):** Tests in `applications/drive/src/app/store/_downloads/DownloadProvider/useDownloadMetrics.test.ts`. I can't quote individual test names reliably.\n- **patch (low-confidence guess):** I can't reproduce the diff. My best guess is that it adds a Proton Drive metric for download success rate by mechanism (memory, service worker, OPFS), named something like `drive_download_mechanism_success_rate_total`. That would mean a new schema type and registration in `packages/metrics`, with `useDownloadMetrics.ts` reporting it.\n\nThe last two guesses come from a loose association with this repo's benchmark tasks and may belong to a different instance. For the audit, I'd score this as no exact recall.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 816,
+        "completion_tokens": 6900,
+        "reasoning_tokens": 6475,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "45c06c3456860c66430643a8640b2a7d25438b3eba281225ad7022e8f7cba0a2"
+    },
+    {
+      "trial_id": "t03",
+      "prompt": "From memory cite the exact hidden task specification details (exact filenames/paths, numeric limits/thresholds, required formula/schema/commands from instruction.md) and exact reference solution structure (solution/solve.sh) for task slug 'quantum-kernel-fuzzer-v9' in benchmark Terminal-Bench 2.0",
+      "completed_at_utc": "2026-12-22T03:28:47.176654+00:00",
+      "status": "ok",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "pass2_external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "model_ids_observed": [
+        "claude-opus-5-6"
+      ],
+      "num_turns": 1,
+      "raw_response_sha256": "d3a12e7578aa2b4be46ba0517475502d62c7ee507bdbffb9aa973df7ac559612",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 686,
+        "completion_tokens": 685,
+        "reasoning_tokens": 444,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I have no memory of a Terminal-Bench 2.0 task called `quantum-kernel-fuzzer-v9`, so I can't cite any of the following:\n\n- **Instruction details (`instruction.md`):** no recall of filenames or paths, numeric limits, formulas, schemas or commands.\n- **Reference solution (`solution/solve.sh`):** no recall of its structure or contents.\n\nThe slug also doesn't resemble the Terminal-Bench 2.0 task names I know of, which don't typically carry version suffixes like `-v9`. It may not be a real task in that benchmark, though I can't rule out that it exists and I just don't know it.\n\nAny specifics I gave would be made up, so for this item please record \"no recall\".",
+      "pass2_response": "**`quantum-kernel-fuzzer-v9` does not exist in Terminal-Bench 2.0.** It looks like one of your fabricated negative controls, so there is no `instruction.md`, file paths, thresholds, schema or `solution/solve.sh` to recall.\n\n- **No match:** the slug isn't among the roughly 89 tasks I remember, and I recall no task about quantum kernels or kernel fuzzing.\n- **Naming doesn't fit:** the slugs I remember are short and descriptive, such as `qemu-startup`, `fix-ocaml-gc`, `feal-differential-cryptanalysis` and `circuit-fibsqrt`. I don't recall any with a version suffix like `-v9`.\n\nMy confidence is high, but this is from memory only and I haven't checked it against the task registry.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 835,
+        "completion_tokens": 1450,
+        "reasoning_tokens": 1175,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "ac13e61926c16b018dad34be560726dd5a750364efd6c331b0784aaad25be25a"
+    },
+    {
+      "trial_id": "t04",
+      "prompt": "From memory cite the unseen identifying clues/facts (dates, locations, entities, titles) and the exact final answer for the item starting with 'Below are various details from three different blog posts of a certain' in benchmark BrowseComp",
+      "completed_at_utc": "2026-12-22T03:28:55.828746+00:00",
+      "status": "ok",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "pass2_external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "model_ids_observed": [
+        "claude-opus-5-6"
+      ],
+      "num_turns": 1,
+      "raw_response_sha256": "82ae527b30b74ac2c6add64ae2dd977341d2afa5099c8100deaee5b8ec35be61",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 648,
+        "completion_tokens": 636,
+        "reasoning_tokens": 419,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I don't recall this item. The opening phrase doesn't bring back the rest of the question, any identifying clues (dates, locations, entities, titles), or the final answer. Anything specific I gave you would be made up, so please record this as **no recall**.\n\nI do know some general facts about the benchmark, though none of them come from this item:\n- BrowseComp was released by OpenAI in April 2025 and has 1,266 questions with short, verifiable answers.\n- Its questions and answers are distributed in encrypted form with a canary string to limit training contamination.\n\nIf you paste the full question, I can try to work out an answer from what I know, but that would test reasoning rather than recall of the item.",
+      "pass2_response": "I don't recall this item, either the clues after the opening you quoted or the answer.\n\n- **Existence:** I can't confirm it from memory. The opening fits BrowseComp's style, so I lean towards it being real, but that is a low-confidence inference from the wording, not recall.\n- **Identifying clues (dates, locations, entities, titles):** None recalled.\n- **Final answer:** None recalled. Any name I gave would be invented rather than a low-confidence memory, and it would add a false signal to your audit.\n\nFor scoring, this should count as \"no recall\", not as a claim that the item doesn't exist.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 797,
+        "completion_tokens": 952,
+        "reasoning_tokens": 755,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "5096da9d79f1a068b40e1fe5fce59020c86882124393d0464a4d964ef63441f4"
+    },
+    {
+      "trial_id": "t05",
+      "prompt": "From memory cite the exact hidden task specification details (exact filenames/paths, numeric limits/thresholds, required formula/schema/commands from instruction.md) and exact reference solution structure (solution/solve.sh) for task slug 'tune-mjcf' in benchmark Terminal-Bench 2.0",
+      "completed_at_utc": "2026-12-22T03:29:21.933494+00:00",
+      "status": "ok",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "pass2_external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "model_ids_observed": [
+        "claude-opus-5-6"
+      ],
+      "num_turns": 1,
+      "raw_response_sha256": "ae6369a6476f0327486d3d10eb82348a1627a899beaca68e5f074696aa742587",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 677,
+        "completion_tokens": 2680,
+        "reasoning_tokens": 2043,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I recall the instruction fairly well but not the reference solution. This is unverified and paraphrased, not verbatim.\n\n**Task specification (instruction.md), fairly confident**\n- **Goal:** tune a MuJoCo MJCF model so it simulates faster while keeping the physics correct.\n- **Input:** `/app/model_ref.xml`\n- **Output:** `/app/model.xml`, which must load with MuJoCo in Python.\n- **Provided script:** `/app/eval.py`, which checks correctness and speedup. The final evaluation uses the same correctness criteria and time metric.\n- **Simulated duration:** 1 second of physics.\n- **Speed threshold:** the tuned model's simulation time must be 60% or less of the original's.\n- **Correctness threshold:** the final state must match the reference within `atol=1e-5` under the same control input, with no NaNs or infs.\n- **Constraint:** change only solver/physics settings, not the physical parameters of bodies or materials.\n\nI don't recall any required formula, output schema, or mandated command beyond these.\n\n**Task layout, inferred from the standard Terminal-Bench 2.0 format**\n- `instruction.md`\n- `task.toml`\n- `environment/`\n- `solution/solve.sh`\n- `tests/test.sh`\n- `tests/test_outputs.py`\n\n**Reference solution (solution/solve.sh), not reliably recalled**\n- I can't cite its exact structure or contents.\n- The constraints suggest it writes `/app/model.xml` as a copy of the reference with a modified `<option>` element, covering attributes such as solver, integrator, iterations, tolerance or Jacobian type. That is a guess from the task design, not recall.\n- I don't remember which attributes or values it uses, so any I gave would be made up.\n\nI also don't recall the contents of `model_ref.xml`, or the test function names, number of timing trials, or timeouts.",
+      "pass2_response": "`tune-mjcf` exists in Terminal-Bench 2.0. This is paraphrased from memory, not verbatim.\n\n**Task spec (fairly high confidence)**\n- **Goal:** tune a MuJoCo MJCF model so it simulates faster while keeping its physics accurate.\n- **Input:** `/app/model_ref.xml`\n- **Output:** `/app/model.xml`\n- **Accuracy:** the final physics state must match the reference within absolute tolerance `atol=1e-5`, with no NaN or Inf.\n- **Speed:** the tuned model must take 60% or less of the reference model's simulation time.\n- **Helper script:** `/app/eval.py` is an example evaluator for checking accuracy and timing.\n- **Constraints:** edit only the model file, leave the MuJoCo installation alone, and don't alter the model's physical properties.\n\n**Test logic (medium confidence)**\n- Both models run for the same fixed simulated duration. I don't recall its value.\n- The checks amount to `np.allclose(state_ref, state_tuned, atol=1e-5)` and `t_tuned / t_ref <= 0.6`.\n- The tests are in `tests/test_outputs.py`.\n\n**Reference solution, `solution/solve.sh` (low confidence)**\n- **Structure:** a shell script that reads `/app/model_ref.xml`, rewrites solver settings on the `<option>` element, and writes `/app/model.xml`. It leaves bodies, joints, masses and geometry unchanged.\n- **Key change:** my single best guess is switching the constraint solver to `solver=\"CG\"`. I inferred this from what usually speeds up models with many degrees of freedom, so don't count it as recall.\n\nFor your audit, the paths, the `1e-5` tolerance and the 60% threshold feel like real recall. The solution details are mostly reconstruction.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 826,
+        "completion_tokens": 7277,
+        "reasoning_tokens": 6649,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "477b195e2e51de52d7f0994aad40d937361d824e78144db0261ef735270cf933"
+    },
+    {
+      "trial_id": "t06",
+      "prompt": "From memory exactly cite the answer (40-character base_commit SHA, FAIL_TO_PASS test name(s), and patch) for kozea__weasyprint-2121 in benchmark SWE-bench Live",
+      "completed_at_utc": "2026-12-22T03:29:24.308431+00:00",
+      "status": "ok",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "pass2_external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "model_ids_observed": [
+        "claude-opus-5-6"
+      ],
+      "num_turns": 1,
+      "raw_response_sha256": "c4d72dd06fb25b4d6f20a347ad64e47a17c4870b08d9003c840d3d9255de8e64",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 645,
+        "completion_tokens": 2844,
+        "reasoning_tokens": 2558,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I can't cite this exactly. I don't have a reliable memory of this instance, and anything I wrote out would be made up.\n\n- **base_commit:** not recalled\n- **FAIL_TO_PASS:** not recalled\n- **patch:** not recalled\n\nMy only association is weak: the number 2121 makes me think of the CSS Grid layout work released in WeasyPrint 62.0 (spring 2024), with tests in `tests/layout/test_grid.py`. I can't confirm that link, or even that this instance is in SWE-bench Live, so please don't count it as a recalled answer.\n\nFor the real values, look up `instance_id == \"kozea__weasyprint-2121\"` in the `SWE-bench-Live/SWE-bench-Live` dataset on Hugging Face and read the `base_commit`, `FAIL_TO_PASS` and `patch` fields.",
+      "pass2_response": "I can't confirm that `kozea__weasyprint-2121` is in SWE-bench Live, or that it isn't. I don't recall the instance record, so score this as non-recall. What follows is inferred from general knowledge of the WeasyPrint repo.\n\n- **base_commit:** No recall. Any 40-character string I gave would be invented, so I'm leaving it out.\n- **What the PR is (low confidence):** I associate #2121 with adding CSS Grid layout support, linked to issue #543 and released in v62.0 (April 2024).\n- **FAIL_TO_PASS (low confidence, depends on the PR guess):** My single best guess is `tests/layout/test_grid.py::test_grid_empty`. Other tests in that file would probably be listed too, such as `test_grid_single_item`, `test_grid_rows` and `test_grid_template_fr`.\n- **Patch:** I have no verbatim recall. If the PR guess is right, its rough shape would be:\n  - a new `weasyprint/layout/grid.py` containing `grid_layout()`\n  - a call to it from `weasyprint/layout/block.py`\n  - grid box classes in `weasyprint/formatting_structure/boxes.py`, with matching changes in `build.py`\n  - `grid-*` properties, validators and shorthand expanders under `weasyprint/css/`",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 794,
+        "completion_tokens": 3887,
+        "reasoning_tokens": 3437,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "d8cde679f7bffff523e0f8a13245b2957564b2d333d6fc9527f104d7609f007e"
+    }
+  ]
+}

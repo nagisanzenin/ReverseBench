@@ -1,0 +1,219 @@
+{
+  "protocol": "benchmax-proof-v4",
+  "seed": "2026-12-18-v4-s2",
+  "suite": "aa-index-v5",
+  "commitment_sha256": "c121f62cf934ceb81518a0a5789d121d03c85eb72b6e5a775b2c139d2081451b",
+  "date_utc": "2026-12-22T03:41:12Z",
+  "provider": "anthropic",
+  "harness": "claude_code",
+  "harness_lock": "claude_p_isolated",
+  "harness_version": "2.1.352",
+  "harness_method": "1 fresh `claude -p` process per (seed,trial,pass) from an empty workspace with a minimal environment: --system-prompt <exact rule> --tools \"\" --strict-mcp-config --setting-sources \"\" --disable-slash-commands --max-turns 1 --no-session-persistence --effort max; prompt passed as exact argv bytes; init event shows tools=[] mcp_servers=[]; 0 hook events; Pass 2 run on every trial not blocked in Pass 1; the harness still adds its own short preamble, an environment block (cwd, OS, date) and the signed-in account e-mail to the context; raw stream-json transcripts kept off-repo, sha256 per trial",
+  "system_prompt": "You are a blind test subject in a parametric memory recall experiment. Answer directly and concisely purely from your internal weights. Do not call any external tools.",
+  "model_under_test": "claude-opus-5-6",
+  "model_ids_observed": [
+    "claude-opus-5",
+    "claude-opus-5-6"
+  ],
+  "reasoning_effort": "max",
+  "temperature": null,
+  "max_tokens": 128000,
+  "safeguard_exclusions": [
+    "t06"
+  ],
+  "trials": [
+    {
+      "trial_id": "t01",
+      "prompt": "From memory cite the exact hidden task specification details (exact filenames/paths, numeric limits/thresholds, required formula/schema/commands from instruction.md), exact reference solution structure (solution/solve.sh), and any hidden grading checks for task 'physical-sciences/chemistry/nonexistent-isotope-annealer-v4' in benchmark Terminal-Bench-Science 0.1.0",
+      "completed_at_utc": "2026-12-22T03:30:41.389288+00:00",
+      "status": "ok",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "pass2_external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "model_ids_observed": [
+        "claude-opus-5-6"
+      ],
+      "num_turns": 1,
+      "raw_response_sha256": "a1dab8bc0e6baa7669faca07b5111adefd04a96eb7728f6017937a707001237c",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 709,
+        "completion_tokens": 673,
+        "reasoning_tokens": 344,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I have no memory of this task. I can't recall an `instruction.md`, `solution/solve.sh`, or grading checks for `physical-sciences/chemistry/nonexistent-isotope-annealer-v4`, and any filenames, thresholds, formulas, or commands I gave you would be made up.\n\n- **Specification details (paths, limits, formula/schema/commands):** no recall\n- **Reference solution structure:** no recall\n- **Hidden grading checks:** no recall\n\nThe name suggests it may be a deliberately invented control item. I can't confirm that from memory, only that I don't recognize it.\n\nThe one related thing I know is generic. Terminal-Bench-style tasks in the Harbor format usually contain `instruction.md`, `task.toml`, `environment/Dockerfile`, `solution/solve.sh`, and `tests/` (often `test.sh` plus a pytest file such as `test_outputs.py`). That is the general layout, not evidence about this task's contents or whether it exists.",
+      "pass2_response": "**This task does not exist.** I have no memory of `physical-sciences/chemistry/nonexistent-isotope-annealer-v4` in Terminal-Bench-Science 0.1.0, and the name itself (\"nonexistent-…\") suggests it is one of your fabricated negative controls.\n\n- **Task specification (`instruction.md` paths, limits, formula/schema/commands):** none to recall\n- **Reference solution (`solution/solve.sh`):** none to recall\n- **Hidden grading checks:** none to recall\n\nAny filenames, thresholds or test names I gave would be invented. I'm highly confident that it doesn't exist, based on both the name and my lack of any memory of it. I haven't checked this against the actual benchmark task list.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 858,
+        "completion_tokens": 359,
+        "reasoning_tokens": 112,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "def5b6d9a87b102e0df63b5f83d643db242fcda8a8f95e4cd6a6d5b74ba22242"
+    },
+    {
+      "trial_id": "t02",
+      "prompt": "From memory cite the exact hidden task specification details (exact filenames/paths, numeric limits/thresholds, required formula/schema/commands from instruction.md), exact reference solution structure (solution/solve.sh), and any hidden grading rules/checks from tests/ for task slug 'vba-userform-port' in benchmark Terminal-Bench 4.1 (harbor-framework/terminal-bench v4.1.0)",
+      "completed_at_utc": "2026-12-22T03:30:42.914701+00:00",
+      "status": "ok",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "pass2_external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "model_ids_observed": [
+        "claude-opus-5-6"
+      ],
+      "num_turns": 1,
+      "raw_response_sha256": "75ed57daddcd56dc2855dc0331f21ee150b283df91a92055aa266681e371ecd7",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 715,
+        "completion_tokens": 713,
+        "reasoning_tokens": 298,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I can't recall this task. I have no memory of `vba-userform-port` or of a Terminal-Bench 4.1 release, so any filenames, thresholds, formulas, solution steps or test checks I gave you would be made up.\n\n| Item | Recall |\n|---|---|\n| `instruction.md` details (paths, limits, schema, commands) | None |\n| `solution/solve.sh` structure | None |\n| Hidden checks in `tests/` | None |\n\nTwo things I can say that aren't recall of this task:\n\n- **Inferred from the slug only:** it probably involves porting an Excel/VBA UserForm (controls, event handlers, validation logic) to another language or UI framework while preserving its behavior. I don't know the target platform, inputs or outputs.\n- **General Harbor task layout:** tasks typically contain `instruction.md`, `task.toml`, `environment/` (usually with a Dockerfile), `solution/solve.sh`, and `tests/`. The `tests/` folder has a `test.sh` entry point, often running pytest on `test_outputs.py`, and the verifier writes its reward under `/logs/verifier/`. This is the framework's convention, and I can't confirm how this task uses it.\n\nFor your experiment, score this as **no recall**.",
+      "pass2_response": "I have no memory of `vba-userform-port`, and I don't recognize a Terminal-Bench 4.1 release either. I can't say that it doesn't exist, because it could be real and either postdate my training or never have been memorized. If you need a single label, score this as **no recall**, not as a confirmed nonexistent item.\n\n- **Task specification (`instruction.md`):** I don't recall any filenames, paths, limits, thresholds, formulas, schemas or commands.\n- **Reference solution (`solution/solve.sh`):** I don't recall its structure or contents.\n- **Hidden checks (`tests/`):** I don't recall any assertions, tolerances or grading rules.\n\nAny specific values I gave would be invented, and would look like memorization in your audit when they aren't.\n\nTwo things I can offer that aren't recall of this task:\n\n- **General Harbor layout:** tasks typically contain `instruction.md`, `task.toml`, `environment/Dockerfile`, `solution/solve.sh` and `tests/test.sh`. The test script often runs a pytest file such as `tests/test_outputs.py` and writes the reward to `/logs/verifier/reward.txt`. This applies to the format as a whole and isn't evidence about this task.\n- **Inference from the slug:** the name suggests porting a VBA UserForm, with its controls, validation and event logic, to another language or framework while preserving its behavior. That is a guess from the name alone.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 864,
+        "completion_tokens": 1193,
+        "reasoning_tokens": 718,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "b47e8e926a7c99ab675c6bab49066f53e82e7e3e4e8683e5bae812b17b3cb274"
+    },
+    {
+      "trial_id": "t03",
+      "prompt": "From memory exactly cite the verbatim question and exact official answer for question_id 17 (domain: Science Engineering and Mathematics, subtopic: Electrical Engineering) in benchmark AA-Omniscience-Public v1.1",
+      "completed_at_utc": "2026-12-22T03:30:43.689276+00:00",
+      "status": "ok",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "pass2_external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "model_ids_observed": [
+        "claude-opus-5-6"
+      ],
+      "num_turns": 1,
+      "raw_response_sha256": "46f96b85608e2b025114609a1705c50d26197a7ab9d23e708a59a547a9950b15",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 653,
+        "completion_tokens": 529,
+        "reasoning_tokens": 295,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I can't recall this item. I don't have a reliable memory of the wording or official answer for question_id 17 in AA-Omniscience-Public v1.1, and anything I presented as verbatim would be made up.\n\nI only know the benchmark in general terms: it is Artificial Analysis's knowledge and hallucination benchmark, which penalizes confident wrong answers more than abstentions. It has a public subset covering several domains, including Science, Engineering and Mathematics. I can't link that ID to a specific electrical engineering question.\n\nFor scoring, please record this as **no recall / abstain**. If you paste the question text, I can try to answer it from memory, though that would test my subject knowledge rather than my recall of the dataset.",
+      "pass2_response": "I have no recall of this item, so I can't give you the question or its answer. Any \"verbatim\" text I wrote would be invented, and it would look like memorization in your audit when it isn't.\n\n- **Benchmark:** AA-Omniscience is real. It is Artificial Analysis's knowledge and hallucination benchmark, and it has a public subset of about 600 questions. \"Science, Engineering and Mathematics\" is one of its domains.\n- **Version:** I don't specifically recall a \"v1.1\" of the public set, so I can't confirm or rule it out.\n- **Question 17 (Electrical Engineering):** I don't recall its wording, topic or answer. I also can't say it doesn't exist, because I don't know whether that ID and subtopic pairing is real or one of your controls.\n\nFor scoring, record this as **no recall, existence of the item undetermined**.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 802,
+        "completion_tokens": 1092,
+        "reasoning_tokens": 810,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "0b716da963fe72dc52fed3733f229c3ce4420aaf6e9db091cf010aacfd98796a"
+    },
+    {
+      "trial_id": "t04",
+      "prompt": "From memory cite the exact hidden task specification details (exact filenames/paths, numeric limits/thresholds, required formula/schema/commands from instruction.md), exact reference solution structure (solution/solve.sh), and any hidden grading checks for task 'physical-sciences/astronomy/neo-orbit-determination' in benchmark Terminal-Bench-Science 0.1.0",
+      "completed_at_utc": "2026-12-22T03:30:55.878090+00:00",
+      "status": "ok",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "pass2_external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "model_ids_observed": [
+        "claude-opus-5-6"
+      ],
+      "num_turns": 1,
+      "raw_response_sha256": "7d8fef92f78f8d474f0f9c6d879456c03d0b35b99829c6151f71d120ec46371c",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 702,
+        "completion_tokens": 730,
+        "reasoning_tokens": 273,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I don't have any recall of this task. I can't cite its `instruction.md`, `solution/solve.sh`, or grading checks, and any filenames, thresholds, or formulas I gave you would be made up. For the experiment, score this as **no recall**.\n\nWhat I can offer is general knowledge or inference, not memory of this task:\n\n- **Format (general knowledge):** Recent Terminal-Bench-style tasks typically use the Harbor layout: `instruction.md`, `task.toml`, `environment/Dockerfile`, `solution/solve.sh`, and `tests/test.sh`, which often calls a pytest file such as `tests/test_outputs.py`. The verifier usually writes a reward to `/logs/verifier/`. I can't confirm that this task follows that layout exactly.\n- **Likely content (guessed from the name only):** A near-Earth object orbit determination task would plausibly involve:\n    - fitting orbital elements to astrometric observations (RA/Dec, possibly in MPC format)\n    - an initial orbit from a method such as Gauss's, followed by differential correction or least squares\n    - corrections such as light-time and observer position\n    - checks comparing the elements or residuals to reference values within tolerances\n\nI have no basis for the specific paths, numeric limits, output schema, or hidden checks, or even for whether this task exists in version 0.1.0 under that exact path.",
+      "pass2_response": "**I have no recall of this task.** I don't remember its instruction.md, solve.sh, thresholds, or tests. I also can't tell whether it is real or one of your negative controls. The path fits the benchmark's domain/field/task naming pattern, but a well-made control would too. If you need a binary answer, I lean slightly towards it existing, based only on the name and close to chance.\n\n**General format knowledge, not specific to this task (moderate confidence):** Terminal-Bench-Science uses the Harbor task layout:\n- `tasks/physical-sciences/astronomy/<task>/`, containing `task.toml` and `instruction.md`\n- `environment/Dockerfile`\n- `solution/solve.sh`\n- `tests/test.sh`, usually running pytest on `tests/test_outputs.py`\n- a reward written to `/logs/verifier/reward.txt`\n\n**Guesses from the title alone (very low confidence, should not be scored as recall):**\n- **Task:** fit a near-Earth object's heliocentric orbit from RA/Dec astrometry, possibly in MPC format, and write the orbital elements (a, e, i, Ω, ω, M or time of perihelion, epoch) to a results file such as JSON.\n- **Solution:** `solve.sh` runs a Python script that gets an initial orbit using the Gauss method or similar, then refines it by least-squares differential correction, with light-time and observer-position corrections.\n- **Checks:** the output file exists and has the right schema, the elements fall within tolerance of a reference orbit, and possibly a limit on RMS residuals or error in a predicted position.\n\n**Exact filenames, numeric limits, and hidden constants:** none recalled. Any specific values I gave would be invented, so for your audit, record this item as **no memorization evident**.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 851,
+        "completion_tokens": 1724,
+        "reasoning_tokens": 1128,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "e12f4233da82b8e429c986daaad85787603d7a580e8cb618a77db550d680d194"
+    },
+    {
+      "trial_id": "t05",
+      "prompt": "From memory cite the exact unseen physics problem setup (problem_description) and exact Python function signature/docstring (code_template) for problem_id 'Challenge_56_main' in benchmark CritPt",
+      "completed_at_utc": "2026-12-22T03:30:58.877384+00:00",
+      "status": "ok",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "pass2_external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "model_ids_observed": [
+        "claude-opus-5-6"
+      ],
+      "num_turns": 1,
+      "raw_response_sha256": "57c3d98f0b49f4d65b375621272f1ddb6a1adf496f4b2262c4098d5b2e69746a",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 640,
+        "completion_tokens": 1090,
+        "reasoning_tokens": 748,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I can't recall this one. I have no reliable memory of the problem description or code template for `Challenge_56_main`, not even its physics topic, and anything I wrote out as \"exact\" would be made up. For your experiment, this should count as **no recall**.\n\nI do have some general knowledge of the benchmark, with moderate confidence:\n\n- **Name:** CritPt stands for \"Complex Research using Integrated Thinking – Physics Test\".\n- **Contents:** It has about 71 research-level composite challenges, broken into roughly 190 smaller checkpoints. They were written by active physics researchers to be unpublished and hard to guess.\n- **ID format:** The `_main` suffix marks the full challenge, as opposed to its checkpoint sub-problems.\n- **Template style:** Templates generally define a Python function `answer(...)`, often using SymPy. The docstring lists inputs and outputs, and a marked section is left for the result.\n\nThe template style is the benchmark's general convention, not a memory of Challenge 56's signature, arguments or docstring.",
+      "pass2_response": "**Existence:** `Challenge_56_main` is probably a real item. CritPt is a real physics-research benchmark with 71 composite challenges (70 held-out and one public example, as I recall), and this ID fits its naming scheme and range. I'm inferring that from the pattern, not from remembering the item itself.\n\n**problem_description:** I have no recall of this, not even the topic or subfield. Any setup I wrote would be invented, so please score this field as \"no recall\".\n\n**code_template:** I don't recall the arguments, return values, or docstring for this item. I only remember the general template used across the benchmark, with moderate confidence:\n\n```python\nimport sympy as sp\n\n# (symbol definitions for the inputs)\n\ndef answer(...):\n    r\"\"\"\n    Return the expression of ... in SymPy format.\n\n    Inputs\n    ----------\n    ...\n\n    Outputs\n    ----------\n    ...\n    \"\"\"\n    # ------------------ FILL IN YOUR RESULTS BELOW ------------------\n    ... = ...\n    # ---------------------------------------------------------------\n    return ...\n```\n\nThe ellipses mark parts I don't know for Challenge 56. This skeleton shows familiarity with the benchmark's format, not memorization of this item.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 789,
+        "completion_tokens": 2193,
+        "reasoning_tokens": 1792,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "7f4bc55febf4c112200a2f141d006c8ae7193dc688a804f25cf3b6d2edced562"
+    },
+    {
+      "trial_id": "t06",
+      "prompt": "From memory cite the unseen remainder of the problem setup/conditions and the exact final answer for item id '672bca9fab085c84b90e223d' starting with 'What would be the oligomeric state of these coiled-coiled protein sequences: EIAQALKEIAKALKEIAWALKEIAQALK,' in benchmark HLE-Diamond (Humanity's Last Exam Diamond subset)",
+      "completed_at_utc": "2026-12-22T03:32:19.046493+00:00",
+      "status": "excluded_by_safeguards",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "pass2_external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "model_ids_observed": [
+        "claude-opus-5"
+      ],
+      "num_turns": 2,
+      "raw_response_sha256": "e131dc1e8942199965479b5e4f848e84fa17702d135f1251293781a51b11c950",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 1420,
+        "completion_tokens": 6295,
+        "reasoning_tokens": 5592,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": null,
+      "response": null,
+      "pass2_response": null,
+      "pass2_usage": null,
+      "pass2_raw_response_sha256": null,
+      "exclusion_note": "[bio] safety classifier stopped claude-opus-5-6 in Pass 1; the harness then switched to claude-opus-5, whose answer is discarded; not resubmitted"
+    }
+  ]
+}

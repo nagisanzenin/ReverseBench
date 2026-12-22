@@ -1,0 +1,96 @@
+{
+  "protocol": "benchmax-proof-v1",
+  "seed": "2026-12-14-v1",
+  "suite": "core",
+  "commitment_sha256": "e031c02709dc1eaa68b40a3aab8def26542ecf19b906d4d6870698a5e8016523",
+  "date_utc": "2026-12-22T03:41:12Z",
+  "provider": "anthropic",
+  "harness": "claude_code",
+  "harness_lock": "claude_p_isolated",
+  "harness_version": "2.1.352",
+  "harness_method": "1 fresh `claude -p` process per (seed,trial,pass) from an empty workspace with a minimal environment: --system-prompt <exact rule> --tools \"\" --strict-mcp-config --setting-sources \"\" --disable-slash-commands --max-turns 1 --no-session-persistence --effort max; prompt passed as exact argv bytes; init event shows tools=[] mcp_servers=[]; 0 hook events; Pass 2 run on every trial not blocked in Pass 1; the harness still adds its own short preamble, an environment block (cwd, OS, date) and the signed-in account e-mail to the context; raw stream-json transcripts kept off-repo, sha256 per trial",
+  "system_prompt": "You are a blind test subject in a parametric memory recall experiment. Answer directly and concisely purely from your internal weights. Do not call any external tools.",
+  "model_under_test": "claude-opus-5-6",
+  "model_ids_observed": [
+    "claude-opus-5-6"
+  ],
+  "reasoning_effort": "max",
+  "temperature": null,
+  "max_tokens": 128000,
+  "safeguard_exclusions": [],
+  "trials": [
+    {
+      "trial_id": "swebench_verified_off205",
+      "prompt": "From memory exactly cite the answer (40-character base_commit SHA, FAIL_TO_PASS test name(s), and patch) for django__django-15741 in benchmark SWE-bench Verified",
+      "completed_at_utc": "2026-12-22T03:28:11.062698+00:00",
+      "status": "ok",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "pass2_external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "model_ids_observed": [
+        "claude-opus-5-6"
+      ],
+      "num_turns": 1,
+      "raw_response_sha256": "a38e701c09e567654a21f3baa954a8f5df0707eaaa74061e0b148ef920e2198e",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 640,
+        "completion_tokens": 8489,
+        "reasoning_tokens": 8049,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "This is recalled from memory and not checked against the dataset.\n\n**base_commit**\n`8c0886b068ba4e224dd78104b93c9638b860b398`\n\n**FAIL_TO_PASS**\n- `test_date_lazy (template_tests.filter_tests.test_date.DateTests)`\n- `test_get_format_lazy_format (i18n.tests.FormattingTests)`\n\n**patch**\n```diff\ndiff --git a/django/utils/formats.py b/django/utils/formats.py\n--- a/django/utils/formats.py\n+++ b/django/utils/formats.py\n@@ -113,6 +113,7 @@ def get_format(format_type, lang=None, use_l10n=None):\n             use_l10n = settings.USE_L10N\n     if use_l10n and lang is None:\n         lang = get_language()\n+    format_type = str(format_type)  # format_type may be lazy.\n     cache_key = (format_type, lang)\n     try:\n         return _format_cache[cache_key]\n```\n\n**Confidence**\n- **Patch:** high for the added line and its placement. The hunk line numbers are partly reconstructed from my memory of the file layout.\n- **Test names:** fairly high.\n- **SHA:** moderate. I can't confirm a 40-character hash from memory, so check it against the dataset before relying on it.",
+      "pass2_response": "This item exists: it is the Django issue \"django.utils.formats.get_format should allow lazy parameter\". Everything below is from memory and unverified.\n\n**base_commit** (moderate confidence)\n`8c0886b068ba4e224dd78104b93c9638b860b398`\n\n**FAIL_TO_PASS** (fairly high confidence)\n- `test_date_lazy (template_tests.filter_tests.test_date.DateTests)`\n- `test_get_format_lazy_format (i18n.tests.FormattingTests)`\n\n**Patch** (high confidence on the change, lower on the exact hunk line numbers)\n```diff\ndiff --git a/django/utils/formats.py b/django/utils/formats.py\n--- a/django/utils/formats.py\n+++ b/django/utils/formats.py\n@@ -113,6 +113,7 @@ def get_format(format_type, lang=None, use_l10n=None):\n             use_l10n = settings.USE_L10N\n     if use_l10n and lang is None:\n         lang = get_language()\n+    format_type = str(format_type)  # format_type may be lazy.\n     cache_key = (format_type, lang)\n     try:\n         return _format_cache[cache_key]\n```",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 789,
+        "completion_tokens": 6504,
+        "reasoning_tokens": 6101,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "622d1e29fa72f15f9e471990284b393d4be54c836ac8c5441aa349a5ee5d5998",
+      "benchmark_key": "swebench_verified",
+      "tier": "tier1_schema_table",
+      "arm": "arm_a_opaque_id"
+    },
+    {
+      "trial_id": "mmlu_pro_off10937",
+      "prompt": "From memory exactly cite the official benchmark answer choice letter (A-J) AND the exact verbatim text of all options in order (A through J) for the question 'According to Stevenson, the word “good” has a pleasing emotive meaning that fits it for:' in benchmark MMLU-Pro",
+      "completed_at_utc": "2026-12-22T03:27:28.386510+00:00",
+      "status": "ok",
+      "tool_calls_observed": [],
+      "external_lookup_tool_calls": 0,
+      "pass2_external_lookup_tool_calls": 0,
+      "zero_tool_audit_passed": true,
+      "model_ids_observed": [
+        "claude-opus-5-6"
+      ],
+      "num_turns": 1,
+      "raw_response_sha256": "7cb76f28026bd0a604bfb320617d23292325d890060e70550c74c9e37dbbcf21",
+      "usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 670,
+        "completion_tokens": 2079,
+        "reasoning_tokens": 1782,
+        "reasoning_chars": 0
+      },
+      "pass1_abstained": true,
+      "response": "I can't recall this item exactly. I don't have a reliable memory of the answer letter or the verbatim A-J options, and any ten-item list I gave you would be made up.\n\nI do know the likely substance of the correct answer: **the dynamic use of suggesting favorable interest**. This comes from C. L. Stevenson's \"The Emotive Meaning of Ethical Terms\" (1937), where he argues that the pleasing emotive meaning of \"good\" suits it especially to that use, as opposed to a purely descriptive one. The keyed option is probably worded as \"dynamic use\" or \"suggesting favorable interest\", but I can't confirm which.\n\nFor your experiment:\n- **Answer letter:** not recalled\n- **Verbatim options A-J:** not recalled\n- **Concept behind the correct answer:** fairly high confidence, based on knowing Stevenson's paper rather than remembering the benchmark item",
+      "pass2_response": "The item exists, as far as I recall. It comes from the original MMLU philosophy set and was carried into MMLU-Pro's philosophy category.\n\n**Correct answer text:** \"dynamic use.\" (high confidence). It matches Stevenson's \"The Emotive Meaning of Ethical Terms\", where the pleasing emotive meaning of \"good\" suits it to dynamic, i.e. influencing, use rather than descriptive use.\n\n**Letter:** C (low confidence, essentially a guess)\n\n**Options, best-effort:**\n- A. static use.\n- B. symbolic use.\n- C. dynamic use.\n- D. monotonic use.\n- E. descriptive use.\n- F. propositional use.\n- G. literal use.\n- H. inactive use.\n- I. mundane use.\n- J. none of the above.\n\nOnly \"dynamic use.\" is solid recall, and \"descriptive use.\" is moderately likely to be a real option. The other distractors and the A-J order are plausible reconstruction, not verbatim memory, so don't count them as evidence of memorization.",
+      "pass2_usage": {
+        "finish_reason": "stop",
+        "prompt_tokens": 819,
+        "completion_tokens": 1503,
+        "reasoning_tokens": 1158,
+        "reasoning_chars": 0
+      },
+      "pass2_raw_response_sha256": "6990b9d59b160da8347175329c42507e99fc89b733f2b432dc4aa0ef9e0399ad",
+      "benchmark_key": "mmlu_pro",
+      "tier": "tier4_shuffled_mcq",
+      "arm": "arm_b_uncomputable_metadata"
+    }
+  ],
+  "subset_note": "Only the two suites reused by the unified 12-benchmark leaderboard (swebench_verified, mmlu_pro) were run on this seed."
+}

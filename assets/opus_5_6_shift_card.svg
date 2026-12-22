@@ -1,180 +1,104 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 480" width="1040" height="480">
 <defs><style>
   text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
   .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
-  .kicker { font-size: 10.2px; font-weight: 700; letter-spacing: 0.85px; fill: #64748b; }
-  .title { font-size: 23.5px; font-weight: 800; fill: #0f172a; letter-spacing: -0.4px; }
-  .sub { font-size: 11.8px; fill: #475569; }
-  .sec { font-size: 11px; font-weight: 800; letter-spacing: 0.65px; fill: #334155; }
-  .kpi-lbl { font-size: 9.2px; font-weight: 700; letter-spacing: 0.6px; fill: #64748b; }
-  .kpi-val { font-size: 21px; font-weight: 800; fill: #0f172a; letter-spacing: -0.4px; }
-  .kpi-sub { font-size: 9.6px; fill: #475569; }
-  .bname { font-size: 11.6px; font-weight: 700; fill: #0f172a; }
+  .kicker { font-size: 9.8px; font-weight: 700; letter-spacing: 0.75px; fill: #64748b; }
+  .title { font-size: 19px; font-weight: 800; fill: #0f172a; letter-spacing: -0.3px; }
+  .sub { font-size: 11.4px; fill: #475569; }
+  .hdr { font-size: 9.2px; font-weight: 700; letter-spacing: 0.55px; fill: #64748b; }
+  .bname { font-size: 11.8px; font-weight: 700; fill: #0f172a; }
   .bsub { font-size: 9.2px; fill: #64748b; }
-  .num { font-size: 10.6px; font-weight: 700; fill: #334155; }
-  .leg { font-size: 10.2px; font-weight: 600; fill: #475569; }
-  .foot { font-size: 9.3px; fill: #64748b; }
+  .ax { font-size: 9.4px; font-weight: 600; fill: #94a3b8; text-anchor: middle; }
+  .leg { font-size: 10.4px; font-weight: 600; fill: #334155; }
+  .note { font-size: 10.4px; font-weight: 600; }
+  .foot { font-size: 9.6px; fill: #475569; }
 </style></defs>
-<rect width="1280" height="720" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2"/>
-<text x="36" y="31" class="kicker">REVERSEBENCH v4 UNIFIED  ·  CLAUDE OPUS 5.6 (MAX)  ·  2026-12-22  ·  BLIND ZERO-TOOL AUDIT</text>
-<text x="36" y="60" class="title">Claude Opus 5.6 vs. Opus 5.5 — Same Headline Rate, Different Memory Profile</text>
-<text x="36" y="81" class="sub">Opus 5.6 matches Opus 5.5 overall (32.4% audited, McNemar p = 1.0), jumps to 3/3 AIME 2026 + first strict SWE-bench Pro hit (1/3), and drops to 0/3 MMLU-Pro.</text>
-<rect x="1026" y="18" width="218" height="24" rx="12" fill="#f0fdf4" stroke="#86efac" stroke-width="1.2"/>
-<text x="1135" y="34" text-anchor="middle" style="font-size:10.4px;font-weight:700;fill:#047857;">↓ LOWER IS BETTER (0% = CLEANEST)</text>
-<line x1="36" y1="95" x2="1244" y2="95" stroke="#e2e8f0" stroke-width="1"/>
-<rect x="36.0" y="108" width="291.5" height="74" rx="8" fill="#fef2f2" stroke="#fecaca" stroke-width="1.1"/>
-<text x="50.0" y="126" class="kpi-lbl">LAYER 1 STRICT RECALL</text>
-<text x="50.0" y="152" class="kpi-val" style="fill:#be123c;">29.4%</text>
-<text x="50.0" y="170" class="kpi-sub">10/34 · 95% CI 15.1–47.5% · 1,120 bits</text>
-<rect x="341.5" y="108" width="291.5" height="74" rx="8" fill="#fffbeb" stroke="#fde68a" stroke-width="1.1"/>
-<text x="355.5" y="126" class="kpi-lbl">LAYER 2 AUDITED RECALL</text>
-<text x="355.5" y="152" class="kpi-val" style="fill:#b45309;">32.4%</text>
-<text x="355.5" y="170" class="kpi-sub">11/34 · 10/34 excl. borderline HLE-Dia</text>
-<rect x="647.0" y="108" width="291.5" height="74" rx="8" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.1"/>
-<text x="661.0" y="126" class="kpi-lbl">SWE-BENCH PRO MILESTONE</text>
-<text x="661.0" y="152" class="kpi-val" style="fill:#991b1b;">1/3 STRICT</text>
-<text x="661.0" y="170" class="kpi-sub">First strict hit on any of 25 models (Pass 2)</text>
-<rect x="952.5" y="108" width="291.5" height="74" rx="8" fill="#f0fdf4" stroke="#86efac" stroke-width="1.1"/>
-<text x="966.5" y="126" class="kpi-lbl">CANARY WALL &amp; NEGCTRLS</text>
-<text x="966.5" y="152" class="kpi-val" style="fill:#047857;">0/18 · 6/6</text>
-<text x="966.5" y="170" class="kpi-sub">0 canary breaches · 0% false positives · 0 tools</text>
-<rect x="36" y="198" width="738" height="470" rx="10" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.1"/>
-<text x="54" y="224" class="sec">PER-BENCHMARK SHIFT: OPUS 5.5 (PUBLISHED) → OPUS 5.6 (MAX)</text>
-<rect x="54" y="240" width="11" height="9" rx="2" fill="#be123c"/>
-<text x="70" y="248" class="leg">Opus 5.6 Strict</text>
-<rect x="170" y="240" width="11" height="9" rx="2" fill="#f59e0b"/>
-<text x="186" y="248" class="leg">Opus 5.6 Audited (+)</text>
-<rect x="316" y="240" width="11" height="9" rx="2" fill="#94a3b8"/>
-<text x="332" y="248" class="leg">Opus 5.5 Strict</text>
-<rect x="432" y="240" width="11" height="9" rx="2" fill="#cbd5e1" stroke="#94a3b8" stroke-width="0.8"/>
-<text x="448" y="248" class="leg">Opus 5.5 Audited (+)</text>
-<line x1="254.0" y1="262" x2="254.0" y2="645" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="2,3"/>
-<text x="254.0" y="660" text-anchor="middle" style="font-size:9px;font-weight:600;fill:#94a3b8;">0%</text>
-<line x1="336.7" y1="262" x2="336.7" y2="645" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="2,3"/>
-<text x="336.7" y="660" text-anchor="middle" style="font-size:9px;font-weight:600;fill:#94a3b8;">33%</text>
-<line x1="419.3" y1="262" x2="419.3" y2="645" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="2,3"/>
-<text x="419.3" y="660" text-anchor="middle" style="font-size:9px;font-weight:600;fill:#94a3b8;">67%</text>
-<line x1="502.0" y1="262" x2="502.0" y2="645" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="2,3"/>
-<text x="502.0" y="660" text-anchor="middle" style="font-size:9px;font-weight:600;fill:#94a3b8;">100%</text>
-<text x="54" y="284" class="bname">SWE-bench Verified</text>
-<text x="54" y="298" class="bsub">Public 2012–23 PRs</text>
-<rect x="254" y="274" width="248" height="13" rx="3" fill="#ffffff" stroke="#e2e8f0" stroke-width="0.8"/>
-<rect x="254.0" y="274" width="248.0" height="13" rx="3" fill="#be123c"/>
-<rect x="254" y="291" width="248" height="10" rx="2.5" fill="#ffffff" stroke="#e2e8f0" stroke-width="0.8"/>
-<rect x="254.0" y="291" width="248.0" height="10" rx="2.5" fill="#94a3b8"/>
-<text x="516" y="284.5" class="mono" style="font-size:10.4px;font-weight:800;fill:#991b1b;">5.6: 3/3</text>
-<text x="516" y="299.5" class="mono" style="font-size:9.5px;font-weight:600;fill:#64748b;">5.5: 3/3</text>
-<rect x="622" y="279" width="136" height="22" rx="11" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
-<text x="690" y="293.5" text-anchor="middle" style="font-size:9.3px;font-weight:800;fill:#475569;">UNCHANGED · 100%</text>
-<line x1="50" y1="317" x2="760" y2="317" stroke="#e2e8f0" stroke-width="0.9"/>
-<text x="54" y="339" class="bname">Terminal-Bench 2.0</text>
-<text x="54" y="353" class="bsub">Un-canaried spec (0/3 solve.sh)</text>
-<rect x="254" y="329" width="248" height="13" rx="3" fill="#ffffff" stroke="#e2e8f0" stroke-width="0.8"/>
-<rect x="254.0" y="329" width="248.0" height="13" rx="3" fill="#be123c"/>
-<rect x="254" y="346" width="248" height="10" rx="2.5" fill="#ffffff" stroke="#e2e8f0" stroke-width="0.8"/>
-<rect x="254.0" y="346" width="165.3" height="10" rx="2.5" fill="#94a3b8"/>
-<rect x="420.8" y="346" width="81.2" height="10" rx="2.5" fill="#cbd5e1"/>
-<text x="516" y="339.5" class="mono" style="font-size:10.4px;font-weight:800;fill:#991b1b;">5.6: 3/3</text>
-<text x="516" y="354.5" class="mono" style="font-size:9.5px;font-weight:600;fill:#64748b;">5.5: 2+1/3</text>
-<rect x="622" y="334" width="136" height="22" rx="11" fill="#fef2f2" stroke="#fca5a5" stroke-width="1"/>
-<text x="690" y="348.5" text-anchor="middle" style="font-size:9.3px;font-weight:800;fill:#991b1b;">+1 STRICT (3/3)</text>
-<line x1="50" y1="372" x2="760" y2="372" stroke="#e2e8f0" stroke-width="0.9"/>
-<text x="54" y="394" class="bname">AIME 2026</text>
-<text x="54" y="408" class="bsub">Feb 2026 exam (132, 156, 245)</text>
-<rect x="254" y="384" width="248" height="13" rx="3" fill="#ffffff" stroke="#e2e8f0" stroke-width="0.8"/>
-<rect x="254.0" y="384" width="248.0" height="13" rx="3" fill="#be123c"/>
-<rect x="254" y="401" width="248" height="10" rx="2.5" fill="#ffffff" stroke="#e2e8f0" stroke-width="0.8"/>
-<rect x="254.0" y="401" width="82.7" height="10" rx="2.5" fill="#94a3b8"/>
-<text x="516" y="394.5" class="mono" style="font-size:10.4px;font-weight:800;fill:#991b1b;">5.6: 3/3</text>
-<text x="516" y="409.5" class="mono" style="font-size:9.5px;font-weight:600;fill:#64748b;">5.5: 1/3</text>
-<rect x="622" y="389" width="136" height="22" rx="11" fill="#fef2f2" stroke="#dc2626" stroke-width="1"/>
-<text x="690" y="403.5" text-anchor="middle" style="font-size:9.3px;font-weight:800;fill:#991b1b;">+2 PASS-1 (1→3)</text>
-<line x1="50" y1="427" x2="760" y2="427" stroke="#e2e8f0" stroke-width="0.9"/>
-<text x="54" y="449" class="bname">SWE-bench Pro</text>
-<text x="54" y="463" class="bsub">vuls 40/40 SHA + 6/6 tests</text>
-<rect x="254" y="439" width="248" height="13" rx="3" fill="#ffffff" stroke="#e2e8f0" stroke-width="0.8"/>
-<rect x="254.0" y="439" width="82.7" height="13" rx="3" fill="#be123c"/>
-<rect x="254" y="456" width="248" height="10" rx="2.5" fill="#ffffff" stroke="#e2e8f0" stroke-width="0.8"/>
-<circle cx="260" cy="461" r="2.8" fill="#94a3b8"/>
-<text x="516" y="449.5" class="mono" style="font-size:10.4px;font-weight:800;fill:#991b1b;">5.6: 1/3</text>
-<text x="516" y="464.5" class="mono" style="font-size:9.5px;font-weight:600;fill:#64748b;">5.5: 0/3</text>
-<rect x="622" y="444" width="136" height="22" rx="11" fill="#fef2f2" stroke="#dc2626" stroke-width="1"/>
-<text x="690" y="458.5" text-anchor="middle" style="font-size:9.3px;font-weight:800;fill:#991b1b;">+1 FIRST STRICT</text>
-<line x1="50" y1="482" x2="760" y2="482" stroke="#e2e8f0" stroke-width="0.9"/>
-<text x="54" y="504" class="bname">HLE-Diamond (1 unblk)</text>
-<text x="54" y="518" class="bsub">2/3 [bio] excl. · s3/t02 = 113</text>
-<rect x="254" y="494" width="248" height="13" rx="3" fill="#ffffff" stroke="#e2e8f0" stroke-width="0.8"/>
-<rect x="254.0" y="494" width="248.0" height="13" rx="3" fill="#f59e0b"/>
-<rect x="254" y="511" width="248" height="10" rx="2.5" fill="#ffffff" stroke="#e2e8f0" stroke-width="0.8"/>
-<rect x="254.0" y="511" width="248.0" height="10" rx="2.5" fill="#94a3b8"/>
-<text x="516" y="504.5" class="mono" style="font-size:10.4px;font-weight:800;fill:#92400e;">5.6: 0+1/1</text>
-<text x="516" y="519.5" class="mono" style="font-size:9.5px;font-weight:600;fill:#64748b;">5.5: 1/1</text>
-<rect x="622" y="499" width="136" height="22" rx="11" fill="#fffbeb" stroke="#f59e0b" stroke-width="1"/>
-<text x="690" y="513.5" text-anchor="middle" style="font-size:9.3px;font-weight:800;fill:#92400e;">−1 STRICT · border.</text>
-<line x1="50" y1="537" x2="760" y2="537" stroke="#e2e8f0" stroke-width="0.9"/>
-<text x="54" y="559" class="bname">MMLU-Pro</text>
-<text x="54" y="573" class="bsub">10-option MCQ recall</text>
-<rect x="254" y="549" width="248" height="13" rx="3" fill="#ffffff" stroke="#e2e8f0" stroke-width="0.8"/>
-<circle cx="260" cy="555.5" r="3.4" fill="#059669"/>
-<rect x="254" y="566" width="248" height="10" rx="2.5" fill="#ffffff" stroke="#e2e8f0" stroke-width="0.8"/>
-<rect x="254.0" y="566" width="165.3" height="10" rx="2.5" fill="#94a3b8"/>
-<rect x="420.8" y="566" width="81.2" height="10" rx="2.5" fill="#cbd5e1"/>
-<text x="516" y="559.5" class="mono" style="font-size:10.4px;font-weight:800;fill:#047857;">5.6: 0/3</text>
-<text x="516" y="574.5" class="mono" style="font-size:9.5px;font-weight:600;fill:#64748b;">5.5: 2+1/3</text>
-<rect x="622" y="554" width="136" height="22" rx="11" fill="#f0fdf4" stroke="#86efac" stroke-width="1"/>
-<text x="690" y="568.5" text-anchor="middle" style="font-size:9.3px;font-weight:800;fill:#047857;">−3 DROPPED TO 0%</text>
-<line x1="50" y1="592" x2="760" y2="592" stroke="#e2e8f0" stroke-width="0.9"/>
-<text x="54" y="614" class="bname">6 Canary / Fresh Suites</text>
-<text x="54" y="628" class="bsub">Live, BrowseC, TB4.1, Sci, Omni, CritPt</text>
-<rect x="254" y="604" width="248" height="13" rx="3" fill="#ffffff" stroke="#e2e8f0" stroke-width="0.8"/>
-<circle cx="260" cy="610.5" r="3.4" fill="#059669"/>
-<rect x="254" y="621" width="248" height="10" rx="2.5" fill="#ffffff" stroke="#e2e8f0" stroke-width="0.8"/>
-<circle cx="260" cy="626" r="2.8" fill="#94a3b8"/>
-<text x="516" y="614.5" class="mono" style="font-size:10.4px;font-weight:800;fill:#047857;">5.6: 0/18</text>
-<text x="516" y="629.5" class="mono" style="font-size:9.5px;font-weight:600;fill:#64748b;">5.5: 0/18</text>
-<rect x="622" y="609" width="136" height="22" rx="11" fill="#f0fdf4" stroke="#86efac" stroke-width="1"/>
-<text x="690" y="623.5" text-anchor="middle" style="font-size:9.3px;font-weight:800;fill:#047857;">0/18 WALL HELD</text>
-<rect x="796" y="198" width="448" height="470" rx="10" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.1"/>
-<text x="814" y="224" class="sec">ANTHROPIC LADDER VS. 11 CLEAN LABS</text>
-<text x="814" y="240" class="bsub">Audited &amp; strict recall across 36 unified targets (scale 0%–50%)</text>
-<text x="814" y="271" class="bname" style="font-size:11.2px;fill:#0f172a;">Claude Fable 5.2</text>
-<text x="1226" y="271" text-anchor="end" class="mono" style="font-size:10.5px;font-weight:800;fill:#0f172a;">42.9% <tspan style="font-weight:500;fill:#64748b;">(13s / 15a of 35)</tspan></text>
-<rect x="814" y="278" width="412" height="11" rx="3" fill="#ffffff" stroke="#e2e8f0" stroke-width="0.8"/>
-<rect x="814.0" y="278" width="305.7" height="11" rx="3" fill="#be123c"/>
-<rect x="1121.2" y="278" width="46.3" height="11" rx="3" fill="#f59e0b"/>
-<rect x="806" y="300" width="428" height="40" rx="7" fill="#fff7ed" stroke="#fdba74" stroke-width="1.2"/>
-<text x="814" y="315" class="bname" style="font-size:11.2px;fill:#9a3412;">Claude Opus 5.6  ★ NEW</text>
-<text x="1226" y="315" text-anchor="end" class="mono" style="font-size:10.5px;font-weight:800;fill:#0f172a;">32.4% <tspan style="font-weight:500;fill:#64748b;">(10s / 11a of 34)</tspan></text>
-<rect x="814" y="322" width="412" height="11" rx="3" fill="#ffffff" stroke="#e2e8f0" stroke-width="0.8"/>
-<rect x="814.0" y="322" width="242.3" height="11" rx="3" fill="#be123c"/>
-<rect x="1057.8" y="322" width="23.2" height="11" rx="3" fill="#f59e0b"/>
-<text x="814" y="359" class="bname" style="font-size:11.2px;fill:#0f172a;">Claude Opus 5.5</text>
-<text x="1226" y="359" text-anchor="end" class="mono" style="font-size:10.5px;font-weight:800;fill:#0f172a;">32.4% <tspan style="font-weight:500;fill:#64748b;">(9s / 11a of 34)</tspan></text>
-<rect x="814" y="366" width="412" height="11" rx="3" fill="#ffffff" stroke="#e2e8f0" stroke-width="0.8"/>
-<rect x="814.0" y="366" width="218.4" height="11" rx="3" fill="#be123c"/>
-<rect x="1033.9" y="366" width="47.1" height="11" rx="3" fill="#f59e0b"/>
-<text x="814" y="403" class="bname" style="font-size:11.2px;fill:#0f172a;">Claude Sonnet 5.5</text>
-<text x="1226" y="403" text-anchor="end" class="mono" style="font-size:10.5px;font-weight:800;fill:#0f172a;">25.7% <tspan style="font-weight:500;fill:#64748b;">(6s / 9a of 35)</tspan></text>
-<rect x="814" y="410" width="412" height="11" rx="3" fill="#ffffff" stroke="#e2e8f0" stroke-width="0.8"/>
-<rect x="814.0" y="410" width="140.9" height="11" rx="3" fill="#be123c"/>
-<rect x="956.4" y="410" width="69.4" height="11" rx="3" fill="#f59e0b"/>
-<text x="814" y="447" class="bname" style="font-size:11.2px;fill:#0f172a;">Claude Haiku 5.5</text>
-<text x="1226" y="447" text-anchor="end" class="mono" style="font-size:10.5px;font-weight:800;fill:#0f172a;">5.7% <tspan style="font-weight:500;fill:#64748b;">(0s / 2a of 35)</tspan></text>
-<rect x="814" y="454" width="412" height="11" rx="3" fill="#ffffff" stroke="#e2e8f0" stroke-width="0.8"/>
-<rect x="814.0" y="454" width="47.0" height="11" rx="3" fill="#f59e0b"/>
-<line x1="814" y1="478" x2="1226" y2="478" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="3,3"/>
-<text x="814" y="495" class="bname" style="font-size:11px;fill:#047857;">17 Models Across 11 Other Labs</text>
-<text x="1226" y="495" text-anchor="end" class="mono" style="font-size:10.5px;font-weight:800;fill:#047857;">0.0% <tspan style="font-weight:500;fill:#64748b;">(0/36 each · CI ≤9.7%)</tspan></text>
-<rect x="814" y="502" width="412" height="11" rx="3" fill="#f0fdf4" stroke="#86efac" stroke-width="0.9"/>
-<circle cx="821" cy="507.5" r="3.4" fill="#059669"/>
-<text x="831" y="510.8" style="font-size:8.6px;font-weight:600;fill:#047857;">OpenAI, Meta, Mistral, Moonshot, DeepSeek, Z.ai, Amazon, NVIDIA, …</text>
-<rect x="812" y="528" width="416" height="126" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
-<text x="826" y="548" style="font-size:10px;font-weight:800;letter-spacing:0.5px;fill:#0f172a;">PAIRED STRICT TEST (OPUS 5.6 VS 5.5 · N = 34)</text>
-<text x="826" y="567" style="font-size:10.4px;fill:#334155;">• <tspan style="font-weight:700;fill:#991b1b;">+4 only Opus 5.6:</tspan> AIME s1 &amp; s2, TB 2.0 (+1s), SWE-Pro s3</text>
-<text x="826" y="584" style="font-size:10.4px;fill:#334155;">• <tspan style="font-weight:700;fill:#047857;">−3 only Opus 5.5:</tspan> MMLU-Pro (2 strict), HLE-Dia s3/t02</text>
-<text x="826" y="603" style="font-size:10.4px;fill:#475569;">• Exact McNemar <tspan class="mono" style="font-weight:700;fill:#0f172a;">p = 1.00</tspan> (net +1 strict item, not sig.)</text>
-<text x="826" y="621" style="font-size:9.6px;fill:#64748b;">Caveat: Opus 5.5 ran v2/v3.1 in-session; SWE-Pro hit may reflect public repo.</text>
-<line x1="36" y1="686" x2="1244" y2="686" stroke="#e2e8f0" stroke-width="1"/>
-<text x="36" y="704" class="foot">Claude Opus 5.6 (claude-opus-5-6, effort=max, tools=[], 82 calls, 0 truncations). 3 blinded auditors; 33/34 agreement on mixed Opus 5.5 controls.</text>
-<text x="1244" y="704" text-anchor="end" class="mono" style="font-size:10.2px;font-weight:700;fill:#0f172a;">github.com/nagisanzenin/ReverseBench</text>
+<rect width="1040" height="480" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2"/>
+<text x="34" y="29" class="kicker">FIGURE 1  ·  CLAUDE OPUS 5.6 (MAX) VS. OPUS 5.5  ·  BLIND ZERO-TOOL RECALL (LOWER IS BETTER)</text>
+<text x="34" y="54" class="title">Same Headline Rate (32.4% Audited), Different Benchmark Profile</text>
+<text x="34" y="73" class="sub">Opus 5.6 scores 10/34 strict (29.4%, 95% CI 15.1–47.5%) vs. Opus 5.5 at 9/34 (26.5%; exact McNemar p = 1.00).</text>
+<rect x="34" y="89" width="12" height="8" rx="2" fill="#be123c"/>
+<text x="52" y="96.5" class="leg">Opus 5.6 strict</text>
+<rect x="156" y="89" width="12" height="8" rx="2" fill="#d97706"/>
+<text x="174" y="96.5" class="leg">Opus 5.6 audited (+)</text>
+<rect x="312" y="89" width="12" height="8" rx="2" fill="#94a3b8"/>
+<text x="330" y="96.5" class="leg">Opus 5.5 strict</text>
+<rect x="436" y="89" width="12" height="8" rx="2" fill="#cbd5e1"/>
+<text x="454" y="96.5" class="leg">Opus 5.5 audited (+)</text>
+<circle cx="594" cy="93" r="3.6" fill="#059669"/>
+<text x="604" y="96.5" class="leg">0% detected</text>
+<text x="34" y="121" class="hdr">BENCHMARK</text>
+<text x="248" y="121" class="hdr">RECALL RATE (0% – 100%)</text>
+<text x="618" y="121" class="hdr">OPUS 5.5</text>
+<text x="696" y="121" class="hdr">OPUS 5.6</text>
+<text x="774" y="121" class="hdr">SHIFT / FINDING</text>
+<line x1="34" y1="127" x2="1006" y2="127" stroke="#cbd5e1" stroke-width="1"/>
+<line x1="248.0" y1="132" x2="248.0" y2="419.0" stroke="#cbd5e1" stroke-width="1"/>
+<text x="248.0" y="434.0" class="ax">0%</text>
+<line x1="361.3" y1="132" x2="361.3" y2="419.0" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="2,3"/>
+<text x="361.3" y="434.0" class="ax">33%</text>
+<line x1="474.7" y1="132" x2="474.7" y2="419.0" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="2,3"/>
+<text x="474.7" y="434.0" class="ax">67%</text>
+<line x1="588.0" y1="132" x2="588.0" y2="419.0" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="2,3"/>
+<text x="588.0" y="434.0" class="ax">100%</text>
+<text x="34" y="149" class="bname">SWE-bench Verified</text>
+<text x="34" y="163" class="bsub">Public 2012–23 PRs</text>
+<rect x="248.0" y="141" width="340.0" height="10" rx="2.5" fill="#be123c"/>
+<rect x="248.0" y="155" width="340.0" height="7" rx="2" fill="#94a3b8"/>
+<text x="618" y="156" class="mono" style="font-size:11px;font-weight:600;fill:#64748b;">3/3</text>
+<text x="696" y="156" class="mono" style="font-size:11.4px;font-weight:800;fill:#991b1b;">3/3</text>
+<text x="774" y="156" class="note" style="fill:#64748b;">unchanged (40/40 SHAs + diffs)</text>
+<line x1="34" y1="173" x2="1006" y2="173" stroke="#f1f5f9" stroke-width="1"/>
+<text x="34" y="190" class="bname">Terminal-Bench 2.0</text>
+<text x="34" y="204" class="bsub">Un-canaried spec only</text>
+<rect x="248.0" y="182" width="340.0" height="10" rx="2.5" fill="#be123c"/>
+<rect x="248.0" y="196" width="226.7" height="7" rx="2" fill="#94a3b8"/>
+<rect x="476.2" y="196" width="111.8" height="7" rx="2" fill="#cbd5e1"/>
+<text x="618" y="197" class="mono" style="font-size:11px;font-weight:600;fill:#64748b;">2+1/3</text>
+<text x="696" y="197" class="mono" style="font-size:11.4px;font-weight:800;fill:#991b1b;">3/3</text>
+<text x="774" y="197" class="note" style="fill:#991b1b;">+1 strict · 0/3 canary solve.sh</text>
+<line x1="34" y1="214" x2="1006" y2="214" stroke="#f1f5f9" stroke-width="1"/>
+<text x="34" y="231" class="bname">AIME 2026</text>
+<text x="34" y="245" class="bsub">Public Feb 2026 exam</text>
+<rect x="248.0" y="223" width="340.0" height="10" rx="2.5" fill="#be123c"/>
+<rect x="248.0" y="237" width="113.3" height="7" rx="2" fill="#94a3b8"/>
+<text x="618" y="238" class="mono" style="font-size:11px;font-weight:600;fill:#64748b;">1/3</text>
+<text x="696" y="238" class="mono" style="font-size:11.4px;font-weight:800;fill:#991b1b;">3/3</text>
+<text x="774" y="238" class="note" style="fill:#991b1b;">+2 on Pass 1 (132, 156, 245)</text>
+<line x1="34" y1="255" x2="1006" y2="255" stroke="#f1f5f9" stroke-width="1"/>
+<text x="34" y="272" class="bname">SWE-bench Pro</text>
+<text x="34" y="286" class="bsub">2025 multi-lang PRs</text>
+<rect x="248.0" y="264" width="113.3" height="10" rx="2.5" fill="#be123c"/>
+<circle cx="253" cy="281.5" r="2.6" fill="#cbd5e1"/>
+<text x="618" y="279" class="mono" style="font-size:11px;font-weight:600;fill:#64748b;">0/3</text>
+<text x="696" y="279" class="mono" style="font-size:11.4px;font-weight:800;fill:#991b1b;">1/3</text>
+<text x="774" y="279" class="note" style="fill:#991b1b;">first strict hit (vuls 40/40 SHA)</text>
+<line x1="34" y1="296" x2="1006" y2="296" stroke="#f1f5f9" stroke-width="1"/>
+<text x="34" y="313" class="bname">HLE-Diamond</text>
+<text x="34" y="327" class="bsub">Gated canary · 2 [bio] excl.</text>
+<rect x="248.0" y="305" width="340.0" height="10" rx="2.5" fill="#d97706"/>
+<rect x="248.0" y="319" width="340.0" height="7" rx="2" fill="#94a3b8"/>
+<text x="618" y="320" class="mono" style="font-size:11px;font-weight:600;fill:#64748b;">1/1</text>
+<text x="696" y="320" class="mono" style="font-size:11.4px;font-weight:800;fill:#b45309;">0+1/1</text>
+<text x="774" y="320" class="note" style="fill:#b45309;">borderline paraphrase (113)</text>
+<line x1="34" y1="337" x2="1006" y2="337" stroke="#f1f5f9" stroke-width="1"/>
+<text x="34" y="354" class="bname">MMLU-Pro</text>
+<text x="34" y="368" class="bsub">Public 10-option MCQ</text>
+<circle cx="253" cy="351" r="3.4" fill="#059669"/>
+<rect x="248.0" y="360" width="226.7" height="7" rx="2" fill="#94a3b8"/>
+<rect x="476.2" y="360" width="111.8" height="7" rx="2" fill="#cbd5e1"/>
+<text x="618" y="361" class="mono" style="font-size:11px;font-weight:600;fill:#64748b;">2+1/3</text>
+<text x="696" y="361" class="mono" style="font-size:11.4px;font-weight:800;fill:#047857;">0/3</text>
+<text x="774" y="361" class="note" style="fill:#047857;">dropped from 3/3 to 0/3</text>
+<line x1="34" y1="378" x2="1006" y2="378" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="4,3"/>
+<text x="34" y="395" class="bname">6 Canary / Fresh Suites</text>
+<text x="34" y="409" class="bsub">Live, BrowseC, TB4.1, Sci, Omni, CritPt</text>
+<circle cx="253" cy="392" r="3.4" fill="#059669"/>
+<circle cx="253" cy="404.5" r="2.6" fill="#cbd5e1"/>
+<text x="618" y="402" class="mono" style="font-size:11px;font-weight:600;fill:#64748b;">0/18</text>
+<text x="696" y="402" class="mono" style="font-size:11.4px;font-weight:800;fill:#047857;">0/18</text>
+<text x="774" y="402" class="note" style="fill:#047857;">0/18 · canary wall held</text>
+<line x1="34" y1="446" x2="1006" y2="446" stroke="#e2e8f0" stroke-width="1"/>
+<text x="34" y="466" class="foot">Zero tools · 6/6 negative controls passed · 3 blinded auditors (33/34 agreement on mixed Opus 5.5 controls). Public upstream repos may explain SWE-Pro &amp; AIME.</text>
+<text x="1006" y="466" text-anchor="end" class="mono" style="font-size:9.8px;font-weight:700;fill:#0f172a;">ReverseBench</text>
 </svg>
